@@ -1,0 +1,8 @@
+"Refs","Value","Footprint","MPN","Mating parts","Qty"
+"D1-D4","3 mm LED","LED_THT:LED_D3.0mm","","","4"
+"J1","Logic in","sevcon_interface:Molex_Micro-Fit_3.0_43650-0615_1x06_P3.00mm_Vertical_MilledPads","Molex 43650-0615","Molex 43645-0600 housing + 43030-0007 terminals","1"
+"J2","Sevcon side","sevcon_interface:Molex_Micro-Fit_3.0_43650-0815_1x08_P3.00mm_Vertical_MilledPads","Molex 43650-0815","Molex 43645-0800 housing + 43030-0007 terminals","1"
+"R1-R4","390","Resistor_SMD:R_1206_3216Metric","Yageo RC1206FR-07390RL","","4"
+"R5-R8","1k","Resistor_SMD:R_1206_3216Metric","Yageo RC1206FR-071KL","","4"
+"U1","ULN2003A","Package_SO:SOIC-16_3.9x9.9mm_P1.27mm","TI ULN2003ADR","","1"
+"U2,U3","AQW210EHA","sevcon_interface:Panasonic_AQW21xEHA_SMD","Panasonic AQW210EHA","","2"

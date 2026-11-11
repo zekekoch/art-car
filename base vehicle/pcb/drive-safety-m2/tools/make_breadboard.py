@@ -1,0 +1,329 @@
+"""Breadboard layout for M2 Safety on a standard 830-point board.
+
+Checks the placement against docs/netlist.net, then writes docs/breadboard.svg
+and docs/breadboard.md.
+
+Board model: rows 1-63 along the length. Each row has two 5-hole strips,
+a-e (top half) and f-j (bottom half). Rails: T+ T- above row a, B+ B- below row j.
+"""
+import sys, os, re
+P = sys.argv[1]
+
+# ---------------------------------------------------------------- placement
+# two-lead parts: ref, value, hole of pin 1, hole of pin 2 (pin numbers as in the schematic)
+PARTS = [
+    ("R4", "10k", "j21", "B-21"),
+    ("R5", "100k", "T+21", "a21"),
+    ("C1", "1u", "c22", "c21"),
+    ("R6", "1k", "d23", "d16"),
+    ("D2", "green", "T-16", "a16"),
+    ("R7", "4.7k", "b23", "b33"),
+    ("R8", "100k", "a33", "T-33"),
+    ("R9", "1k", "e39", "e34"),
+    ("R10", "10k", "a38", "a39"),
+    ("R11", "4.7k", "a40", "T-40"),
+    ("R12", "1k", "d40", "d45"),
+    ("D3", "green", "T-45", "a45"),
+    ("R13", "1k", "e40", "e47"),
+    ("R2", "10k", "j38", "B-38"),
+    ("R3", "1k", "g38", "g44"),
+    ("D1", "green", "B-44", "j44"),
+    ("R1", "10k", "j36", "B-36"),
+    ("F1", "100mA", "B+34", "j34"),
+    ("R16", "2.2k", "j32", "B-32"),
+    ("R14", "680k", "B+26", "j26"),
+    ("C2", "10u", "i25", "i26"),
+    ("R15", "1k", "h24", "h30"),
+    ("D4", "yellow", "B-30", "j30"),
+    ("C3", "100n", "b20", "b19"),
+]
+# U1 DIP-16, notch toward row 1: pins 1-8 in f20-f27, pins 16-9 in e20-e27
+IC = {str(i + 1): "f%d" % (20 + i) for i in range(8)}
+IC.update({str(16 - i): "e%d" % (20 + i) for i in range(8)})
+# TO-92, flat face toward the bottom half: E B C left to right
+TRANS = [("Q1", "2N3904", {"1": "c32", "2": "c33", "3": "c34"}),
+         ("Q2", "2N3906", {"1": "c38", "2": "c39", "3": "c40"})]
+# jumper wires: from, to, colour, what
+WIRES = [
+    ("a20", "T+20", "red", "U1 pin 16 to +5V"),
+    ("a19", "T-19", "black", "C3 to GND"),
+    ("a26", "T+26", "red", "U1 pin 10 to +5V"),
+    ("j20", "B-20", "black", "U1 pin 1 to GND"),
+    ("j22", "B+22", "red", "U1 pin 3 to +5V"),
+    ("j27", "B-27", "black", "U1 pin 8 to GND"),
+    ("a32", "T-32", "black", "Q1 emitter to GND"),
+    ("c27", "b40", "orange", "+5V_SAFE to U1 pin 9"),
+    ("e38", "f38", "blue", "LOOP_C across the centre"),
+    ("h36", "d25", "green", "LOOP_B to U1 pin 11"),
+    ("T+61", "B+61", "red", "Join the +5V rails"),
+    ("T-62", "B-62", "black", "Join the GND rails"),
+]
+# stand-ins for the two switches
+LINKS = [
+    ("i34", "i36", "Neutral switch link (J7 pins 1-2). Move the i36 end to i32 for neutral"),
+    ("g36", "i38", "E-stop link (J9 pins 1-2). Pull to simulate the e-stop"),
+]
+# off-board wires: hole, net, schematic connector pins it stands for
+TERMS = [
+    ("T+2", "+5V", "M1 J10 pin 1"),
+    ("T-3", "GND", "M1 J10 pin 2"),
+    ("g21", "HEARTBEAT", "M1 J10 pin 3 (Teensy pin 5)"),
+    ("a47", "SAFE_OK", "M1 J10 pin 4"),
+    ("h32", "NEUTRAL", "M1 J10 pin 5, and M5 J31 pin 2"),
+    ("d27", "+5V_SAFE", "M3 (PhotoMOS LED supply)"),
+    ("i24", "APPLY", "M5 J31 pin 1"),
+]
+
+# label placement exceptions (by reference)
+LEFT, UNDER, BELOW = ("C3",), ("R10",), ("R9", "R13")
+# ---------------------------------------------------------------- connectivity
+def strip(h):
+    """Electrical node a hole belongs to."""
+    if h[0] in "TB":
+        return h[:2]                      # whole rail
+    return ("top" if h[0] in "abcde" else "bot", int(h[1:]))
+
+parent = {}
+def find(x):
+    parent.setdefault(x, x)
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]
+        x = parent[x]
+    return x
+def union(a, b):
+    parent[find(a)] = find(b)
+
+used = {}
+def take(h, who):
+    assert h not in used or h[0] in "TB", "hole %s used by %s and %s" % (h, used[h], who)
+    if h[0] not in "TB":
+        r = int(h[1:]); assert 1 <= r <= 63 and h[0] in "abcdefghij", h
+    used[h] = who
+
+pinhole = {}
+for ref, val, h1, h2 in PARTS:
+    take(h1, ref); take(h2, ref)
+    pinhole[(ref, "1")] = h1; pinhole[(ref, "2")] = h2
+for n, h in IC.items():
+    take(h, "U1"); pinhole[("U1", n)] = h
+for ref, val, pins in TRANS:
+    for n, h in pins.items():
+        take(h, ref); pinhole[(ref, n)] = h
+for a, b, col, what in WIRES:
+    take(a, "wire"); take(b, "wire"); union(strip(a), strip(b))
+for h, net, what in TERMS:
+    take(h, "term " + net)
+for a, b, what in LINKS:
+    take(a, "link"); take(b, "link")
+
+# schematic netlist: {net: set((ref, pin))}, connectors left out
+t = open(P + "/docs/netlist.net").read()
+t = t[t.find("(nets"):]
+sch = {}
+for blk in t.split("(net\n")[1:]:
+    name = re.search(r'\(name "([^"]+)"', blk).group(1).lstrip("/")
+    nodes = set(re.findall(r'\(ref "([^"]+)"\)\s*\(pin "([^"]+)"\)', blk))
+    nodes = {n for n in nodes if not n[0].startswith("J")}
+    if nodes and not name.startswith("unconnected"):
+        sch[name] = nodes
+
+errors = []
+node_net = {}
+for name, nodes in sch.items():
+    roots = {find(strip(pinhole[n])) for n in nodes}
+    if len(roots) != 1:
+        errors.append("net %s is split on the breadboard: %s" % (name, sorted(nodes)))
+    r = roots.pop()
+    if r in node_net:
+        errors.append("nets %s and %s are shorted" % (name, node_net[r]))
+    node_net[r] = name
+missing = set(pinhole) - {n for ns in sch.values() for n in ns} - {("U1", "4"), ("U1", "12")}
+if missing:
+    errors.append("pins not in the netlist: %s" % sorted(missing))
+for h, net, what in TERMS:
+    if node_net.get(find(strip(h))) != net:
+        errors.append("terminal %s at %s lands on %s" % (net, h, node_net.get(find(strip(h)))))
+for (a, b, what), nets in zip(LINKS, [("LOOP_A", "LOOP_B"), ("LOOP_B", "LOOP_C")]):
+    got = (node_net.get(find(strip(a))), node_net.get(find(strip(b))))
+    if got != nets:
+        errors.append("link %s-%s joins %s" % (a, b, got))
+if node_net.get(find(strip("i32"))) != "NEUTRAL":
+    errors.append("i32 is not NEUTRAL")
+for u in ("f23", "e24"):                      # unused outputs must sit on empty strips
+    if find(strip(u)) in node_net:
+        errors.append("NC pin at %s touches %s" % (u, node_net[find(strip(u))]))
+if errors:
+    print("\n".join(errors)); sys.exit(1)
+print("placement matches the schematic: %d nets, %d pins" % (len(sch), len(pinhole)))
+
+# ---------------------------------------------------------------- drawing
+S = 13.0                       # hole pitch in px
+X0, YT = 60, 100
+ROWY = {"T+": YT, "T-": YT + S}
+for i, c in enumerate("abcde"):
+    ROWY[c] = YT + 3.2 * S + i * S
+for i, c in enumerate("fghij"):
+    ROWY[c] = ROWY["e"] + 3 * S + i * S
+ROWY["B+"] = ROWY["j"] + 2.2 * S
+ROWY["B-"] = ROWY["B+"] + S
+W = X0 * 2 + 62 * S
+H = ROWY["B-"] + 200
+
+def xy(h):
+    if h[0] in "TB":
+        return X0 + (int(h[2:]) - 1) * S, ROWY[h[:2]]
+    return X0 + (int(h[1:]) - 1) * S, ROWY[h[0]]
+
+o = []
+A = o.append
+A('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" font-family="-apple-system, Helvetica, Arial, sans-serif">' % (W, H))
+A('<title>M2 Safety breadboard layout</title>')
+A('<rect width="%d" height="%d" fill="#ffffff"/>' % (W, H))
+A('<text x="20" y="26" font-size="16" font-weight="600" fill="#222">M2 Safety on an 830-point breadboard</text>')
+A('<text x="20" y="44" font-size="11.5" fill="#555">Rows 1-63 left to right. Strips a-e and f-j each join five holes in a row. Numbered orange dots are wires that leave the board.</text>')
+A('<rect x="%g" y="%g" width="%g" height="%g" rx="8" fill="#f4f1e8" stroke="#b9b4a3"/>' % (X0 - 22, YT - 16, 62 * S + 44, ROWY["B-"] - YT + 32))
+A('<rect x="%g" y="%g" width="%g" height="%g" fill="#e6e1d2"/>' % (X0 - 22, ROWY["e"] + S * 0.9, 62 * S + 44, S * 1.2))
+for rail, col in (("T+", "#c0392b"), ("T-", "#2c5aa0"), ("B+", "#c0392b"), ("B-", "#2c5aa0")):
+    y = ROWY[rail] + (-7 if rail[1] == "+" else 7)
+    A('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="1"/>' % (X0 - 6, y, X0 + 62 * S + 6, y, col))
+    A('<text x="%g" y="%g" font-size="10" fill="%s" text-anchor="end">%s</text>' % (X0 - 26, ROWY[rail] + 3.5, col, "+5V" if rail[1] == "+" else "GND"))
+    for r in range(1, 64):
+        if (r - 1) % 6 != 5:
+            A('<circle cx="%g" cy="%g" r="1.6" fill="#8d8878"/>' % (X0 + (r - 1) * S, ROWY[rail]))
+for c in "abcdefghij":
+    A('<text x="%g" y="%g" font-size="9" fill="#777" text-anchor="end">%s</text>' % (X0 - 10, ROWY[c] + 3, c))
+    for r in range(1, 64):
+        A('<circle cx="%g" cy="%g" r="1.6" fill="#8d8878"/>' % (X0 + (r - 1) * S, ROWY[c]))
+for r in list(range(5, 64, 5)) + [1]:
+    for y in (ROWY["e"] + 1.5 * S + 3,):
+        A('<text x="%g" y="%g" font-size="8.5" fill="#777" text-anchor="middle">%d</text>' % (X0 + (r - 1) * S, y, r))
+
+def lab(x, y, s, size=9, anchor="middle", fill="#111", bold=False):
+    A('<text x="%g" y="%g" font-size="%g" text-anchor="%s" fill="%s" stroke="#f4f1e8" stroke-width="2.5" paint-order="stroke"%s>%s</text>'
+      % (x, y, size, anchor, fill, ' font-weight="600"' if bold else "", s))
+
+COL = {"red": "#c0392b", "black": "#222222", "orange": "#e67e22", "blue": "#2471a3", "green": "#1e8449"}
+for a, b, col, what in WIRES:
+    (x1, y1), (x2, y2) = xy(a), xy(b)
+    if abs(x1 - x2) > 1 and abs(y1 - y2) > 1:      # diagonal jumper: draw as a curve
+        A('<path d="M%g %g Q%g %g %g %g" fill="none" stroke="%s" stroke-width="2.6" stroke-linecap="round"/>'
+          % (x1, y1, (x1 + x2) / 2, min(y1, y2) - 30, x2, y2, COL[col])
+          if a != "h36" else '<path d="M%g %g C%g %g %g %g %g %g" fill="none" stroke="%s" stroke-width="2.6" stroke-linecap="round"/>'
+          % (x1, y1, x1 - 6 * S, y1, x2 + 5 * S, y2 + S, x2, y2, COL[col]))
+    else:
+        A('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="2.6" stroke-linecap="round"/>' % (x1, y1, x2, y2, COL[col]))
+for a, b, what in LINKS:
+    (x1, y1), (x2, y2) = xy(a), xy(b)
+    A('<path d="M%g %g Q%g %g %g %g" fill="none" stroke="#8e44ad" stroke-width="2.6" stroke-dasharray="5 3" stroke-linecap="round"/>'
+      % (x1, y1, (x1 + x2) / 2, max(y1, y2) + 12, x2, y2))
+
+# IC
+x1, y1 = xy("e20"); x2, y2 = xy("f27")
+A('<rect x="%g" y="%g" width="%g" height="%g" rx="2" fill="#333" />' % (x1 - 6, y1 - 2, x2 - x1 + 12, y2 - y1 + 4))
+A('<circle cx="%g" cy="%g" r="3" fill="#888"/>' % (x1 - 1, (y1 + y2) / 2))
+A('<text x="%g" y="%g" font-size="10" fill="#fff" text-anchor="middle">U1 74HCT123</text>' % ((x1 + x2) / 2 + 3, (y1 + y2) / 2 + 3.5))
+for n, h in IC.items():
+    x, y = xy(h)
+    A('<circle cx="%g" cy="%g" r="2.6" fill="#bbb"/>' % (x, y))
+A('<text x="%g" y="%g" font-size="7.5" fill="#fff" text-anchor="middle">1</text>' % (x1, y2 - 5))
+A('<text x="%g" y="%g" font-size="7.5" fill="#fff" text-anchor="middle">16</text>' % (x1, y1 + 10))
+
+# stagger the labels of parts that drop into a rail, three levels, left to right
+LEVEL = {}
+for side in "TB":
+    vs = sorted((xy(h1)[0], ref) for ref, val, h1, h2 in PARTS if side in (h1[0], h2[0]))
+    for n, (_, ref) in enumerate(vs):
+        LEVEL[ref] = n % 3
+LEDCOL = {"green": "#27ae60", "yellow": "#f1c40f", "red": "#e74c3c"}
+for ref, val, h1, h2 in PARTS:
+    (xa, ya), (xb, yb) = xy(h1), xy(h2)
+    mx, my = (xa + xb) / 2, (ya + yb) / 2
+    A('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="#7f8c8d" stroke-width="1.6"/>' % (xa, ya, xb, yb))
+    A('<circle cx="%g" cy="%g" r="2.2" fill="#555"/><circle cx="%g" cy="%g" r="2.2" fill="#555"/>' % (xa, ya, xb, yb))
+    horiz = abs(xa - xb) > abs(ya - yb)
+    if ref[0] == "R":
+        w, h = (min(22, abs(xa - xb) - 4), 7) if horiz else (7, min(20, abs(ya - yb) - 4))
+        A('<rect x="%g" y="%g" width="%g" height="%g" rx="2" fill="#d9b382" stroke="#8a6d3b"/>' % (mx - w / 2, my - h / 2, w, h))
+    elif ref[0] == "C":
+        A('<ellipse cx="%g" cy="%g" rx="6" ry="5" fill="#e0a030" stroke="#8a6d3b"/>' % (mx, my))
+    elif ref[0] == "F":
+        A('<ellipse cx="%g" cy="%g" rx="6" ry="7" fill="#f0d040" stroke="#8a6d3b"/>' % (mx, my))
+    elif ref[0] == "D":
+        A('<circle cx="%g" cy="%g" r="6.5" fill="%s" stroke="#555"/>' % (mx, my, LEDCOL[val]))
+        A('<text x="%g" y="%g" font-size="8" fill="#111" text-anchor="middle">+</text>' % (xb + 7, yb + 3))
+    span = abs(xa - xb) / S
+    if not horiz:                                   # part into a rail: value, staggered outside the rail
+        top = "T" in (h1[0], h2[0])
+        k = LEVEL[ref]
+        ly = (YT - 12 - 10 * k) if top else (ROWY["B-"] + 18 + 10 * k)
+        lab(mx, ly, val, size=8.5)
+    elif span < 3:                                  # short part: value beside it
+        if ref in LEFT:
+            lab(min(xa, xb) - 9, my + 3, val, anchor="end")
+        elif ref in UNDER:
+            lab(mx, my + 13, val)
+        else:
+            lab(max(xa, xb) + 9, my + 3, val, anchor="start")
+    elif ref in BELOW:
+        lab(mx, my + 14, val)
+    else:
+        lab(mx, my - 6, val)
+
+for ref, val, pins in TRANS:
+    x1, y = xy(pins["1"]); x3, _ = xy(pins["3"])
+    A('<path d="M%g %g A%g %g 0 0 1 %g %g Z" fill="#333"/>' % (x1 - 5, y + 5, (x3 - x1) / 2 + 5, 13, x3 + 5, y + 5))
+    for n, nm in (("1", "E"), ("2", "B"), ("3", "C")):
+        x, _ = xy(pins[n])
+        A('<text x="%g" y="%g" font-size="7.5" fill="#fff" text-anchor="middle">%s</text>' % (x, y + 3, nm))
+    lab((x1 + x3) / 2, y + 17, val)
+
+# off-board wires: numbered markers, listed under the board
+for i, (h, net, what) in enumerate(TERMS):
+    x, y = xy(h)
+    A('<circle cx="%g" cy="%g" r="6" fill="#d35400" stroke="#fff" stroke-width="1"/>' % (x, y))
+    A('<text x="%g" y="%g" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="600">%d</text>' % (x, y + 3, i + 1))
+    lx, ly = 20 + (i % 2) * 420, ROWY["B-"] + 60 + (i // 2) * 18
+    A('<circle cx="%g" cy="%g" r="6" fill="#d35400"/>' % (lx + 6, ly - 4))
+    A('<text x="%g" y="%g" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="600">%d</text>' % (lx + 6, ly - 1, i + 1))
+    A('<text x="%g" y="%g" font-size="11" fill="#333"><tspan font-weight="600">%s</tspan> (%s) to %s</text>'
+      % (lx + 18, ly, net, h if h[0] not in "TB" else ("top %s rail" % ("+5V" if h[1] == "+" else "GND")), what))
+
+ly = ROWY["B-"] + 146
+A('<line x1="20" y1="%g" x2="44" y2="%g" stroke="#8e44ad" stroke-width="2.6" stroke-dasharray="5 3"/>' % (ly, ly))
+A('<text x="50" y="%g" font-size="11" fill="#333">Purple dashed: links standing in for the neutral switch (i34-i36) and e-stop pole 2 (g36-i38)</text>' % (ly + 4))
+A('<text x="50" y="%g" font-size="11" fill="#333">LEDs: + marks the long lead. Transistors: flat face toward row j. References (R1, C2 ...) and every hole are in breadboard.md.</text>' % (ly + 22))
+A('<text x="50" y="%g" font-size="11" fill="#333">If your board\'s rails are split at the middle, bridge each one at rows 31-32.</text>' % (ly + 40))
+A('</svg>')
+open(P + "/docs/breadboard.svg", "w").write("\n".join(o) + "\n")
+
+# ---------------------------------------------------------------- table
+def rail(h):
+    if h[0] in "TB":
+        return "%s %s rail" % ("top" if h[0] == "T" else "bottom", "+5V" if h[1] == "+" else "GND")
+    return h
+m = []
+m.append("| Part | Value | Lead 1 | Lead 2 | Note |\n|---|---|---|---|---|")
+m.append("| U1 | 74HCT123 (DIP-16) | pin 1 in f20 | pin 16 in e20 | Notch toward row 1; covers rows 20-27 |")
+for ref, val, pins in TRANS:
+    m.append("| %s | %s | E %s, B %s | C %s | Flat face toward row j |" % (ref, val, pins["1"], pins["2"], pins["3"]))
+for ref, val, h1, h2 in sorted(PARTS, key=lambda p: (p[0][0], int(p[0][1:]))):
+    note = ""
+    if ref[0] == "D":
+        note = "Lead 1 is the short lead (cathode)"
+    if ref == "C2":
+        note = "Ceramic, not electrolytic"
+    if ref == "R10":
+        note = "Stands upright"
+    m.append("| %s | %s | %s | %s | %s |" % (ref, val, rail(h1), rail(h2), note))
+w = ["| From | To | Colour | Purpose |\n|---|---|---|---|"]
+for a, b, col, what in WIRES:
+    w.append("| %s | %s | %s | %s |" % (rail(a), rail(b), col, what))
+for a, b, what in LINKS:
+    w.append("| %s | %s | any | %s |" % (a, b, what))
+tm = ["| Hole | Signal | Goes to |\n|---|---|---|"]
+for h, net, what in TERMS:
+    tm.append("| %s | %s | %s |" % (rail(h) if h[0] in "TB" else h, net, what))
+HEAD = open(os.path.dirname(os.path.abspath(__file__)) + "/breadboard_head.md").read()
+open(P + "/docs/breadboard.md", "w").write(
+    HEAD + "\n## Parts\n\n" + "\n".join(m) + "\n\n## Jumper wires\n\n" + "\n".join(w) + "\n\n## Wires leaving the board\n\n" + "\n".join(tm) + "\n")
+print("wrote breadboard.svg and breadboard.md")

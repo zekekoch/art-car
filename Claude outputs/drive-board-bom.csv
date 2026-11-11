@@ -1,0 +1,45 @@
+Qty,Manufacturer Part Number,Manufacturer,Description,Module,Status,Notes
+2,TEENSY41,PJRC,Teensy 4.1 without pins,M1,buy,One fitted and one spare
+1,Teensy 3.2,PJRC,Control box computer,Control box,have,From the drawer
+1,2992,Pololu,G2 high-power motor driver 24v13,M5,buy,Replaces the Cytron MDD10A
+1,TSR 1-2450,Traco Power,5 V 1 A buck module SIP-3 6.5-36 V in,M1,buy,Replaces both existing converters
+1,B0509S-1WR3,Mornsun,Isolated 5 V to 9 V 1 W DC-DC SIP-4,M3,buy,Feeds the regulator for the DAC island
+1,LP2950ACZ-5.0,Texas Instruments,5.0 V LDO TO-92,M3,buy,DAC supply and reference
+1,10 uF 16 V,any,Electrolytic or tantalum capacitor,M3,buy,LP2950 output; not ceramic
+2,4.7 uF 25 V X7R 1206,any,Ceramic capacitor,M3,buy,DC-DC input and output
+1,MCP1700-3302E/TO,Microchip,3.3 V LDO TO-92,M1,buy,Sensor supply for the two pots
+2,MBR1045,onsemi or equivalent,Schottky 10 A 45 V TO-220,M1,buy,Diode-OR of 24 V and 12 V
+1,1N5817,any,Schottky 1 A DO-41,M1,buy,Keeps USB power off the 5 V rail
+2,MF-RG500,Bourns,Resettable fuse 500 mA,M1 + M4,buy,Protects the 5 V feeds to the control box and the steering driver
+1,SMBJ33A,Littelfuse or equivalent,TVS diode 33 V SMB,M1,buy,Across VM
+2,470 uF 50 V,any,Electrolytic capacitor radial,M1 + M5,buy,One on M1 and one beside the H-bridge on M5
+1,ULN2003ADR,Texas Instruments,Darlington array SOIC-16,M3,rev A BOM,Already in the PhotoMOS board BOM
+2,AQW210EHA,Panasonic,PhotoMOS 2 Form A,M3,rev A BOM,Already in the PhotoMOS board BOM
+1,ISO1540DR,Texas Instruments,I2C isolator SOIC-8,M3,buy,Between Teensy and DAC
+1,MCP4725 breakout,Adafruit 935 or the existing one,12-bit I2C DAC on a header,M3,have,Reuse the board on the car; SOT-23-6 is too fine to mill
+1,ISO1050DUBR,Texas Instruments,Isolated CAN transceiver SOP-8,M3,optional,Only for reading the Sevcon over CAN
+2,SN65HVD230DR,Texas Instruments,3.3 V CAN transceiver SOIC-8,M1 + control box,buy,One each end of the control cable
+1,SN74AHCT125DR,Texas Instruments,Quad buffer SOIC-14,M4,buy,Step dir and enable
+1,ATTINY84A-SSU,Microchip,8-bit microcontroller SOIC-14,M2,buy,Watchdog and brake auto-apply timer; firmware in drive-safety-m2-attiny
+1,ATTINY84A-PU,Microchip,8-bit microcontroller DIP-14,M2 breadboard,buy,For the breadboard test
+1,USBasp or similar,any,AVR ISP programmer,Tools,buy,Skip if you already have one; a spare Teensy can also act as an ISP
+1,2x3 pin header 2.54 mm,any,AVR ISP header,M2,buy,
+1,SN74HCT157DR,Texas Instruments,Quad 2:1 mux SOIC-16,M5,buy,Brake override select
+1,2N3906,any,PNP transistor TO-92,M2,buy,+5V_SAFE switch
+2,2N3904,any,NPN transistor TO-92,M1 + M2,buy,Lights link driver and +5V_SAFE switch driver
+2,1N4148,any,Signal diode,M5,buy,Override OR
+1,3590S-2-103L,Bourns,10-turn 10 k precision pot,Steering,buy,Angle sensor on the worm output
+1,22 mm e-stop with 2 NC blocks,any,Twist-release mushroom button,Control box,buy,Pole 1 in FS1 and pole 2 in the board loop
+1,22 mm latching selector 1 NO + 1 NC,any,Neutral switch,Car body,buy,Maintained two-position
+2,Inline ATO fuse holder 16 AWG,any,With 10 A blade fuses,Harness,buy,One per supply; rating to confirm after stall-current test
+4,1x24 socket strip 2.54 mm,any,Teensy 4.1 sockets,M1,buy,Two fitted and two spare
+1,1x40 pin header 2.54 mm,any,Module pins,all,buy,For the Pololu DAC and DC-DC modules
+4,2601-1102,WAGO,Lever terminal 2 pole horizontal,J2 J6 J8,on order,
+5,2601-1103,WAGO,Lever terminal 3 pole horizontal,J2 J3 J4 J7,on order,Module-to-module jumpers need more: see each module README
+4,2601-1104,WAGO,Lever terminal 4 pole horizontal,J1 J3 J5 J6,on order,
+1,2601-1105,WAGO,Lever terminal 5 pole horizontal,J5,on order,
+20,RC1206 assortment,Yageo or equivalent,Resistors 1206: 120R 390R 470R 680R 1k 4.7k 2.2k 10k 22k 100k 1M,all,buy,Values fixed at schematic stage
+20,100 nF 50 V 1206,any,Ceramic capacitor,all,buy,Decoupling and input filters
+1,MF-R010,Bourns,Resettable fuse 100 mA,M2,buy,Protects the 5 V feed to the neutral and e-stop loop
+14,3 mm LED,any,Status LEDs,M1 to M5,buy,Three on M1; five on M2; one on M3; two on M4; two on M5
+4,FR-1 single-sided 4x5 in,Bantam Tools,PCB blanks,all,buy,Modules first then the final board
