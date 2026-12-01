@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 2.54 -3.56 0)
 		(layer "F.SilkS")
-		(uuid "cdf02a57-d1de-4f21-8769-dfcdc50f63cb")
+		(uuid "f5bdca2f-adc5-4cc0-80a9-d37b26c8aee5")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "TO-92_Wide_Milled"
 		(at 2.54 2.79 0)
 		(layer "F.Fab")
-		(uuid "2dac15ef-b017-44ed-9821-f4e6b8daabbc")
+		(uuid "8306c23c-7ca2-4a35-96e5-6e323819bc95")
 		(effects
 			(font
 				(size 1 1)
@@ -32,7 +32,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "5f81c97a-23c4-432d-b1be-6aabec79582d")
+		(uuid "831fc86c-f374-4f57-b41a-ae2b3f18709f")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -45,7 +45,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "883b38c9-5e07-40c7-8bf4-2bf307e6e76b")
+		(uuid "4a0e517d-b534-4237-ba98-310e162fc7fc")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -63,7 +63,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "a80dbdf0-6351-4667-ae70-b17dc6181984")
+		(uuid "70ee206c-fa6c-4ba9-a182-9dcb0d0cece3")
 	)
 	(fp_line
 		(start -1.01 -2.73)
@@ -73,7 +73,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "c3871726-ea43-4cfe-9ab4-ead98c29af5a")
+		(uuid "740e19ac-47ac-456f-94a8-05db3119d157")
 	)
 	(fp_line
 		(start 6.09 2.01)
@@ -83,7 +83,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "e5b27276-2477-454c-a651-5aa5f2cbb1a0")
+		(uuid "4e94faba-051d-4de4-8d96-873a207ea86e")
 	)
 	(fp_line
 		(start 6.09 2.01)
@@ -93,7 +93,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "b390202e-8c14-4d7d-ba43-efaf1c8c72a9")
+		(uuid "573c58e2-9d0c-4541-8c05-5939b4280ec5")
 	)
 	(fp_line
 		(start 0.74 1.85)
@@ -103,7 +103,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "def1fb31-5a62-4e7e-8db0-6e2a0fa18fd7")
+		(uuid "59fde0d5-6f4f-4d61-aa9f-5cf91e371fb0")
 	)
 	(fp_line
 		(start 0.8 1.75)
@@ -113,7 +113,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "a3757e74-7f57-4b0d-bc88-7f3f16538195")
+		(uuid "8ba14ca0-9a09-4a5a-9fd6-61f60e2d1cb2")
 	)
 	(fp_arc
 		(start 0.1836 -1.098807)
@@ -124,7 +124,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "2d6c72da-9de9-4d10-ac96-72e5298c7d6d")
+		(uuid "485b4ca7-c44f-4f41-a2b3-9dfe4138af8d")
 	)
 	(fp_arc
 		(start 0.74 1.85)
@@ -135,7 +135,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "33c41ebb-28a3-4dc4-bc04-f99a1880666e")
+		(uuid "583f016d-ecf2-4f7e-a170-be094045f657")
 	)
 	(fp_arc
 		(start 0.786375 1.753625)
@@ -146,7 +146,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "320996bc-3af7-4184-891e-ff9554293aa9")
+		(uuid "d4d0235f-564c-43bf-b5cd-cd442a423a66")
 	)
 	(fp_arc
 		(start 2.54 -2.6)
@@ -157,7 +157,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "e0513ead-a727-409d-9200-4395067ad20a")
+		(uuid "5e7e232e-fce3-49b8-9771-4f438e8e3a4f")
 	)
 	(fp_arc
 		(start 2.54 -2.48)
@@ -168,7 +168,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "40301e23-4184-4f58-b401-b66f440ab693")
+		(uuid "4b3d305b-a2bc-48a5-b4b2-2df07d13face")
 	)
 	(fp_arc
 		(start 4.864184 1.122795)
@@ -179,12 +179,12 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "71175cef-7b05-4169-8b61-8052e8fff2b0")
+		(uuid "3bf0f0bf-65ce-497c-bfdc-51b3bbc81b99")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 2.54 0 0)
 		(layer "F.Fab")
-		(uuid "b028e068-fc0f-420c-ae0e-34ff68cb3a75")
+		(uuid "c8b709c7-3523-497a-8b62-87e5a90a2eff")
 		(effects
 			(font
 				(size 1 1)
@@ -198,7 +198,7 @@
 		(drill 0.9)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "7823d0e1-2b25-420c-85ed-9041272223a0")
+		(uuid "f02178ef-fbab-475d-823c-e6080c8ff8b7")
 	)
 	(pad "2" thru_hole oval
 		(at 2.54 0)
@@ -207,7 +207,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "4f0ff6c7-ff8a-4024-90c5-efb028de473a")
+		(uuid "fc759fde-4880-4ed4-8d83-7a71a70fff72")
 	)
 	(pad "3" thru_hole oval
 		(at 5.08 0)
@@ -216,7 +216,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "5d85433f-616a-47aa-a80a-0078b62f560a")
+		(uuid "488639df-da74-49a9-8f4a-d87a4913c8de")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-92_Inline_Wide.step"

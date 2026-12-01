@@ -33,6 +33,8 @@ mkdir -p fab
 # the mill software does not list .drl files; the same Excellon data goes out as .xln and .txt
 cp fab/$N.drl fab/$N.xln && mv fab/$N.drl fab/$N.txt
 "$CLI" pcb export pdf -l F.Fab,F.Cu,Edge.Cuts --mode-single --black-and-white -o docs/assembly-top.pdf $N.kicad_pcb >/dev/null
+# mirrored: the copper as you see it from the copper side, which is how it sits on the mill. Compare with the Bantam preview
+"$CLI" pcb export pdf -l B.Cu,Edge.Cuts --mirror --mode-single --black-and-white -o docs/assembly-bottom.pdf $N.kicad_pcb >/dev/null
 "$CLI" pcb export svg -l B.Cu,F.Cu,F.Fab,Edge.Cuts --mode-single --page-size-mode 2 --exclude-drawing-sheet -o docs/board.svg $N.kicad_pcb >/dev/null
 # placement diagram for populating the board
 "$KPY" "$G/make_assembly.py" $N.kicad_pcb docs 2>&1 | q

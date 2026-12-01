@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 2.5 -2.5 0)
 		(layer "F.SilkS")
-		(uuid "2099d276-71dc-4b9d-948f-92658e55ad6b")
+		(uuid "888358f0-71e9-4a75-b726-05c928d4aa80")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "C_Disc_P5_Milled"
 		(at 2.5 2.5 0)
 		(layer "F.Fab")
-		(uuid "773e679c-332a-4954-a9f1-fb7dd48d3a82")
+		(uuid "3cb83e76-cf7e-435d-95ed-74fa4bbf3a07")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "91d73d19-ef4b-4cf2-b6e6-412dec5cac4d")
+		(uuid "85cf047e-3a0a-4daf-b1a3-6b297a08f160")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -42,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "0cac418b-8cc2-41bb-bc87-b8a358cffc07")
+		(uuid "d084e7cf-31ff-4db9-95fe-aac67b4afdc3")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -53,7 +53,7 @@
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "476304e5-2a62-41e4-af0c-03ef7526f2da")
+		(uuid "6d21ec7e-6eb3-48dd-bcb1-6dc31e2c7a07")
 		(effects
 			(font
 				(size 1 1)
@@ -72,7 +72,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "a90debbe-92bb-43d1-bc87-1d1404ec7210")
+		(uuid "389b9a79-a606-4620-8fbb-6f0be5ca0b90")
 	)
 	(fp_line
 		(start -0.12 -1.37)
@@ -82,7 +82,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "39746488-5259-48d2-a03c-92ad80dedd25")
+		(uuid "6c146e63-610c-41a4-a3b0-2b3fcb18e2f2")
 	)
 	(fp_line
 		(start -0.12 -1.033)
@@ -92,7 +92,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "af9d2745-f036-4344-9a84-9a397def569f")
+		(uuid "96c4695f-65ce-4d9a-b15c-f55d372ed9ae")
 	)
 	(fp_line
 		(start -0.12 1.37)
@@ -102,7 +102,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "457d17d1-cf09-47f1-b7c6-a6a1278c0fbe")
+		(uuid "1d46870a-9380-4f13-9036-4d3726bfdeef")
 	)
 	(fp_line
 		(start 5.12 -1.37)
@@ -112,7 +112,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "35a866d9-7b51-4a10-9c02-c57763b0e210")
+		(uuid "116146bc-6a52-4ce9-bc3e-26e93e124a26")
 	)
 	(fp_line
 		(start 5.12 1.033)
@@ -122,7 +122,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "31971af8-427f-4b8f-bc2a-fcc0fef2ac96")
+		(uuid "ceaf8b0c-259c-4281-a9bb-e985ab1dd08f")
 	)
 	(fp_line
 		(start 5.12 1.37)
@@ -132,7 +132,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "164944a8-6732-4d5a-8dec-ccc9f624caac")
+		(uuid "bccc5d51-0e82-4bf4-a1bb-0dd59980f7fb")
 	)
 	(fp_rect
 		(start 0 -1.25)
@@ -143,12 +143,12 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "a1525664-b401-4304-befc-73c373ee0e74")
+		(uuid "78908bba-056b-4a49-8ba0-b156ee536bce")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 2.5 0 0)
 		(layer "F.Fab")
-		(uuid "e8dcfc20-7d96-4d4a-a9f4-5c2918708900")
+		(uuid "95f7c52f-cd35-4a12-8a06-b17a1990c402")
 		(effects
 			(font
 				(size 1 1)
@@ -163,7 +163,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "3867a722-d57d-4ee3-ba52-d58a8ed19a47")
+		(uuid "12c0c87b-c1b3-4b3a-bd5c-fd0b722a1d98")
 	)
 	(pad "2" thru_hole oval
 		(at 5 0)
@@ -172,7 +172,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "99f58eb3-7bfc-4c9e-ade1-3be7a3327e09")
+		(uuid "f0a8dab5-3bc5-4045-8175-e5968d36a3a8")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D5.0mm_W2.5mm_P5.00mm.step"

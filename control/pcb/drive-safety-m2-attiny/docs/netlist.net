@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/zekekoch/dev/art-car/base vehicle/pcb/drive-safety-m2-attiny/drive-safety-m2-attiny.kicad_sch")
-		(date "2026-12-01T05:43:49")
+		(date "2026-12-01T07:19:32")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")

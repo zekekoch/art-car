@@ -51,6 +51,17 @@ milled("LED_THT", "LED_D5.0mm", "LED_D5_Milled", 0.9, 2.4, 1.8, "5 mm LED, 2.54 
 milled("Package_TO_SOT_THT", "TO-92_Inline_Wide", "TO-92_Wide_Milled", 0.9, 2.4, 1.7, "TO-92, leads spread to 2.54 mm.")
 milled("Capacitor_THT", "C_Disc_D7.5mm_W2.5mm_P5.00mm", "Polyfuse_P5_Milled", 0.9, 2.4, 2.4,
        "Radial polyfuse, 5.1 mm lead spacing (Bourns MF-R010).")
-milled("Connector_PinHeader_2.54mm", "PinHeader_2x03_P2.54mm_Vertical", "PinHeader_2x03_Milled", 1.0, 1.8, 1.8,
-       "2x03 pin header, AVR ISP.")
+isp = milled("Connector_PinHeader_2.54mm", "PinHeader_2x03_P2.54mm_Vertical", "PinHeader_2x03_Milled", 1.0, 1.8, 1.8,
+             "2x03 pin header, AVR ISP.")
+# A 1.8 mm square pad 0.74 mm from a round one is a gap a 1/32" (0.79 mm) end mill only just reaches into from
+# each side; the first board came off the mill with a copper sliver joining pin 1 to its neighbour. Here every
+# pad is 1.6 mm on the sides that face another pad (0.94 mm gap, the 1/32" tool passes straight through) and
+# grows outward instead, away from the other column, so the pad keeps its area.
+ISP_IN, ISP_OUT, ISP_W = 0.8, 1.6, 1.6            # copper from the hole centre toward / away from the other column; width
+xs = sorted({p.GetPosition().x for p in isp.Pads()})
+for p in isp.Pads():
+    out = -1 if p.GetPosition().x == xs[0] else 1
+    p.SetSize(VECTOR2I(FromMM(ISP_IN + ISP_OUT), FromMM(ISP_W)))
+    p.SetOffset(VECTOR2I(FromMM(out * (ISP_OUT - ISP_IN) / 2), 0))
+IO.FootprintSave(OUT, isp)
 print("footprints written:", len(os.listdir(OUT)))
