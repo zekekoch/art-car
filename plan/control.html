@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control — Art car v2</title>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../index.html">Art car v2</a>
+  <nav>
+    <a href="../plan/base-vehicle.html">Base Vehicle</a>
+    <a href="../plan/power.html">Power</a>
+    <a class="here" href="../plan/control.html">Control</a>
+    <a href="../plan/pods.html">Pods</a>
+    <a href="../plan/roof.html">Roof</a>
+    <a href="../plan/lighting.html">Lighting</a>
+    <a href="../plan/specification.html">Specification</a>
+    <a href="../plan/bom.html">BOM</a>
+    <a href="../plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a href="../project.html">Project</a>
+    <a href="../history.html">History</a>
+    <a href="../notebook/art-car-design-notebook.html">Notebook</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow">Plan of record · control · rev 1 December 2026</p>
+<h1>Control</h1>
+<p class="lede">The car is drive-by-wire: nothing mechanical connects the driver to the steering, brake or throttle. A wired control box in the driver's pod sends commands over CAN to a drive board in the electronics bay, which runs the Sevcon, the steering stepper and the brake actuator. A separate safety circuit can stop the car without any software.</p>
+
+<figure>
+  <a href="../base%20vehicle/pcb/drive-board-wiring.svg"><img src="../base%20vehicle/pcb/drive-board-wiring.svg" alt="Block diagram: lights board, 24 V bus, 12 V house battery, control box and neutral switch on the left; modules M1 to M5 in the centre; Sevcon Gen4, e-stop, steering driver, angle pot and brake actuator on the right"></a>
+  <figcaption>The drive board as five modules. Each is a small single-sided board milled on the Othermill and tested alone; they merge into one board later. Pin tables: <a href="../base%20vehicle/pcb/drive-board-wiring.md">drive-board-wiring.md</a>. Parts: <a href="../base%20vehicle/pcb/drive-board-bom.csv">drive-board-bom.csv</a>.</figcaption>
+</figure>
+
+<h2>Five modules, one job each</h2>
+<div class="scroll"><table>
+<tr><th>Module</th><th>Responsibility</th><th>Status</th></tr>
+<tr><td><b><a href="control/m1-core.html">M1 Core</a></b></td><td>Teensy 4.1, its power from 24 V or 12 V, CAN to the control box, serial link to the lights board. Every other module plugs into it.</td><td>Schematic and board laid out; not milled</td></tr>
+<tr><td><b><a href="control/m2-safety.html">M2 Safety</a></b></td><td>Hardware watchdog and e-stop loop. Makes <code>+5V_SAFE</code>, the only supply that can close the Sevcon's inputs, and applies the brake when it drops.</td><td>Schematic, breadboard layout, firmware tested on desktop; not built</td></tr>
+<tr><td><b><a href="control/m3-sevcon.html">M3 Sevcon</a></b></td><td>Isolated contacts for FWD, REV and FS1, and an isolated 0–5 V throttle. Two boards.</td><td>Contacts board laid out; throttle board schematic only</td></tr>
+<tr><td><b><a href="control/m4-steering.html">M4 Steering</a></b></td><td>Step, direction and enable out to the CL86T driver; alarm, in-position and wheel-angle back.</td><td>Schematic only</td></tr>
+<tr><td><b><a href="control/m5-brake.html">M5 Brake</a></b></td><td>H-bridge for the brake actuator, with a selector that lets M2 take the brake away from the Teensy.</td><td>Schematic only</td></tr>
+</table></div>
+<p>Build order is the table order. Each module page has the circuit explained, the parts, the files, a bench test and its firmware.</p>
+
+<h2>Stopping without software</h2>
+<p>Two independent hardware paths, described on the <a href="control/m2-safety.html">M2 page</a>:</p>
+<ol>
+<li><b>Sevcon side.</b> The FS1 contact is wired in series with one pole of the e-stop. Pressing it opens FS1 even if the contact has failed shorted.</li>
+<li><b>Board side.</b> The current that lights the three contact LEDs flows through the neutral switch and the second e-stop pole, then through a transistor that conducts only while the Teensy's heartbeat is healthy. Lose any of them and FWD, REV and FS1 all open, and M5 applies the brake for 3 seconds at limited current.</li>
+</ol>
+
+<h2>What is on the car now, and what replaces it</h2>
+<div class="scroll"><table>
+<tr><th>Today (Byron's build)</th><th>Replaced by</th></tr>
+<tr><td>Wireless PS2 gamepad and receiver</td><td>Wired control box: Teensy 3.2, joystick now and a wheel later, e-stop, CAN to M1. Not designed yet</td></tr>
+<tr><td>Arduino Mega 2560, 5 V logic</td><td>Teensy 4.1 on <a href="control/m1-core.html">M1</a></td></tr>
+<tr><td>4-channel hobby relay module for FWD / REV / FS1</td><td>PhotoMOS contacts on <a href="control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>MCP4725 throttle DAC sharing the Mega's ground with the battery negative</td><td>Same DAC behind an I2C isolator on <a href="control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>Cytron MDD10A brake driver</td><td>Pololu G2 24v13 with a hardware override on <a href="control/m5-brake.html">M5</a></td></tr>
+<tr><td>Jumper wires from the Mega to the CL86T</td><td>Buffer and filtered feedback on <a href="control/m4-steering.html">M4</a></td></tr>
+<tr><td>No emergency stop independent of the Mega</td><td><a href="control/m2-safety.html">M2</a></td></tr>
+</table></div>
+
+<h2>Sevcon Gen4</h2>
+<p>The Gen4 needs three switch inputs and one analog voltage. A switch input is “on” when its pin is connected to battery negative (B1−).</p>
+<div class="scroll"><table>
+<tr><th>Signal</th><th>Sevcon pin</th><th>Meaning</th></tr>
+<tr><td>FWD</td><td>18</td><td>Forward selected</td></tr>
+<tr><td>REV</td><td>11</td><td>Reverse selected</td></tr>
+<tr><td>FS1</td><td>3</td><td>Foot switch: the driver is asking to move. Must close after a direction is chosen</td></tr>
+<tr><td>Throttle</td><td>19</td><td>0–5 V analog. Today 0.5 V is neutral and the Sevcon's full-scale point is set to 1.5 V</td></tr>
+<tr><td>CAN H / L</td><td>8 / 23</td><td>CANopen, node 1, 500 kbit/s. Used by the DVT tool; optional for the drive board</td></tr>
+</table></div>
+<p>Two settings were changed to get the car moving and are recorded in the <a href="../base%20vehicle/Complete/Commissioning/Commissioning_Green_Light_Checklist_2026-10-26.md">commissioning checklist</a>: throttle end voltage (0x2910) from 4.5 V to 1.5 V, and reverse maximum speed (0x2920:06) from about 500 to 1,000 rpm. Manuals, pinout drawings and the parameter file are listed on the <a href="base-vehicle.html">base vehicle page</a>.</p>
+
+<h2>Actuators</h2>
+<div class="scroll"><table>
+<tr><th>Function</th><th>Actuator</th><th>Driver</th><th>Feedback</th></tr>
+<tr><td>Steering</td><td>Stepper on a worm gearbox, coupled to the steering shaft with an L100 jaw coupling (18 mm to ¾″)</td><td>CL86T V3.0, 48 V, step / direction / enable</td><td>Driver alarm and in-position outputs; a 10-turn angle pot on the worm output, not yet mounted</td></tr>
+<tr><td>Brake</td><td>PA-14P linear actuator on the stock hydraulic brake</td><td>MDD10A today; Pololu G2 on M5</td><td>10 kΩ position pot inside the actuator; motor current from the driver</td></tr>
+<tr><td>Throttle</td><td>Sevcon Gen4 analog input</td><td>MCP4725 12-bit DAC</td><td>None today; Sevcon CAN telemetry is optional on M3</td></tr>
+</table></div>
+
+<h2>Firmware and sketches</h2>
+<div class="scroll"><table>
+<tr><th>What</th><th>Where</th><th>State</th></tr>
+<tr><td>M1 bench test (Teensy 4.1)</td><td><a href="../base%20vehicle/pcb/drive-core-m1/docs/m1_bench_test/m1_bench_test.ino">m1_bench_test.ino</a></td><td>Prints every input, toggles every output by keystroke</td></tr>
+<tr><td>M2 safety firmware (ATtiny84A, C)</td><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb/drive-safety-m2-attiny/firmware">drive-safety-m2-attiny/firmware</a></td><td>710 bytes; 17 logic checks pass on the desktop; never run on a chip</td></tr>
+<tr><td>Heartbeat test (spare Teensy)</td><td><a href="../base%20vehicle/pcb/drive-safety-m2/docs/heartbeat_test/heartbeat_test.ino">heartbeat_test.ino</a></td><td>Drives M2 on a breadboard</td></tr>
+<tr><td>Teensy 4.1 drive firmware</td><td>—</td><td>Not started. Pin map in <a href="../base%20vehicle/pcb/drive-board-wiring.md">drive-board-wiring.md</a></td></tr>
+<tr><td>Control box firmware and CAN message set</td><td>—</td><td>Not started</td></tr>
+<tr><td>Sevcon CAN sniffer (Python)</td><td><a href="../scripts/sevcon_sniff.py">sevcon_sniff.py</a></td><td></td></tr>
+<tr><td>Byron's Mega sketch, newest</td><td><a href="../base%20vehicle/Complete/Commissioning/Code_Transfer_V1.zip">Code_Transfer_V1.zip</a> (28 Oct 2026, based on v2.4.35)</td><td>Its header says do not commission: CL86T driver fault</td></tr>
+<tr><td>Byron's Mega sketch, last one that drove the car</td><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/Complete/Superceeded/DriveSketch_KX_Transfer_24OCT26">DriveSketch_KX_Transfer_24OCT26</a> (v2.4.34)</td><td>The car ran a locally edited copy with FWD and REV pins swapped</td></tr>
+<tr><td>What is flashed on the car's Mega</td><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/Complete/firmware_backups/2026-10-29_car_mega">firmware_backups/2026-10-29_car_mega</a></td><td>Hex read back with avrdude on 29 October; restore file included</td></tr>
+<tr><td>Mega pin map</td><td><a href="../base%20vehicle/Complete/Arduino%20Mega%20-%20Pin%20Out%20Plan.xlsx">Arduino Mega - Pin Out Plan.xlsx</a> · <a href="../base%20vehicle/Complete/Programming%20Architecture/Pinout_Wiring_Reference.md">Pinout_Wiring_Reference.md</a></td><td>Reference only once the Teensy takes over</td></tr>
+<tr><td>Lights</td><td><a href="https://github.com/zekekoch/queenfx">QueenFX</a> (Teensy 3.2, FastLED)</td><td>Separate board; receives one-way serial from M1</td></tr>
+</table></div>
+
+<h2>Open items</h2>
+<ol>
+<li>Mill and bench-test M1, then M2 on a breadboard with a spare Teensy.</li>
+<li>Lay out M2, M3 (throttle board), M4 and M5.</li>
+<li>Design the control box and define the CAN messages between it and M1.</li>
+<li>Write the Teensy drive firmware; port steering centring and brake calibration from Byron's sketch.</li>
+<li>Mount the steering angle sensor on the worm output shaft.</li>
+<li>Decide whether fully retracting the brake actuator in neutral is safe for the linkage.</li>
+<li>Work through commissioning gates G01–G20 on the new hardware.</li>
+</ol>
+
+<footer class="src">Sources: <a href="../base%20vehicle/pcb/drive-board-wiring.md">drive-board-wiring.md</a> · module READMEs under <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb">base vehicle/pcb</a> · <a href="../base%20vehicle/Complete/Commissioning/Commissioning_Green_Light_Checklist_2026-10-26.md">commissioning checklist</a>.</footer>
+</main>
+</body>
+</html>

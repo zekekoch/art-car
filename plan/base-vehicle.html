@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base vehicle — Art car v2</title>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../index.html">Art car v2</a>
+  <nav>
+    <a class="here" href="../plan/base-vehicle.html">Base Vehicle</a>
+    <a href="../plan/power.html">Power</a>
+    <a href="../plan/control.html">Control</a>
+    <a href="../plan/pods.html">Pods</a>
+    <a href="../plan/roof.html">Roof</a>
+    <a href="../plan/lighting.html">Lighting</a>
+    <a href="../plan/specification.html">Specification</a>
+    <a href="../plan/bom.html">BOM</a>
+    <a href="../plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a href="../project.html">Project</a>
+    <a href="../history.html">History</a>
+    <a href="../notebook/art-car-design-notebook.html">Notebook</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow">Plan of record · base vehicle · rev 1 December 2026</p>
+<h1>Base vehicle</h1>
+<p class="lede">The car is built on a Taylor-Dunn B 2-48 burden carrier bought running from Byron in October 2026. He had rebuilt it as the chassis of the Loha Dragon: lithium pack, a new Sevcon Gen4 controller, and steering and brake moved by motors so the whole car drives from a hand controller. We keep the chassis, drive and power system, and replace the control electronics.</p>
+
+<figure>
+  <a href="../img/base-vehicle.jpg"><img src="../img/base-vehicle.jpg" alt="Flat steel burden carrier chassis with a welded tower at the front, grey conduit, and an electronics bay under a clear cover"></a>
+  <figcaption>The base vehicle on 27 October 2026, front toward the camera. The steel tower carried the dragon's neck; the electronics bay and battery sit under the clear cover behind it. Full-size original: <a href="../base%20vehicle/IMG_2821.jpeg">IMG_2821.jpeg</a>.</figcaption>
+</figure>
+
+<h2>What we bought</h2>
+<dl class="kv">
+<dt>Vehicle</dt><dd>Taylor-Dunn B 2-48 burden carrier, 48 V. Service manual: <a href="../base%20vehicle/Complete/Vehicle%20Drive/MB-248-10.pdf">MB-248-10</a>. Serial number, load plate and axle ratio not yet read off the car.</dd>
+<dt>Drive</dt><dd>Taylor-Dunn separately excited brushed DC motor on the GT rear transaxle; rear-wheel drive, wheelbase about 55″.</dd>
+<dt>Motor controller</dt><dd>Sevcon Gen4 DC (sep-ex), new. CAN node 1 at 500 kbit/s. Current settings: <a href="../base%20vehicle/loha.dcf">loha.dcf</a> (exported 9 November 2026).</dd>
+<dt>Traction battery</dt><dd>16 LiFePO4 cells in series: 51.2 V nominal, 58.4 V full, with a Bluetooth BMS and a smart shunt. See <a href="power.html">Power</a>.</dd>
+<dt>House battery</dt><dd>4 LiFePO4 cells, 12.8 V, own BMS, 250 A fuse and bus.</dd>
+<dt>Steering</dt><dd>Stepper motor on a worm gearbox driving the steering shaft, StepperOnline CL86T closed-loop driver on 48 V.</dd>
+<dt>Brake</dt><dd>Progressive Automations PA-14P linear actuator with position feedback pushing the stock hydraulic brake, 24 V.</dd>
+<dt>Controls as received</dt><dd>Wireless PlayStation 2 controller → Arduino Mega 2560 → relays, a throttle DAC and motor drivers. Being replaced: see <a href="control.html">Control</a>.</dd>
+<dt>Camp power</dt><dd>58.4 V charger, 3000 W pure-sine inverter, stereo amplifier.</dd>
+</dl>
+
+<h2>35 components, photographed and numbered</h2>
+<p><a href="../base%20vehicle/walkthrough/index.html">The walkthrough</a> is the map of the car: a plan view with every component numbered, a video frame of each, what Byron said about it, and the model number where the label was legible. The numbers on the <a href="power.html">power diagram</a> are the same numbers. Source: a 15-minute video recorded 28 October 2026; <a href="../base%20vehicle/walkthrough/transcript.md">transcript</a>.</p>
+<figure>
+  <a href="../base%20vehicle/walkthrough/plan.svg"><img src="../base%20vehicle/walkthrough/plan.svg" alt="Plan view of the base vehicle with numbered components"></a>
+  <figcaption>Plan view from the walkthrough. Open <a href="../base%20vehicle/walkthrough/index.html">the walkthrough page</a> to click a number and see the part.</figcaption>
+</figure>
+
+<h2>Kept, replaced, removed</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Parts</th><th>Why</th></tr>
+<tr><td><b>Kept</b></td><td>Chassis, transaxle and motor; Sevcon Gen4; both battery packs, BMS, shunt, fuses, disconnects and line contactor; Orion DC-DC converters and the 48 / 24 / 12 V buses; CL86T steering driver, stepper and worm gearbox; PA-14P brake actuator; charger and inverter</td><td>Working, and the expensive half of a drivetrain</td></tr>
+<tr><td><b>Replaced</b></td><td>Arduino Mega, hobby relay module, MDD10A brake driver, MCP4725 wiring, PS2 receiver and gamepad, loose key switch</td><td>Byron's own advice was industrial relays and a soldered master board; the commissioning record holds the car at “not green-lit” on e-stop, brake and steering. The <a href="control.html">drive board</a> replaces all of it</td></tr>
+<tr><td><b>Removed</b></td><td>Front tower, two animatronics CL86T drivers, animatronics cable bundles, the superseded fuse</td><td>Dragon-only parts; frees the electronics bay</td></tr>
+</table></div>
+
+<h2>Driving it today</h2>
+<ol>
+<li>Battery disconnect on: the lever under the side skirt, toward the driver.</li>
+<li>Key on. The line contactor clicks.</li>
+<li>PS2 controller on, press Start. A blinking RX light on the receiver means it has not linked.</li>
+<li>Choose a direction, hold R1 (FS1, the “foot on the pedal” switch), then Triangle for throttle. The Sevcon refuses any other order.</li>
+<li>L1 applies the brake. Right stick steers.</li>
+</ol>
+<div class="flag"><b>Not cleared to carry people.</b> Byron's <a href="../base%20vehicle/Complete/Commissioning/Commissioning_Green_Light_Checklist_2026-10-26.md">commissioning checklist</a> records forward and reverse traction working and withholds the green light: Triangle commands near-full throttle, there is no independent emergency stop, braking force and stopping distance are unmeasured, and counter-clockwise steering was never signed off. Twenty gates (G01–G20) are open.</div>
+
+<h2>Reference documents</h2>
+<h3>Vehicle</h3>
+<ul>
+<li><a href="../base%20vehicle/Complete/Vehicle%20Drive/MB-248-10.pdf">Taylor-Dunn MB-248-10 service and parts manual</a> (13 MB): axles, brakes, steering, GT drive, wiring.</li>
+<li><a href="../model/b248-review.md">B-248 mechanical capacity review</a> (13 September): what the factory parts tables say about payload. Written about a different B-248, before this one was bought.</li>
+</ul>
+<h3>Sevcon Gen4</h3>
+<ul>
+<li><a href="../base%20vehicle/Complete/Vehicle%20Drive/Gen4%20Product%20Manual%20V3%204.pdf">Gen4 Product Manual V3.4</a> and <a href="../manuals/Gen4%20DC%20Product%20Guide.pdf">Gen4 DC Product Guide</a>.</li>
+<li>Connector: <a href="../base%20vehicle/Complete/Vehicle%20Drive/sevcon_pinout_wireside.png">pinout, wire side</a> · <a href="../base%20vehicle/Complete/Vehicle%20Drive/sevcon_pinout_front.png">pinout, front</a> · <a href="../base%20vehicle/Complete/Vehicle%20Drive/sevcon_new_plug_keep_cut.png">which wires to keep and cut</a> · <a href="../base%20vehicle/Complete/Vehicle%20Drive/Wiring%20Diagram_Electricmotorsports_Raul.jpg">wiring diagram from Electric Motorsports</a>.</li>
+<li>Configuration tool: <a href="../base%20vehicle/Complete/BorgWarner%20SVT%20Sevcon%20interface%20tool/DVT-Manual.pdf">DVT manual</a> · <a href="../base%20vehicle/Complete/BorgWarner%20SVT%20Sevcon%20interface%20tool/Sevcon%20Software%20Instructions.pdf">software instructions</a>. Windows program, IXXAT USB-to-CAN adapter.</li>
+<li><a href="../base%20vehicle/loha.dcf">loha.dcf</a>: the controller's full parameter set. <a href="../scripts/sevcon_sniff.py">sevcon_sniff.py</a> reads the CAN bus.</li>
+</ul>
+<h3>Steering and brake</h3>
+<ul>
+<li><a href="../base%20vehicle/Complete/Stepper/References/Stepper%20Driver%20CL86T(V3.0).pdf">CL86T V3.0 driver manual</a> · <a href="../base%20vehicle/Complete/Stepper/References/software_manual_for_CL86T_CLA86T.pdf">CL86T tuning software manual</a>.</li>
+<li>Steppers: <a href="../base%20vehicle/Complete/Stepper/References/Stepper%2017HS24-2104S.pdf">17HS24-2104S (NEMA 17)</a> · <a href="../base%20vehicle/Complete/Stepper/References/Stepper%2034HS31-6004D-E1000.pdf">34HS31-6004D-E1000 (NEMA 34, encoder)</a>. Which one is on the steering is an open item.</li>
+<li><a href="../base%20vehicle/Complete/Linear%20Actuators/PA-14P%20datasheet.pdf">PA-14P actuator datasheet</a> · <a href="../base%20vehicle/Complete/Relays/MDD10A%20User_s%20Manual.pdf">MDD10A driver manual</a> (today's brake driver).</li>
+</ul>
+<h3>Byron's handover</h3>
+<ul>
+<li><a href="../base%20vehicle/Complete/Commissioning/Knowledge_Transfer_Integrated_2026-10-26.xlsx">Knowledge_Transfer_Integrated_2026-10-26.xlsx</a>: 16 sheets, including the Sevcon object register, pins and connections, change ledger and fault history.</li>
+<li><a href="../base%20vehicle/Complete/Commissioning/Commissioning_Green_Light_Checklist_2026-10-26.md">Commissioning checklist</a>: what works, what was changed in the Sevcon to get there, and the 20 open gates.</li>
+<li><a href="../base%20vehicle/Complete/Arduino%20Mega%20-%20Pin%20Out%20Plan.xlsx">Arduino Mega pin-out plan</a> (March 2026, the newest of four copies).</li>
+<li><a href="../base%20vehicle/Complete/Programming%20Architecture/VOLTAGE_REFERENCE.md">Voltage reference</a>: supply and logic voltage of every device.</li>
+<li>Logical diagrams of the dragon's systems: <a href="../base%20vehicle/Systems%201%20-%20Logical%20Diagram%20-%20Page%201.pdf">page 1</a> · <a href="../base%20vehicle/Systems%202%20-%20Logical%20Diagram%20-%20Page%202.pdf">page 2</a>.</li>
+<li>Everything else he handed over: <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/Complete">base vehicle/Complete</a>.</li>
+</ul>
+
+<h2>Open items</h2>
+<ol>
+<li><b>Payload.</b> The September review found six occupied pods exceed a B-248's listed 2,450–3,000 lb. Read this car's load plate and serial, weigh it, and decide how many pods it carries.</li>
+<li><b>Fit the body to this chassis.</b> The <a href="pods.html">pods</a>, <a href="roof.html">roof</a> and <a href="specification.html">specification</a> were drawn on a custom 54 × 120″ frame with receiver sleeves through its rails. Measure the Taylor-Dunn frame and redraw the mounts.</li>
+<li><b>Trailer.</b> Measure overall width and weight against the 57″ ramp opening and 1,810 lb ramp rating.</li>
+<li><b>Motor nameplate.</b> The walkthrough notes (items 17 and 21) guessed an AC motor; the commissioning record and the controller's own file say sep-ex DC. Photograph the plate to close it.</li>
+<li><b>Steering motor.</b> The docs list an open-loop NEMA 17 on a closed-loop driver. Read the motor label and the gearbox ratio.</li>
+<li>Labels still to read: cell capacity, BMS and shunt models, main fuse type. Listed on the <a href="power.html">power page</a>.</li>
+</ol>
+
+<footer class="src">Sources: <a href="../base%20vehicle/walkthrough/index.html">walkthrough</a> · <a href="../base%20vehicle/Complete/Commissioning/Commissioning_Green_Light_Checklist_2026-10-26.md">commissioning checklist</a> · <a href="../base%20vehicle/loha.dcf">loha.dcf</a>. The custom chassis this replaced is under <a href="../history.html#custom-drivetrain">History</a>.</footer>
+</main>
+</body>
+</html>

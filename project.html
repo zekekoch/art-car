@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project — Art car v2</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="index.html">Art car v2</a>
+  <nav>
+    <a href="plan/base-vehicle.html">Base Vehicle</a>
+    <a href="plan/power.html">Power</a>
+    <a href="plan/control.html">Control</a>
+    <a href="plan/pods.html">Pods</a>
+    <a href="plan/roof.html">Roof</a>
+    <a href="plan/lighting.html">Lighting</a>
+    <a href="plan/specification.html">Specification</a>
+    <a href="plan/bom.html">BOM</a>
+    <a href="plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a class="here" href="project.html">Project</a>
+    <a href="history.html">History</a>
+    <a href="notebook/art-car-design-notebook.html">Notebook</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow">Project log · started 1 December 2026</p>
+<h1>Project</h1>
+<p class="lede">Decisions made, things learned the hard way, the schedule, and the open work, in one place. Edit this file directly: add a row, move an item, strike it when done. Each system page keeps its own detailed open items; this page is the short list across all of them.</p>
+
+<h2 id="open">Open work</h2>
+<h3>Now</h3>
+<div class="scroll"><table>
+<tr><th>#</th><th>Item</th><th>System</th><th>Blocked by</th></tr>
+<tr><td>1</td><td>Read the labels on the car: load plate and serial, motor plate, cell capacity, BMS, shunt, main fuse, Orion 24 V, steering motor</td><td><a href="plan/base-vehicle.html">Base vehicle</a> / <a href="plan/power.html">Power</a></td><td>—</td></tr>
+<tr><td>2</td><td>Measure the chassis: frame rails, deck, overall width and weight</td><td><a href="plan/base-vehicle.html">Base vehicle</a></td><td>—</td></tr>
+<tr><td>3</td><td>Mill M1 Core and run its bench test</td><td><a href="plan/control/m1-core.html">M1</a></td><td>Paper check of footprints</td></tr>
+<tr><td>4</td><td>Breadboard M2 Safety, flash the ATtiny84, run the 8-step test</td><td><a href="plan/control/m2-safety.html">M2</a></td><td>USBtinyISP</td></tr>
+<tr><td>5</td><td>Measure PA-14P stall current at 24 V and 12 V</td><td><a href="plan/control/m5-brake.html">M5</a></td><td>—</td></tr>
+</table></div>
+<h3>Next</h3>
+<div class="scroll"><table>
+<tr><th>#</th><th>Item</th><th>System</th></tr>
+<tr><td>6</td><td>Decide how many pods this chassis carries; redraw pod and roof mounts on the Taylor-Dunn frame</td><td><a href="plan/pods.html">Pods</a> / <a href="plan/roof.html">Roof</a></td></tr>
+<tr><td>7</td><td>Lay out M2, M3 throttle board, M4, M5</td><td><a href="plan/control.html">Control</a></td></tr>
+<tr><td>8</td><td>Build the PhotoMOS board and try it on the existing Mega</td><td><a href="plan/control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>9</td><td>Design the control box; define the CAN messages</td><td><a href="plan/control.html">Control</a></td></tr>
+<tr><td>10</td><td>Trace the power wiring and correct the diagram</td><td><a href="plan/power.html">Power</a></td></tr>
+<tr><td>11</td><td>Remove the front tower and animatronics drivers</td><td><a href="plan/base-vehicle.html">Base vehicle</a></td></tr>
+</table></div>
+<h3>Later</h3>
+<div class="scroll"><table>
+<tr><th>#</th><th>Item</th><th>System</th></tr>
+<tr><td>12</td><td>Teensy drive firmware</td><td><a href="plan/control.html">Control</a></td></tr>
+<tr><td>13</td><td>Commissioning gates G01–G20 on the new hardware</td><td><a href="plan/base-vehicle.html">Base vehicle</a></td></tr>
+<tr><td>14</td><td>Energy budget on the real pack; solar</td><td><a href="plan/power.html">Power</a> / <a href="plan/lighting.html">Lighting</a></td></tr>
+<tr><td>15</td><td>Rewrite specification, BOM and construction for the base vehicle</td><td><a href="plan/specification.html">Specification</a></td></tr>
+</table></div>
+
+<h2 id="schedule">Schedule</h2>
+<p>No dates are set. Fill in the target column; the order is the dependency order.</p>
+<div class="scroll"><table>
+<tr><th>Milestone</th><th>Target</th><th>Done when</th></tr>
+<tr><td>Car identified and measured</td><td></td><td>Open items 1 and 2 closed; base vehicle page has no “not yet read”</td></tr>
+<tr><td>Drive board proven on the bench</td><td></td><td>M1–M5 each pass their own bench test</td></tr>
+<tr><td>Wired drive, wheels off the ground</td><td></td><td>Control box drives throttle, steering and brake; e-stop and heartbeat loss both stop it</td></tr>
+<tr><td>First drive</td><td></td><td>Commissioning gates signed off</td></tr>
+<tr><td>Body design frozen on this chassis</td><td></td><td>Pod count and mounts drawn; payload checked against the plate</td></tr>
+<tr><td>First pod built and weighed</td><td></td><td></td></tr>
+<tr><td>All modules built; trailer fit</td><td></td><td></td></tr>
+<tr><td>Playa</td><td></td><td></td></tr>
+</table></div>
+
+<h2 id="decisions">Decisions</h2>
+<p>Newest first. Older design decisions, September 2026 and before, are in the <a href="history.html#log">History decision log</a>.</p>
+<div class="scroll"><table>
+<tr><th>Date</th><th>Decision</th><th>Why</th><th>Where</th></tr>
+<tr><td>2026-12-01</td><td>Site reorganised around the base vehicle: Base Vehicle, Power, Control. Custom drivetrain moved to History.</td><td>The chassis question is settled</td><td><a href="history.html#custom-drivetrain">History</a></td></tr>
+<tr><td>2026-11-21</td><td>STEER_POT on Teensy pin 27, HEARTBEAT on pin 28</td><td>Both sit above their connectors; two fewer wire jumpers on M1</td><td><a href="base%20vehicle/pcb/drive-board-wiring.md">wiring doc</a></td></tr>
+<tr><td>2026-11-20</td><td>M1 uses Molex SL headers for signals and WAGO 2601 lever blocks only for power</td><td>SL contacts are rated 3 A; brake current stays on the WAGO blocks</td><td><a href="plan/control/m1-core.html">M1</a></td></tr>
+<tr><td>2026-11-11</td><td>M2 Safety built around an ATtiny84; the 74HCT123 version kept as fallback</td><td>Catches a too-fast heartbeat, latches faults, checks its own output transistor</td><td><a href="plan/control/m2-safety.html">M2</a></td></tr>
+<tr><td>2026-11-11</td><td>Drive controller split into five modules, each milled and tested alone, merged into one board later</td><td>Single-sided boards on the Othermill; a fault is confined to one small board</td><td><a href="plan/control.html">Control</a></td></tr>
+<tr><td>2026-11-11</td><td>Throttle DAC powered from an isolated 9 V regulated to 5.0 V, not an unregulated 5 V converter</td><td>DAC output scales with its supply</td><td><a href="plan/control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>2026-10-29</td><td>FWD / REV / FS1 switched by PhotoMOS contacts instead of hobby relays</td><td>Byron's advice: relays fail. Nothing moves or wears at the Sevcon's 1 mA</td><td><a href="plan/control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>2026-10</td><td>Wired controls, not the wireless PS2 gamepad</td><td>Shared radio band on the playa; Byron's advice</td><td><a href="plan/control.html">Control</a></td></tr>
+<tr><td>2026-10</td><td>Base vehicle bought from Byron: Taylor-Dunn B 2-48 with lithium pack and Sevcon Gen4</td><td>A working drivetrain and power system instead of building four hub-motor corners</td><td><a href="plan/base-vehicle.html">Base vehicle</a></td></tr>
+</table></div>
+
+<h2 id="learned">Learned</h2>
+<div class="scroll"><table>
+<tr><th>What</th><th>How we know</th><th>So</th></tr>
+<tr><td>The Sevcon accepts inputs only in order: direction, then FS1, then throttle</td><td>Byron's walkthrough; commissioning record</td><td>Firmware sequences them; a restart returns to neutral</td></tr>
+<tr><td>The motor is sep-ex DC, not AC</td><td>Commissioning record and the controller's own parameter file</td><td>Use the Gen4 DC guide; ignore AC wiring drawings</td></tr>
+<tr><td>Triangle on the gamepad commands near-full throttle, not 20 %</td><td>Sevcon end voltage was lowered to 1.5 V to get the wheels to engage</td><td>Rescale before anyone drives it</td></tr>
+<tr><td>Reverse was weak because reverse maximum speed was set near 500 rpm</td><td>Raised to 1,000 rpm; reverse then worked</td><td>It is a setting, not a fault</td></tr>
+<tr><td>The Arduino needs its own supply</td><td>Relay chatter stopped when it got one</td><td>M1 has its own regulator and bulk capacitor</td></tr>
+<tr><td>A PhotoMOS fails shorted; a relay fails open</td><td>Datasheet failure modes</td><td>FS1 also runs through the e-stop</td></tr>
+<tr><td>A git pull was pending for a day and the M2–M5 schematics looked lost</td><td>1 December: local master was six commits behind</td><td>Pull before starting a session</td></tr>
+</table></div>
+
+<footer class="src">This page is hand-edited HTML like the rest of the site. Module-level detail lives on each <a href="plan/control.html">control</a> page and in the READMEs beside the KiCad files.</footer>
+</main>
+</body>
+</html>

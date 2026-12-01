@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power — Art car v2</title>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../index.html">Art car v2</a>
+  <nav>
+    <a href="../plan/base-vehicle.html">Base Vehicle</a>
+    <a class="here" href="../plan/power.html">Power</a>
+    <a href="../plan/control.html">Control</a>
+    <a href="../plan/pods.html">Pods</a>
+    <a href="../plan/roof.html">Roof</a>
+    <a href="../plan/lighting.html">Lighting</a>
+    <a href="../plan/specification.html">Specification</a>
+    <a href="../plan/bom.html">BOM</a>
+    <a href="../plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a href="../project.html">Project</a>
+    <a href="../history.html">History</a>
+    <a href="../notebook/art-car-design-notebook.html">Notebook</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow">Plan of record · power · rev 1 December 2026</p>
+<h1>Power</h1>
+<p class="lede">Two lithium iron phosphate batteries and three DC buses, all inherited with the base vehicle. A 16-cell traction pack feeds a 48 V bus for the motor controller, steering driver, charger and inverter. Isolated converters make 24 V and 12 V from it; a separate 4-cell house battery backs the 12 V bus.</p>
+
+<figure>
+  <a href="../diagrams/power-wiring.svg"><img src="../diagrams/power-wiring.svg" alt="Wiring diagram: main pack through disconnects and fuse to a 48 V bus feeding the contactor and Sevcon, steering driver, charger, inverter and two Orion converters, which feed 24 V and 12 V buses"></a>
+  <figcaption>The power system as received. Circled numbers match <a href="../base%20vehicle/walkthrough/index.html">the walkthrough</a>. Drawn by <a href="../scripts/make_power_svg.py">make_power_svg.py</a> from the walkthrough video; it has not been traced wire by wire on the car.</figcaption>
+</figure>
+
+<h2>The three buses</h2>
+<div class="scroll"><table>
+<tr><th>Bus</th><th>Source</th><th>Protection</th><th>Loads</th></tr>
+<tr><td><b>48 V</b> (51–58 V)</td><td>16S LiFePO4 traction pack</td><td>Disconnect switch each side, ~250 A main fuse, line contactor ahead of the Sevcon</td><td>Sevcon Gen4 → traction motor; CL86T steering driver; 58.4 V charger; 3000 W inverter; both Orion converters</td></tr>
+<tr><td><b>24 V</b></td><td>Victron Orion-Tr 48 → 24 V, isolated</td><td>Converter's own limit; rating not yet read</td><td>Brake actuator driver; the 24 → 12 V converter that powers the Arduino Mega; LED feeds; drive board input <code>+24V_IN</code></td></tr>
+<tr><td><b>12 V</b></td><td>4S LiFePO4 house battery, plus Victron Orion-Tr 48|12-20 (240 W, 20 A) from the main pack</td><td>250 A fuse on the house battery</td><td>Stereo amplifier; LED strings; drive board input <code>+12V_IN</code></td></tr>
+</table></div>
+<p>The Orion converters are isolated, so the traction pack negative is not the 12 V or 24 V ground. The <a href="control.html">drive board</a> keeps it that way: everything it sends to the Sevcon crosses an isolator.</p>
+
+<h2>Batteries and BMS</h2>
+<ul class="decisions">
+<li><b>Traction pack.</b> 16 prismatic LiFePO4 cells in series: 51.2 V nominal, 58.4 V at 3.65 V per cell. Cell capacity is not visible in the video. The commissioning record quotes a BMS rated 250 A continuous with a 375 A trip, unverified under load. <span class="tag open">read the cell label</span></li>
+<li><b>Main BMS and smart shunt.</b> A Bluetooth BMS along the edge of the pack and a separate smart shunt, each with a phone app showing voltage and current. Models not legible. <span class="tag open">read the labels</span></li>
+<li><b>House battery.</b> Four LiFePO4 cells, 12.8 V nominal, with its own BMS, 250 A fuse and bus. Sized for a high-power stereo.</li>
+<li><b>Run-home reserve.</b> The Orion-Tr 48|12 has a remote on/off input. Switching it off at a set pack voltage stops the stereo and lights from draining the traction pack.</li>
+<li><b>Sevcon battery limits.</b> Reported settings: battery current limit 25 A, regen 0 A (objects 0x2870 / 0x2871). Commissioning gate G13 covers checking these, pre-charge and the contactor under load.</li>
+</ul>
+
+<h2>Charging and AC</h2>
+<ul>
+<li>Charger set to 58.4 V on the 48 V bus, fed from shore power or a generator.</li>
+<li>WZRELB 3000 W pure-sine inverter on the 48 V bus for 120 V AC at camp.</li>
+<li>Solar on the roof and the nightly energy budget are on the <a href="lighting.html">lighting</a> and <a href="roof.html">roof</a> pages; both were sized against a 28.7 kWh pack that was never built. Redo them once this pack's capacity is known.</li>
+</ul>
+
+<h2>What the drive board takes</h2>
+<p>M1 Core has one power connector, J1: 24 V from the 24 V bus and 12 V from the house battery, each through an inline 10 A fuse in 16 AWG. Two Schottky diodes join them, so the board and the brake actuator keep working if either source drops. Details on the <a href="control/m1-core.html">M1 page</a>.</p>
+
+<h2>Reference</h2>
+<ul>
+<li><a href="../base%20vehicle/Complete/Programming%20Architecture/VOLTAGE_REFERENCE.md">Voltage reference</a>: supply voltage and logic level of every device Byron fitted.</li>
+<li><a href="../base%20vehicle/walkthrough/index.html">Walkthrough</a> items 5–16, 20 and 23–28 are the power components, with photos.</li>
+<li><a href="../base%20vehicle/Complete/Commissioning/Commissioning_Green_Light_Checklist_2026-10-26.md">Commissioning checklist</a> gates G03 (power integrity) and G13 (battery, DC bus, BMS).</li>
+</ul>
+
+<h2>Open items</h2>
+<ol>
+<li>Read off the car: cell capacity, BMS model, shunt model, main fuse type and rating, Orion 48 → 24 V rating, and what the finned converter tagged “38” is.</li>
+<li>Trace the wiring and correct the diagram; mark wire gauges and every fuse.</li>
+<li>Confirm the Gen4 pre-charges its capacitors before closing the line contactor.</li>
+<li>Carry a spare main fuse once its type is known.</li>
+<li>Measure the PA-14P brake actuator's stall current at 24 V and 12 V; it sets the fuse and the current limit on <a href="control/m5-brake.html">M5</a>.</li>
+<li>Energy budget for the new car on this pack: Wh per mile and a night of lights.</li>
+</ol>
+
+<footer class="src">Sources: <a href="../base%20vehicle/walkthrough/transcript.md">walkthrough transcript</a> · <a href="../base%20vehicle/walkthrough/components.json">components.json</a> · <a href="../base%20vehicle/Complete/Programming%20Architecture/VOLTAGE_REFERENCE.md">VOLTAGE_REFERENCE.md</a>. The custom battery sled and four-controller plan this replaced: <a href="../history/custom-electrical.html">History → custom electrical</a>.</footer>
+</main>
+</body>
+</html>

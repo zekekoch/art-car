@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1330" width="1560" height="1330" font-family="Helvetica, Arial, sans-serif">
+<rect width="1560" height="1330" fill="#ffffff"/>
+<text x="40" y="36" font-size="20" fill="#1d1d1f" text-anchor="start" font-weight="bold">M4 Steering interface: circuit</text>
+<text x="40" y="58" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">Signals run left to right: the Teensy on M1 is at the left, the CL86T stepper driver and the angle pot at the right. Orange numbers match the list at the bottom.</text>
+<line x1="250" y1="120" x2="1000" y2="120" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="350" y="112" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">+5V</text>
+<rect x="1000" y="111" width="60" height="18" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<line x1="1000" y1="120" x2="1060" y2="120" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1030" y="104" font-size="13" fill="#1d1d1f" text-anchor="middle" font-weight="normal">F1 500mA polyfuse</text>
+<line x1="1060" y1="120" x2="1180" y2="120" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="940" cy="96" r="11" fill="#f59e0b" stroke="#1d1d1f" stroke-width="1.5"/>
+<text x="940" y="100.5" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="580" cy="120" r="4" fill="#1d1d1f"/>
+<line x1="580" y1="120" x2="580" y2="141.0" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="580" y1="149.0" x2="580" y2="170" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="568" y1="141.0" x2="592" y2="141.0" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/>
+<line x1="568" y1="149.0" x2="592" y2="149.0" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/>
+<text x="598" y="150.0" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">C1 100n</text>
+<line x1="568" y1="170" x2="592" y2="170" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="573" y1="175" x2="587" y2="175" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="577" y1="180" x2="583" y2="180" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<rect x="660" y="170" width="240" height="300" fill="#fef9c3" stroke="#1d1d1f" stroke-width="2.5"/>
+<text x="780" y="250" font-size="15" fill="#1d1d1f" text-anchor="middle" font-weight="bold">U1 74AHCT125</text>
+<text x="780" y="267" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">5 V buffer, 4 gates</text>
+<circle cx="780" cy="340" r="11" fill="#f59e0b" stroke="#1d1d1f" stroke-width="1.5"/>
+<text x="780" y="344.5" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="bold">2</text>
+<line x1="740" y1="170" x2="740" y2="120" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="740" cy="120" r="4" fill="#1d1d1f"/>
+<text x="740" y="186" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">14</text>
+<text x="740" y="200" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">VCC</text>
+<line x1="790" y1="170" x2="790" y2="120" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="790" cy="120" r="4" fill="#1d1d1f"/>
+<text x="790" y="186" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">13</text>
+<text x="790" y="200" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">4OE</text>
+<line x1="840" y1="170" x2="840" y2="148" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="835" y1="143" x2="845" y2="153" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="835" y1="153" x2="845" y2="143" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="840" y="186" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">11</text>
+<text x="840" y="200" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">4Y</text>
+<text x="855" y="152" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">spare gate 4: pin 13 high turns it off, pin 11 open</text>
+<line x1="690" y1="470" x2="690" y2="500" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="690" y="448" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">1</text>
+<text x="690" y="462" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">1OE</text>
+<line x1="735" y1="470" x2="735" y2="500" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="735" y="448" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">4</text>
+<text x="735" y="462" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">2OE</text>
+<line x1="780" y1="470" x2="780" y2="500" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="780" y="448" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">10</text>
+<text x="780" y="462" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">3OE</text>
+<line x1="825" y1="470" x2="825" y2="500" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="825" y="448" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">12</text>
+<text x="825" y="462" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">4A</text>
+<line x1="870" y1="470" x2="870" y2="500" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="870" y="448" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">7</text>
+<text x="870" y="462" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">GND</text>
+<line x1="690" y1="500" x2="870" y2="500" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="735" cy="500" r="4" fill="#1d1d1f"/>
+<circle cx="780" cy="500" r="4" fill="#1d1d1f"/>
+<circle cx="825" cy="500" r="4" fill="#1d1d1f"/>
+<line x1="780" y1="500" x2="780" y2="512" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="768" y1="512" x2="792" y2="512" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="773" y1="517" x2="787" y2="517" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="777" y1="522" x2="783" y2="522" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="780" y="542" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">enable pins low: gates 1-3 always on</text>
+<line x1="250" y1="210" x2="660" y2="210" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="360" y="202" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">STEP</text>
+<circle cx="480" cy="210" r="4" fill="#1d1d1f"/>
+<line x1="480" y1="154" x2="480" y2="162.0" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="480" y1="202.0" x2="480" y2="210" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<rect x="473" y="162.0" width="14" height="40" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="493" y="187.0" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">R1 10k</text>
+<line x1="470" y1="154" x2="490" y2="154" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="480" y="148" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">+3V3</text>
+<text x="668" y="214" font-size="12" fill="#1d1d1f" text-anchor="start" font-weight="normal">2  1A</text>
+<text x="892" y="214" font-size="12" fill="#1d1d1f" text-anchor="end" font-weight="normal">1Y  3</text>
+<line x1="900" y1="210" x2="1180" y2="210" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="1040" y="202" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">STEP_N</text>
+<line x1="250" y1="300" x2="660" y2="300" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="360" y="292" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">DIR</text>
+<circle cx="480" cy="300" r="4" fill="#1d1d1f"/>
+<line x1="480" y1="244" x2="480" y2="252.0" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="480" y1="292.0" x2="480" y2="300" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<rect x="473" y="252.0" width="14" height="40" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="493" y="277.0" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">R2 10k</text>
+<line x1="470" y1="244" x2="490" y2="244" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="480" y="238" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">+3V3</text>
+<text x="668" y="304" font-size="12" fill="#1d1d1f" text-anchor="start" font-weight="normal">5  2A</text>
+<text x="892" y="304" font-size="12" fill="#1d1d1f" text-anchor="end" font-weight="normal">2Y  6</text>
+<line x1="900" y1="300" x2="1180" y2="300" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="1040" y="292" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">DIR_N</text>
+<line x1="250" y1="390" x2="660" y2="390" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="360" y="382" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">ENA</text>
+<circle cx="480" cy="390" r="4" fill="#1d1d1f"/>
+<line x1="480" y1="334" x2="480" y2="342.0" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="480" y1="382.0" x2="480" y2="390" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<rect x="473" y="342.0" width="14" height="40" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="493" y="367.0" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">R3 10k</text>
+<line x1="470" y1="334" x2="490" y2="334" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="480" y="328" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">+3V3</text>
+<text x="668" y="394" font-size="12" fill="#1d1d1f" text-anchor="start" font-weight="normal">9  3A</text>
+<text x="892" y="394" font-size="12" fill="#1d1d1f" text-anchor="end" font-weight="normal">3Y  8</text>
+<line x1="900" y1="390" x2="1180" y2="390" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="1040" y="382" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">ENA_N</text>
+<circle cx="300" cy="172" r="11" fill="#f59e0b" stroke="#1d1d1f" stroke-width="1.5"/>
+<text x="300" y="176.5" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="bold">1</text>
+<line x1="1180" y1="470" x2="1140" y2="470" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1140" y1="470" x2="1140" y2="480" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1128" y1="480" x2="1152" y2="480" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1133" y1="485" x2="1147" y2="485" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1137" y1="490" x2="1143" y2="490" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="250" y1="550" x2="300" y2="550" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="300" y1="550" x2="300" y2="536" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="290" y1="536" x2="310" y2="536" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="300" y="530" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">+3V3</text>
+<text x="322" y="554" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">feeds every +3V3 flag</text>
+<line x1="250" y1="605" x2="300" y2="605" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="300" y1="605" x2="300" y2="615" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="288" y1="615" x2="312" y2="615" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="293" y1="620" x2="307" y2="620" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="297" y1="625" x2="303" y2="625" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="322" y="609" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">every ground symbol</text>
+<line x1="1180" y1="690" x2="870" y2="690" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="760" y1="690" x2="795.0" y2="690" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="835.0" y1="690" x2="870" y2="690" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<rect x="795.0" y="683" width="40" height="14" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="815.0" y="677" font-size="13" fill="#1d1d1f" text-anchor="middle" font-weight="normal">R5 1k</text>
+<line x1="760" y1="690" x2="250" y2="690" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="450" y="682" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">ALARM</text>
+<text x="1040" y="711" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">ALARM_IN</text>
+<circle cx="1130" cy="690" r="4" fill="#1d1d1f"/>
+<line x1="1130" y1="620" x2="1130" y2="635.0" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1130" y1="675.0" x2="1130" y2="690" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<rect x="1123" y="635.0" width="14" height="40" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1143" y="660.0" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">R4 4.7k</text>
+<line x1="1120" y1="620" x2="1140" y2="620" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="1130" y="614" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">+3V3</text>
+<circle cx="950" cy="690" r="4" fill="#1d1d1f"/>
+<line x1="950" y1="635" x2="950" y2="652.5" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="950" y1="672.5" x2="950" y2="690" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="940,652.5 960,652.5 950,672.5" fill="#ef4444" stroke="#1d1d1f" stroke-width="2"/>
+<line x1="940" y1="672.5" x2="960" y2="672.5" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="966" y="667.5" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">D1 red, lit while low</text>
+<line x1="950" y1="570" x2="950" y2="582.5" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="950" y1="622.5" x2="950" y2="635" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<rect x="943" y="582.5" width="14" height="40" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="963" y="607.5" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">R6 1k</text>
+<line x1="940" y1="570" x2="960" y2="570" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="950" y="564" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">+3V3</text>
+<circle cx="660" cy="690" r="4" fill="#1d1d1f"/>
+<line x1="660" y1="690" x2="660" y2="711.0" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="660" y1="719.0" x2="660" y2="740" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="648" y1="711.0" x2="672" y2="711.0" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/>
+<line x1="648" y1="719.0" x2="672" y2="719.0" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/>
+<text x="678" y="720.0" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">C2 100n</text>
+<line x1="648" y1="740" x2="672" y2="740" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="653" y1="745" x2="667" y2="745" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="657" y1="750" x2="663" y2="750" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1180" y1="870" x2="870" y2="870" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="760" y1="870" x2="795.0" y2="870" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="835.0" y1="870" x2="870" y2="870" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<rect x="795.0" y="863" width="40" height="14" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="815.0" y="857" font-size="13" fill="#1d1d1f" text-anchor="middle" font-weight="normal">R8 1k</text>
+<line x1="760" y1="870" x2="250" y2="870" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="450" y="862" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">INPOS</text>
+<text x="1040" y="891" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">INPOS_IN</text>
+<circle cx="1130" cy="870" r="4" fill="#1d1d1f"/>
+<line x1="1130" y1="800" x2="1130" y2="815.0" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1130" y1="855.0" x2="1130" y2="870" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<rect x="1123" y="815.0" width="14" height="40" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1143" y="840.0" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">R7 4.7k</text>
+<line x1="1120" y1="800" x2="1140" y2="800" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="1130" y="794" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">+3V3</text>
+<circle cx="950" cy="870" r="4" fill="#1d1d1f"/>
+<line x1="950" y1="815" x2="950" y2="832.5" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="950" y1="852.5" x2="950" y2="870" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="940,832.5 960,832.5 950,852.5" fill="#22c55e" stroke="#1d1d1f" stroke-width="2"/>
+<line x1="940" y1="852.5" x2="960" y2="852.5" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="966" y="847.5" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">D2 green, lit while low</text>
+<line x1="950" y1="750" x2="950" y2="762.5" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="950" y1="802.5" x2="950" y2="815" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<rect x="943" y="762.5" width="14" height="40" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="963" y="787.5" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">R9 1k</text>
+<line x1="940" y1="750" x2="960" y2="750" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="950" y="744" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">+3V3</text>
+<circle cx="660" cy="870" r="4" fill="#1d1d1f"/>
+<line x1="660" y1="870" x2="660" y2="891.0" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="660" y1="899.0" x2="660" y2="920" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="648" y1="891.0" x2="672" y2="891.0" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/>
+<line x1="648" y1="899.0" x2="672" y2="899.0" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/>
+<text x="678" y="900.0" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">C3 100n</text>
+<line x1="648" y1="920" x2="672" y2="920" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="653" y1="925" x2="667" y2="925" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="657" y1="930" x2="663" y2="930" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="850" cy="630" r="11" fill="#f59e0b" stroke="#1d1d1f" stroke-width="1.5"/>
+<text x="850" y="634.5" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="bold">4</text>
+<line x1="250" y1="990" x2="1180" y2="990" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="450" y="982" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">+3V3_SENS</text>
+<circle cx="850" cy="960" r="11" fill="#f59e0b" stroke="#1d1d1f" stroke-width="1.5"/>
+<text x="850" y="964.5" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="bold">5</text>
+<line x1="1180" y1="1050" x2="870" y2="1050" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="760" y1="1050" x2="795.0" y2="1050" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="835.0" y1="1050" x2="870" y2="1050" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<rect x="795.0" y="1043" width="40" height="14" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="815.0" y="1037" font-size="13" fill="#1d1d1f" text-anchor="middle" font-weight="normal">R10 1k</text>
+<line x1="760" y1="1050" x2="250" y2="1050" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="450" y="1042" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">STEER_POT</text>
+<text x="955" y="1071" font-size="13" fill="#0b5cad" text-anchor="middle" font-weight="bold">POT_WIPER</text>
+<circle cx="1040" cy="1050" r="4" fill="#1d1d1f"/>
+<line x1="1040" y1="1050" x2="1040" y2="1065.0" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1040" y1="1105.0" x2="1040" y2="1120" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<rect x="1033" y="1065.0" width="14" height="40" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1053" y="1090.0" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">R11 1M</text>
+<line x1="1028" y1="1120" x2="1052" y2="1120" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1033" y1="1125" x2="1047" y2="1125" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1037" y1="1130" x2="1043" y2="1130" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="660" cy="1050" r="4" fill="#1d1d1f"/>
+<line x1="660" y1="1050" x2="660" y2="1071.0" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="660" y1="1079.0" x2="660" y2="1100" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="648" y1="1071.0" x2="672" y2="1071.0" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/>
+<line x1="648" y1="1079.0" x2="672" y2="1079.0" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/>
+<text x="678" y="1080.0" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">C4 100n</text>
+<line x1="648" y1="1100" x2="672" y2="1100" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="653" y1="1105" x2="667" y2="1105" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="657" y1="1110" x2="663" y2="1110" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1180" y1="1120" x2="1140" y2="1120" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1140" y1="1120" x2="1140" y2="1130" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1128" y1="1130" x2="1152" y2="1130" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1133" y1="1135" x2="1147" y2="1135" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<line x1="1137" y1="1140" x2="1143" y2="1140" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
+<text x="40" y="1185" font-size="14" fill="#1d1d1f" text-anchor="start" font-weight="bold">What each stage does</text>
+<text x="40" y="1204" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">1. STEP, DIR and ENA arrive from the Teensy at 3.3 V. R1-R3 pull them high, so a Teensy in reset sends no steps and leaves the driver enabled.</text>
+<text x="40" y="1223" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">2. U1 repeats each signal at 5 V. An output going low sinks current through the CL86T's optocoupler, so LOW from the Teensy means on.</text>
+<text x="40" y="1242" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">3. F1 feeds 5 V to the plus side of all three optocouplers and resets itself after a short in the cable.</text>
+<text x="40" y="1261" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">4. ALM and PEND are transistors in the driver that pull to ground. R4 / R7 pull the line up to 3.3 V, the LED lights while it is low,</text>
+<text x="58" y="1280" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">and 1 k + 100 n filters it on the way to the Teensy.</text>
+<text x="40" y="1299" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">5. The pot runs from the sensor 3.3 V. Its wiper returns through R10 + C4. R11 pulls a broken wiper wire to 0 V, so a near-zero reading is a fault.</text>
+<text x="40" y="1322" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">Not drawn: H1-H4, M3 mounting holes, no electrical connection.</text>
+<rect x="245" y="115" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="237" y="124" font-size="13" fill="#1d1d1f" text-anchor="end">M1 J12.1 &#8594; <tspan font-weight="bold">J20.1</tspan> <tspan font-weight="bold" fill="#0b5cad">+5V</tspan></text>
+<rect x="1175" y="115" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1193" y="124" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J3.1</tspan> <tspan font-weight="bold" fill="#0b5cad">+5V_DRV</tspan> &#8594; CL86T PUL+, DIR+, ENA+</text>
+<text x="1193" y="139" font-size="11" fill="#6b7280" text-anchor="start">join the three plus inputs at the driver</text>
+<rect x="245" y="205" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="237" y="214" font-size="13" fill="#1d1d1f" text-anchor="end">M1 J12.5 &#8594; <tspan font-weight="bold">J20.5</tspan> <tspan font-weight="bold" fill="#0b5cad">STEP</tspan></text>
+<rect x="1175" y="205" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1193" y="214" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J3.2</tspan> <tspan font-weight="bold" fill="#0b5cad">STEP_N</tspan> &#8594; CL86T PUL-</text>
+<rect x="245" y="295" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="237" y="304" font-size="13" fill="#1d1d1f" text-anchor="end">M1 J12.6 &#8594; <tspan font-weight="bold">J20.6</tspan> <tspan font-weight="bold" fill="#0b5cad">DIR</tspan></text>
+<rect x="1175" y="295" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1193" y="304" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J3.3</tspan> <tspan font-weight="bold" fill="#0b5cad">DIR_N</tspan> &#8594; CL86T DIR-</text>
+<rect x="245" y="385" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="237" y="394" font-size="13" fill="#1d1d1f" text-anchor="end">M1 J12.7 &#8594; <tspan font-weight="bold">J20.7</tspan> <tspan font-weight="bold" fill="#0b5cad">ENA</tspan></text>
+<rect x="1175" y="385" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1193" y="394" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J3.4</tspan> <tspan font-weight="bold" fill="#0b5cad">ENA_N</tspan> &#8594; CL86T ENA-</text>
+<rect x="1175" y="465" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1193" y="474" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J3.7</tspan> <tspan font-weight="bold" fill="#0b5cad">GND</tspan> &#8594; CL86T ALM- and PEND-</text>
+<rect x="245" y="545" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="237" y="554" font-size="13" fill="#1d1d1f" text-anchor="end">M1 J12.3 &#8594; <tspan font-weight="bold">J20.3</tspan> <tspan font-weight="bold" fill="#0b5cad">+3V3</tspan></text>
+<rect x="245" y="600" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="237" y="609" font-size="13" fill="#1d1d1f" text-anchor="end">M1 J12.2 &#8594; <tspan font-weight="bold">J20.2</tspan> <tspan font-weight="bold" fill="#0b5cad">GND</tspan></text>
+<rect x="1175" y="685" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1193" y="694" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J3.5</tspan> <tspan font-weight="bold" fill="#0b5cad">ALARM_IN</tspan> &#8592; CL86T ALM+</text>
+<rect x="245" y="685" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="237" y="694" font-size="13" fill="#1d1d1f" text-anchor="end">M1 J12.8 &#8592; <tspan font-weight="bold">J20.8</tspan> <tspan font-weight="bold" fill="#0b5cad">ALARM</tspan></text>
+<rect x="1175" y="865" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1193" y="874" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J3.6</tspan> <tspan font-weight="bold" fill="#0b5cad">INPOS_IN</tspan> &#8592; CL86T PEND+</text>
+<rect x="245" y="865" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="237" y="874" font-size="13" fill="#1d1d1f" text-anchor="end">M1 J12.9 &#8592; <tspan font-weight="bold">J20.9</tspan> <tspan font-weight="bold" fill="#0b5cad">INPOS</tspan></text>
+<rect x="245" y="985" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="237" y="994" font-size="13" fill="#1d1d1f" text-anchor="end">M1 J12.4 &#8594; <tspan font-weight="bold">J20.4</tspan> <tspan font-weight="bold" fill="#0b5cad">+3V3_SENS</tspan></text>
+<rect x="1175" y="985" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1193" y="994" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J4.1</tspan> <tspan font-weight="bold" fill="#0b5cad">+3V3_SENS</tspan> &#8594; pot, top end</text>
+<rect x="1175" y="1045" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1193" y="1054" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J4.2</tspan> <tspan font-weight="bold" fill="#0b5cad">POT_WIPER</tspan> &#8592; pot wiper</text>
+<rect x="245" y="1045" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="237" y="1054" font-size="13" fill="#1d1d1f" text-anchor="end">M1 J12.10 &#8592; <tspan font-weight="bold">J20.10</tspan> <tspan font-weight="bold" fill="#0b5cad">STEER_POT</tspan></text>
+<rect x="1175" y="1115" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1193" y="1124" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J4.3</tspan> <tspan font-weight="bold" fill="#0b5cad">GND</tspan> &#8594; pot, bottom end</text>
+</svg>

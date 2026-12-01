@@ -10,16 +10,18 @@
 <header class="site"><div class="in">
   <a class="brand" href="../index.html">Art car v2</a>
   <nav>
-    <a href="drivetrain.html">Drivetrain</a>
-    <a href="pods.html">Pods</a>
-    <a href="roof.html">Roof</a>
-    <a href="lighting.html">Lighting</a>
-    <a href="electrical.html">Electrical</a>
-    <a class="here" href="specification.html">Specification</a>
-    <a href="bom.html">BOM</a>
-    <a href="construction.html">Construction</a>
+    <a href="../plan/base-vehicle.html">Base Vehicle</a>
+    <a href="../plan/power.html">Power</a>
+    <a href="../plan/control.html">Control</a>
+    <a href="../plan/pods.html">Pods</a>
+    <a href="../plan/roof.html">Roof</a>
+    <a href="../plan/lighting.html">Lighting</a>
+    <a class="here" href="../plan/specification.html">Specification</a>
+    <a href="../plan/bom.html">BOM</a>
+    <a href="../plan/construction.html">Construction</a>
     <span class="sep">|</span>
-    <a href="../explorations.html">How we got here</a>
+    <a href="../project.html">Project</a>
+    <a href="../history.html">History</a>
     <a href="../notebook/art-car-design-notebook.html">Notebook</a>
   </nav>
 </div></header>
@@ -28,6 +30,7 @@
 <p class="eyebrow">Plan of record · specification · rev 13 September 2026</p>
 <h1>Specification</h1>
 <p class="lede">The governing numbers in one place. Everything here is an estimate from the models unless it names a vendor sheet or a rule; the system pages say why each number is what it is, and the models' advanced readouts recompute them when a slider moves.</p>
+<div class="flag"><b>Chassis changed.</b> These numbers were drawn on the custom 54 × 120″ frame. The drivetrain rows moved to <a href="../history/custom-drivetrain.html">History</a>; envelope, weights, pack and transport below still describe that frame and are being redone for the <a href="base-vehicle.html">base vehicle</a>.</div>
 
 <h2>Envelope and layout</h2>
 <div class="scroll"><table>
@@ -52,23 +55,6 @@
 <tr><td>Static roll threshold</td><td>~0.56 g lateral with 12 seated (CG from the model)</td><td>frame-3d</td></tr>
 <tr><td>Pod cantilever</td><td>~12,500 in·lb static per passenger pod about the rail face; design ×3 = 37,500; driver pod ~14,700 static about the end rail</td><td>loveseat.md load case</td></tr>
 <tr><td>Pod weight</td><td>~128 lb per passenger pod, ~200 lb driver pod; six pods ~765 lb (the chassis model allows 135 / 185)</td><td>loveseat-build</td></tr>
-</table></div>
-
-<h2>Drivetrain, suspension and steering</h2>
-<div class="scroll"><table>
-<tr><th>Item</th><th>Value</th><th>Source</th></tr>
-<tr><td>Motors</td><td>4 × QS205 car variant (50H V3), 3 kW class, 16 kg, stationary shaft in a torque block, 4 × 100 flange (to be confirmed)</td><td>QS pages; notebook §3</td></tr>
-<tr><td>Wheels and tires</td><td>12 × 8.5 rims; Carlstar 23 × 10.50-12 turf, 22.5 × 10.2″ mounted, 798 kg rated</td><td>Carlstar sheet</td></tr>
-<tr><td>Speed</td><td>5 mph operating (BRC), 84 rpm at the wheel</td><td>BRC</td></tr>
-<tr><td>Torque per wheel</td><td>12 seated: 49 / 99 / 165 N·m at C<sub>rr</sub> 0.03 / 0.06 / 0.10; +33 for 2 % grade; +25 for 0.15 m/s²</td><td>notebook §3</td></tr>
-<tr><td>Controllers</td><td>4 × 48 V FOC, Kelly KLS4830S class: 30–62 V, 120 A continuous, 300 A boost</td><td>notebook §3</td></tr>
-<tr><td>Corner module</td><td>16″ trailing arm, 10″ pivot span; Air Lift D2500 (7″, 2.8–10.5″, design 5.5–7.5″, 2,096 lb) seated 10″ from the pivot, installed ~6.25″; motion ratio 0.625; separate damper, bump stop, droop strap; unsprung ~110 lb</td><td>frame-3d</td></tr>
-<tr><td>Kneel</td><td>~5.6″ available (bag bottoms 6.0″, tire chord meets sleeves 5.6″, sled 3″ off the ground at 6.5″, fender 7″); bump reserve shares the same 3.5″ of bag stroke</td><td>frame-3d</td></tr>
-<tr><td>Wheel wells</td><td>deck and pod floor cut out over the tires; 6″ fender/footrest box in the pod foot space</td><td>frame-3d, loveseat.md</td></tr>
-<tr><td>Steering</td><td>kingpins 8″ inboard of the hub centre, 12° inclination, scrub ~5.6″ at the ground, 1¾″ pins; steering arms forward and outward; rack at the ball-joint station, ±2.5″ travel, fixed-length tie rods</td><td>frame-3d</td></tr>
-<tr><td>Lock and radius</td><td>22° inner / 21° outer; ~15.5 ft to the outside tire; Ackermann 1.5° under ideal; toe change 1.4° over ±3″ of travel</td><td>frame-3d, verify.cjs</td></tr>
-<tr><td>Kingpin bending</td><td>~14,300 in·lb → 27 ksi at 1,350 lb vertical + 600 lb side</td><td>frame-3d</td></tr>
-<tr><td>Brakes</td><td>service: pedal, tandem master cylinder, four hydraulic calipers; parking: hand lever to two rear mechanical calipers; regen on throttle lift</td><td>loveseat.md driver pod</td></tr>
 </table></div>
 
 <h2>Pods</h2>

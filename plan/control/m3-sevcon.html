@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M3 Sevcon — Art car v2</title>
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../../index.html">Art car v2</a>
+  <nav>
+    <a href="../../plan/base-vehicle.html">Base Vehicle</a>
+    <a href="../../plan/power.html">Power</a>
+    <a class="here" href="../../plan/control.html">Control</a>
+    <a href="../../plan/pods.html">Pods</a>
+    <a href="../../plan/roof.html">Roof</a>
+    <a href="../../plan/lighting.html">Lighting</a>
+    <a href="../../plan/specification.html">Specification</a>
+    <a href="../../plan/bom.html">BOM</a>
+    <a href="../../plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a href="../../project.html">Project</a>
+    <a href="../../history.html">History</a>
+    <a href="../../notebook/art-car-design-notebook.html">Notebook</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow"><a href="../control.html">Control</a> · drive board module 3 of 5 · two boards, both rev A</p>
+<h1>M3 Sevcon</h1>
+<p class="lede">Everything that touches the Sevcon Gen4, with nothing connecting the Teensy's ground to the battery negative. Board A closes the FWD, REV and FS1 inputs with isolated solid-state contacts. Board B makes the 0–5 V throttle on an isolated supply.</p>
+
+<h2>What it does</h2>
+<p>The Sevcon's inputs are referenced to the traction pack's negative terminal. Today the hobby relays isolate three of them, but the throttle DAC ties the Arduino's ground to the pack. M3 isolates all of it: light crosses the gap for the contacts, and a digital isolator plus a small isolated DC-DC converter carry the throttle.</p><p><b>Status:</b> board A (contacts) is laid out and passes ERC and DRC; not built. Board B (throttle) is schematic only.</p>
+
+<h2>The circuit, stage by stage</h2>
+<figure>
+  <a href="../../base%20vehicle/pcb/sevcon-photomos-interface/docs/circuit.svg"><img src="../../base%20vehicle/pcb/sevcon-photomos-interface/docs/circuit.svg" alt="PhotoMOS interface circuit diagram"></a>
+  <figcaption>Board A, the PhotoMOS contacts, redrawn for reading.</figcaption>
+</figure><figure>
+  <a href="../../base%20vehicle/pcb/drive-sevcon-m3/docs/circuit.svg"><img src="../../base%20vehicle/pcb/drive-sevcon-m3/docs/circuit.svg" alt="M3 throttle board circuit diagram"></a>
+  <figcaption>Board B, isolated throttle and optional CAN, redrawn for reading.</figcaption>
+</figure>
+<ol>
+<li><b>A: command in.</b> A Teensy pin going high turns on one channel of U1, a ULN2003A transistor array. An unpowered or floating input reads as off.</li><li><b>A: light across the gap.</b> The ULN output pulls current through a 390 Ω resistor and the LED inside a PhotoMOS relay (U2, U3). The LED supply is <code>+5V_SAFE</code> from M2, so M2 can open all three contacts at once.</li><li><b>A: contact out.</b> The PhotoMOS output is a dry contact between the Sevcon input pin and B1−. FS1's return goes through e-stop pole 1 first. A 3 mm LED per channel shows what is commanded.</li><li><b>B: isolated supply.</b> PS1 turns the board's 5 V into an isolated 9 V; U2 regulates it to exactly 5.0 V, because the DAC's output scales with its supply.</li><li><b>B: throttle.</b> U1 (ISO1540) carries I2C across the gap to the MCP4725 DAC. R4 and C6 filter its output; R5 pulls the throttle to 0 V whenever the board is unpowered.</li><li><b>B: optional CAN.</b> U3 (ISO1050) lets the Teensy read Sevcon telemetry. Leave it off the board unless wanted.</li>
+</ol>
+
+<h2>The board and its parts</h2>
+<figure>
+  <a href="../../base%20vehicle/pcb/sevcon-photomos-interface/docs/board-top.svg"><img src="../../base%20vehicle/pcb/sevcon-photomos-interface/docs/board-top.svg" alt="PhotoMOS board top view"></a>
+  <figcaption>Board A top (plain side): connectors and the four channel LEDs. 80 × 48 mm. Logic on the left of the dashed line, Sevcon side on the right.</figcaption>
+</figure><figure>
+  <a href="../../base%20vehicle/pcb/sevcon-photomos-interface/docs/board-bottom.svg"><img src="../../base%20vehicle/pcb/sevcon-photomos-interface/docs/board-bottom.svg" alt="PhotoMOS board bottom view"></a>
+  <figcaption>Board A bottom (copper side), mirrored as seen from the copper side: U1, U2, U3 and R1–R8 are surface-mount here. Print-ready: <a href="../../base%20vehicle/pcb/sevcon-photomos-interface/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../base%20vehicle/pcb/sevcon-photomos-interface/docs/assembly-bottom.pdf">assembly-bottom.pdf</a> · <a href="../../base%20vehicle/pcb/sevcon-photomos-interface/docs/bottom-copper-1to1.pdf">bottom-copper-1to1.pdf</a>. Board B has no layout yet.</figcaption>
+</figure>
+<div class="scroll"><table>
+<tr><th>Ref</th><th>Part</th><th>What it is</th></tr>
+<tr><td><b>Board A</b></td><td></td><td></td></tr>
+<tr><td>U1</td><td>ULN2003A (SOIC-16)</td><td>Seven-transistor driver array; four channels used</td></tr>
+<tr><td>U2, U3</td><td>Panasonic AQW210EHA</td><td>PhotoMOS relay, two isolated contacts each, 350 V</td></tr>
+<tr><td>R1–R4</td><td>390 Ω, 1206</td><td>PhotoMOS LED current, about 7 mA</td></tr>
+<tr><td>R5–R8, D1–D4</td><td>1 k, 3 mm LEDs</td><td>Channel indicators: FWD, REV, FS1, spare</td></tr>
+<tr><td>J1</td><td>Molex Micro-Fit 43650-0615</td><td>Logic side, 6 pins: GND, FWD, REV, FS1, SPARE, +5 V</td></tr>
+<tr><td>J2</td><td>Molex Micro-Fit 43650-0815</td><td>Sevcon side, 8 pins: one contact pair per channel</td></tr>
+<tr><td><b>Board B</b></td><td></td><td></td></tr>
+<tr><td>A1</td><td>MCP4725 breakout</td><td>12-bit I2C DAC: the throttle voltage</td></tr>
+<tr><td>U1</td><td>ISO1540</td><td>I2C isolator</td></tr>
+<tr><td>PS1</td><td>Mornsun B0509S-1WR3</td><td>Isolated DC-DC converter, 5 V in, 9 V out, 1 W</td></tr>
+<tr><td>U2</td><td>LP2950-5.0</td><td>5.0 V linear regulator on the isolated side</td></tr>
+<tr><td>U3</td><td>ISO1050DUB</td><td>Isolated CAN transceiver (optional)</td></tr>
+<tr><td>R1, D1</td><td>680 Ω, green LED</td><td>Minimum load for PS1, and power indicator</td></tr>
+<tr><td>R2, R3</td><td>4.7 k</td><td>I2C pull-ups on the isolated side</td></tr>
+<tr><td>R4, C6</td><td>470 Ω, 100 nF</td><td>Throttle output filter</td></tr>
+<tr><td>R5</td><td>100 k</td><td>Pulls the throttle to 0 V when unpowered</td></tr>
+<tr><td>R6, JP1</td><td>120 Ω, solder jumper</td><td>CAN terminator (optional)</td></tr>
+<tr><td>R7</td><td>10 k</td><td>Pull-up on CAN TX to 3.3 V (optional)</td></tr>
+<tr><td>C1–C5, C7, C8</td><td>4.7 µF, 10 µF, 100 nF</td><td>Converter, regulator and chip decoupling</td></tr>
+<tr><td>J50</td><td>WAGO 2601, 7 poles</td><td>From M1 J11: +5V, GND, +3V3, SDA, SCL, CAN TX, CAN RX</td></tr>
+<tr><td>J51</td><td>WAGO 2601-1104</td><td>To the Sevcon: THROTTLE (pin 19), B1−, CAN H, CAN L</td></tr>
+</table></div>
+
+<h2>Files</h2>
+<div class="scroll"><table>
+<tr><th>File</th><th>What</th></tr>
+<tr><td><b>Board A</b></td><td></td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/sevcon-photomos-interface/sevcon-photomos-interface.kicad_sch">sevcon-photomos-interface.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/sevcon-photomos-interface/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/sevcon-photomos-interface/sevcon-photomos-interface.kicad_pcb">sevcon-photomos-interface.kicad_pcb</a></td><td>Board layout, KiCad 10</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb/sevcon-photomos-interface/fab">fab/</a></td><td>Gerbers and drill file for Bantam / Othermill</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/sevcon-photomos-interface/sevcon-photomos-interface.kicad_pro">sevcon-photomos-interface.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/sevcon-photomos-interface/docs/bom.csv">bom.csv</a></td><td>Parts list</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/sevcon-photomos-interface/README.md">README.md</a></td><td>Design notes</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb/sevcon-photomos-interface">whole folder</a></td><td>Everything, on GitHub</td></tr>
+<tr><td><b>Board B</b></td><td></td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-sevcon-m3/drive-sevcon-m3.kicad_sch">drive-sevcon-m3.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-sevcon-m3/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-sevcon-m3/drive-sevcon-m3.kicad_pro">drive-sevcon-m3.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-sevcon-m3/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-sevcon-m3/README.md">README.md</a></td><td>Design notes</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb/drive-sevcon-m3">whole folder</a></td><td>Everything, on GitHub</td></tr>
+</table></div>
+
+<h2>Testing this board alone</h2>
+<p>Traction power off throughout. Needs: a 5 V supply, a meter, and for board B a Teensy with an I2C scan sketch.</p>
+<h3>Board A, contacts</h3>
+<ol>
+<li>Power J1 pin 6 from 5 V, pin 1 to ground. All four LEDs off; every contact pair on J2 reads open.</li>
+<li>Take FWD (J1 pin 2) to 3.3 V. Its LED lights and only J2 pins 1–2 read closed (25 Ω or less). Repeat for REV, FS1 and SPARE, then again from 5 V.</li>
+<li>Unplug J1. All contacts open.</li>
+<li>Remove the 5 V from pin 6 with an input held high: the contact opens. This is what M2 does through +5V_SAFE.</li>
+</ol>
+<h3>Board B, throttle</h3>
+<ol>
+<li><b>Supply.</b> 5 V on J50 pins 1 and 2. D1 lights. The isolated 5 V rail reads 4.95 to 5.05 V against J51 pin 2.</li>
+<li><b>Isolation.</b> Power off: J50 pin 2 to J51 pin 2 reads open circuit.</li>
+<li><b>DAC.</b> Scan I2C from the Teensy and note the address. Write 0, 2048 and 4095: J51 pin 1 reads about 0 V, 2.5 V and 5.0 V.</li>
+<li><b>Unpowered.</b> Remove 5 V: J51 pin 1 reads 0 V.</li>
+<li><b>On the car.</b> Before connecting, measure what today's DAC puts on Sevcon pin 19 at zero and full throttle. The new board must reproduce both.</li>
+</ol>
+
+<h2>Firmware</h2>
+<ul><li>No firmware on either board. The Teensy drives FWD, REV, FS1 on pins 2, 3, 4 (high = contact closed) and the DAC over I2C on pins 18, 19.</li><li>If board A is tried on Byron's Mega first, change <code>DIR_RELAY_ACTIVE_LOW</code> and <code>FS1_RELAY_ACTIVE_LOW</code> from 1 to 0 in <code>LohaDriveConfig.h</code>. The relay module was active-low; without the change all three contacts close at power-up.</li><li>Write 0 to the MCP4725's EEPROM once, so it powers up at zero throttle.</li></ul>
+
+<h2>Not yet verified</h2>
+<ul>
+<li>A PhotoMOS usually fails shorted, where a relay usually fails open. A shorted FS1 channel is why FS1 also runs through the e-stop.</li><li>The PhotoMOS footprint has not been checked against a part. Print <a href="../../base%20vehicle/pcb/sevcon-photomos-interface/docs/bottom-copper-1to1.pdf">bottom-copper-1to1.pdf</a> at 100 % and set the parts on it.</li><li>Sevcon pin numbers (18, 11, 3, 19) come from Byron's spreadsheet. Check them against the installed connector before crimping.</li><li>The supply voltage of today's DAC, its I2C address and its header order.</li><li>Board B has no layout; PS1 and A1 have no footprints assigned.</li>
+</ul>
+
+<footer class="src"><a href="m2-safety.html">← M2 Safety</a> · <a href="../control.html">All modules</a> · <a href="m4-steering.html">M4 Steering →</a></footer>
+</main>
+</body>
+</html>

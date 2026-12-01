@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M4 Steering — Art car v2</title>
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../../index.html">Art car v2</a>
+  <nav>
+    <a href="../../plan/base-vehicle.html">Base Vehicle</a>
+    <a href="../../plan/power.html">Power</a>
+    <a class="here" href="../../plan/control.html">Control</a>
+    <a href="../../plan/pods.html">Pods</a>
+    <a href="../../plan/roof.html">Roof</a>
+    <a href="../../plan/lighting.html">Lighting</a>
+    <a href="../../plan/specification.html">Specification</a>
+    <a href="../../plan/bom.html">BOM</a>
+    <a href="../../plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a href="../../project.html">Project</a>
+    <a href="../../history.html">History</a>
+    <a href="../../notebook/art-car-design-notebook.html">Notebook</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow"><a href="../control.html">Control</a> · drive board module 4 of 5 · rev A</p>
+<h1>M4 Steering</h1>
+<p class="lede">The interface between the Teensy and the CL86T stepper driver that turns the steering. Step, direction and enable go out; alarm and in-position come back; the wheel-angle pot is filtered on its way to the Teensy.</p>
+
+<h2>What it does</h2>
+<p>The CL86T's inputs are optocouplers that want 5 V and several milliamps; a Teensy pin is 3.3 V. M4's buffer chip does the conversion, and its pull-ups make sure a Teensy that is resetting sends no steps while the driver keeps holding the wheels. The driver's two status outputs and the angle pot are cleaned up and fed back.</p><p><b>Status:</b> schematic only; ERC clean. No layout, nothing built.</p>
+
+<h2>The circuit, stage by stage</h2>
+<figure>
+  <a href="../../base%20vehicle/pcb/drive-steering-m4/docs/circuit.svg"><img src="../../base%20vehicle/pcb/drive-steering-m4/docs/circuit.svg" alt="M4 Steering circuit diagram"></a>
+  <figcaption>M4 redrawn for reading.</figcaption>
+</figure>
+<ol>
+<li><b>Outputs.</b> Three gates of U1 (74AHCT125) sink the driver's optocoupler inputs. PUL+, DIR+ and ENA+ are tied to 5 V at the driver; the gate pulls the minus side low to turn each on. A low from the Teensy means on, so step and enable are active-low in firmware.</li><li><b>Idle state.</b> R1–R3 pull the three inputs high. With the Teensy in reset, no steps are sent and the driver stays enabled, holding position.</li><li><b>Alarm and in-position.</b> The driver's outputs are isolated transistors that pull low. Each gets a 4.7 k pull-up to 3.3 V, a 1 k / 100 nF filter, and an LED that lights while it is low.</li><li><b>Angle pot.</b> Fed from the sensor 3.3 V on M1, filtered by 1 k / 100 nF. R11 (1 M) pulls a broken wiper wire to 0 V, so a near-zero reading is a fault.</li><li><b>F1.</b> Resettable fuse on the 5 V sent out to the driver.</li>
+</ol>
+
+<h2>The board and its parts</h2>
+<p>No board layout yet, so no top and bottom views. Parts from the netlist:</p>
+<div class="scroll"><table>
+<tr><th>Ref</th><th>Part</th><th>What it is</th></tr>
+<tr><td>U1</td><td>74AHCT125</td><td>Four-gate buffer, 5 V supply, accepts 3.3 V inputs</td></tr>
+<tr><td>R1, R2, R3</td><td>10 k</td><td>Pull-ups on STEP, DIR, ENA</td></tr>
+<tr><td>R4, R7</td><td>4.7 k</td><td>Pull-ups on ALARM and INPOS, to 3.3 V</td></tr>
+<tr><td>R5, R8, R10</td><td>1 k</td><td>Series filter resistors: alarm, in-position, pot wiper</td></tr>
+<tr><td>R6, R9</td><td>1 k</td><td>LED resistors</td></tr>
+<tr><td>R11</td><td>1 M</td><td>Pulls an open pot wiper to 0 V</td></tr>
+<tr><td>C1</td><td>100 nF</td><td>Decoupling for U1</td></tr>
+<tr><td>C2, C3, C4</td><td>100 nF</td><td>Filter capacitors: alarm, in-position, pot</td></tr>
+<tr><td>D1, D2</td><td>Red, green LED</td><td>Driver alarm; in position</td></tr>
+<tr><td>F1</td><td>500 mA</td><td>Resettable fuse on the driver's 5 V</td></tr>
+<tr><td>J20</td><td>10 poles</td><td>From M1 J12, wired 1:1</td></tr>
+<tr><td>J3</td><td>7 poles</td><td>To the CL86T: +5V, STEP, DIR, ENA, ALARM, INPOS, GND</td></tr>
+<tr><td>J4</td><td>3 poles</td><td>Steering angle pot: 3.3 V, wiper, GND</td></tr>
+</table></div>
+
+<h2>Files</h2>
+<div class="scroll"><table>
+<tr><th>File</th><th>What</th></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-steering-m4/drive-steering-m4.kicad_sch">drive-steering-m4.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-steering-m4/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-steering-m4/drive-steering-m4.kicad_pro">drive-steering-m4.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-steering-m4/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-steering-m4/README.md">README.md</a></td><td>Design notes</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb/drive-steering-m4">whole folder</a></td><td>Everything, on GitHub</td></tr>
+</table></div>
+
+<h2>Testing this board alone</h2>
+<p>Needs: M1 (or a Teensy and 5 V), the CL86T with its motor, a meter. Set driver switch 8 on for the in-position output.</p>
+<ol>
+<li><b>Driver unplugged.</b> Power from M1. Each of the three outputs reads 5 V through a 1 k test resistor to 5 V; both LEDs off.</li>
+<li><b>Teensy held in reset.</b> Outputs unchanged.</li>
+<li><b>Driver connected.</b> The motor holds. Send steps: it turns. The green LED follows in-position.</li>
+<li><b>Fault.</b> Hold the shaft until the driver faults: red LED on, ALARM reads low at the Teensy.</li>
+<li><b>Pot.</b> Turn the angle pot end to end; the reading moves smoothly. Pull the wiper wire: the reading falls to near 0.</li>
+</ol>
+
+<h2>Firmware</h2>
+<ul><li>None on the board. The Teensy uses pins 6, 7, 8 (STEP, DIR, ENA), 9 and 10 (ALARM, INPOS) and 27 (angle pot).</li><li>Byron's steering code (centring, 6-turn range, direction invert) is in <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/Complete/Superceeded/LohaDragon_v2_4_35_Steering_6Turn">LohaDragon_v2_4_35_Steering_6Turn</a>; AccelStepper demos in <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/Complete/Stepper/Program/AccelStepperDemo">AccelStepperDemo</a>.</li><li>Driver tuning: <a href="../../base%20vehicle/Complete/Stepper/References/software_manual_for_CL86T_CLA86T.pdf">CL86T software manual</a>.</li></ul>
+
+<h2>Not yet verified</h2>
+<ul>
+<li>Which state the alarm output rests in. The design assumes it pulls low on a fault; if so a broken alarm wire reads as “no fault”. Check whether the tuning software can invert it.</li><li>Whether in-position pulls low when in position or when moving. The green LED will show it.</li><li>Where the angle pot mounts on the worm output shaft.</li><li>No board layout.</li>
+</ul>
+
+<footer class="src"><a href="m3-sevcon.html">← M3 Sevcon</a> · <a href="../control.html">All modules</a> · <a href="m5-brake.html">M5 Brake →</a></footer>
+</main>
+</body>
+</html>

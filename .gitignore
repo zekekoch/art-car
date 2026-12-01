@@ -7,4 +7,10 @@ base vehicle/walkthrough/_work/
 lamp_test.hex
 # KiCad local history and lock files
 .history/
-~*.lck
+*.lck
+# Office lock files
+~$*
+
+# raw 3D scans (large)
+base vehicle/measure/*.ply
+base vehicle/measure/*.zip

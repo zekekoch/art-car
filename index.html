@@ -10,34 +10,36 @@
 <header class="site"><div class="in">
   <a class="brand" href="index.html">Art car v2</a>
   <nav>
-    <a href="plan/drivetrain.html">Drivetrain</a>
+    <a href="plan/base-vehicle.html">Base Vehicle</a>
+    <a href="plan/power.html">Power</a>
+    <a href="plan/control.html">Control</a>
     <a href="plan/pods.html">Pods</a>
     <a href="plan/roof.html">Roof</a>
     <a href="plan/lighting.html">Lighting</a>
-    <a href="plan/electrical.html">Electrical</a>
     <a href="plan/specification.html">Specification</a>
     <a href="plan/bom.html">BOM</a>
     <a href="plan/construction.html">Construction</a>
     <span class="sep">|</span>
-    <a href="explorations.html">How we got here</a>
+    <a href="project.html">Project</a>
+    <a href="history.html">History</a>
     <a href="notebook/art-car-design-notebook.html">Notebook</a>
   </nav>
 </div></header>
 
 <main>
-<p class="eyebrow">Plan of record · revised 13 September 2026</p>
+<p class="eyebrow">Plan of record · revised 1 December 2026</p>
 <h1>Art car v2</h1>
-<p class="lede">A small custom electric chassis that drives onto a rented trailer under its own power, with six two-seat pods cantilevered off its sides and ends under a lit cloverleaf roof. Everything the riders sit on is a module that comes off for transport.</p>
+<p class="lede">An electric art car on a Taylor-Dunn burden carrier chassis, driven by wire, with six two-seat pods cantilevered off its sides and ends under a lit cloverleaf roof. Everything the riders sit on is a module that comes off for transport.</p>
 
 <h2>The goal</h2>
-<p>Replace the current car — a ~1,000 lb Taylor-Dunn burden carrier with a plywood body and nine PVC hoops — with a car built for how it is actually used: twelve people on the playa at 5 mph, at night, with the lights on, for a week, and then trailered home behind a rented RV. The riders sit two to a pod facing the car, low, with nothing above their shoulders, so the focus is on the art outside the car; the roof is one lit shape over all of them with solar on top; the floor kneels so people can step on and off.</p>
-<p>The chassis is deliberately small and plain: a welded steel rectangle with a hub motor and an air spring at each corner and the battery as a rolling sled underneath. All the character lives in the modules bolted to it — pods, stairs, roof — which is also what makes it fit on a 6 × 12 trailer and lets any one piece be rebuilt without touching the rest.</p>
+<p>Replace the current car — an older ~1,000 lb Taylor-Dunn burden carrier with a plywood body and nine PVC hoops — with a car built for how it is actually used: twelve people on the playa at 5 mph, at night, with the lights on, for a week, and then trailered home behind a rented RV. The riders sit two to a pod facing the car, low, with nothing above their shoulders, so the focus is on the art outside the car; the roof is one lit shape over all of them with solar on top; stairs let people step on and off.</p>
+<p>The chassis is bought, not built: a Taylor-Dunn B 2-48 that arrived in October 2026 with a lithium pack, a new Sevcon motor controller, and steering and brake already moved by motors. We are replacing its control electronics with our own drive board and a wired control box. All the character lives in the modules bolted on top (pods, stairs, roof), which is also what lets any one piece be rebuilt without touching the rest.</p>
 
 <h2>The constraints</h2>
 <p>These are fixed. Every design decision below is downstream of them; the <a href="plan/specification.html">specification</a> carries the exact numbers.</p>
 <div class="cards constraints">
   <div class="card"><h3>Transport</h3><p>U-Haul 6 × 12 ramp trailer (143″ × 72″ deck, 57″ ramp opening, 3,710 lb load, 1,810 lb on the ramp) towed by a rented Cruise America 30′ RV. Target gross trailer weight 5,000 lb: trailer 2,290 + car ≈ 2,740 = ≈ 5,030 before cargo, so the battery sled and the loose modules ride in the RV.</p></div>
-  <div class="card"><h3>Chassis envelope</h3><p>At most 54″ × 120″. The bare car has to drive up the 57″ ramp on its own wheels, so the deck stays at the chassis width and everything wider is a demountable module hung outside it.</p></div>
+  <div class="card"><h3>Chassis</h3><p>The <a href="plan/base-vehicle.html">base vehicle</a> as bought. The bare car has to drive up the 57″ ramp on its own wheels, so everything wider than the chassis is a demountable module hung outside it. Its rated payload limits how many pods it carries.</p></div>
   <div class="card"><h3>Playa</h3><p>BRC speed limit 5 mph, day and night. Mutant-vehicle licensing: radically modified appearance, conventional steering, lit perimeter after dark. The 36–48″ guardrail rule applies to levels 84″ or more above the playa — the pod floors are 24″, so rim heights are a design choice; any stairs need a secure railing. Dust: anything unsealed dies.</p></div>
   <div class="card"><h3>Service and shop</h3><p>Any corner swappable on the playa with a jack and hand tools; carry a spare. MIG-welded steel throughout the load path; a laser cutter with a 19 × 11″ bed for panels; every module lifted onto the car by two people.</p></div>
 </div>
@@ -56,10 +58,22 @@
 <p>Each system has its own page: what it is, what has been decided, the key numbers, the model that draws it, and what is still open.</p>
 <div class="cards">
   <div class="card">
-    <h3><a href="plan/drivetrain.html">Drivetrain</a></h3>
-    <p>A 54 × 120″ welded steel ladder frame with four independent hub-motor corners on trailing arms and air springs, front steering on inclined kingpins, hydraulic brakes and a ~5.6″ kneel. The battery sled rolls under and bolts up.</p>
-    <p class="nums">Four QS205 car hub motors · 66″ wheelbase, 43″ track · D2500 air springs · ~2,740 lb as drawn</p>
-    <div class="links"><a href="plan/drivetrain.html">Read more →</a><a href="model/frame-3d.html">Chassis model</a><a href="model/drivetrain-3d.html">Drivetrain study</a></div>
+    <h3><a href="plan/base-vehicle.html">Base vehicle</a></h3>
+    <p>The Taylor-Dunn B 2-48 bought from Byron: what it is, what we keep, replace and remove, how to drive it today, and every manual and handover document.</p>
+    <p class="nums">Sep-ex DC motor · Sevcon Gen4 · stepper steering · actuator brake · 35 components mapped</p>
+    <div class="links"><a href="plan/base-vehicle.html">Read more →</a><a href="base%20vehicle/walkthrough/index.html">Walkthrough</a></div>
+  </div>
+  <div class="card">
+    <h3><a href="plan/power.html">Power</a></h3>
+    <p>A 16-cell LiFePO4 traction pack on a 48 V bus, isolated converters to 24 V and 12 V, a separate 12 V house battery, BMS, charger and inverter, with a wiring diagram.</p>
+    <p class="nums">51.2 V nominal · 58.4 V full · 48 / 24 / 12 V buses · 3 kW inverter</p>
+    <div class="links"><a href="plan/power.html">Read more →</a><a href="diagrams/power-wiring.svg">Wiring diagram</a></div>
+  </div>
+  <div class="card">
+    <h3><a href="plan/control.html">Control</a></h3>
+    <p>Drive-by-wire: a wired control box talks CAN to a five-module drive board that runs the Sevcon, the steering stepper and the brake actuator, with a hardware safety loop. One page per board.</p>
+    <p class="nums">Teensy 4.1 · M1 Core · M2 Safety · M3 Sevcon · M4 Steering · M5 Brake</p>
+    <div class="links"><a href="plan/control.html">Read more →</a><a href="plan/control/m1-core.html">M1</a><a href="plan/control/m2-safety.html">M2</a><a href="plan/control/m3-sevcon.html">M3</a><a href="plan/control/m4-steering.html">M4</a><a href="plan/control/m5-brake.html">M5</a></div>
   </div>
   <div class="card">
     <h3><a href="plan/pods.html">The pods</a></h3>
@@ -80,31 +94,25 @@
     <div class="links"><a href="plan/lighting.html">Read more →</a><a href="model/loveseat-build.html">Pod build model</a></div>
   </div>
   <div class="card">
-    <h3><a href="plan/electrical.html">Electrical</a></h3>
-    <p>A 48 V LiFePO4 sled (two 16S strings of EVE LF280K, 28.7 kWh nominal) feeding four FOC controllers; 12 V rails per lighting zone through DC-DC; ~4,700 addressable LEDs (the <a href="plan/lighting.html">lighting page</a> has the budget); 1.2 kW of roof solar; nightly generator charging at camp.</p>
-    <p class="nums">51.2 V nominal · 23–26 kWh usable · ~4–12 kWh per night · 2–6 h to recharge</p>
-    <div class="links"><a href="plan/electrical.html">Read more →</a><a href="model/drivetrain-3d.html#advanced">Range calculator</a></div>
-  </div>
-  <div class="card">
     <h3><a href="plan/specification.html">Specification</a></h3>
-    <p>Every governing number in one place — envelope, weights and corner loads, wheel and steering geometry, kneel, pod and roof dimensions, pack, transport and BRC — with where each one comes from.</p>
+    <p>Every governing number in one place — envelope, weights and corner loads, pod and roof dimensions, transport and BRC — with where each one comes from. Still drawn on the custom frame; being redone for the base vehicle.</p>
     <div class="links"><a href="plan/specification.html">Read more →</a></div>
   </div>
   <div class="card">
     <h3><a href="plan/bom.html">Bill of materials</a></h3>
     <p>What gets bought, what gets welded and cut, and what needs a machine shop, with candidate parts and rough costs per system.</p>
-    <p class="nums">Corners ~$4–6.5k · pack ~$3.6k DIY · pods ~$5.3k · roof, brakes, air, wiring on top</p>
+    <p class="nums">Pods ~$5.3k · roof, stairs, wiring on top</p>
     <div class="links"><a href="plan/bom.html">Read more →</a></div>
   </div>
   <div class="card">
     <h3><a href="plan/construction.html">Construction</a></h3>
-    <p>The order things get built and proven — one front corner and a rack fixture first, then one pod weighed before the other five — plus how the car travels as modules and goes back together at camp.</p>
+    <p>How the pods and roof get built and proven, one pod weighed before the other five, plus how the car travels as modules and goes back together at camp.</p>
     <div class="links"><a href="plan/construction.html">Read more →</a><a href="model/frame-3d.html">Trailer view</a></div>
   </div>
 </div>
 
 <h2>The models</h2>
-<p>Four interactive models draw the car from the same numbers the pages quote. Each opens in a <b>simple</b> mode with only the controls a visual designer would want to move; <b>advanced</b> adds every parameter and the full engineering readout. Nothing to install — open the file in a browser.</p>
+<p>Interactive models of the pods and of the custom chassis they were first drawn on. The two chassis models describe the <a href="history.html#custom-drivetrain">drivetrain that was set aside</a>; the pod models still apply. Each opens in a <b>simple</b> mode with only the controls a visual designer would want to move; <b>advanced</b> adds every parameter and the full engineering readout. Nothing to install — open the file in a browser.</p>
 <ul class="models">
   <li><span class="m">model/frame-3d.html</span> — the whole car: frame, corners, steering, pods, stairs, roof, battery sled, and a trailer-stack view. <a href="model/frame-3d.html">simple</a> · <a href="model/frame-3d.html#advanced">advanced</a></li>
   <li><span class="m">model/loveseat-build.html</span> — one pod, every tube and panel, with weight, cost and a cut list; driver-pod toggle. <a href="model/loveseat-build.html">simple</a> · <a href="model/loveseat-build.html#advanced">advanced</a></li>
@@ -112,8 +120,8 @@
   <li><span class="m">model/drivetrain-3d.html</span> — the corners, steering linkage and battery sled as buy / fabricate / machine parts, with a torque and range calculator. <a href="model/drivetrain-3d.html">simple</a> · <a href="model/drivetrain-3d.html#advanced">advanced</a></li>
 </ul>
 
-<h2>How we got here</h2>
-<p>The plan above is where the project stands; it is not where it started. <a href="explorations.html">How we got here</a> keeps the nine body concepts Selina rendered, the core-shape and roof studies, the alternatives that were modelled and set aside — including the <a href="explorations.html#b248">Taylor-Dunn B-248 donor study</a> — and a dated decision log. The underlying working documents are still here too: the <a href="notebook/art-car-design-notebook.html">design notebook</a> (constraints, chassis concept, battery, the volumetric study of all nine concepts), the <a href="loveseat.md">pod design notes</a>, and the <a href="model/drivetrain-review.md">drivetrain review</a> with its <a href="model/drivetrain-review-response.md">response</a>.</p>
+<h2>Project and history</h2>
+<p>The <a href="project.html">project page</a> has the open work, the schedule, decisions and what we have learned. <a href="history.html">History</a> keeps the nine body concepts Selina rendered, the <a href="history.html#custom-drivetrain">custom drivetrain</a> that was designed and set aside, the donor studies and the decision log to September 2026. The working documents are still here: the <a href="notebook/art-car-design-notebook.html">design notebook</a>, the <a href="loveseat.md">pod design notes</a>, and the <a href="model/drivetrain-review.md">drivetrain review</a> with its <a href="model/drivetrain-review-response.md">response</a>.</p>
 
 <footer class="src">Repository: <a href="https://github.com/zekekoch/art-car">github.com/zekekoch/art-car</a>. Renderings and sketches by Selina. Every number on these pages is an estimate from the models unless it cites a vendor sheet.</footer>
 </main>

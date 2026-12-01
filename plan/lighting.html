@@ -10,16 +10,18 @@
 <header class="site"><div class="in">
   <a class="brand" href="../index.html">Art car v2</a>
   <nav>
-    <a href="drivetrain.html">Drivetrain</a>
-    <a href="pods.html">Pods</a>
-    <a href="roof.html">Roof</a>
-    <a class="here" href="lighting.html">Lighting</a>
-    <a href="electrical.html">Electrical</a>
-    <a href="specification.html">Specification</a>
-    <a href="bom.html">BOM</a>
-    <a href="construction.html">Construction</a>
+    <a href="../plan/base-vehicle.html">Base Vehicle</a>
+    <a href="../plan/power.html">Power</a>
+    <a href="../plan/control.html">Control</a>
+    <a href="../plan/pods.html">Pods</a>
+    <a href="../plan/roof.html">Roof</a>
+    <a class="here" href="../plan/lighting.html">Lighting</a>
+    <a href="../plan/specification.html">Specification</a>
+    <a href="../plan/bom.html">BOM</a>
+    <a href="../plan/construction.html">Construction</a>
     <span class="sep">|</span>
-    <a href="../explorations.html">How we got here</a>
+    <a href="../project.html">Project</a>
+    <a href="../history.html">History</a>
     <a href="../notebook/art-car-design-notebook.html">Notebook</a>
   </nav>
 </div></header>
@@ -38,7 +40,7 @@
 
 <h2>What has been decided</h2>
 <ul class="decisions">
-  <li><b>Zones and modules.</b> Every lit element is a module with one connector: twelve light boxes per pod (four rows at 60/m, ~530 LEDs a pod, from the <a href="pods.html">pods page</a>), a strip washing the mirror skirt under each pod floor, the 3″ roof-rim fascia lit from inside (<a href="roof.html">roof page</a>), plus the stairs, the driver's console and the ottomans. Controller, power distribution and harness terminals live in each pod's end consoles; every zone has its own 12 V rail off the sled through a DC-DC converter (<a href="electrical.html">electrical page</a>). <span class="tag decided">decided</span></li>
+  <li><b>Zones and modules.</b> Every lit element is a module with one connector: twelve light boxes per pod (four rows at 60/m, ~530 LEDs a pod, from the <a href="pods.html">pods page</a>), a strip washing the mirror skirt under each pod floor, the 3″ roof-rim fascia lit from inside (<a href="roof.html">roof page</a>), plus the stairs, the driver's console and the ottomans. Controller, power distribution and harness terminals live in each pod's end consoles; every zone has its own 12 V rail off the sled through a DC-DC converter (<a href="power.html">electrical page</a>). <span class="tag decided">decided</span></li>
   <li><b>The budget.</b> Design to <b>~2.2 kWh a night</b> (2.5 with the 12 V WS2815 option): about 4,700 LEDs running at a 10 % average power fraction, ~200 W average, ~1.6 kW if everything went full white (it never does; see the limiter below). That is the current car's real consumption scaled up ~40 % for ~40 % more LEDs — the same ~42 mW per LED — and it is ~9 % of the usable pack, or an hour of generator. <span class="tag direction">direction</span></li>
   <li><b>Calibrate, don't assume.</b> The budget's two soft numbers — the art's average power fraction and the LEDs' standing draw — are both measurable on the current car this year with the SmartShunt already on the BOM and a five-minute bench test. They get measured before the LED count is frozen. <span class="tag decided">decided</span></li>
   <li><b>A firmware power limiter is part of the design.</b> FastLED's <code>setMaxPowerInVoltsAndMilliamps()</code> caps each controller's output whatever a pattern asks for; set it at ~30 % of the zone's full-white figure, fuse each zone a little above the cap, and size the wiring to the fuse rather than to full white. <span class="tag direction">direction</span></li>
@@ -140,9 +142,9 @@
 </ol>
 
 <h2>How we got here</h2>
-<p>Lighting lived on the <a href="electrical.html">electrical page</a> as one bullet and one line of the energy budget, carrying the notebook's 0.3–1 kW estimate for the current car's LED count — a figure the drivetrain review had already corrected once. The models carried 0.08 W per LED as typical. On 13 September the current car's actual battery behaviour (one 100 Ah 12 V LiFePO4, most of a night) was used to calibrate the per-LED figure, and the count of what the pages actually draw was added up; the result was this page, the proposed count, and the brief to keep the art sparse and saturated rather than dim. The hoop lighting on the current car (WS2815 in PEX on steel, one outward-facing strip per hoop to conserve battery) is the direct ancestor of the light boxes and the rim; Selina's sketches 3, 5, 7 and 9 are the references for the lit rim and for small lampshades on the pods.</p>
+<p>Lighting lived on the <a href="power.html">electrical page</a> as one bullet and one line of the energy budget, carrying the notebook's 0.3–1 kW estimate for the current car's LED count — a figure the drivetrain review had already corrected once. The models carried 0.08 W per LED as typical. On 13 September the current car's actual battery behaviour (one 100 Ah 12 V LiFePO4, most of a night) was used to calibrate the per-LED figure, and the count of what the pages actually draw was added up; the result was this page, the proposed count, and the brief to keep the art sparse and saturated rather than dim. The hoop lighting on the current car (WS2815 in PEX on steel, one outward-facing strip per hoop to conserve battery) is the direct ancestor of the light boxes and the rim; Selina's sketches 3, 5, 7 and 9 are the references for the lit rim and for small lampshades on the pods.</p>
 
-<footer class="src">Sources: current-car arch notes (LED counts, WS2815, QueenFX) · lantern measurements (WS2812 at 1.5 A / 5 V) · <a href="pods.html">pods</a> and <a href="roof.html">roof</a> pages (zone counts) · <a href="../model/loveseat-build.html#advanced">loveseat-build</a> <code>COST.led</code> and <a href="../model/frame-3d.html#advanced">frame-3d</a> roof readout (0.3 / 0.08 W per LED) · <a href="electrical.html">electrical page</a> (pack, DC-DC, charging) · <a href="https://github.com/zekekoch/queenfx">QueenFX</a></footer>
+<footer class="src">Sources: current-car arch notes (LED counts, WS2815, QueenFX) · lantern measurements (WS2812 at 1.5 A / 5 V) · <a href="pods.html">pods</a> and <a href="roof.html">roof</a> pages (zone counts) · <a href="../model/loveseat-build.html#advanced">loveseat-build</a> <code>COST.led</code> and <a href="../model/frame-3d.html#advanced">frame-3d</a> roof readout (0.3 / 0.08 W per LED) · <a href="power.html">electrical page</a> (pack, DC-DC, charging) · <a href="https://github.com/zekekoch/queenfx">QueenFX</a></footer>
 </main>
 </body>
 </html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M1 Core — Art car v2</title>
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../../index.html">Art car v2</a>
+  <nav>
+    <a href="../../plan/base-vehicle.html">Base Vehicle</a>
+    <a href="../../plan/power.html">Power</a>
+    <a class="here" href="../../plan/control.html">Control</a>
+    <a href="../../plan/pods.html">Pods</a>
+    <a href="../../plan/roof.html">Roof</a>
+    <a href="../../plan/lighting.html">Lighting</a>
+    <a href="../../plan/specification.html">Specification</a>
+    <a href="../../plan/bom.html">BOM</a>
+    <a href="../../plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a href="../../project.html">Project</a>
+    <a href="../../history.html">History</a>
+    <a href="../../notebook/art-car-design-notebook.html">Notebook</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow"><a href="../control.html">Control</a> · drive board module 1 of 5 · rev A</p>
+<h1>M1 Core</h1>
+<p class="lede">The Teensy 4.1 and everything it needs to stay alive: power from either battery, a 5 V rail, a protected 3.3 V supply for sensors, the CAN link to the driver's control box and a one-way link to the lights. Modules M2 to M5 plug into it.</p>
+
+<h2>What it does</h2>
+<p>M1 is the computer. It reads the driver's commands from the control box over CAN, and it owns every signal that goes to the other four modules: direction and throttle to M3, step pulses to M4, brake PWM to M5, a heartbeat to M2. It runs from 24 V or 12 V, whichever is present, and passes that same supply on to the brake driver.</p><p><b>Status:</b> schematic and board finished in KiCad; ERC and DRC clean. Nothing milled or built.</p>
+
+<h2>The circuit, stage by stage</h2>
+<figure>
+  <a href="../../base%20vehicle/pcb/drive-core-m1/docs/circuit.svg"><img src="../../base%20vehicle/pcb/drive-core-m1/docs/circuit.svg" alt="M1 Core circuit diagram"></a>
+  <figcaption>M1 redrawn for reading. The KiCad <a href="../../base%20vehicle/pcb/drive-core-m1/docs/schematic.pdf">schematic</a> is the reference.</figcaption>
+</figure>
+<ol>
+<li><b>Two supplies become one.</b> J1 takes 24 V and 12 V, each through its own inline fuse. Schottky diodes D1 and D2 pass whichever is higher to <code>VM</code>. D3 clamps surges; C1 is the bulk capacitor.</li><li><b>5 V.</b> U2, a Traco switching regulator, makes 5 V from VM. D4 feeds the Teensy's VIN so a USB cable cannot back-power the 5 V rail.</li><li><b>Sensor 3.3 V.</b> U3 supplies the brake and steering pots on M4 and M5, so a shorted sensor cable cannot pull down the Teensy's own 3.3 V.</li><li><b>Supply sense.</b> Dividers R1/R2 and R3/R4 let the firmware read each input: about 2.2 V at 24 V and 2.3 V at 12.8 V.</li><li><b>Control-box CAN.</b> U4 is the transceiver on Teensy CAN1 (pins 22, 23). Jumper JP1 adds the 120 Ω terminator. F1 protects the 5 V sent to the box.</li><li><b>Lights link.</b> Q1 sinks an optocoupler LED on the lights board through J8. No ground is shared.</li><li><b>Inputs from M2.</b> SAFE_OK and NEUTRAL arrive at 5 V and are divided to 3.2 V before the Teensy sees them.</li>
+</ol>
+
+<h2>The board and its parts</h2>
+<figure>
+  <a href="../../base%20vehicle/pcb/drive-core-m1/docs/populate-top.svg"><img src="../../base%20vehicle/pcb/drive-core-m1/docs/populate-top.svg" alt="M1 board top view with part names"></a>
+  <figcaption>Top (plain side): through-hole parts and the ten wire links, L1–L10. 110 × 92 mm, single-sided FR-1.</figcaption>
+</figure><figure>
+  <a href="../../base%20vehicle/pcb/drive-core-m1/docs/populate-bottom.svg"><img src="../../base%20vehicle/pcb/drive-core-m1/docs/populate-bottom.svg" alt="M1 board bottom view with part names"></a>
+  <figcaption>Bottom (copper side), drawn as seen from the copper side: the surface-mount parts. Print-ready versions: <a href="../../base%20vehicle/pcb/drive-core-m1/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../base%20vehicle/pcb/drive-core-m1/docs/assembly-bottom.pdf">assembly-bottom.pdf</a> · copper and links: <a href="../../base%20vehicle/pcb/drive-core-m1/docs/board.svg">board.svg</a>.</figcaption>
+</figure>
+<div class="scroll"><table>
+<tr><th>Ref</th><th>Part</th><th>What it is</th></tr>
+<tr><td>U1</td><td>Teensy 4.1</td><td>Microcontroller module, on two 1×24 socket strips</td></tr>
+<tr><td>U2</td><td>Traco TSR 1-2450</td><td>5 V, 1 A switching regulator</td></tr>
+<tr><td>U3</td><td>MCP1700-3302E/TO</td><td>3.3 V linear regulator, sensor supply</td></tr>
+<tr><td>U4</td><td>SN65HVD230D</td><td>CAN transceiver, SOIC-8, copper side</td></tr>
+<tr><td>D1, D2</td><td>MBR1045</td><td>10 A Schottky diodes joining 24 V and 12 V</td></tr>
+<tr><td>D3</td><td>SMBJ33A</td><td>33 V surge clamp (TVS diode), copper side</td></tr>
+<tr><td>D4</td><td>1N5817</td><td>Schottky diode, blocks USB back-feed</td></tr>
+<tr><td>Q1</td><td>2N3904</td><td>NPN transistor, lights link driver</td></tr>
+<tr><td>F1</td><td>Bourns MF-R050</td><td>500 mA resettable fuse, control box 5 V</td></tr>
+<tr><td>C1</td><td>470 µF 50 V</td><td>Bulk capacitor on VM</td></tr>
+<tr><td>C2, C3</td><td>10 µF 50 V, 10 µF 16 V</td><td>Regulator input and output capacitors</td></tr>
+<tr><td>C4, C5, C8</td><td>1 µF, 1 µF, 100 nF</td><td>Decoupling: 5 V, sensor 3.3 V, Teensy 3.3 V</td></tr>
+<tr><td>C6, C7</td><td>100 nF</td><td>Filters on the two supply-sense inputs</td></tr>
+<tr><td>R1 / R2, R3 / R4</td><td>100 k / 10 k, 100 k / 22 k</td><td>Dividers: 24 V sense, 12 V sense</td></tr>
+<tr><td>R5 / R6, R7 / R8</td><td>10 k / 18 k</td><td>Dividers: SAFE_OK and NEUTRAL, 5 V down to 3.2 V</td></tr>
+<tr><td>R9, R10</td><td>4.7 k</td><td>I2C pull-ups (SDA, SCL) for the throttle DAC on M3</td></tr>
+<tr><td>R11</td><td>10 k</td><td>Sets the CAN transceiver's slope (RS pin)</td></tr>
+<tr><td>R12, JP1</td><td>120 Ω, 2-pin jumper</td><td>CAN terminator, fitted when JP1 is closed</td></tr>
+<tr><td>R13, R14</td><td>1 k, 330 Ω</td><td>Q1 base resistor; lights LED current</td></tr>
+<tr><td>J1, J15</td><td>WAGO 2601-1104, 2601-1102</td><td>Lever terminal blocks: power in, brake power out (16 AWG)</td></tr>
+<tr><td>J6, J8, J10–J14</td><td>Molex SL headers</td><td>Signal connectors: control box, lights, M2, M3, M4, M5, optional Sevcon CAN</td></tr>
+<tr><td>H1–H4</td><td>M3</td><td>Mounting holes</td></tr>
+</table></div>
+
+<h2>Files</h2>
+<div class="scroll"><table>
+<tr><th>File</th><th>What</th></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-core-m1/drive-core-m1.kicad_sch">drive-core-m1.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-core-m1/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-core-m1/drive-core-m1.kicad_pcb">drive-core-m1.kicad_pcb</a></td><td>Board layout, KiCad 10</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb/drive-core-m1/fab">fab/</a></td><td>Gerbers and drill file for Bantam / Othermill</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-core-m1/drive-core-m1.kicad_pro">drive-core-m1.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-core-m1/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-core-m1/README.md">README.md</a></td><td>Design notes</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb/drive-core-m1">whole folder</a></td><td>Everything, on GitHub</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-core-m1/docs/breadboard.svg">breadboard.svg</a> · <a href="../../base%20vehicle/pcb/drive-core-m1/docs/breadboard.md">breadboard.md</a></td><td>Breadboard layout of the same circuit</td></tr>
+<tr><td><a href="../../base%20vehicle/pcb/drive-core-m1/docs/erc-report.txt">erc-report.txt</a> · <a href="../../base%20vehicle/pcb/drive-core-m1/docs/drc-report.txt">drc-report.txt</a></td><td>Rule-check reports</td></tr>
+</table></div>
+
+<h2>Testing this board alone</h2>
+<p>Needs: the board with the Teensy fitted, a bench supply, a meter, an LED. Load <a href="../../base%20vehicle/pcb/drive-core-m1/docs/m1_bench_test/m1_bench_test.ino">m1_bench_test.ino</a> and open the serial monitor. It prints every input twice a second and takes one-letter commands for the outputs. It runs without U4, D3 and C2 fitted.</p>
+<ol>
+<li><b>Before the Teensy goes in.</b> Check for shorts between VM, +5V, +3V3 and GND. If 3.3 V is shorted, <a href="../../base%20vehicle/pcb/drive-core-m1/docs/find-3v3-short.svg">find-3v3-short.svg</a> shows where to look.</li>
+<li><b>12 V alone on J1 pin 4.</b> +5V reads 5.0 V, +3V3_SENS 3.3 V. The sketch reports about 12 V on the 12 V sense and 0 on the 24 V sense.</li>
+<li><b>24 V alone on J1 pin 3.</b> Same rails; the sense readings swap. Then both together.</li>
+<li><b>USB alone.</b> The Teensy runs; +5V on the connectors stays at 0 (D4 is doing its job).</li>
+<li><b>Outputs.</b> Send <code>f r 1 s d e p b h</code> in turn and meter the pin each one names (for example <code>f</code> = FWD on J11 pin 4). Send <code>l</code> with an LED across J8.</li>
+<li><b>5 V inputs.</b> Touch SAFE_OK and NEUTRAL (J10 pins 1 and 5) to +5V on J10 pin 4; each reads 1.</li>
+<li><b>3.3 V inputs.</b> Touch ALARM, INPOS (J12 pins 4, 5) and BRAKE_FAULT (J13 pin 6) to +3V3 on J11 pin 7 only. They go straight to the Teensy; 5 V would damage it.</li>
+<li><b>CAN.</b> With U4 fitted, connect a second CAN node and exchange a frame with JP1 closed.</li>
+</ol>
+
+<h2>Firmware</h2>
+<ul><li>Bench test: <a href="../../base%20vehicle/pcb/drive-core-m1/docs/m1_bench_test/m1_bench_test.ino">m1_bench_test.ino</a>.</li><li>Drive firmware: not started. Pin map in <a href="../../base%20vehicle/pcb/drive-board-wiring.md">drive-board-wiring.md</a> under “Teensy 4.1 pin map”.</li></ul>
+
+<h2>Not yet verified</h2>
+<ul>
+<li>Footprints for the WAGO blocks, SL headers, TO-220s, TSR 1-2450 and polyfuse have not been checked against physical parts. Print <a href="../../base%20vehicle/pcb/drive-core-m1/docs/assembly-bottom.pdf">assembly-bottom.pdf</a> at 100 % and lay the parts on it before milling.</li><li>D1 and D2 may need a heatsink at brake stall current.</li><li>The layout is machine-routed and passes DRC; nobody has reviewed it for noise or current sharing.</li><li>Every value is from datasheets and arithmetic. Nothing has been bench-tested.</li>
+</ul>
+
+<footer class="src"> · <a href="../control.html">All modules</a> · <a href="m2-safety.html">M2 Safety →</a></footer>
+</main>
+</body>
+</html>

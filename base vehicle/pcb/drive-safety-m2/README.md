@@ -4,7 +4,7 @@ Rev A schematic, 11 November 2026. Not laid out, not built, not bench-tested.
 
 **Fallback version.** The ATtiny84 option in `../drive-safety-m2-attiny` was chosen on 11 November 2026. This 74HCT123 version stays as the no-code alternative, and its breadboard layout is still the quickest way to prove the loop and transistor half that both share.
 
-Module 2 of 5 in `Claude outputs/drive-board-wiring.md`. It makes +5V_SAFE, the only supply for the PhotoMOS LEDs on M3, and tells M5 when to apply the brake without the Teensy.
+Module 2 of 5 in `base vehicle/pcb/drive-board-wiring.md`. It makes +5V_SAFE, the only supply for the PhotoMOS LEDs on M3, and tells M5 when to apply the brake without the Teensy.
 
 - Schematic: `drive-safety-m2.kicad_sch`, PDF in `docs/schematic.pdf`
 - Netlist: `docs/netlist.net` (24 nets)

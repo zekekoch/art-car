@@ -1,33 +1,35 @@
 # Art car v2
 
-Custom electric chassis (max 54" x 120") with a demountable body: six cantilevered two-seat pods under a cloverleaf roof.
+An electric art car on a Taylor-Dunn B 2-48 burden carrier, driven by wire, carrying two-seat pods under a cloverleaf roof.
 
 **Live site: <https://zekekoch.github.io/art-car/>**
 
-**Start at [`index.html`](index.html)** — the plan of record: goal and constraints, the reference rendering, and one page per system. Open it in a browser; everything is static and works offline.
-
-**MC-480 donor study (18 September):** additive, not the plan of record — [dimensioned sketch](model/mc480/plan.svg) · [review of the manuals and the conversion](model/mc480-review.md) · [`model/mc480/make_plan.py`](model/mc480/make_plan.py) regenerates the SVG. The HD variant's 5,000 lb rating covers the six-pod car; the sketch shows the receiver carrier, seat and bulkhead removal, and the raised steering column. Open: 31 in deck height, front-axle share, and everything marked est. until a unit is measured.
-
-**B-248 donor study (13 September):** an additive concept study, not the plan of record — [retained donor body](model/b248-3d.html?layout=stock) · [running-gear transplant](model/b248-3d.html?layout=transplant) · [mechanical capacity and upgrade review](model/b248-review.md) · [dimensioned plan](model/b248/plan.svg). Compares a retained Taylor-Dunn B-248 donor body with a proposed 120 × 52 in frame reusing the donor's axles on a 72 in wheelbase. Six pods at 300 lb per occupied pod exceed the listing's 2,450 lb capacity at full occupancy under both scenarios modeled; the factory rating does not transfer to a custom frame. See [How we got here](explorations.html) for how it compares with the plan of record.
-
-If the B-248 3D view cannot render, it falls back to the dimensioned plan with working load controls. After a viewer update, reload the page to pick up the fix. Developer smoke checks: `node model/b248/verify-viewer.cjs` (stub renderer; does not verify WebGL pixels).
-
-![B-248 concept with roof removed](model/b248/uncovered.png)
+**Start at [`index.html`](index.html).** Everything is static HTML and works offline. The site is the index to every file in the repo: each system page links the manuals, schematics, board files and firmware it depends on.
 
 ## How the repo is organised
 
 | What | Where |
 |---|---|
-| Plan of record (home) | [`index.html`](index.html) |
-| System pages | [`plan/drivetrain.html`](plan/drivetrain.html) · [`plan/pods.html`](plan/pods.html) · [`plan/roof.html`](plan/roof.html) · [`plan/lighting.html`](plan/lighting.html) · [`plan/electrical.html`](plan/electrical.html) · [`plan/specification.html`](plan/specification.html) · [`plan/bom.html`](plan/bom.html) · [`plan/construction.html`](plan/construction.html) |
-| How we got here (explorations, alternatives, decision log) | [`explorations.html`](explorations.html) |
-| Alternative: B-248 donor chassis study | [`model/b248-3d.html`](model/b248-3d.html), [`model/b248-review.md`](model/b248-review.md) |
-| Interactive models | [`model/`](model/) — each opens in a **simple** mode (the controls a designer would move) and switches to **advanced** (every parameter and the full readout) with the toggle at the top of the panel or `#advanced` on the URL |
-| Working notes (the record) | [`notebook/art-car-design-notebook.html`](notebook/art-car-design-notebook.html), [`loveseat.md`](loveseat.md), [`model/drivetrain-review.md`](model/drivetrain-review.md), [`model/drivetrain-review-response.md`](model/drivetrain-review-response.md) |
-| Sketches and renderings | [`sketches/`](sketches/) (originals) · [`img/`](img/) (web-sized copies and model screenshots used by the pages) |
-| Shared stylesheet for the pages | [`site.css`](site.css) |
+| Home | [`index.html`](index.html) |
+| Base vehicle: what was bought, manuals, handover documents | [`plan/base-vehicle.html`](plan/base-vehicle.html) |
+| Power: batteries, BMS, 48 / 24 / 12 V buses, wiring diagram | [`plan/power.html`](plan/power.html), [`diagrams/power-wiring.svg`](diagrams/power-wiring.svg) |
+| Control: drive board modules, Sevcon, actuators, firmware | [`plan/control.html`](plan/control.html), one page per board in [`plan/control/`](plan/control/) |
+| Body | [`plan/pods.html`](plan/pods.html) · [`plan/roof.html`](plan/roof.html) · [`plan/lighting.html`](plan/lighting.html) · [`plan/specification.html`](plan/specification.html) · [`plan/bom.html`](plan/bom.html) · [`plan/construction.html`](plan/construction.html) |
+| Open work, schedule, decisions, lessons | [`project.html`](project.html) |
+| History: body concepts, the custom drivetrain that was set aside, donor studies | [`history.html`](history.html), [`history/`](history/) |
+| KiCad projects, circuit drawings, bench tests, M2 firmware | [`base vehicle/pcb/`](base%20vehicle/pcb/), one folder per board, each with a README |
+| Drive board wiring, pin map and parts | [`base vehicle/pcb/drive-board-wiring.md`](base%20vehicle/pcb/drive-board-wiring.md) |
+| Walkthrough of the car as received | [`base vehicle/walkthrough/`](base%20vehicle/walkthrough/index.html) |
+| Byron's handover: manuals, datasheets, Mega sketches, commissioning record | [`base vehicle/Complete/`](base%20vehicle/Complete/) |
+| Manuals for other vehicles studied | [`manuals/`](manuals/) |
+| Interactive models | [`model/`](model/) |
+| Working notes | [`notebook/art-car-design-notebook.html`](notebook/art-car-design-notebook.html), [`loveseat.md`](loveseat.md) |
+| Sketches and renderings | [`sketches/`](sketches/) (originals) · [`img/`](img/) (web-sized copies) |
+| Parts orders | [`Claude outputs/`](Claude%20outputs/) |
 
-Editing conventions: the plan pages are plain HTML with one shared stylesheet — change the words in the page, change the look in `site.css`. Each system page has the same sections (what has been decided, key numbers, models, open items, how we got here) so a change to one system is one file. When the plan changes, update the system page and add a row to the decision log on `explorations.html`; do not delete the old exploration, link to it.
+Editing conventions: pages are plain HTML with one shared stylesheet, [`site.css`](site.css). The nav is repeated in every page; a new page means adding one link to each. Each board page has the same sections: what it does, the circuit stage by stage, the board and its parts, files, bench test, firmware, not yet verified. Circuit drawings are generated by `tools/make_circuit_svg.py` in each board folder and the power diagram by [`scripts/make_power_svg.py`](scripts/make_power_svg.py). When something is decided, add a row to the table on [`project.html`](project.html).
+
+The custom hub-motor chassis described under Models and Key numbers below was designed in September 2026 and set aside in October when the base vehicle was bought. Those sections are kept as the record of that design.
 
 ## Models
 
