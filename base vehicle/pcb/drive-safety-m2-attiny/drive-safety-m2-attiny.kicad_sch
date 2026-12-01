@@ -1538,7 +1538,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "MCU_Microchip_ATtiny:ATtiny84A-SS"
+		(symbol "MCU_Microchip_ATtiny:ATtiny84A-P"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1555,7 +1555,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Value" "ATtiny84A-SS"
+			(property "Value" "ATtiny84A-P"
 				(at 2.54 -21.59 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1566,7 +1566,7 @@
 					(justify left top)
 				)
 			)
-			(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+			(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1589,7 +1589,7 @@
 					)
 				)
 			)
-			(property "Description" "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, SOIC-14"
+			(property "Description" "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, DIP-14"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1611,7 +1611,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "SOIC*3.9x8.7mm*P1.27mm*"
+			(property "ki_fp_filters" "DIP*W7.62mm*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1622,7 +1622,7 @@
 					)
 				)
 			)
-			(symbol "ATtiny84A-SS_0_1"
+			(symbol "ATtiny84A-P_0_1"
 				(rectangle
 					(start -12.7 -20.32)
 					(end 12.7 20.32)
@@ -1635,7 +1635,7 @@
 					)
 				)
 			)
-			(symbol "ATtiny84A-SS_1_1"
+			(symbol "ATtiny84A-P_1_1"
 				(pin power_in line
 					(at 0 22.86 270)
 					(length 2.54)
@@ -4530,7 +4530,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 157.48 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -4609,7 +4609,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "drive_safety:LED_D5_Milled"
 			(at 157.48 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -4699,7 +4699,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "drive_safety:LED_D5_Milled"
 			(at 106.68 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -4867,7 +4867,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical"
+		(property "Footprint" "drive_safety:PinHeader_2x03_Milled"
 			(at 40.64 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -4958,7 +4958,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 157.48 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -5037,7 +5037,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1102_1x02_P3.50mm_Horizontal"
+		(property "Footprint" "drive_safety:SL_1x02_Milled"
 			(at 276.86 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -5070,7 +5070,7 @@
 				)
 			)
 		)
-		(property "MPN" "WAGO 2601-1102"
+		(property "MPN" "Molex 171971-0002"
 			(at 276.86 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -5127,7 +5127,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 106.68 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -5435,7 +5435,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline_Wide"
+		(property "Footprint" "drive_safety:TO-92_Wide_Milled"
 			(at 215.9 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -5517,7 +5517,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 157.48 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -5674,7 +5674,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1103_1x03_P3.50mm_Horizontal"
+		(property "Footprint" "drive_safety:SL_1x03_Milled"
 			(at 276.86 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -5707,7 +5707,7 @@
 				)
 			)
 		)
-		(property "MPN" "WAGO 2601-1103"
+		(property "MPN" "Molex 171971-0003"
 			(at 276.86 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -5767,7 +5767,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 157.48 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -5846,7 +5846,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 106.68 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -5925,7 +5925,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 157.48 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -6238,7 +6238,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "drive_safety:C_Disc_P5_Milled"
 			(at 106.68 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -6629,7 +6629,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 157.48 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -6709,7 +6709,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1105_1x05_P3.50mm_Horizontal"
+		(property "Footprint" "drive_safety:SL_1x05_Milled"
 			(at 25.4 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -6742,7 +6742,7 @@
 				)
 			)
 		)
-		(property "MPN" "WAGO 2601-1105"
+		(property "MPN" "Molex 171971-0005"
 			(at 25.4 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -6808,7 +6808,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "drive_safety:Polyfuse_P5_Milled"
 			(at 106.68 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -6909,7 +6909,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1103_1x03_P3.50mm_Horizontal"
+		(property "Footprint" "drive_safety:SL_1x03_Milled"
 			(at 276.86 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -6942,7 +6942,7 @@
 				)
 			)
 		)
-		(property "MPN" "WAGO 2601-1103"
+		(property "MPN" "Molex 171971-0003"
 			(at 276.86 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -7002,7 +7002,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 106.68 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -7081,7 +7081,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline_Wide"
+		(property "Footprint" "drive_safety:TO-92_Wide_Milled"
 			(at 233.68 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -7236,7 +7236,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 157.48 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -7315,7 +7315,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1102_1x02_P3.50mm_Horizontal"
+		(property "Footprint" "drive_safety:SL_1x02_Milled"
 			(at 276.86 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -7348,7 +7348,7 @@
 				)
 			)
 		)
-		(property "MPN" "WAGO 2601-1102"
+		(property "MPN" "Molex 171971-0002"
 			(at 276.86 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -7639,7 +7639,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "drive_safety:LED_D5_Milled"
 			(at 106.68 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -7963,7 +7963,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "drive_safety:LED_D5_Milled"
 			(at 157.48 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -8282,7 +8282,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 106.68 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -8361,7 +8361,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 106.68 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -8410,7 +8410,7 @@
 		)
 	)
 	(symbol
-		(lib_id "MCU_Microchip_ATtiny:ATtiny84A-SS")
+		(lib_id "MCU_Microchip_ATtiny:ATtiny84A-P")
 		(at 198.12 68.58 0)
 		(unit 1)
 		(body_style 1)
@@ -8430,7 +8430,7 @@
 				)
 			)
 		)
-		(property "Value" "ATtiny84A-SSU"
+		(property "Value" "ATtiny84A-PU"
 			(at 187.96 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8440,7 +8440,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+		(property "Footprint" "drive_safety:DIP-14_Milled"
 			(at 198.12 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -8462,7 +8462,7 @@
 				)
 			)
 		)
-		(property "Description" "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, SOIC-14"
+		(property "Description" "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, DIP-14"
 			(at 198.12 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -8473,7 +8473,7 @@
 				)
 			)
 		)
-		(property "MPN" "Microchip ATTINY84A-SSU"
+		(property "MPN" "Microchip ATTINY84A-PU, in a DIP-14 socket"
 			(at 198.12 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -8644,7 +8644,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 106.68 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -8723,7 +8723,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "drive_safety:LED_D5_Milled"
 			(at 157.48 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -8813,7 +8813,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 157.48 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -8965,7 +8965,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 106.68 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -9044,7 +9044,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 106.68 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -9123,7 +9123,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 157.48 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -9202,7 +9202,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "drive_safety:R_Axial_P10.16_Milled"
 			(at 106.68 193.04 0)
 			(hide yes)
 			(show_name no)

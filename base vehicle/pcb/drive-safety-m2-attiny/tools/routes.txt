@@ -1,0 +1,89 @@
+# Hand routing for make_pcb.py (format described there). Copper is on the bottom; "link" is a wire on the
+# plain side: two points make a straight jumper, more points a hand-cut wire bent through them.
+# mm from the board's top-left corner, seen from the plain side.
+
+# ---- M1 interface, west
+SAFE_OK: J40.1 9,34.42 12,31.4 R13.2
+HEARTBEAT: J40.2 8.5,36 20,36
+HEARTBEAT: 15,36 R4.1
+link HEARTBEAT: 20,36 20,43.62                  # over the GND track into the gap between GND and +5V
+HEARTBEAT: 20,43.62 21.5,42.1 49.16,42.1 U1.5       # between C3's pads and along the middle of U1 to pin 5
+GND: J40.3 R4.2 28,39.5 C3.2 U1.14                   # through R4 pin 2, the link hole and C3 pin 2
+GND: R2.2 33.92,30.5 33,32.5 C3.2
++5V: J40.4 10,42.04 13,46 31.5,46 C3.1
++5V: C3.1 36.5,47.12 U1.1
++5V: 13,46 11,48.5 F1.1
+NEUTRAL: J40.5 8,48.5 8,59 14,59 22.5,67.5 J7.3   # between F1's pads
+LOOP_A: F1.2 J7.1
+LOOP_B: J7.2 19.5,68
+link LOOP_B: 19.5,68 22,52.5 24,37.5 25.5,29.5 30,15.5 41.5,15.5 41.5,21.1   # up the west side to R6
+LOOP_B: 41.5,21.1 R6.1
+
+# ---- loop inputs, north of U1
++5V_SAFE: U1.11 46.62,24 23.5,24 R13.1          # between the pads of R6, R5 and R2
++5V_SAFE: 46.62,24 54.5,24 Q2.3
+LOOPC_IN: R5.2 41.54,31.5 U1.13
+LOOPB_IN: R6.2 U1.12
+LOOP_C: J9.2 43.1,10.5 40,13.5 39,15.5 R5.1
+LOOP_C: 40,13.5 35,13.5 R2.1
+link LOOP_C: 40,13.5 52.7,13.5                           # over LOOP_B
+LOOP_C: 52.7,13.5 56,16.8 Q2.1
+LOOP_C: 52.7,13.5 55,10.5 59.8,9.5 R10.1
+LOOP_C: 55,10.5 R3.1
+LOOP_B: J9.1 46.6,15.5 R6.1
+LOOP_B: 46.6,15.5 R1.1
+LOOP_LED: R3.2 D1.2
+GND: 33,32.5 35.7,32.7
+link GND: 35.7,32.7 48.4,32.7                        # over LOOPC_IN, LOOPB_IN and +5V_SAFE
+GND: 48.4,32.7 R1.2
+
+# ---- Q1, Q2 and +5V_SAFE, north-east
+Q2_B: Q2.2 59.8,20.1 R10.2
+Q2_B: R10.2 R9.1
++5V_SAFE: Q2.3 57.5,25 80,25 80,36.5 J41.1        # between R9's pads; R11 and R12 hang below it
++5V_SAFE: 71,25 R11.1
++5V_SAFE: 76,25 R12.1
+SAFE_LED: R12.2 D3.2
+EN: U1.10 49.16,36.5 R7.1
+Q1_C: R9.2 Q1.3
+Q1_B: R7.2 Q1.2
+Q1_B: Q1.2 R8.1
+GND: R1.2 52,29.9 59,29.9 59,36.5 Q1.1
+GND: 59,29.9 65,27.5 68,27.5
+link GND: 68,27.5 68,22.42                             # over +5V_SAFE
+GND: 68,22.42 R11.2
+GND: R11.2 73,17.5 74.6,14 D3.1
+GND: D3.1 83,14 83,33.96 J41.2
+GND: D3.1 73.5,8.5 D1.1
+
+# ---- indicators, RESET and the AVR ISP header, south and east of U1
+FLT_DRV: U1.2 R18.1
+HB_DRV: U1.3 R17.1
+FLT_LED: R18.2 D5.2
+HB_LED: R17.2 D2.2
+APPLY_LED: R15.2 D4.2
+APPLY: U1.6 R15.1
+APPLY: 51.7,51.5 55,52.1
+link APPLY: 55,52.1 55,77.5                            # over RESET, +5V and NEUTRAL, then along the bottom edge
+APPLY: 55,77.5 75,77.5 88.5,64 88.5,60.5 J42.1
+RESET_N: U1.4 47.9,50 47.9,56.9 57,56.9 57,50.7 R14.2   # between R17's and R15's pads
+RESET_N: R14.2 61,48.9 67,48.9 71,49.7 J43.5
++5V: 31.5,46 31,48.5 31,58.9 R14.1 80.5,58.9 80.5,55   # between the LED resistors' pads, through R14 pin 1
+link +5V: 80.5,55 80.5,42.3
++5V: 80.5,42.3 76.6,42.3 J43.2
+NEUTRAL: J7.3 26,66.5 29,62.1 R16.1 83.5,62.1 83.5,57.96 J42.2   # through R16 pin 1
+ISP_MISO: U1.8 54.24,41.8 56,43.5 J43.1
+ISP_SCK: U1.9 51.7,44.7 70,44.7 71.5,46.04 J43.3
+ISP_MOSI: U1.7 56,47.12 57.3,46.1 67,46.1 68.3,47.3 69.5,47.3   # clear of R14 pin 2
+link ISP_MOSI: 69.5,47.3 70.5,51.7 78.2,51.7 78.2,46.04  # around the south of J43 to its east side
+ISP_MOSI: 78.2,46.04 J43.4
+GND: R8.2 70,51.5 74,51.5 75.54,50.5 J43.6
+GND: 74,51.5 81,51.5 84,55.42 J42.3
+GND: 70,51.5 70,53.8
+link GND: 70,53.8 70,66.5                              # over +5V and NEUTRAL
+GND: 70,66.5 63,71.5 R16.2
+GND: R16.2 58,75 49.16,75 D4.1
+GND: 49.16,75 41.54,75 D2.1
+GND: 41.54,75 33.92,75 D5.1
+GND: 33.92,75 28,75
+link GND: 28,39.5 28,75                              # west GND to the LED cathodes

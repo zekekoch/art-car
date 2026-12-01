@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/zekekoch/dev/art-car/base vehicle/pcb/drive-safety-m2-attiny/drive-safety-m2-attiny.kicad_sch")
-		(date "2026-11-30T17:31:41")
+		(date "2026-12-01T05:43:49")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -57,11 +57,11 @@
 		(comp
 			(ref "C3")
 			(value "100n")
-			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(footprint "drive_safety:C_Disc_P5_Milled")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+					(name "Footprint") "drive_safety:C_Disc_P5_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -111,13 +111,13 @@
 		(comp
 			(ref "D1")
 			(value "green")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "drive_safety:LED_D5_Milled")
 			(description "Light emitting diode")
 			(fields
 				(field
 					(name "Note") "Lit while the neutral switch and e-stop are both closed")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "drive_safety:LED_D5_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -171,13 +171,13 @@
 		(comp
 			(ref "D2")
 			(value "green")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "drive_safety:LED_D5_Milled")
 			(description "Light emitting diode")
 			(fields
 				(field
 					(name "Note") "Lit while the heartbeat is inside its window")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "drive_safety:LED_D5_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -231,13 +231,13 @@
 		(comp
 			(ref "D3")
 			(value "green")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "drive_safety:LED_D5_Milled")
 			(description "Light emitting diode")
 			(fields
 				(field
 					(name "Note") "Lit while +5V_SAFE is up")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "drive_safety:LED_D5_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -291,13 +291,13 @@
 		(comp
 			(ref "D4")
 			(value "yellow")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "drive_safety:LED_D5_Milled")
 			(description "Light emitting diode")
 			(fields
 				(field
 					(name "Note") "Lit during the auto-apply pulse")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "drive_safety:LED_D5_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -351,13 +351,13 @@
 		(comp
 			(ref "D5")
 			(value "red")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "drive_safety:LED_D5_Milled")
 			(description "Light emitting diode")
 			(fields
 				(field
 					(name "Note") "On: latched fault. Blinking: self-test failed")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "drive_safety:LED_D5_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -411,6 +411,7 @@
 		(comp
 			(ref "F1")
 			(value "100mA")
+			(footprint "drive_safety:Polyfuse_P5_Milled")
 			(description "Resettable fuse, polymeric positive temperature coefficient")
 			(fields
 				(field
@@ -418,8 +419,7 @@
 				(field
 					(name "Note") "A shorted loop wire trips this")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "drive_safety:Polyfuse_P5_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -677,13 +677,13 @@
 		(comp
 			(ref "J7")
 			(value "Neutral switch")
-			(footprint "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1103_1x03_P3.50mm_Horizontal")
+			(footprint "drive_safety:SL_1x03_Milled")
 			(description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(fields
 				(field
-					(name "MPN") "WAGO 2601-1103")
+					(name "MPN") "Molex 171971-0003")
 				(field
-					(name "Footprint") "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1103_1x03_P3.50mm_Horizontal")
+					(name "Footprint") "drive_safety:SL_1x03_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -697,7 +697,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "WAGO 2601-1103")
+				(value "Molex 171971-0003")
 			)
 			(property
 				(name "Sheetname")
@@ -740,13 +740,13 @@
 		(comp
 			(ref "J9")
 			(value "E-stop pole 2")
-			(footprint "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1102_1x02_P3.50mm_Horizontal")
+			(footprint "drive_safety:SL_1x02_Milled")
 			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(fields
 				(field
-					(name "MPN") "WAGO 2601-1102")
+					(name "MPN") "Molex 171971-0002")
 				(field
-					(name "Footprint") "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1102_1x02_P3.50mm_Horizontal")
+					(name "Footprint") "drive_safety:SL_1x02_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -760,7 +760,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "WAGO 2601-1102")
+				(value "Molex 171971-0002")
 			)
 			(property
 				(name "Sheetname")
@@ -800,13 +800,13 @@
 		(comp
 			(ref "J40")
 			(value "From M1 J10")
-			(footprint "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1105_1x05_P3.50mm_Horizontal")
+			(footprint "drive_safety:SL_1x05_Milled")
 			(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(fields
 				(field
-					(name "MPN") "WAGO 2601-1105")
+					(name "MPN") "Molex 171971-0005")
 				(field
-					(name "Footprint") "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1105_1x05_P3.50mm_Horizontal")
+					(name "Footprint") "drive_safety:SL_1x05_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -820,7 +820,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "WAGO 2601-1105")
+				(value "Molex 171971-0005")
 			)
 			(property
 				(name "Sheetname")
@@ -869,13 +869,13 @@
 		(comp
 			(ref "J41")
 			(value "To M3 Sevcon")
-			(footprint "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1102_1x02_P3.50mm_Horizontal")
+			(footprint "drive_safety:SL_1x02_Milled")
 			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(fields
 				(field
-					(name "MPN") "WAGO 2601-1102")
+					(name "MPN") "Molex 171971-0002")
 				(field
-					(name "Footprint") "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1102_1x02_P3.50mm_Horizontal")
+					(name "Footprint") "drive_safety:SL_1x02_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -889,7 +889,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "WAGO 2601-1102")
+				(value "Molex 171971-0002")
 			)
 			(property
 				(name "Sheetname")
@@ -929,13 +929,13 @@
 		(comp
 			(ref "J42")
 			(value "To M5 J31")
-			(footprint "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1103_1x03_P3.50mm_Horizontal")
+			(footprint "drive_safety:SL_1x03_Milled")
 			(description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(fields
 				(field
-					(name "MPN") "WAGO 2601-1103")
+					(name "MPN") "Molex 171971-0003")
 				(field
-					(name "Footprint") "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1103_1x03_P3.50mm_Horizontal")
+					(name "Footprint") "drive_safety:SL_1x03_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -949,7 +949,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "WAGO 2601-1103")
+				(value "Molex 171971-0003")
 			)
 			(property
 				(name "Sheetname")
@@ -992,11 +992,11 @@
 		(comp
 			(ref "J43")
 			(value "AVR ISP")
-			(footprint "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical")
+			(footprint "drive_safety:PinHeader_2x03_Milled")
 			(description "Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(fields
 				(field
-					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical")
+					(name "Footprint") "drive_safety:PinHeader_2x03_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1058,12 +1058,12 @@
 		(comp
 			(ref "Q1")
 			(value "2N3904")
-			(footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
+			(footprint "drive_safety:TO-92_Wide_Milled")
 			(datasheet "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
 			(description "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92")
 			(fields
 				(field
-					(name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
+					(name "Footprint") "drive_safety:TO-92_Wide_Milled")
 				(field
 					(name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF")
 				(field
@@ -1111,12 +1111,12 @@
 		(comp
 			(ref "Q2")
 			(value "2N3906")
-			(footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
+			(footprint "drive_safety:TO-92_Wide_Milled")
 			(datasheet "https://www.onsemi.com/pub/Collateral/2N3906-D.PDF")
 			(description "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, TO-92")
 			(fields
 				(field
-					(name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
+					(name "Footprint") "drive_safety:TO-92_Wide_Milled")
 				(field
 					(name "Datasheet") "https://www.onsemi.com/pub/Collateral/2N3906-D.PDF")
 				(field
@@ -1164,11 +1164,11 @@
 		(comp
 			(ref "R1")
 			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1218,11 +1218,11 @@
 		(comp
 			(ref "R2")
 			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1272,11 +1272,11 @@
 		(comp
 			(ref "R3")
 			(value "1k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1326,11 +1326,11 @@
 		(comp
 			(ref "R4")
 			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1380,11 +1380,11 @@
 		(comp
 			(ref "R5")
 			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1434,11 +1434,11 @@
 		(comp
 			(ref "R6")
 			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1488,11 +1488,11 @@
 		(comp
 			(ref "R7")
 			(value "4.7k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1542,11 +1542,11 @@
 		(comp
 			(ref "R8")
 			(value "100k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1596,11 +1596,11 @@
 		(comp
 			(ref "R9")
 			(value "1k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1650,11 +1650,11 @@
 		(comp
 			(ref "R10")
 			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1704,11 +1704,11 @@
 		(comp
 			(ref "R11")
 			(value "4.7k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1758,11 +1758,11 @@
 		(comp
 			(ref "R12")
 			(value "1k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1812,11 +1812,11 @@
 		(comp
 			(ref "R13")
 			(value "1k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1866,11 +1866,11 @@
 		(comp
 			(ref "R14")
 			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1920,11 +1920,11 @@
 		(comp
 			(ref "R15")
 			(value "1k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -1974,11 +1974,11 @@
 		(comp
 			(ref "R16")
 			(value "2.2k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -2028,11 +2028,11 @@
 		(comp
 			(ref "R17")
 			(value "1k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -2082,11 +2082,11 @@
 		(comp
 			(ref "R18")
 			(value "1k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(footprint "drive_safety:R_Axial_P10.16_Milled")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "drive_safety:R_Axial_P10.16_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -2135,28 +2135,28 @@
 		)
 		(comp
 			(ref "U1")
-			(value "ATtiny84A-SSU")
-			(footprint "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm")
+			(value "ATtiny84A-PU")
+			(footprint "drive_safety:DIP-14_Milled")
 			(datasheet "http://ww1.microchip.com/downloads/en/DeviceDoc/doc8183.pdf")
-			(description "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, SOIC-14")
+			(description "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, DIP-14")
 			(fields
 				(field
-					(name "MPN") "Microchip ATTINY84A-SSU")
+					(name "MPN") "Microchip ATTINY84A-PU, in a DIP-14 socket")
 				(field
-					(name "Footprint") "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm")
+					(name "Footprint") "drive_safety:DIP-14_Milled")
 				(field
 					(name "Datasheet") "http://ww1.microchip.com/downloads/en/DeviceDoc/doc8183.pdf")
 				(field
-					(name "Description") "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, SOIC-14")
+					(name "Description") "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, DIP-14")
 			)
 			(libsource
 				(lib "MCU_Microchip_ATtiny")
-				(part "ATtiny84A-SS")
-				(description "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, SOIC-14")
+				(part "ATtiny84A-P")
+				(description "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, DIP-14")
 			)
 			(property
 				(name "MPN")
-				(value "Microchip ATTINY84A-SSU")
+				(value "Microchip ATTINY84A-PU, in a DIP-14 socket")
 			)
 			(property
 				(name "Sheetname")
@@ -2172,7 +2172,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "SOIC*3.9x8.7mm*P1.27mm*")
+				(value "DIP*W7.62mm*")
 			)
 			(sheetpath
 				(names "/")
@@ -2552,23 +2552,23 @@
 		)
 		(libpart
 			(lib "MCU_Microchip_ATtiny")
-			(part "ATtiny84A-SS")
-			(description "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, SOIC-14")
+			(part "ATtiny84A-P")
+			(description "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, DIP-14")
 			(docs "http://ww1.microchip.com/downloads/en/DeviceDoc/doc8183.pdf")
 			(footprints
-				(fp "SOIC*3.9x8.7mm*P1.27mm*")
+				(fp "DIP*W7.62mm*")
 			)
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "ATtiny84A-SS")
+					(name "Value") "ATtiny84A-P")
 				(field
-					(name "Footprint") "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm")
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
 					(name "Datasheet") "http://ww1.microchip.com/downloads/en/DeviceDoc/doc8183.pdf")
 				(field
-					(name "Description") "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, SOIC-14")
+					(name "Description") "20MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, DIP-14")
 			)
 			(pins
 				(pin
@@ -3069,7 +3069,7 @@
 		(net
 			(code "16")
 			(name "/LOOP_A")
-			(class "PACK")
+			(class "Default")
 			(node
 				(ref "F1")
 				(pin "2")
@@ -3085,7 +3085,7 @@
 		(net
 			(code "17")
 			(name "/LOOP_B")
-			(class "PACK")
+			(class "Default")
 			(node
 				(ref "J7")
 				(pin "2")
@@ -3193,7 +3193,7 @@
 		(net
 			(code "21")
 			(name "/Q1_B")
-			(class "PACK")
+			(class "Default")
 			(node
 				(ref "Q1")
 				(pin "2")
@@ -3230,7 +3230,7 @@
 		(net
 			(code "23")
 			(name "/Q2_B")
-			(class "PACK")
+			(class "Default")
 			(node
 				(ref "Q2")
 				(pin "2")

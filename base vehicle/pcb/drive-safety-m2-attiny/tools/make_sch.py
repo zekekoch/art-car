@@ -165,13 +165,16 @@ def text(s, x, y, size=1.27):
                   eff(size=size, justify="left top"), ["uuid", nextuid("txt")]])
 
 # ====================================================================== M2 Safety design, ATtiny84 option
-FP_R = "Resistor_SMD:R_1206_3216Metric"
-FP_C = "Capacitor_SMD:C_1206_3216Metric"
-FP_LED = "LED_THT:LED_D3.0mm"
-FP_TO92 = "Package_TO_SOT_THT:TO-92_Inline_Wide"
+# Through-hole throughout, the same leaded parts as the breadboard; footprints from tools/make_fp.py (drive_safety.pretty)
+FP_R = "drive_safety:R_Axial_P10.16_Milled"
+FP_C = "drive_safety:C_Disc_P5_Milled"
+FP_LED = "drive_safety:LED_D5_Milled"
+FP_TO92 = "drive_safety:TO-92_Wide_Milled"
 FP_MH = "MountingHole:MountingHole_3.2mm_M3"
-def FP_WAGO(n):
-    return "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-11%02d_1x%02d_P3.50mm_Horizontal" % (n, n)
+# Every connector is a Molex SL vertical header, 2.54 mm: nothing on this board carries more than the 100 mA
+# that F1 allows round the loop plus the LEDs, far below an SL contact's 3 A.
+def FP_SL(n):
+    return "drive_safety:SL_1x%02d_Milled" % n
 
 def flag(net, x, y):
     flag.n += 1
@@ -203,18 +206,18 @@ def LED(ref, colour, a, note): two(ref, "Device:LED", colour, FP_LED, "GND", a, 
 
 # ---- left: jumper from M1 and the programming header ----------------------------------
 M1_NETS = ["SAFE_OK", "HEARTBEAT", "GND", "+5V", "NEUTRAL"]   # same order as M1 J10 (drive-core-m1 make_sch.py)
-place("J40", "Connector_Generic:Conn_01x05", "From M1 J10", FP_WAGO(5), 25.4, 71.12, mirror=True,
-      fields={"MPN": "WAGO 2601-1105"},
+place("J40", "Connector_Generic:Conn_01x05", "From M1 J10", FP_SL(5), 25.4, 71.12, mirror=True,
+      fields={"MPN": "Molex 171971-0005"},
       conns={str(i + 1): n for i, n in enumerate(M1_NETS)},
       ref_at=(25.4, 59.69), val_at=(25.4, 82.55))
-place("J43", "Connector_Generic:Conn_02x03_Odd_Even", "AVR ISP", "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical",
+place("J43", "Connector_Generic:Conn_02x03_Odd_Even", "AVR ISP", "drive_safety:PinHeader_2x03_Milled",
       40.64, 104.14,
       conns={"1": "ISP_MISO", "2": "+5V", "3": "ISP_SCK", "4": "ISP_MOSI", "5": "RESET_N", "6": "GND"},
       ref_at=(41.91, 96.52), val_at=(41.91, 111.76))
 
 # ---- U1: ATtiny84A, watchdog and auto-apply timer in firmware -------------------------
-place("U1", "MCU_Microchip_ATtiny:ATtiny84A-SS", "ATtiny84A-SSU", "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm", 198.12, 68.58,
-      fields={"MPN": "Microchip ATTINY84A-SSU"},
+place("U1", "MCU_Microchip_ATtiny:ATtiny84A-P", "ATtiny84A-PU", "drive_safety:DIP-14_Milled", 198.12, 68.58,
+      fields={"MPN": "Microchip ATTINY84A-PU, in a DIP-14 socket"},
       conns={"1": "+5V", "14": "GND", "2": "FLT_DRV", "3": "HB_DRV", "4": "RESET_N", "5": "HEARTBEAT",
              "6": "APPLY", "7": "ISP_MOSI", "8": "ISP_MISO", "9": "ISP_SCK", "10": "EN",
              "11": "+5V_SAFE", "12": "LOOPB_IN", "13": "LOOPC_IN"},
@@ -228,7 +231,7 @@ place("Q2", "Transistor_BJT:2N3906", "2N3906", FP_TO92, 233.68, 124.46,
 
 # ---- two-pin parts --------------------------------------------------------------------
 gap("Loop: 5 V out through the neutral switch and e-stop pole 2, back as LOOP_C (same as the 74HCT123 version)")
-two("F1", "Device:Polyfuse", "100mA", "", "+5V", "LOOP_A", MPN="Bourns MF-R010", Note="A shorted loop wire trips this")
+two("F1", "Device:Polyfuse", "100mA", "drive_safety:Polyfuse_P5_Milled", "+5V", "LOOP_A", MPN="Bourns MF-R010", Note="A shorted loop wire trips this")
 R("R1", "10k", "LOOP_B", "GND")
 R("R2", "10k", "LOOP_C", "GND")
 R("R3", "1k", "LOOP_C", "LOOP_LED")
@@ -261,8 +264,8 @@ LED("D5", "red", "FLT_LED", "On: latched fault. Blinking: self-test failed")
 def conn(ref, value, nets, Y):
     n = len(nets)
     X = 276.86
-    place(ref, "Connector_Generic:Conn_01x%02d" % n, value, FP_WAGO(n), X, Y,
-          fields={"MPN": "WAGO 2601-11%02d" % n},
+    place(ref, "Connector_Generic:Conn_01x%02d" % n, value, FP_SL(n), X, Y,
+          fields={"MPN": "Molex 171971-%04d" % n},
           conns={str(i + 1): net for i, net in enumerate(nets)},
           ref_at=(X, Y - n * 1.27 - 5.08), val_at=(X + 2.54, Y + n * 1.27 + 3.81))
 

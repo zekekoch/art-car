@@ -5,3 +5,6 @@ base vehicle/walkthrough/_work/
 # AVR build outputs (the committed m2_safety.hex is kept)
 *.elf
 lamp_test.hex
+# KiCad local history and lock files
+.history/
+~*.lck

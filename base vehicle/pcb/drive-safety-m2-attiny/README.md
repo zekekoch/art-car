@@ -1,10 +1,32 @@
 # Drive controller M2 Safety: ATtiny84 option
 
-Rev A, 11 November 2026. Chosen on 11 November 2026 over `../drive-safety-m2` (74HCT123), which stays as the no-code fallback. Not laid out, not built, not flashed.
+Rev A, 11 November 2026. Chosen on 11 November 2026 over `../drive-safety-m2` (74HCT123), which stays as the no-code fallback. Breadboard built and bench-tested (all nine steps pass); board laid out 1 December 2026, not milled.
 
-- Schematic: `drive-safety-m2-attiny.kicad_sch`, PDF in `docs/schematic.pdf` — rules check 0 errors, 27 nets
+- Schematic: `drive-safety-m2-attiny.kicad_sch`, PDF in `docs/schematic.pdf` — rules check 0 errors, 27 nets; through-hole footprints throughout
 - Firmware: `firmware/m2_safety.c` and `firmware/m2_logic.h` — compiles to 710 bytes for the ATtiny84A; 17 scenario checks pass on the desktop (`make -C firmware test`)
 - Breadboard: `docs/breadboard.svg` and `docs/breadboard.md` — all 70 leads match the netlist
+
+## Board
+
+Laid out the same way as M1 Core: single-sided FR-1 for the Othermill, copper on the bottom, every part through-hole from the plain side, so the breadboard parts move straight over (ATtiny84A-PU in a DIP-14 socket, 1/4 W resistors at 10.16 mm, 5 mm LEDs, 100 nF disc capacitor, MF-R010 polyfuse). Same rules as M1: 0.4 mm clearance, 0.4 mm signal tracks, 0.8 mm GND and +5V. DRC with schematic parity: 0 violations, 0 unconnected (`docs/drc-report.txt`).
+
+- **Size:** 92 x 80 mm, M3 holes in the corners.
+- **Connectors:** all five are Molex SL vertical headers, 2.54 mm pitch (171971 series, the same family as M1's J10), pin 1 on the square pad. Nothing here needs a lever block: the loop is fused at 100 mA by F1 and the rest is LED and logic current, against 3 A for an SL contact. J40 (from M1, 5 pin) is on the left, J9 (e-stop, 2 pin) at the top, J7 (neutral switch, 3 pin) at the bottom, J41 (M3, 2 pin) and J42 (M5, 3 pin) on the right. J40 is pin for pin with M1's J10, so that cable is straight through.
+- **LEDs:** D5 fault, D2 heartbeat and D4 apply sit in a row below U1. D1 loop and D3 safe sit at the top right, next to the parts that drive them.
+- **Routing:** by hand, in `tools/routes.txt`; part positions are in `tools/placement.py`. Resistors double as bridges: tracks run between their pads. HEARTBEAT reaches pin 5 along the gap between U1's two pin rows.
+- **Wire links:** 10, purple in `docs/populate-top.svg`, fitted first from the plain side. Seven are straight kit jumpers. Three are hand-cut insulated wire: LOOP_B from J7 up to R6 (about 71 mm, bent), GND from the left GND track down to the LED cathodes (35.5 mm, straight), and ISP_MOSI around the south of J43 (18 mm, bent). Some crossings can't be avoided on one copper layer: M1's pin order puts GND between HEARTBEAT and +5V, and the two loop connectors each need the other's LOOP_B.
+
+| Files | What |
+|---|---|
+| `drive-safety-m2-attiny.kicad_pcb` | Board |
+| `drive_safety.pretty/` | Footprints with enlarged pads for an unplated board (`tools/make_fp.py`) |
+| `fab/` | Bottom copper and outline Gerbers, Excellon drill (`.xln` and `.txt`) for Bantam |
+| `docs/populate-top.svg` | Placement and wire-link sheet for soldering |
+| `docs/assembly-top.pdf`, `docs/board.svg` | Assembly drawing and the board, top view |
+
+`KICAD_APP=/Applications/KiCad/KiCad.app tools/build.sh` regenerates the footprints, schematic, board, DRC report and exports. It overwrites the board, so edit `tools/placement.py` and `tools/routes.txt` rather than the board in KiCad, or stop using the script.
+
+**Before milling:** print `docs/assembly-top.pdf` at 100 % and lay the parts on it. The enlarged pads haven't been checked against physical parts.
 
 ## What is the same in both
 

@@ -1,0 +1,198 @@
+(footprint "LED_D5_Milled"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "5 mm LED, 2.54 mm leads. Pad 1 (square) is the cathode. Pads enlarged for an unplated milled board.")
+	(tags "LED")
+	(property "Reference" "REF**"
+		(at 1.27 -3.96 0)
+		(layer "F.SilkS")
+		(uuid "0a460871-24cc-4079-ac14-b6053e555593")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED_D5_Milled"
+		(at 1.27 3.96 0)
+		(layer "F.Fab")
+		(uuid "f26f30cd-483c-4ee7-802f-e5eeb9e8d847")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9d9e7168-1c8f-4726-ace0-64c85e22fc1e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5f6e711d-358b-4e5b-bf3e-488b82c6c449")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "KiLib_Generator" "LED/THT"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "3829eb58-fad8-421c-8e82-b878b9c51998")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.94 -3.21)
+		(end 4.49 3.21)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "b13faddd-b764-4a1a-aefa-e765fe80315b")
+	)
+	(fp_line
+		(start -1.29 -1.545)
+		(end -1.29 1.545)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "88db2da3-4ca8-48ad-8415-df002bee04aa")
+	)
+	(fp_line
+		(start -1.23 -1.469694)
+		(end -1.23 1.469694)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3ee74ca0-a403-4854-9bd6-f4241a12f1ba")
+	)
+	(fp_arc
+		(start -1.29 -1.54483)
+		(mid 2.071779 -2.880495)
+		(end 4.26 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a0cdcdd4-92d4-4771-a080-31d232f67bc3")
+	)
+	(fp_arc
+		(start -1.23 -1.469694)
+		(mid 4.17 0)
+		(end -1.23 1.469694)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1122a5df-19ac-40d9-a6d3-aefe3f4fc746")
+	)
+	(fp_arc
+		(start 4.26 0)
+		(mid 2.071779 2.880495)
+		(end -1.29 1.54483)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f00d9081-22f3-4ea3-b3c9-7d7438306d46")
+	)
+	(fp_circle
+		(center 1.27 0)
+		(end 3.77 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a88860e5-b54e-4b03-9a49-6890c594f8d7")
+	)
+	(fp_circle
+		(center 1.27 0)
+		(end 3.77 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "fa090b0c-7a28-446c-9086-99429908a9fc")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 1.27 0 0)
+		(layer "F.Fab")
+		(uuid "defd44f4-366d-44be-9ad9-75b8aa0bc16e")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(point
+		(at 1.27 0)
+		(size 2)
+		(layer "F.Fab")
+		(uuid "d527e0f5-a98f-4071-b136-6bbc2a787a62")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.8 2.4)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "0349f3e5-d5f3-4ecf-bb37-59d883a9e837")
+	)
+	(pad "2" thru_hole oval
+		(at 2.54 0)
+		(size 1.8 2.4)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "7209b59f-1416-4cd6-94b2-20adc84d0ef7")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
