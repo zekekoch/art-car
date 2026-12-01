@@ -23,7 +23,21 @@ make -C ../firmware fuses
 make -C ../firmware flash
 ```
 
-Both assume a USBasp; set `PROGRAMMER=` for another type. Disconnect the Teensy's 5 V while a programmer powers the board.
+Both assume a USBtinyISP; set `PROGRAMMER=` for another type (for example `PROGRAMMER=usbasp` or `PROGRAMMER=avrispmkii`). Disconnect the Teensy's 5 V while a programmer powers the board.
+
+## LED check without a Teensy (bench only)
+
+`lamp_test.c` lights the LEDs one at a time: heartbeat (a18), safe (a45), apply (yellow), fault (red), then all of them together for 1 s, then all off, and repeats. The loop LED (j44) is wired to the two links rather than to the chip, so it stays on throughout while both links are in. The safe LED needs both links in as well.
+
+```bash
+make -C ../firmware lamptest
+```
+
+**This firmware ignores the heartbeat. It switches on +5V_SAFE and APPLY, so never run it with M3 or M5 connected.** Power the board from the programmer or any 5 V supply. Afterwards, put the real firmware back:
+
+```bash
+make -C ../firmware flash
+```
 
 ## Test with a spare Teensy
 
