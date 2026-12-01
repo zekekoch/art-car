@@ -16,7 +16,7 @@ Each module is a small single-sided board with its own Wago 2601 terminals. Jump
 | M3 Sevcon | PhotoMOS x3 (existing rev A board, unchanged) plus a second board: I2C isolator, MCP4725, isolated 9 V regulated to 5 V, optional CAN | Contacts close one at a time; throttle voltage correct with traction off |
 | M2 Safety | ATtiny84 watchdog and auto-apply timer, hard-wired neutral and e-stop loop | Halting the Teensy opens all three Sevcon contacts and applies the brake |
 
-That table is also the suggested build order. All five modules now have schematics under `base vehicle/pcb/`.
+That table is also the suggested build order. All five modules now have schematics under `control/pcb/`.
 
 ## External connectors
 
@@ -31,7 +31,7 @@ Wago 2601 horizontal blocks, 3.5 mm pitch, built from the 2 to 5 pole parts alre
 | 3 | +24V_IN | 16 AWG | 24 V bus, through an inline 10 A fuse |
 | 4 | +12V_IN | 16 AWG | 12 V house battery, through an inline 10 A fuse |
 
-Pin order changed on 2026-11-20 to suit the M1 board layout. On the M1 rev A board J1 is a WAGO 2601-1104 in the order GND, GND, +24V_IN, +12V_IN, and the brake's VM and GND leave on a WAGO 2601-1102 (J15, in that order), so the 16 AWG wire and 10 A fuses stand. M1's other connectors are Molex SL headers (3 A, 22 AWG at most), which carry signals only. M1's module connectors and their pin order are in `base vehicle/pcb/drive-core-m1/README.md`.
+Pin order changed on 2026-11-20 to suit the M1 board layout. On the M1 rev A board J1 is a WAGO 2601-1104 in the order GND, GND, +24V_IN, +12V_IN, and the brake's VM and GND leave on a WAGO 2601-1102 (J15, in that order), so the 16 AWG wire and 10 A fuses stand. M1's other connectors are Molex SL headers (3 A, 22 AWG at most), which carry signals only. M1's module connectors and their pin order are in `control/pcb/drive-core-m1/README.md`.
 
 The two supplies are diode-ORed into VM, which feeds the buck and the brake H-bridge. Joining them here ties the board ground to the house 12 V ground.
 
@@ -69,7 +69,7 @@ Outputs sink current, so step is active-low in firmware. 48 V, motor and encoder
 
 ### J5 Sevcon (M3, isolated side) — 2601-1105 + 2601-1104
 
-This table is the signal list. The M3 schematic splits it across two connectors: FWD, REV, FS1 and their returns are on the existing PhotoMOS board's J2, and THROTTLE, B-, CAN H and CAN L are on J51 of `base vehicle/pcb/drive-sevcon-m3`. Sevcon pin 22 (CAN GND) is left unconnected.
+This table is the signal list. The M3 schematic splits it across two connectors: FWD, REV, FS1 and their returns are on the existing PhotoMOS board's J2, and THROTTLE, B-, CAN H and CAN L are on J51 of `control/pcb/drive-sevcon-m3`. Sevcon pin 22 (CAN GND) is left unconnected.
 
 | Pin | Net | To |
 |---|---|---|
@@ -83,7 +83,7 @@ This table is the signal list. The M3 schematic splits it across two connectors:
 | 8 | SEV_CANL | Sevcon pin 23 (optional) |
 | 9 | SEV_CANGND | Sevcon pin 22 (optional) |
 
-Sevcon pin numbers are from `base vehicle/Complete/Vehicle Drive/sevcon_pinout_wireside.png`. Everything on J5 is at pack potential; keep 4 mm of bare board between it and the rest.
+Sevcon pin numbers are from `base vehicle/byron-handover/Vehicle Drive/sevcon_pinout_wireside.png`. Everything on J5 is at pack potential; keep 4 mm of bare board between it and the rest.
 
 ### J6 Control box (M1 and M2) — 2601-1104 + 2601-1102
 
@@ -133,7 +133,7 @@ Brake behaviour:
 
 **Verify:** that fully retracting the PA-14P is mechanically safe for the brake linkage. If not, neutral needs a timed retract instead.
 
-M2 is built from `base vehicle/pcb/drive-safety-m2-attiny` (chosen 11 November 2026). `drive-safety-m2` is the 74HCT123 version, kept as a no-code fallback.
+M2 is built from `control/pcb/drive-safety-m2-attiny` (chosen 11 November 2026). `drive-safety-m2` is the 74HCT123 version, kept as a no-code fallback.
 
 ## Teensy 4.1 pin map (proposed)
 

@@ -2,7 +2,7 @@
 
 Rev A schematic, 11 November 2026. Not laid out, not built, not bench-tested.
 
-Module 5 of 5 in `base vehicle/pcb/drive-board-wiring.md`. It drives the PA-14P brake actuator from a Pololu G2 24v13 H-bridge and lets the safety module (M2) take the H-bridge away from the Teensy in hardware.
+Module 5 of 5 in `control/pcb/drive-board-wiring.md`. It drives the PA-14P brake actuator from a Pololu G2 24v13 H-bridge and lets the safety module (M2) take the H-bridge away from the Teensy in hardware.
 
 - Schematic: `drive-brake-m5.kicad_sch`, PDF in `docs/schematic.pdf`
 - Netlist: `docs/netlist.net` (26 nets)

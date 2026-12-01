@@ -36,7 +36,7 @@
 
 <h2>The circuit, stage by stage</h2>
 <figure>
-  <a href="../../base%20vehicle/pcb/drive-steering-m4/docs/circuit.svg"><img src="../../base%20vehicle/pcb/drive-steering-m4/docs/circuit.svg" alt="M4 Steering circuit diagram"></a>
+  <a href="../../control/pcb/drive-steering-m4/docs/circuit.svg"><img src="../../control/pcb/drive-steering-m4/docs/circuit.svg" alt="M4 Steering circuit diagram"></a>
   <figcaption>M4 redrawn for reading.</figcaption>
 </figure>
 <ol>
@@ -65,12 +65,12 @@
 <h2>Files</h2>
 <div class="scroll"><table>
 <tr><th>File</th><th>What</th></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-steering-m4/drive-steering-m4.kicad_sch">drive-steering-m4.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-steering-m4/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-steering-m4/drive-steering-m4.kicad_pro">drive-steering-m4.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-steering-m4/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-steering-m4/README.md">README.md</a></td><td>Design notes</td></tr>
-<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb/drive-steering-m4">whole folder</a></td><td>Everything, on GitHub</td></tr>
+<tr><td><a href="../../control/pcb/drive-steering-m4/drive-steering-m4.kicad_sch">drive-steering-m4.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
+<tr><td><a href="../../control/pcb/drive-steering-m4/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
+<tr><td><a href="../../control/pcb/drive-steering-m4/drive-steering-m4.kicad_pro">drive-steering-m4.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
+<tr><td><a href="../../control/pcb/drive-steering-m4/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
+<tr><td><a href="../../control/pcb/drive-steering-m4/README.md">README.md</a></td><td>Design notes</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-steering-m4">whole folder</a></td><td>Everything, on GitHub</td></tr>
 </table></div>
 
 <h2>Testing this board alone</h2>
@@ -84,7 +84,7 @@
 </ol>
 
 <h2>Firmware</h2>
-<ul><li>None on the board. The Teensy uses pins 6, 7, 8 (STEP, DIR, ENA), 9 and 10 (ALARM, INPOS) and 27 (angle pot).</li><li>Byron's steering code (centring, 6-turn range, direction invert) is in <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/Complete/Superceeded/LohaDragon_v2_4_35_Steering_6Turn">LohaDragon_v2_4_35_Steering_6Turn</a>; AccelStepper demos in <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/Complete/Stepper/Program/AccelStepperDemo">AccelStepperDemo</a>.</li><li>Driver tuning: <a href="../../base%20vehicle/Complete/Stepper/References/software_manual_for_CL86T_CLA86T.pdf">CL86T software manual</a>.</li></ul>
+<ul><li>None on the board. The Teensy uses pins 6, 7, 8 (STEP, DIR, ENA), 9 and 10 (ALARM, INPOS) and 27 (angle pot).</li><li>Byron's steering code (centring, 6-turn range, direction invert) is in <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/byron-handover/Superceeded/LohaDragon_v2_4_35_Steering_6Turn">LohaDragon_v2_4_35_Steering_6Turn</a>; AccelStepper demos in <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/byron-handover/Stepper/Program/AccelStepperDemo">AccelStepperDemo</a>.</li><li>Driver tuning: <a href="../../base%20vehicle/byron-handover/Stepper/References/software_manual_for_CL86T_CLA86T.pdf">CL86T software manual</a>.</li></ul>
 
 <h2>Not yet verified</h2>
 <ul>

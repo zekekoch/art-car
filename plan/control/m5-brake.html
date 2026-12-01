@@ -36,7 +36,7 @@
 
 <h2>The circuit, stage by stage</h2>
 <figure>
-  <a href="../../base%20vehicle/pcb/drive-brake-m5/docs/circuit.svg"><img src="../../base%20vehicle/pcb/drive-brake-m5/docs/circuit.svg" alt="M5 Brake circuit diagram"></a>
+  <a href="../../control/pcb/drive-brake-m5/docs/circuit.svg"><img src="../../control/pcb/drive-brake-m5/docs/circuit.svg" alt="M5 Brake circuit diagram"></a>
   <figcaption>M5 redrawn for reading.</figcaption>
 </figure>
 <ol>
@@ -70,12 +70,12 @@
 <h2>Files</h2>
 <div class="scroll"><table>
 <tr><th>File</th><th>What</th></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-brake-m5/drive-brake-m5.kicad_sch">drive-brake-m5.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-brake-m5/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-brake-m5/drive-brake-m5.kicad_pro">drive-brake-m5.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-brake-m5/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-brake-m5/README.md">README.md</a></td><td>Design notes</td></tr>
-<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb/drive-brake-m5">whole folder</a></td><td>Everything, on GitHub</td></tr>
+<tr><td><a href="../../control/pcb/drive-brake-m5/drive-brake-m5.kicad_sch">drive-brake-m5.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
+<tr><td><a href="../../control/pcb/drive-brake-m5/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
+<tr><td><a href="../../control/pcb/drive-brake-m5/drive-brake-m5.kicad_pro">drive-brake-m5.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
+<tr><td><a href="../../control/pcb/drive-brake-m5/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
+<tr><td><a href="../../control/pcb/drive-brake-m5/README.md">README.md</a></td><td>Design notes</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-brake-m5">whole folder</a></td><td>Everything, on GitHub</td></tr>
 </table></div>
 
 <h2>Testing this board alone</h2>
@@ -89,7 +89,7 @@
 </ol>
 
 <h2>Firmware</h2>
-<ul><li>None on the board. The Teensy uses pins 11 and 12 (PWM, DIR), 14 and 15 (current sense, position) and 24 (fault). DIR low applies the brake.</li><li>Sample current sense during the PWM on-time; it reads zero while PWM is low.</li><li>Byron's brake calibration (START+L1 / START+R1 set the travel limits) is in his Mega sketch: <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/Complete/Superceeded/DriveSketch_KX_Transfer_24OCT26">DriveSketch_KX_Transfer_24OCT26</a>.</li></ul>
+<ul><li>None on the board. The Teensy uses pins 11 and 12 (PWM, DIR), 14 and 15 (current sense, position) and 24 (fault). DIR low applies the brake.</li><li>Sample current sense during the PWM on-time; it reads zero while PWM is low.</li><li>Byron's brake calibration (START+L1 / START+R1 set the travel limits) is in his Mega sketch: <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/byron-handover/Superceeded/DriveSketch_KX_Transfer_24OCT26">DriveSketch_KX_Transfer_24OCT26</a>.</li></ul>
 
 <h2>Not yet verified</h2>
 <ul>

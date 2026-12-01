@@ -32,11 +32,11 @@
 <p class="lede">The part of the drive board that does not trust the Teensy. It makes <code>+5V_SAFE</code>, the only supply for the LEDs that close the Sevcon's FWD, REV and FS1 contacts, and it tells M5 to apply the brake when that supply drops.</p>
 
 <h2>What it does</h2>
-<p>For the car to drive, three things must be true at once: the neutral switch is in drive, the e-stop is released, and the Teensy is toggling its heartbeat pin on schedule. M2 checks all three in hardware. If any fails, the Sevcon's inputs open within about 31 ms and the brake is applied for 3 seconds at limited current.</p><p><b>Status:</b> schematic checked, breadboard layout drawn, firmware compiled and its logic tested on the desktop. Not laid out, not built, not flashed. A no-code version using a 74HCT123 timer chip is kept as a fallback: <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb/drive-safety-m2">drive-safety-m2</a>.</p>
+<p>For the car to drive, three things must be true at once: the neutral switch is in drive, the e-stop is released, and the Teensy is toggling its heartbeat pin on schedule. M2 checks all three in hardware. If any fails, the Sevcon's inputs open within about 31 ms and the brake is applied for 3 seconds at limited current.</p><p><b>Status:</b> schematic checked; breadboard built and bench-tested, all nine steps pass; board laid out 1 December 2026, not milled. A no-code version using a 74HCT123 timer chip is kept as a fallback: <a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-safety-m2">drive-safety-m2</a>.</p>
 
 <h2>The circuit, stage by stage</h2>
 <figure>
-  <a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/docs/circuit.svg"><img src="../../base%20vehicle/pcb/drive-safety-m2-attiny/docs/circuit.svg" alt="M2 Safety circuit diagram"></a>
+  <a href="../../control/pcb/drive-safety-m2-attiny/docs/circuit.svg"><img src="../../control/pcb/drive-safety-m2-attiny/docs/circuit.svg" alt="M2 Safety circuit diagram"></a>
   <figcaption>M2 redrawn for reading. Orange numbers match the off-board wires on the breadboard drawing.</figcaption>
 </figure>
 <ol>
@@ -44,16 +44,22 @@
 </ol>
 
 <h2>The board and its parts</h2>
+<p>92 × 80 mm, single-sided FR-1 for the Othermill, copper on the bottom, every part through-hole from the plain side. Ten wire links go in first.</p>
 <figure>
-  <a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/docs/breadboard.svg"><img src="../../base%20vehicle/pcb/drive-safety-m2-attiny/docs/breadboard.svg" alt="M2 breadboard layout"></a>
-  <figcaption>No board layout yet. This is the breadboard build, hole by hole; <a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/docs/breadboard.md">breadboard.md</a> lists every lead.</figcaption>
+  <a href="../../control/pcb/drive-safety-m2-attiny/docs/populate-top.svg"><img src="../../control/pcb/drive-safety-m2-attiny/docs/populate-top.svg" alt="M2 board, top side with parts and wire links"></a>
+  <figcaption>Top (plain side): part placement, wire links in purple. Print <a href="../../control/pcb/drive-safety-m2-attiny/docs/assembly-top.pdf">assembly-top.pdf</a> at 100 % and lay the parts on it before milling.</figcaption>
 </figure>
+<figure>
+  <a href="../../control/pcb/drive-safety-m2-attiny/docs/board-bottom.svg"><img src="../../control/pcb/drive-safety-m2-attiny/docs/board-bottom.svg" alt="M2 board, bottom copper"></a>
+  <figcaption>Bottom copper, seen from the bottom. <a href="../../control/pcb/drive-safety-m2-attiny/docs/board.svg">board.svg</a> shows the same copper through the board from the top.</figcaption>
+</figure>
+<p>The breadboard build is in <a href="../../control/pcb/drive-safety-m2-attiny/docs/breadboard.svg">breadboard.svg</a> and <a href="../../control/pcb/drive-safety-m2-attiny/docs/breadboard.md">breadboard.md</a>.</p>
 <div class="scroll"><table>
 <tr><th>Ref</th><th>Part</th><th>What it is</th></tr>
-<tr><td>U1</td><td>ATtiny84A</td><td>8-bit microcontroller, 14 pins (SOIC on the board, DIP on the breadboard)</td></tr>
+<tr><td>U1</td><td>ATtiny84A</td><td>8-bit microcontroller, ATtiny84A-PU in a DIP-14 socket</td></tr>
 <tr><td>Q1</td><td>2N3904</td><td>NPN transistor, driven by the chip's enable pin</td></tr>
 <tr><td>Q2</td><td>2N3906</td><td>PNP transistor, switches the loop's 5 V onto +5V_SAFE</td></tr>
-<tr><td>F1</td><td>100 mA</td><td>Resettable fuse feeding the switch loop</td></tr>
+<tr><td>F1</td><td>MF-R010, 100 mA</td><td>Resettable fuse (polyfuse) feeding the switch loop</td></tr>
 <tr><td>D1, D2, D3</td><td>Green LEDs</td><td>Loop closed, heartbeat alive, +5V_SAFE up</td></tr>
 <tr><td>D4, D5</td><td>Yellow, red LED</td><td>Brake apply running; fault</td></tr>
 <tr><td>R7, R8, R9, R10</td><td>4.7 k, 100 k, 1 k, 10 k</td><td>Bias resistors around Q1 and Q2</td></tr>
@@ -64,32 +70,35 @@
 <tr><td>R14</td><td>10 k</td><td>Reset pull-up</td></tr>
 <tr><td>R3, R12, R15, R17, R18</td><td>1 k</td><td>LED resistors</td></tr>
 <tr><td>C3</td><td>100 nF</td><td>Decoupling</td></tr>
-<tr><td>J40</td><td>WAGO 2601-1105</td><td>To M1 J10: SAFE_OK, HEARTBEAT, GND, +5V, NEUTRAL</td></tr>
-<tr><td>J7, J9</td><td>WAGO 2601-1103, -1102</td><td>Neutral switch; e-stop pole 2</td></tr>
-<tr><td>J41, J42</td><td>WAGO 2601-1102, -1103</td><td>+5V_SAFE to M3; APPLY and NEUTRAL to M5</td></tr>
+<tr><td>J40</td><td>Molex SL header, 5 pin</td><td>To M1 J10: SAFE_OK, HEARTBEAT, GND, +5V, NEUTRAL</td></tr>
+<tr><td>J7, J9</td><td>Molex SL headers, 3 and 2 pin</td><td>Neutral switch; e-stop pole 2</td></tr>
+<tr><td>J41, J42</td><td>Molex SL headers, 2 and 3 pin</td><td>+5V_SAFE to M3; APPLY and NEUTRAL to M5</td></tr>
 <tr><td>J43</td><td>2×3 header</td><td>AVR ISP programming</td></tr>
 </table></div>
 
 <h2>Files</h2>
 <div class="scroll"><table>
 <tr><th>File</th><th>What</th></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/drive-safety-m2-attiny.kicad_sch">drive-safety-m2-attiny.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/drive-safety-m2-attiny.kicad_pro">drive-safety-m2-attiny.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/README.md">README.md</a></td><td>Design notes</td></tr>
-<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb/drive-safety-m2-attiny">whole folder</a></td><td>Everything, on GitHub</td></tr>
-<tr><td><a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/docs/breadboard.svg">breadboard.svg</a> · <a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/docs/breadboard.md">breadboard.md</a></td><td>Breadboard layout and lead list</td></tr>
-<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/pcb/drive-safety-m2">drive-safety-m2/</a></td><td>74HCT123 fallback: schematic, breadboard, README</td></tr>
+<tr><td><a href="../../control/pcb/drive-safety-m2-attiny/drive-safety-m2-attiny.kicad_sch">drive-safety-m2-attiny.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
+<tr><td><a href="../../control/pcb/drive-safety-m2-attiny/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
+<tr><td><a href="../../control/pcb/drive-safety-m2-attiny/drive-safety-m2-attiny.kicad_pro">drive-safety-m2-attiny.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
+<tr><td><a href="../../control/pcb/drive-safety-m2-attiny/drive-safety-m2-attiny.kicad_pcb">drive-safety-m2-attiny.kicad_pcb</a></td><td>Board layout</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-safety-m2-attiny/fab">fab/</a></td><td>Bottom copper and outline Gerbers, drill files for Bantam</td></tr>
+<tr><td><a href="../../control/pcb/drive-safety-m2-attiny/docs/populate-top.svg">populate-top.svg</a> · <a href="../../control/pcb/drive-safety-m2-attiny/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../control/pcb/drive-safety-m2-attiny/docs/drc-report.txt">drc-report.txt</a></td><td>Soldering sheet, 1:1 assembly drawing, design-rule report (0 violations)</td></tr>
+<tr><td><a href="../../control/pcb/drive-safety-m2-attiny/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
+<tr><td><a href="../../control/pcb/drive-safety-m2-attiny/README.md">README.md</a></td><td>Design notes</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-safety-m2-attiny">whole folder</a></td><td>Everything, on GitHub</td></tr>
+<tr><td><a href="../../control/pcb/drive-safety-m2-attiny/docs/breadboard.svg">breadboard.svg</a> · <a href="../../control/pcb/drive-safety-m2-attiny/docs/breadboard.md">breadboard.md</a></td><td>Breadboard layout and lead list</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-safety-m2">drive-safety-m2/</a></td><td>74HCT123 fallback: schematic, breadboard, README</td></tr>
 </table></div>
 
 <h2>Testing this board alone</h2>
-<p>Needs: the breadboard build, a USBtinyISP programmer, a spare Teensy, two wire links standing in for the neutral switch and e-stop. Full procedure in <a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/docs/breadboard.md">breadboard.md</a>.</p>
+<p>Needs: the breadboard build, a USBtinyISP programmer, a spare Teensy, two wire links standing in for the neutral switch and e-stop. Full procedure in <a href="../../control/pcb/drive-safety-m2-attiny/docs/breadboard.md">breadboard.md</a>.</p>
 <ol>
 <li><b>Logic on the desktop.</b> <code>make -C firmware test</code> runs 17 scenarios against a model of the circuit. No hardware.</li>
 <li><b>Flash.</b> <code>make -C firmware fuses</code> once per chip, then <code>make -C firmware flash</code>.</li>
 <li><b>Lamp test.</b> <code>make -C firmware lamptest</code> lights each LED in turn. It raises enable and APPLY regardless of the heartbeat, so never run it with M3 or M5 connected. Re-flash the real firmware afterwards.</li>
-<li><b>With a spare Teensy</b> running <a href="../../base%20vehicle/pcb/drive-safety-m2/docs/heartbeat_test/heartbeat_test.ino">heartbeat_test.ino</a>: Teensy VIN to +5V, GND to GND, pin 28 to HEARTBEAT.</li>
+<li><b>With a spare Teensy</b> running <a href="../../control/pcb/drive-safety-m2/docs/heartbeat_test/heartbeat_test.ino">heartbeat_test.ino</a>: Teensy VIN to +5V, GND to GND, pin 28 to HEARTBEAT.</li>
 </ol>
 <div class="scroll"><table>
 <tr><th>Step</th><th>Do</th><th>Expect</th></tr>
@@ -104,11 +113,11 @@
 </table></div>
 
 <h2>Firmware</h2>
-<ul><li><a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/firmware/m2_logic.h">m2_logic.h</a>: every decision, no hardware access, so the same file runs on the chip and in the test.</li><li><a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/firmware/m2_safety.c">m2_safety.c</a>: pins, timer and interrupt setup. <a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/firmware/m2_safety.hex">m2_safety.hex</a> is the built image.</li><li><a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/firmware/test_host.c">test_host.c</a> · <a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/firmware/lamp_test.c">lamp_test.c</a> · <a href="../../base%20vehicle/pcb/drive-safety-m2-attiny/firmware/Makefile">Makefile</a>.</li><li>Fuses: lfuse 0x62, hfuse 0xDD, efuse 0xFF (1 MHz internal oscillator, 2.7 V brown-out).</li></ul>
+<ul><li><a href="../../control/pcb/drive-safety-m2-attiny/firmware/m2_logic.h">m2_logic.h</a>: every decision, no hardware access, so the same file runs on the chip and in the test.</li><li><a href="../../control/pcb/drive-safety-m2-attiny/firmware/m2_safety.c">m2_safety.c</a>: pins, timer and interrupt setup. <a href="../../control/pcb/drive-safety-m2-attiny/firmware/m2_safety.hex">m2_safety.hex</a> is the built image.</li><li><a href="../../control/pcb/drive-safety-m2-attiny/firmware/test_host.c">test_host.c</a> · <a href="../../control/pcb/drive-safety-m2-attiny/firmware/lamp_test.c">lamp_test.c</a> · <a href="../../control/pcb/drive-safety-m2-attiny/firmware/Makefile">Makefile</a>.</li><li>Fuses: lfuse 0x62, hfuse 0xDD, efuse 0xFF (1 MHz internal oscillator, 2.7 V brown-out).</li></ul>
 
 <h2>Not yet verified</h2>
 <ul>
-<li>The firmware has never run on a chip. The desktop test covers the decisions, not the timer, interrupt or pin setup.</li><li>The 4 to 30 ms window assumes the Teensy toggles the heartbeat every 5 ms. Change <code>HB_MIN_MS</code> and <code>HB_MAX_MS</code> if the drive loop runs at another rate.</li><li>PhotoMOS LED voltage from +5V_SAFE, switch wetting current through the loop, and the F1 footprint.</li><li>No board layout.</li>
+<li>The board is not milled. Its enlarged pads have not been checked against physical parts.</li><li>The 4 to 30 ms window assumes the Teensy toggles the heartbeat every 5 ms. Change <code>HB_MIN_MS</code> and <code>HB_MAX_MS</code> if the drive loop runs at another rate.</li><li>PhotoMOS LED voltage from +5V_SAFE, switch wetting current through the loop, and the F1 footprint.</li>
 </ul>
 
 <footer class="src"><a href="m1-core.html">← M1 Core</a> · <a href="../control.html">All modules</a> · <a href="m3-sevcon.html">M3 Sevcon →</a></footer>

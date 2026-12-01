@@ -38,7 +38,7 @@
 <tr><td>1</td><td>Read the labels on the car: load plate and serial, motor plate, cell capacity, BMS, shunt, main fuse, Orion 24 V, steering motor</td><td><a href="plan/base-vehicle.html">Base vehicle</a> / <a href="plan/power.html">Power</a></td><td>—</td></tr>
 <tr><td>2</td><td>Measure the chassis: frame rails, deck, overall width and weight</td><td><a href="plan/base-vehicle.html">Base vehicle</a></td><td>—</td></tr>
 <tr><td>3</td><td>Mill M1 Core and run its bench test</td><td><a href="plan/control/m1-core.html">M1</a></td><td>Paper check of footprints</td></tr>
-<tr><td>4</td><td>Breadboard M2 Safety, flash the ATtiny84, run the 8-step test</td><td><a href="plan/control/m2-safety.html">M2</a></td><td>USBtinyISP</td></tr>
+<tr><td>4</td><td>Mill and populate the M2 Safety board (breadboard version passes its bench test), repeat the test on the board</td><td><a href="plan/control/m2-safety.html">M2</a></td><td>USBtinyISP</td></tr>
 <tr><td>5</td><td>Measure PA-14P stall current at 24 V and 12 V</td><td><a href="plan/control/m5-brake.html">M5</a></td><td>—</td></tr>
 </table></div>
 <h3>Next</h3>
@@ -79,7 +79,7 @@
 <div class="scroll"><table>
 <tr><th>Date</th><th>Decision</th><th>Why</th><th>Where</th></tr>
 <tr><td>2026-12-01</td><td>Site reorganised around the base vehicle: Base Vehicle, Power, Control. Custom drivetrain moved to History.</td><td>The chassis question is settled</td><td><a href="history.html#custom-drivetrain">History</a></td></tr>
-<tr><td>2026-11-21</td><td>STEER_POT on Teensy pin 27, HEARTBEAT on pin 28</td><td>Both sit above their connectors; two fewer wire jumpers on M1</td><td><a href="base%20vehicle/pcb/drive-board-wiring.md">wiring doc</a></td></tr>
+<tr><td>2026-11-21</td><td>STEER_POT on Teensy pin 27, HEARTBEAT on pin 28</td><td>Both sit above their connectors; two fewer wire jumpers on M1</td><td><a href="control/pcb/drive-board-wiring.md">wiring doc</a></td></tr>
 <tr><td>2026-11-20</td><td>M1 uses Molex SL headers for signals and WAGO 2601 lever blocks only for power</td><td>SL contacts are rated 3 A; brake current stays on the WAGO blocks</td><td><a href="plan/control/m1-core.html">M1</a></td></tr>
 <tr><td>2026-11-11</td><td>M2 Safety built around an ATtiny84; the 74HCT123 version kept as fallback</td><td>Catches a too-fast heartbeat, latches faults, checks its own output transistor</td><td><a href="plan/control/m2-safety.html">M2</a></td></tr>
 <tr><td>2026-11-11</td><td>Drive controller split into five modules, each milled and tested alone, merged into one board later</td><td>Single-sided boards on the Othermill; a fault is confined to one small board</td><td><a href="plan/control.html">Control</a></td></tr>

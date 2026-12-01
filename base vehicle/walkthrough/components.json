@@ -761,7 +761,7 @@
    "slug": "arduino",
    "name": "Arduino Mega 2560 drive controller",
    "zone": "controls",
-   "model": "Arduino Mega 2560 Rev3; firmware in Complete/Arduino/Loha_Drive_Controls",
+   "model": "Arduino Mega 2560 Rev3; firmware in byron-handover/Arduino/Loha_Drive_Controls",
    "source": "label + docs",
    "t0": 472,
    "t1": 478,
