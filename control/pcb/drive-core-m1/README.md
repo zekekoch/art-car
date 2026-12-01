@@ -14,6 +14,7 @@ Module 1 of 5 for the Loha Dragon drive controller: the Teensy 4.1, its power, t
 | `fab/` | Bottom copper and outline Gerbers, drill files (Excellon, mm) for Bantam |
 | `docs/board.svg` | The board, top view: copper blue, wire links red |
 | `docs/populate-top.svg`, `docs/populate-bottom.svg` | Placement diagrams for soldering: reference and value on each part, copper faint. The bottom is drawn as seen from the copper side |
+| `docs/board-bottom-labeled.svg` | The copper side seen from below, with every track, part and connector pin named and a table of the Teensy pins, for probing. Made by `../tools/make_bottom_labeled.py` from the board and `tools/bottom_labels.json` |
 | `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | Assembly drawings. The bottom one is mirrored, as seen from the copper side. |
 | `docs/schematic.pdf`, `docs/netlist.net` | Schematic (A3) and netlist |
 | `docs/circuit.svg`, `docs/breadboard.svg`, `docs/breadboard.md` | Hand-drawn circuit and the breadboard layout |

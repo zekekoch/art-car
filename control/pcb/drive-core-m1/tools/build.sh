@@ -36,3 +36,5 @@ cp fab/$N.drl fab/$N.xln && mv fab/$N.drl fab/$N.txt
 "$CLI" pcb export svg -l B.Cu,F.Cu,F.Fab,B.Fab,Edge.Cuts --mode-single --page-size-mode 2 --exclude-drawing-sheet -o docs/board.svg $N.kicad_pcb >/dev/null
 # placement diagrams for populating each side
 "$KPY" "$G/make_assembly.py" $N.kicad_pcb docs 2>&1 | q
+# the copper side with every track, part and connector pin named, for probing a built board
+"$KPY" "$G/../../tools/make_bottom_labeled.py" $N.kicad_pcb docs/board-bottom-labeled.svg "$G/bottom_labels.json" 2>&1 | q

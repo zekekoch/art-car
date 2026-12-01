@@ -1,0 +1,81 @@
+{
+ "title": "M2 Safety (ATtiny84)",
+ "groups": [
+  [
+   "GND",
+   "#4a4a4a",
+   [
+    "GND"
+   ]
+  ],
+  [
+   "+5V",
+   "#d6332b",
+   [
+    "+5V"
+   ]
+  ],
+  [
+   "+5V_SAFE, SAFE_OK",
+   "#e08a00",
+   [
+    "+5V_SAFE",
+    "SAFE_OK"
+   ]
+  ],
+  [
+   "Loop and NEUTRAL",
+   "#2e9a48",
+   [
+    "LOOP_A",
+    "LOOP_B",
+    "LOOP_C",
+    "NEUTRAL"
+   ]
+  ],
+  [
+   "Programming",
+   "#8a56c2",
+   [
+    "ISP_*",
+    "RESET_N"
+   ]
+  ]
+ ],
+ "names": {
+  "D1": "loop",
+  "D2": "heartbeat",
+  "D3": "safe",
+  "D4": "apply",
+  "D5": "fault",
+  "J43": "programmer"
+ },
+ "pins": {
+  "U1": {
+   "1": "VCC",
+   "2": "fault LED out",
+   "3": "heartbeat LED out",
+   "4": "RESET",
+   "5": "HEARTBEAT in",
+   "6": "APPLY out",
+   "7": "MOSI",
+   "8": "MISO",
+   "9": "SCK",
+   "10": "EN out",
+   "11": "+5V_SAFE sense",
+   "12": "LOOP_B sense",
+   "13": "LOOP_C sense",
+   "14": "GND"
+  }
+ },
+ "pin_names": {
+  "J43": {
+   "1": "MISO",
+   "2": "5V",
+   "3": "SCK",
+   "4": "MOSI",
+   "5": "RST",
+   "6": "GND"
+  }
+ }
+}

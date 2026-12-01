@@ -23,3 +23,5 @@ cd "$P"
 "$PY" "$G/set_rules.py" $N.kicad_pcb
 rm -f netlist.net
 "$CLI" pcb drc --schematic-parity --severity-all -o docs/drc-report.txt $N.kicad_pcb
+# the copper side with every track, part and connector pin named, for probing a built board
+"$PY" "$G/../../tools/make_bottom_labeled.py" $N.kicad_pcb docs/board-bottom-labeled.svg "$G/bottom_labels.json"

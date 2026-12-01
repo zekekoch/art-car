@@ -15,6 +15,7 @@ A small board that replaces the SunFounder 4-channel relay module switching the 
 | `docs/schematic.pdf` | Schematic |
 | `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | Assembly drawings at 2:1. The bottom one is drawn as seen from the copper side. |
 | `docs/bottom-copper-1to1.pdf` | Copper at 1:1, as seen from the copper side, to print and lay parts on |
+| `docs/board-bottom-labeled.svg` | The copper side seen from below, with every track, part and connector pin named and the chip pins listed, for probing. Made by `../tools/make_bottom_labeled.py` from the board and `tools/bottom_labels.json` |
 | `docs/bom.csv` | Parts list |
 | `tools/` | Python scripts that generated the project (see the end of this file) |
 

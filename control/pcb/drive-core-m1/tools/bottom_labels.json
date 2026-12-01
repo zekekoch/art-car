@@ -1,0 +1,147 @@
+{
+ "title": "M1 Core",
+ "groups": [
+  [
+   "GND",
+   "#4a4a4a",
+   [
+    "GND"
+   ]
+  ],
+  [
+   "24 V, 12 V and VM",
+   "#8b1a1a",
+   [
+    "+24V_IN",
+    "+12V_IN",
+    "VM"
+   ]
+  ],
+  [
+   "+5V",
+   "#e8452c",
+   [
+    "+5V*",
+    "TEENSY_VIN"
+   ]
+  ],
+  [
+   "+3V3",
+   "#e08a00",
+   [
+    "+3V3*"
+   ]
+  ],
+  [
+   "M2 safety",
+   "#2e9a48",
+   [
+    "HEARTBEAT",
+    "SAFE_OK*",
+    "NEUTRAL*"
+   ]
+  ],
+  [
+   "M3 Sevcon",
+   "#8a56c2",
+   [
+    "FWD",
+    "REV",
+    "FS1",
+    "SDA",
+    "SCL",
+    "SEV_CAN_*"
+   ]
+  ],
+  [
+   "M4 steering",
+   "#0e9aa7",
+   [
+    "STEP",
+    "DIR",
+    "ENA",
+    "ALARM",
+    "INPOS",
+    "STEER_POT"
+   ]
+  ],
+  [
+   "M5 brake",
+   "#c2569b",
+   [
+    "BRAKE_*"
+   ]
+  ],
+  [
+   "CAN and lights",
+   "#7a8b2a",
+   [
+    "CAN_*",
+    "CTRL_CAN*",
+    "LIGHTS_*"
+   ]
+  ]
+ ],
+ "pins": {
+  "U1": {
+   "1": "GND",
+   "2": "Teensy pin 0",
+   "3": "Teensy pin 1",
+   "4": "Teensy pin 2",
+   "5": "Teensy pin 3",
+   "6": "Teensy pin 4",
+   "7": "Teensy pin 5",
+   "8": "Teensy pin 6",
+   "9": "Teensy pin 7",
+   "10": "Teensy pin 8",
+   "11": "Teensy pin 9",
+   "12": "Teensy pin 10",
+   "13": "Teensy pin 11",
+   "14": "Teensy pin 12",
+   "15": "Teensy pin 3V3",
+   "16": "Teensy pin 24",
+   "17": "Teensy pin 25",
+   "18": "Teensy pin 26",
+   "19": "Teensy pin 27",
+   "20": "Teensy pin 28",
+   "21": "Teensy pin 29",
+   "22": "Teensy pin 30",
+   "23": "Teensy pin 31",
+   "24": "Teensy pin 32",
+   "48": "VIN",
+   "47": "GND",
+   "46": "Teensy pin 3V3",
+   "45": "Teensy pin 23",
+   "44": "Teensy pin 22",
+   "43": "Teensy pin 21/A7",
+   "42": "Teensy pin 20/A6",
+   "41": "Teensy pin 19/SCL",
+   "40": "Teensy pin 18/SDA",
+   "39": "Teensy pin 17/A3",
+   "38": "Teensy pin 16/A2",
+   "37": "Teensy pin 15/A1",
+   "36": "Teensy pin 14/A0",
+   "35": "Teensy pin 13",
+   "34": "GND",
+   "33": "Teensy pin 41",
+   "32": "Teensy pin 40",
+   "31": "Teensy pin 39",
+   "30": "Teensy pin 38",
+   "29": "Teensy pin 37",
+   "28": "Teensy pin 36",
+   "27": "Teensy pin 35",
+   "26": "Teensy pin 34",
+   "25": "Teensy pin 33"
+  },
+  "U4": {
+   "1": "D (TXD)",
+   "2": "GND",
+   "3": "VCC",
+   "4": "R (RXD)",
+   "5": "Vref",
+   "6": "CANL",
+   "7": "CANH",
+   "8": "RS"
+  }
+ }
+}

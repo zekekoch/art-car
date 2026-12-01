@@ -23,6 +23,8 @@ Laid out the same way as M1 Core: single-sided FR-1 for the Othermill, copper on
 | `fab/` | Bottom copper and outline Gerbers, Excellon drill (`.xln` and `.txt`) for Bantam |
 | `docs/populate-top.svg` | Placement and wire-link sheet for soldering |
 | `docs/assembly-top.pdf`, `docs/board.svg` | Assembly drawing and the board, top view |
+| `docs/board-bottom-labeled.svg` | The copper side seen from below, with every track, part and connector pin named, for probing. Made by `../tools/make_bottom_labeled.py` from the board and `tools/bottom_labels.json` |
+| `docs/assembly-bottom.pdf` | Bare copper as seen from the copper side, to compare with the Bantam preview |
 
 `KICAD_APP=/Applications/KiCad/KiCad.app tools/build.sh` regenerates the footprints, schematic, board, DRC report and exports. It overwrites the board, so edit `tools/placement.py` and `tools/routes.txt` rather than the board in KiCad, or stop using the script.
 
