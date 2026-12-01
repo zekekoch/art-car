@@ -49,7 +49,8 @@ const int N_AIN = sizeof(AINS) / sizeof(AINS[0]);
 bool state[N_OUT];
 bool heartbeatRun = false, quiet = false;
 int walk = -1;                       // output being walked, -1 = off
-elapsedMillis sinceReport, sinceBeat, sinceWalk, sinceLed;
+elapsedMillis sinceReport, sinceWalk, sinceLed;
+elapsedMicros sinceBeat;   // heartbeat half-period timer; microseconds so 5 ms stays accurate
 
 void setOut(int i, bool on) {
   state[i] = on;
@@ -63,7 +64,7 @@ void help() {
     Serial.printf("  %c  toggle %-10s Teensy pin %-2d  probe %s\n",
                   OUTS[i].key, OUTS[i].name, OUTS[i].pin, OUTS[i].where);
   Serial.println("  w  walk: each output high for 2 s in turn");
-  Serial.println("  H  heartbeat: 10 Hz square wave on HEARTBEAT (toggle)");
+  Serial.println("  H  heartbeat: 100 Hz square wave on HEARTBEAT, what M2 expects (toggle)");
   Serial.println("  i  scan the I2C bus (also checks the SDA and SCL pull-ups)");
   Serial.println("  0  all outputs low");
   Serial.println("  q  pause or resume the input report");
@@ -121,7 +122,7 @@ void setup() {
 void loop() {
   if (sinceLed > 500) { sinceLed = 0; digitalToggle(LED_BUILTIN); }   // alive
 
-  if (heartbeatRun && sinceBeat >= 50) {                               // 10 Hz
+  if (heartbeatRun && sinceBeat >= 5000) {   // 5 ms per half cycle = 100 Hz; M2 needs rising edges 4-30 ms apart
     sinceBeat = 0;
     for (int i = 0; i < N_OUT; i++) if (OUTS[i].key == 'h') setOut(i, !state[i]);
   }
