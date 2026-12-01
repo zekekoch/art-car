@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "/Users/zeke/dev/art-car/base vehicle/pcb/drive-safety-m2-attiny/drive-safety-m2-attiny.kicad_sch")
-		(date "2026-11-11T14:48:25")
+		(source "/Users/zekekoch/dev/art-car/base vehicle/pcb/drive-safety-m2-attiny/drive-safety-m2-attiny.kicad_sch")
+		(date "2026-11-30T17:31:41")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -2744,7 +2744,28 @@
 			)
 		)
 	)
-	(libraries)
+	(libraries
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "MCU_Microchip_ATtiny")
+			(uri "${KICAD10_SYMBOL_DIR}/MCU_Microchip_ATtiny.kicad_sym")
+		)
+		(library
+			(logical "Mechanical")
+			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
+		)
+		(library
+			(logical "Transistor_BJT")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_BJT.kicad_sym")
+		)
+	)
 	(nets
 		(net
 			(code "1")
@@ -2762,8 +2783,8 @@
 			)
 			(node
 				(ref "J40")
-				(pin "1")
-				(pinfunction "Pin_1_1")
+				(pin "4")
+				(pinfunction "Pin_4_4")
 				(pintype "passive")
 			)
 			(node
@@ -2946,8 +2967,8 @@
 			(class "Default")
 			(node
 				(ref "J40")
-				(pin "3")
-				(pinfunction "Pin_3_3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
 				(pintype "passive")
 			)
 			(node
@@ -3271,8 +3292,8 @@
 			(class "Default")
 			(node
 				(ref "J40")
-				(pin "4")
-				(pinfunction "Pin_4_4")
+				(pin "1")
+				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
 			(node
@@ -3322,8 +3343,8 @@
 			)
 			(node
 				(ref "J40")
-				(pin "2")
-				(pinfunction "Pin_2_2")
+				(pin "3")
+				(pinfunction "Pin_3_3")
 				(pintype "passive")
 			)
 			(node

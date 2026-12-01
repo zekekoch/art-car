@@ -52,7 +52,7 @@ U1B sends M5 an APPLY pulse of about 3 s (0.45 × R14 × C2). M5 extends the act
 
 | Ref | Wago part | Nets |
 |---|---|---|
-| J40 | 2601-1105 | +5V, GND, HEARTBEAT, SAFE_OK, NEUTRAL (1:1 with M1 J10) |
+| J40 | 2601-1105 | SAFE_OK, HEARTBEAT, GND, +5V, NEUTRAL (1:1 with M1 J10) |
 | J7 | 2601-1103 | LOOP_A (switch common), LOOP_B (NC contact), NEUTRAL (NO contact) |
 | J9 | 2601-1102 | LOOP_B, LOOP_C (e-stop pole 2; these were J6 pins 5 and 6 in the rough wiring doc) |
 | J41 | 2601-1102 | +5V_SAFE, GND (to M3) |
@@ -69,8 +69,8 @@ Until the switches exist, link J7 pin 1 to pin 2 and J9 pin 1 to pin 2.
 Needs only M1 and a meter; the four LEDs show each stage.
 
 1. **Loop.** Power from M1 with both links fitted. D1 on. Pull either link: D1 off.
-2. **Watchdog.** Run a sketch that toggles pin 5 at 100 Hz. D2 and D3 on, and +5V_SAFE reads about 4.7 V. Halt the sketch: D2 and D3 go off within 50 ms and D4 lights for about 3 s.
-3. **Stuck pin.** Hold pin 5 high, then low. D2 must stay off in both cases.
+2. **Watchdog.** Run a sketch that toggles Teensy pin 28 (HEARTBEAT) at 100 Hz. D2 and D3 on, and +5V_SAFE reads about 4.7 V. Halt the sketch: D2 and D3 go off within 50 ms and D4 lights for about 3 s.
+3. **Stuck pin.** Hold pin 28 high, then low. D2 must stay off in both cases.
 4. **E-stop.** With the heartbeat running, pull the J9 link. D1 and D3 off, D4 on for about 3 s.
 5. **Neutral.** Move the J7 link from pin 2 to pin 3. D1 and D3 off, D4 stays off, and NEUTRAL reads about 5 V. Move it back and note whether D4 fires.
 6. **Shorted loop.** Short J7 pin 1 to GND for a moment. F1 should trip and the board recover when the short is removed. Watch whether the 5 V rail sags enough to reset the Teensy.

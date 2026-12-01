@@ -202,7 +202,7 @@ def C(ref, val, a, b, **f):   two(ref, "Device:C", val, FP_C, a, b, **f)
 def LED(ref, colour, a, note): two(ref, "Device:LED", colour, FP_LED, "GND", a, rot=0, Note=note)
 
 # ---- left: jumper from M1 -------------------------------------------------------------
-M1_NETS = ["+5V", "GND", "HEARTBEAT", "SAFE_OK", "NEUTRAL"]
+M1_NETS = ["SAFE_OK", "HEARTBEAT", "GND", "+5V", "NEUTRAL"]   # same order as M1 J10 (drive-core-m1 make_sch.py)
 place("J40", "Connector_Generic:Conn_01x05", "From M1 J10", FP_WAGO(5), 25.4, 71.12, mirror=True,
       fields={"MPN": "WAGO 2601-1105"},
       conns={str(i + 1): n for i, n in enumerate(M1_NETS)},

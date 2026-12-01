@@ -3193,16 +3193,6 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 71.12) (xy 33.02 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6dfa583e-4712-5a42-8b78-53df3f27af18")
-	)
-	(wire
-		(pts
 			(xy 110.49 81.28) (xy 113.03 81.28)
 		)
 		(stroke
@@ -3350,6 +3340,16 @@
 			(type default)
 		)
 		(uuid "a0802a49-274f-524f-918d-2bb40835f81f")
+	)
+	(wire
+		(pts
+			(xy 30.48 71.12) (xy 33.02 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a175d055-496a-5202-a283-5e8bd10c06eb")
 	)
 	(wire
 		(pts
@@ -3751,16 +3751,6 @@
 		)
 		(uuid "101e7a51-6c2b-50f6-9a07-3344aa3bb4ab")
 	)
-	(label "HEARTBEAT"
-		(at 33.02 71.12 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "10cc6f0e-7433-5d03-ae98-1d62423e7817")
-	)
 	(label "APPLY"
 		(at 215.9 71.12 0)
 		(effects
@@ -3890,6 +3880,16 @@
 			(justify right bottom)
 		)
 		(uuid "46886c28-0aab-501a-8b8e-a93cec4b184d")
+	)
+	(label "HEARTBEAT"
+		(at 33.02 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "488e06b2-ca0d-559d-8389-236af951dd52")
 	)
 	(label "APPLY"
 		(at 269.24 121.92 180)
@@ -4181,7 +4181,7 @@
 		)
 		(uuid "97f256ad-8b62-5813-9d70-0a19db726bf1")
 	)
-	(label "+5V"
+	(label "SAFE_OK"
 		(at 33.02 66.04 0)
 		(effects
 			(font
@@ -4331,7 +4331,7 @@
 		)
 		(uuid "db97be0c-9b01-56c2-9ea0-92a0eb282f4e")
 	)
-	(label "SAFE_OK"
+	(label "+5V"
 		(at 33.02 73.66 0)
 		(effects
 			(font
@@ -4760,7 +4760,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 33.02 68.58 90)
+		(at 33.02 71.12 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4770,7 +4770,7 @@
 		(dnp no)
 		(uuid "05d79eaa-a2d1-58c4-b7fa-a97bbd666200")
 		(property "Reference" "#PWR01"
-			(at 33.02 62.58 90)
+			(at 33.02 65.12 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4781,7 +4781,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 33.02 74.58 90)
+			(at 33.02 77.12 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4792,7 +4792,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 33.02 68.58 0)
+			(at 33.02 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4803,7 +4803,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 33.02 68.58 0)
+			(at 33.02 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4814,7 +4814,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 33.02 68.58 0)
+			(at 33.02 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

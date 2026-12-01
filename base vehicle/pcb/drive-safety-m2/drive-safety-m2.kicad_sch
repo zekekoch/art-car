@@ -3183,6 +3183,16 @@
 	)
 	(wire
 		(pts
+			(xy 30.48 71.12) (xy 33.02 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6d013d8-58d1-5c8b-8623-5c81a3ddad0b")
+	)
+	(wire
+		(pts
 			(xy 271.78 71.12) (xy 269.24 71.12)
 		)
 		(stroke
@@ -3360,16 +3370,6 @@
 			(type default)
 		)
 		(uuid "ebcdd718-975a-5440-870d-368a5c90144f")
-	)
-	(wire
-		(pts
-			(xy 30.48 71.12) (xy 33.02 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ec75eff0-8f48-57df-b9d0-ef5602c2a210")
 	)
 	(wire
 		(pts
@@ -3691,16 +3691,6 @@
 		)
 		(uuid "6a2296b4-6a8b-50b1-b849-f141a7b1940f")
 	)
-	(label "HEARTBEAT"
-		(at 33.02 71.12 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6c950384-0eee-589b-869f-c2e2ec1e9edf")
-	)
 	(label "Q1_C"
 		(at 218.44 142.24 90)
 		(effects
@@ -3821,7 +3811,7 @@
 		)
 		(uuid "a0e35177-4050-542b-9c50-e257c15e9d63")
 	)
-	(label "+5V"
+	(label "SAFE_OK"
 		(at 33.02 66.04 0)
 		(effects
 			(font
@@ -3881,7 +3871,7 @@
 		)
 		(uuid "b1ad917b-a446-5570-a78b-23435182e7a4")
 	)
-	(label "SAFE_OK"
+	(label "+5V"
 		(at 33.02 73.66 0)
 		(effects
 			(font
@@ -4000,6 +3990,16 @@
 			(justify left bottom)
 		)
 		(uuid "e07fa6fc-4d7b-5fad-9e75-2d7df7de37f5")
+	)
+	(label "HEARTBEAT"
+		(at 33.02 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e4960f7a-fcbd-541d-8b01-5a56bfd125fa")
 	)
 	(label "+5V"
 		(at 190.5 119.38 90)
@@ -4241,47 +4241,47 @@
 		(pin "16"
 			(uuid "ce330272-3c9a-536f-a0ec-976862139e69")
 		)
-		(pin "12"
-			(uuid "c79557a2-ae9f-4cfd-88bd-6578fd244a73")
-		)
-		(pin "11"
-			(uuid "0dfb66d4-93b0-4881-bd01-d11d78125c22")
-		)
-		(pin "10"
-			(uuid "00ab990c-9acc-4af2-98a2-ceae15ea2437")
-		)
-		(pin "9"
-			(uuid "76b1075d-9b09-40ec-a442-a23687d8b711")
-		)
-		(pin "7"
-			(uuid "d91e5fc5-521b-4e50-a02a-8a0942cede56")
-		)
-		(pin "6"
-			(uuid "3c0d137a-e515-49a2-820a-c96a0c065f63")
-		)
-		(pin "5"
-			(uuid "399bfb7e-75ec-44f1-b977-5a01dfd1875d")
-		)
-		(pin "15"
-			(uuid "a8928c9a-1fd5-4a3e-9f0a-a503a30e93af")
-		)
-		(pin "14"
-			(uuid "46d3a3ab-32f3-4505-824f-4cb1f6b5495b")
-		)
-		(pin "13"
-			(uuid "98523478-31a9-45ac-bbad-5d0e86931f64")
-		)
-		(pin "4"
-			(uuid "3ddf803f-d67f-4e3f-8b62-74716582cd96")
-		)
-		(pin "3"
-			(uuid "e921f5be-7f47-4496-adb0-55c32e39d096")
+		(pin "1"
+			(uuid "1a3e06c2-bfb7-47b0-8255-2a6840e27dbb")
 		)
 		(pin "2"
-			(uuid "6434b481-1f68-4482-a7e2-6fd282a3de72")
+			(uuid "be88cc81-ccda-40f5-9217-cf14ebe0a2b7")
 		)
-		(pin "1"
-			(uuid "dff377a1-83f2-4678-ad81-bfedfb68f26e")
+		(pin "3"
+			(uuid "89375786-919b-402f-91e9-6b426b2551bf")
+		)
+		(pin "4"
+			(uuid "85b012b5-d60c-47c8-8c48-1e0d6334a01e")
+		)
+		(pin "13"
+			(uuid "92a656b3-87ff-40ca-adb7-df92fa828b96")
+		)
+		(pin "14"
+			(uuid "7a694302-466a-4117-aa88-5e010d324430")
+		)
+		(pin "15"
+			(uuid "52446dd7-0534-4b21-836e-5f18e4bc99ed")
+		)
+		(pin "5"
+			(uuid "708457fc-159f-46cf-b064-e61201b8d016")
+		)
+		(pin "6"
+			(uuid "1ca501df-fa23-4135-9d01-243b188b49cb")
+		)
+		(pin "7"
+			(uuid "5d4ef9e3-023d-423c-a0f9-96902dbf4328")
+		)
+		(pin "9"
+			(uuid "e16b10d0-5600-4c27-b03e-f6ca5e6e5c29")
+		)
+		(pin "10"
+			(uuid "476d6c2c-67d0-43fd-a113-dc18a4d757f2")
+		)
+		(pin "11"
+			(uuid "7e72e3fa-7cef-4ea1-bd65-78054a7d2063")
+		)
+		(pin "12"
+			(uuid "e3dacf19-12d6-45cf-aaba-97ba62678249")
 		)
 		(instances
 			(project "drive-safety-m2"
@@ -6023,31 +6023,31 @@
 			(uuid "e48602f3-f0cf-5a55-80a2-8de41910c578")
 		)
 		(pin "5"
-			(uuid "4be04672-7e7f-454b-b4ab-7a48510d990f")
+			(uuid "fc16eb61-7cb4-4467-8dae-ca2b2c3fa25c")
 		)
 		(pin "6"
-			(uuid "3e48375e-2822-4dd0-9329-2ac09114fb7b")
+			(uuid "50f6ca34-471f-4880-8a5e-1b1d4139def7")
 		)
 		(pin "7"
-			(uuid "e85775c8-c43c-4a7b-b7f9-4406a21bdb42")
+			(uuid "370973a9-8fb4-4ffc-84d4-2a070dea32bc")
 		)
 		(pin "9"
-			(uuid "bf24799e-518c-4c62-beb4-a25298115c33")
+			(uuid "2da889f4-0de8-4018-bc7e-623dacdbae6d")
 		)
 		(pin "10"
-			(uuid "b34bb080-3303-4071-a998-5a345d83d745")
+			(uuid "c07058d9-c29d-4c20-aebe-48332bedf03d")
 		)
 		(pin "11"
-			(uuid "a72ec3f0-cc36-431e-9608-190ca11167a7")
+			(uuid "9a329379-cca8-4572-92a7-835c8bce7edb")
 		)
 		(pin "12"
-			(uuid "0c2480cd-b5e5-497d-8652-d8df017c899e")
+			(uuid "1c652015-9443-4f31-a954-6766a304be61")
 		)
 		(pin "8"
-			(uuid "f8bf4506-14f4-4bcf-922b-855263b55981")
+			(uuid "40d0cdc5-802d-43d5-b6d9-56fa715501a8")
 		)
 		(pin "16"
-			(uuid "13167a8b-2302-4931-b266-0c8e14be932f")
+			(uuid "2f44cde2-40f5-4139-b4e1-b67d930acd26")
 		)
 		(instances
 			(project "drive-safety-m2"
@@ -6712,7 +6712,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 33.02 68.58 90)
+		(at 33.02 71.12 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6722,7 +6722,7 @@
 		(dnp no)
 		(uuid "7d7e635d-a435-5374-848b-17ebaca14105")
 		(property "Reference" "#PWR01"
-			(at 33.02 62.58 90)
+			(at 33.02 65.12 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6733,7 +6733,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 33.02 74.58 90)
+			(at 33.02 77.12 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6744,7 +6744,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 33.02 68.58 0)
+			(at 33.02 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6755,7 +6755,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 33.02 68.58 0)
+			(at 33.02 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6766,7 +6766,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 33.02 68.58 0)
+			(at 33.02 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8104,31 +8104,31 @@
 			(uuid "5239c2e1-131d-5656-aced-9cf2049e5c8b")
 		)
 		(pin "1"
-			(uuid "e2105b2f-071d-431c-94c3-3b26e2b7dd10")
+			(uuid "5bcecb31-b652-47c2-b3c3-b4b93d933021")
 		)
 		(pin "2"
-			(uuid "030eddfb-4925-4671-9dea-e6c5d194ca57")
+			(uuid "b71d62e4-e4e0-4969-9981-bd9cd03ef9d8")
 		)
 		(pin "3"
-			(uuid "54117594-e209-446d-a857-b54d2c549c0f")
+			(uuid "ebbd2b39-805a-476c-842a-67365260617d")
 		)
 		(pin "4"
-			(uuid "32e05098-bcac-44a9-b166-bb739fb3a9ea")
+			(uuid "91f632a7-106d-4953-afe0-e7d3adee21c5")
 		)
 		(pin "13"
-			(uuid "66f566e8-6bc5-4a59-a6a2-c43b03781bde")
+			(uuid "3fda80d2-375c-4805-9ef8-47373135f0ce")
 		)
 		(pin "14"
-			(uuid "4fc63a47-fc84-4423-a21a-9d7e8b852fd0")
+			(uuid "2eee3ef3-98c6-4c0f-97c4-643f927b8652")
 		)
 		(pin "15"
-			(uuid "c19ee56c-b570-4131-ab6b-891289fe1d23")
+			(uuid "2ec38e8f-a3ab-45dd-967b-209a9ec2a370")
 		)
 		(pin "8"
-			(uuid "bb977e40-d15e-42ac-9d83-4145c4ba1e90")
+			(uuid "4b7e0fa2-4704-491f-8403-6e8c4904e686")
 		)
 		(pin "16"
-			(uuid "cbca96b5-6b1d-4603-adfa-9aa180a2657e")
+			(uuid "ed1de748-8f5e-490e-8f50-8daabc30cb83")
 		)
 		(instances
 			(project "drive-safety-m2"
