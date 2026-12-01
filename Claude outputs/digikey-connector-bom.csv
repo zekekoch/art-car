@@ -1,0 +1,59 @@
+Quantity,Manufacturer Part Number,Customer Reference
+10,DT06-2S,DT 2-way plug
+10,DT04-2P,DT 2-way receptacle
+12,W2S,DT 2-way plug wedgelock
+12,W2P,DT 2-way receptacle wedgelock
+10,DT06-3S,DT 3-way plug
+10,DT04-3P,DT 3-way receptacle
+12,W3S,DT 3-way plug wedgelock
+12,W3P,DT 3-way receptacle wedgelock
+10,DT06-4S,DT 4-way plug
+10,DT04-4P,DT 4-way receptacle
+12,W4S,DT 4-way plug wedgelock
+12,W4P,DT 4-way receptacle wedgelock
+3,DT06-12SA,DT 12-way plug A key
+3,DT04-12PA,DT 12-way inline receptacle A key
+3,DT04-12PA-L012,DT 12-way flange receptacle A key
+3,DT12-L012-GKT,DT 12-way flange gasket
+4,W12S,DT 12-way plug wedgelock
+7,W12P,DT 12-way receptacle wedgelock (inline + flange)
+140,0462-201-16141,DT solid socket size 16 16-20 AWG (for plugs)
+180,0460-202-16141,DT solid pin size 16 16-20 AWG (for receptacles)
+25,114017,DT sealing plug size 12-16
+10,DTM06-2S,DTM 2-way plug
+10,DTM04-2P,DTM 2-way receptacle
+12,WM-2S,DTM 2-way plug wedgelock
+12,WM-2P,DTM 2-way receptacle wedgelock
+10,DTM06-3S,DTM 3-way plug
+10,DTM04-3P,DTM 3-way receptacle
+12,WM-3S,DTM 3-way plug wedgelock
+12,WM-3P,DTM 3-way receptacle wedgelock
+10,DTM06-4S,DTM 4-way plug
+10,DTM04-4P,DTM 4-way receptacle
+12,WM-4S,DTM 4-way plug wedgelock
+12,WM-4P,DTM 4-way receptacle wedgelock
+3,DTM06-12SA,DTM 12-way plug A key
+3,DTM04-12PA,DTM 12-way receptacle A key
+4,WM-12S,DTM 12-way plug wedgelock
+4,WM-12P,DTM 12-way receptacle wedgelock
+140,0462-201-20141,DTM solid socket size 20 20 AWG (for plugs)
+140,0460-202-20141,DTM solid pin size 20 20 AWG (for receptacles)
+25,0413-204-2005,DTM sealing plug size 20
+10,2042200002,Squba 1.8 receptacle 2 circuit
+10,2042230002,Squba 1.8 plug 2 circuit
+10,2042204004,Squba 1.8 receptacle 3 pin (4 circuit housing #4 voided)
+10,2042234004,Squba 1.8 plug 3 pin (4 circuit housing #4 voided)
+10,2042200004,Squba 1.8 receptacle 4 circuit
+10,2042230004,Squba 1.8 plug 4 circuit
+10,2042206006,Squba 1.8 receptacle 5 pin (6 circuit housing #6 voided)
+10,2042236006,Squba 1.8 plug 5 pin (6 circuit housing #6 voided)
+160,2043010001,Squba 1.8 receptacle terminal 22-24 AWG
+160,2042261001,Squba 1.8 plug terminal 22-24 AWG
+10,2601-1102,Wago 2601 horizontal 2 pole
+10,2601-1103,Wago 2601 horizontal 3 pole
+10,2601-1104,Wago 2601 horizontal 4 pole
+10,2601-1105,Wago 2601 horizontal 5 pole
+10,2601-3102,Wago 2601 vertical 2 pole
+10,2601-3103,Wago 2601 vertical 3 pole
+10,2601-3104,Wago 2601 vertical 4 pole
+10,2601-3105,Wago 2601 vertical 5 pole

@@ -1,0 +1,98 @@
+# Drive controller M1 Core, rev A
+
+Module 1 of 5 for the Loha Dragon drive controller: the Teensy 4.1, its power, the CAN link to the control box and the one-way serial link to the lights board. The other modules plug into it through J10 to J15.
+
+**Status:** schematic and board laid out in KiCad 10.0.8; nothing milled or built. ERC: 0 errors, 1 warning (the 2N3904 symbol differs from the copy in the installed library). DRC with schematic parity: 0 violations, 0 unconnected, 0 parity issues. The reports are in `docs/`.
+
+## Files
+
+| Path | What |
+|---|---|
+| `drive-core-m1.kicad_pro` | Open this in KiCad. Holds the Othermill design rules. |
+| `drive-core-m1.kicad_sch`, `.kicad_pcb` | Schematic and board |
+| `drive_core.kicad_sym`, `drive_core.pretty/` | Project library: Teensy 4.1 symbol and socket footprint, and through-hole footprints with pads enlarged for unplated holes |
+| `fab/` | Bottom copper and outline Gerbers, drill files (Excellon, mm) for Bantam |
+| `docs/board.svg` | The board, top view: copper blue, wire links red |
+| `docs/populate-top.svg`, `docs/populate-bottom.svg` | Placement diagrams for soldering: reference and value on each part, copper faint. The bottom is drawn as seen from the copper side |
+| `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | Assembly drawings. The bottom one is mirrored, as seen from the copper side. |
+| `docs/schematic.pdf`, `docs/netlist.net` | Schematic (A3) and netlist |
+| `docs/circuit.svg`, `docs/breadboard.svg`, `docs/breadboard.md` | Hand-drawn circuit and the breadboard layout |
+| `tools/` | Scripts that generated the project |
+
+Nets in the schematic are joined by name: every pin has a short stub and a label, so there are few drawn wires.
+
+## Circuit
+
+- **Supply:** J1 takes 12 V and 24 V, each through its own inline fuse. Schottky diodes D1 and D2 join them into VM. D3 clamps surges; C1 is the bulk capacitor.
+- **5 V:** U2 (Traco TSR 1-2450, 36 V max in, 1 A) makes +5V from VM. D4 feeds the Teensy's VIN so a USB cable can't power the 5 V rail.
+- **Sensor 3.3 V:** U3 supplies the brake and steering pots on M4 and M5, so a shorted sensor cable can't pull down the Teensy's own 3.3 V.
+- **Supply sense:** R1/R2 and R3/R4 let the firmware see each input separately: about 2.2 V at 24 V and 2.3 V at 12.8 V.
+- **Control-box CAN:** U4 (SN65HVD230) on Teensy CAN1, pins 22 and 23. JP1 adds the 120 ohm terminator. F1 protects the 5 V feed to the box.
+- **Lights link:** Q1 sinks an optocoupler LED on the lights board through J8. No ground is shared.
+- **Inputs from M2:** SAFE_OK and NEUTRAL arrive at 5 V and are divided to 3.2 V.
+
+## Connectors
+
+J1 and J15 are WAGO 2601 horizontal lever blocks (2601-1104 and 2601-1102, 3.5 mm pitch) because they carry the brake actuator's current. The rest are Molex SL vertical headers, 2.54 mm pitch (171971 or 70543 series). Pin 1 is the square pad.
+
+J11, J12 and J13 are each two shorter headers in line, because 7, 8 and 10 pin headers were not in stock: J11 is 4 + 4 (2 x 70543-0003), J12 is 5 + 5 (2 x 70543-0004) and J13 is 4 + 3 (70543-0003 and 70543-0002). An SL header body runs 2.5 mm past its end pins, so the second half starts 5.3 mm after the first half's last pin instead of 2.54 mm, and each half has its own square pad. The pin numbers in the table below run straight through both halves. `SPLIT` in `tools/make_sch.py` turns this off per connector; the placements and waypoints then need their old values. Pin order follows the Teensy's pin order so the board routes on one copper side.
+
+| Ref | To | Pins, 1 first |
+|---|---|---|
+| J1 | Power (WAGO 2601-1104, wires enter from the top edge) | GND, GND, +24V_IN, +12V_IN |
+| J6 | Control box | +5V_CTRL, GND, CTRL_CANH, CTRL_CANL |
+| J8 | Lights board | LIGHTS_TX_P, LIGHTS_TX_N |
+| J10 | M2 Safety | SAFE_OK, HEARTBEAT, GND, +5V, NEUTRAL |
+| J11 | M3 Sevcon | GND, SDA, SCL, FWD, REV, FS1, +3V3, +5V |
+| J14 | M3 Sevcon CAN (optional) | SEV_CAN_RX, SEV_CAN_TX |
+| J12 | M4 Steering | STEP, DIR, ENA, ALARM, INPOS, +5V, GND, +3V3, STEER_POT, +3V3_SENS |
+| J15 | M5 Brake power (WAGO 2601-1102, wires enter from the right edge) | VM, GND |
+| J13 | M5 Brake signals | +5V, BRAKE_CS, BRAKE_POT, BRAKE_PWM, BRAKE_DIR, BRAKE_FAULT, +3V3_SENS |
+
+J10 to J15 exist only while the modules are separate boards. J12's +3V3 comes from the Teensy's second 3V3 pin on its own net (`+3V3_B`); the two pins are joined on the Teensy.
+
+**SL contacts are rated 3 A and take 22 AWG wire at most**, so the brake actuator's current stays off them: it enters on J1 and leaves on J15, both WAGO 2601 lever blocks wired in 16 AWG, the largest wire the 2601 takes. WAGO's derating curve holds 17.5 A up to about 45 C for the 2 and 4 pole parts.
+
+**Each WAGO pole has two solder pins 5 mm apart**, and the footprint joins them with one copper island (2.6 x 7.8 mm, 1.2 mm holes), so both pins share the lever force on an unplated board. The rear pin row is 5 mm in from the front row; the body overhangs the front row by 5.35 mm and the closed lever tips by another 2.1 mm, and an open lever stands 20.9 mm above the board. J15's pin order changed from GND, VM to VM, GND with the WAGO footprint, so each track runs straight to its pole; this matches the VM, GND order on M5's J30.
+
+## Board
+
+- **Size:** 110 x 92 mm, single-sided FR-1, copper on the bottom. The Teensy sits on two 1x24 socket strips with its USB connector toward the left edge.
+- **Sides:** through-hole parts go in from the plain side. The 1206 parts, D3 and U4 (SOIC-8) sit on the copper side.
+- **Rules:** 0.4 mm clearance everywhere, so a 1/64" end mill fits every gap. Signal tracks are 0.4 mm, +5V and GND 0.8 mm, VM and the two supply inputs 1.4 mm. The brake current path is 1.4 mm end to end: J1 to the diodes, VM to J15, and the ground return from J15 through C2 and C1 back to J1. By the IPC-2221 chart a 1.4 mm track in 1 oz copper rises about 30 C at a continuous 5 A; the actuator runs for seconds at a time. Tin those tracks or solder a wire along them if the measured stall current is higher. Smallest hole 0.9 mm. Rule floor is Bantam's 0.254 mm for the Othermill.
+- **Wire links:** 10, shown red in `docs/board.svg` and drawn on F.Cu in KiCad. Each is a wire on the plain side soldered into two 0.9 mm holes with 2 mm pads. Where two links meet they share one hole, and that hole is 1.3 mm with a 2.3 mm pad so both wires fit (three holes, all on the 5 V chain). All but the 5 V links are straight preformed breadboard jumpers (24 AWG, 0.51 mm): their holes sit a whole number of 0.1 in apart, within 0.1 mm. The 5 V links are hand-cut insulated wire that bends around parts. Coordinates are mm from the board's top-left corner, seen from the plain side.
+
+| Net | From | To | Wire |
+|---|---|---|---|
+| CAN_RX | 17.6, 33.2 | 21.2, 36.8 | 2-pitch jumper (5 mm) |
+| GND | 24.6, 7.8 | 22.0, 12.2 | 2-pitch jumper (5 mm) |
+| GND | 11.0, 42.4 | 14.2, 52.0 | 4-pitch jumper (10 mm) |
+| +3V3 | 15.8, 29.4 | 33.0, 34.0 | 7-pitch jumper (17 mm) |
+| +3V3_SENS | 63.8, 70.8 | 84.2, 60.4 | 9-pitch jumper (23 mm) |
+| STEER_POT | 61.2, 68.4 | 63.2, 75.8 | 3-pitch jumper (8 mm) |
+| +5V | 72.2, 19.6 | 75.8, 23.2 | hand-cut, 5 mm |
+| +5V | 72.2, 19.6 | 89.2, 67.8 | hand-cut, 52 mm, shares the 1.3 mm hole above |
+| +5V | 89.2, 67.8 | 97.2, 74.2 | hand-cut, 10 mm |
+| +5V | 97.2, 74.2 | 97.2, 85.4 | hand-cut, 11 mm |
+
+  `LINK_PITCHES` and `BENDY` near the top of `tools/make_pcb.py` set the jumper lengths on hand and which nets may use hand-cut wire.
+
+- **Pins chosen for the layout:** STEER_POT is on pin 27 (A13) and HEARTBEAT on pin 28, both on the lower pin row above their connectors. The wiring doc's first pin map had them on 16 (A2) and 5; that cost two more jumpers.
+- **Resistors used as bridges:** R7 sits across the 5 V track to J13 and R5 across the SAFE_OK divider's ground, so those crossings need no jumper. The 5 V track to J13 and that ground are 0.4 mm where they pass between the pads; both carry signal-level current.
+- **Right edge:** NEUTRAL runs from R7 down the right edge outside J13 and J8, inside the ground lane, and along the bottom to J10.
+- **How the signals get out:** the brake signals and lights TX run between the Teensy's two pin rows and out the right-hand end to J13. VM and GND reach J15, just above J13, on 1.4 mm and 0.8 mm tracks. SDA, SCL and +3V3 run between the rows, out the left-hand end, down the left edge and under J11. J11, J12 and J14 sit below the Teensy pins they serve.
+
+## Before milling
+
+- **Print `docs/assembly-bottom.pdf` at 100 % and lay the parts on it.** The WAGO 2601 islands (drawn from KiCad's 2601 footprint and checked against WAGO's dimension drawing, not against a part), the enlarged pads on the SL headers, TO-220s, TO-92s, TSR 1-2450 and polyfuse have not been checked against physical parts.
+- **Check orientation in Bantam.** This is a bottom-copper job; compare the preview with `docs/assembly-bottom.pdf`.
+- **F1 is a Bourns MF-R050** (500 mA hold). The earlier schematic named MF-RG500, a 5 A part.
+- **D1 and D2 may need a heatsink** at brake stall current.
+- **The layout is machine-routed** from the order, waypoints and keep-outs in `tools/route_*.txt`. It passes DRC, but nobody has looked at it for noise or current sharing, and a hand pass in KiCad could remove some links.
+- **Not bench-tested:** every value here is from datasheets and arithmetic.
+
+## Regenerating
+
+`KICAD_APP=/Applications/KiCad/KiCad.app tools/build.sh` rewrites the library, footprints, schematic and board, then runs ERC and DRC and exports `fab/` and `docs/`. It overwrites the schematic and the board, so use it only until you start editing in KiCad. `tools/build.sh --sch` stops after the schematic.
+
+`tools/make_pcb.py` places the parts from the tables at its top and routes with `tools/router.c`, a small grid router it compiles on the fly. `ROUTE_SEARCH=400` tries that many orders of the nets listed after `---` in `tools/route_order.txt` and reports the one with the fewest links. After routing, the router pulls every track taut between its junctions, holes and narrowed stretches, so tracks run at any angle instead of in grid steps. In `tools/route_order.txt`, an entry ending in `~` (`net: REF.PIN ~`) joins the net's existing copper at the nearest point instead of running to a named pad.

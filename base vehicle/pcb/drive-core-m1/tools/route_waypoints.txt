@@ -1,0 +1,8 @@
+# net x y ...: the net's copper passes through these points (mm)
+# J12 fan: down from the Teensy pin, 45 degrees across, down to the connector pin
+/INPOS 41.94 60.0 50.73 68.79
+/ALARM 39.40 60.0 48.19 68.79
+/ENA 36.86 60.0 45.65 68.79
+/DIR 34.32 60.0 43.11 68.79
+/STEP 31.78 60.0 40.57 68.79
+/+3V3_B 49.56 60.0 61.11 71.55

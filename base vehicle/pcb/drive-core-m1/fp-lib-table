@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "drive_core")(type "KiCad")(uri "${KIPRJMOD}/drive_core.pretty")(options "")(descr "Project footprints"))
+)

@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taylor-Dunn Base Vehicle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column; the map is a two-pane workbench (plan or 3D on the left, the selected part on the right).
+   Palette and type follow the repo's site.css so this reads as part of the Art car v2 site. */
+:root{
+  --paper:#ECEFF3;--card:#F7F8FA;--ink:#1B2A41;--line:#2F5D8A;--line-soft:#9DB3C9;--flag:#B8348A;--muted:#5F6E80;--ok:#2E7D5B;--rule:#D5DCE4;--wheel:#2B3442;
+  --c-struct:#7D8794;--c-power:#C47A1E;--c-conv:#2F5D8A;--c-drive:#2E7D5B;--c-control:#7A4FB0;--c-camp:#1E8C93;
+  --sans:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#121822;--card:#1A2230;--ink:#E4E9F0;--line:#7FA9D6;--line-soft:#3C4E66;--flag:#E06BB5;--muted:#95A3B5;--ok:#5FB98F;--rule:#2A3546;--wheel:#05080C;
+  --c-struct:#A3ADBA;--c-power:#E3A04A;--c-conv:#7FA9D6;--c-drive:#5FB98F;--c-control:#B394E0;--c-camp:#5CC3C9;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#121822;--card:#1A2230;--ink:#E4E9F0;--line:#7FA9D6;--line-soft:#3C4E66;--flag:#E06BB5;--muted:#95A3B5;--ok:#5FB98F;--rule:#2A3546;--wheel:#05080C;
+  --c-struct:#A3ADBA;--c-power:#E3A04A;--c-conv:#7FA9D6;--c-drive:#5FB98F;--c-control:#B394E0;--c-camp:#5CC3C9;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+a{color:var(--line)}a:hover{color:var(--flag)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{border-bottom:1px solid var(--rule)}
+header.top .wrap{padding-block:12px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline;font-size:14px;color:var(--muted)}
+header.top a{color:var(--ink);font-weight:600;text-decoration:none;font-size:16px}
+main.wrap{padding-block:26px 72px}
+.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 8px}
+h1{font-size:34px;line-height:1.1;font-weight:600;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:22px;font-weight:600;margin:48px 0 12px;padding-top:14px;border-top:2px solid var(--ink);text-wrap:balance}
+.lede{font-size:19px;line-height:1.45;max-width:66ch;margin:0 0 20px}
+p,ul,ol{max-width:72ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin:0 0 30px;max-width:none}
+.facts div{background:var(--card);padding:10px 14px}
+.facts dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-size:15px;font-weight:600}
+.facts dd small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+button{font:inherit;color:inherit}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line-soft);border-radius:6px;overflow:hidden}
+.seg button{background:var(--card);border:0;padding:7px 14px;cursor:pointer;font-size:14px}
+.seg button+button{border-left:1px solid var(--line-soft)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.tools3d{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px}
+.tools3d label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+button:focus-visible,.comp:focus-visible,.pin:focus-visible{outline:2px solid var(--flag);outline-offset:2px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.stage{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:6px;min-width:0;overflow:hidden}
+.planwrap{overflow-x:auto}
+.planwrap svg{display:block;width:100%;min-width:640px;height:auto}
+.plan .comp{cursor:pointer}
+.plan .comp:hover rect.part{fill-opacity:.42}
+.plan .comp.sel rect.part{stroke-width:.85;fill-opacity:.5;stroke-dasharray:none}
+.plan .comp.sel .badge{fill:var(--cc)}
+.plan .comp.sel .num{fill:var(--card)}
+.plan .comp.sel .lead{stroke-width:.5;opacity:1}
+.plan.has-sel .comp:not(.sel) .lead{opacity:.32}
+.three{position:relative;aspect-ratio:150/100;width:100%}
+.three canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;min-width:20px;height:20px;padding:0 4px;border-radius:10px;border:1.5px solid var(--cc);background:var(--card);color:var(--ink);font:700 11px/16px var(--sans);cursor:pointer}
+.pin.sel{background:var(--cc);color:var(--card);z-index:2;transform:translate(-50%,-50%) scale(1.25)}
+.pins.off .pin:not(.sel){display:none}
+.hint3d{position:absolute;left:12px;bottom:8px;margin:0;font-size:12px;color:var(--muted);pointer-events:none}
+.err3d{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
+.detail{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px;min-width:0}
+.detail figure{margin:0 0 12px;background:var(--paper);border-radius:4px;display:flex;justify-content:center;overflow:hidden}
+.detail img,.detail video{display:block;max-width:100%;height:46vh;max-height:480px;min-height:260px;width:auto;object-fit:contain}
+.dhead{display:flex;gap:10px;align-items:flex-start}
+.dn{flex:none;min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:var(--cc,var(--ink));color:var(--card);font-weight:700;display:grid;place-items:center;font-size:14px}
+.dhead h3{margin:2px 0 0;font-size:19px;line-height:1.2;text-wrap:balance}
+.dcat{margin:6px 0 10px;font-size:13px;color:var(--muted)}
+.dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 12px;font-size:14px;margin:0 0 10px}
+.dl dt{color:var(--muted)}.dl dd{margin:0}
+.ts{font-family:var(--mono);font-size:13px}
+.play{border:1px solid var(--line-soft);background:transparent;border-radius:4px;padding:1px 8px;font-size:12.5px;cursor:pointer;margin-left:6px}
+blockquote{margin:0 0 10px;padding:6px 12px;border-left:3px solid var(--cc,var(--line-soft));font-size:14.5px;background:var(--paper);border-radius:0 4px 4px 0}
+.notes{font-size:14px;margin:0 0 12px}
+.step{display:flex;justify-content:space-between;gap:8px}
+.step button{flex:1;background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:6px 8px;cursor:pointer;font-size:14px}
+.legend{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);max-width:none}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--cc);border:1px solid var(--cc)}
+.legend .stack i{background:transparent;border:1.5px dashed var(--muted)}
+.cat-struct{--cc:var(--c-struct)}.cat-power{--cc:var(--c-power)}.cat-conv{--cc:var(--c-conv)}.cat-drive{--cc:var(--c-drive)}.cat-control{--cc:var(--c-control)}.cat-camp{--cc:var(--c-camp)}
+.flags{list-style:none;padding:0;display:grid;gap:10px;max-width:80ch}
+.flags li{min-width:0;overflow-wrap:anywhere;border-left:4px solid var(--flag);padding:6px 14px;background:color-mix(in srgb,var(--flag) 7%,transparent)}
+.flags b{color:var(--flag)}
+ol.seq li{margin:0 0 6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px}
+tr.zone td{padding-top:18px;font-weight:600;border-bottom:2px solid var(--ink)}
+td.n{white-space:nowrap}
+td.n span{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;border:1.5px solid var(--cc);font-weight:700;font-size:12px}
+td.th img{width:38px;height:68px;object-fit:cover;border-radius:3px;display:block}
+tbody tr.row{cursor:pointer}
+tbody tr.row:hover td{background:color-mix(in srgb,var(--line) 6%,transparent)}
+.mut{color:var(--muted)}
+.tx p{margin:0 0 12px;max-width:78ch}
+.tx .ts{background:none;border:0;padding:0;color:var(--line);cursor:pointer;margin-right:8px}
+.tx .ts:hover{color:var(--flag)}
+.ref{border:1px solid var(--cc);background:transparent;border-radius:10px;font-size:11.5px;padding:0 7px;margin:0 3px 0 0;cursor:pointer;color:var(--ink);white-space:nowrap}
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+footer p{max-width:none}
+[hidden]{display:none!important}
+@media (max-width:900px){.mapgrid{grid-template-columns:1fr}.detail img,.detail video{height:52vh}}
+@media (max-width:560px){h1{font-size:28px}.lede{font-size:17px}td.th{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="repo-only" href="../../index.html" hidden>Art car v2</a><span>Base vehicle · walkthrough</span></div></header>
+<main class="wrap">
+<p class="eyebrow">Recorded 28 October 2026 · 15 minutes · 35 parts</p>
+<h1>Taylor-Dunn base vehicle</h1>
+<p class="lede">A Taylor-Dunn B 2-48 burden carrier that its previous builder converted to a 48&nbsp;V LiFePO4 pack, a new Sevcon Gen4 controller, and drive-by-wire through an Arduino Mega driven from a PlayStation&nbsp;2 gamepad. Every part the seller names in the walkthrough video is placed on the plan and the 3D model, with the video frame where it appears.</p>
+<dl class="facts">
+ <div><dt>Footprint</dt><dd>121 × 45 in<small>B-248 spec sheet</small></dd></div>
+ <div><dt>Wheelbase / tyres</dt><dd>55 in · 5.70-8<small>B-248 spec sheet</small></dd></div>
+ <div><dt>Traction pack</dt><dd>16S LiFePO4, 48 V<small>58.4 V full charge</small></dd></div>
+ <div><dt>House pack</dt><dd>4S LiFePO4, 12 V<small>stereo and LEDs</small></dd></div>
+ <div><dt>Motor control</dt><dd>Sevcon Gen4<small>new; AC motors only</small></dd></div>
+ <div><dt>Driving input</dt><dd>Arduino Mega + PS2<small>steer, brake, throttle by wire</small></dd></div>
+</dl>
+
+<section aria-label="Component map">
+ <div class="bar">
+  <div class="seg"><button type="button" data-view="plan" aria-pressed="true">Plan</button><button type="button" data-view="three" aria-pressed="false">3D model</button></div>
+  <div class="tools3d" hidden>
+   <div class="seg"><button type="button" data-cam="top" aria-pressed="true">Top</button><button type="button" data-cam="iso" aria-pressed="false">3/4</button><button type="button" data-cam="side" aria-pressed="false">Side</button></div>
+   <label><input type="checkbox" id="optNums" checked> Numbers</label>
+   <label><input type="checkbox" id="optCovers"> Deck covers</label>
+  </div>
+ </div>
+ <div class="mapgrid">
+  <div class="stage">
+   <div class="planwrap" id="planView"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -44 150 100" class="plan" role="img" aria-label="Top-down plan of the Taylor-Dunn base vehicle with 35 numbered components">
+<style>
+.plan text{font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif}
+.plan .body{fill:var(--card);stroke:var(--ink);stroke-width:.45}
+.plan .wheel{fill:var(--wheel)}
+.plan .xm{stroke:var(--line-soft);stroke-width:.35;stroke-dasharray:1.2 .8}
+.plan .bay{fill:var(--muted);font-size:2.05px;letter-spacing:.08px;text-anchor:middle;text-transform:uppercase}
+.plan .tick{stroke:var(--muted);stroke-width:.3}
+.plan .dim{fill:var(--muted);font-size:2.2px;text-anchor:middle}
+.plan .edge{fill:var(--muted);font-size:2.1px;font-weight:600;letter-spacing:.15px}
+.plan .comp rect.part{fill:var(--cc);fill-opacity:.2;stroke:var(--cc);stroke-width:.4}
+.plan .comp.zone-controls rect.part{fill-opacity:.55;stroke-dasharray:1 .6}
+.plan .comp rect.frame{fill-opacity:.07;stroke-dasharray:1.6 .8}
+.plan .comp rect.post{fill:var(--cc);fill-opacity:1}
+.plan .comp .lead{stroke:var(--cc);stroke-width:.28;fill:none;opacity:.75}
+.plan .comp .dot{fill:var(--cc)}
+.plan .comp .badge{fill:var(--card);stroke:var(--cc);stroke-width:.45}
+.plan .comp .num{fill:var(--ink);font-size:2.3px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.plan .comp .short{fill:var(--ink);font-size:1.9px;text-anchor:middle;dominant-baseline:central;opacity:.8;pointer-events:none}
+.plan .key{fill:var(--ink);font-size:2.05px}
+.plan .keyn{fill:var(--muted);font-size:2.05px;font-weight:700;text-anchor:end}
+.plan .cat-struct{--cc:var(--c-struct)}.plan .cat-power{--cc:var(--c-power)}.plan .cat-conv{--cc:var(--c-conv)}.plan .cat-drive{--cc:var(--c-drive)}.plan .cat-control{--cc:var(--c-control)}.plan .cat-camp{--cc:var(--c-camp)}</style>
+<rect class="body" x="0" y="-22.5" width="121" height="45" rx="2.5"/>
+<rect class="wheel" x="13" y="16.15" width="18" height="5.7" rx="1.2"/>
+<rect class="wheel" x="13" y="-21.85" width="18" height="5.7" rx="1.2"/>
+<rect class="wheel" x="68" y="16.15" width="18" height="5.7" rx="1.2"/>
+<rect class="wheel" x="68" y="-21.85" width="18" height="5.7" rx="1.2"/>
+<line class="xm" x1="30" y1="-22.5" x2="30" y2="22.5"/>
+<line class="xm" x1="46" y1="-22.5" x2="46" y2="22.5"/>
+<line class="xm" x1="63" y1="-22.5" x2="63" y2="22.5"/>
+<line class="xm" x1="74" y1="-22.5" x2="74" y2="22.5"/>
+<line class="xm" x1="90" y1="-22.5" x2="90" y2="22.5"/>
+<line class="xm" x1="104.5" y1="-22.5" x2="104.5" y2="22.5"/>
+<g class="comp cat-struct zone-front" data-n="1" tabindex="0" role="button" aria-label="1. Front tower frame"><title>1. Front tower frame</title><rect class="part frame" x="2" y="-17" width="28" height="34" rx=".6"/><rect class="part post" x="3" y="-16" width="2" height="2"/><rect class="part post" x="3" y="14" width="2" height="2"/><rect class="part post" x="27" y="-16" width="2" height="2"/><rect class="part post" x="27" y="14" width="2" height="2"/><text class="short" x="16.00" y="-0.00">Front tower</text><polyline class="lead" points="8.03,30.60 8.03,23.20 16.00,-0.00"/><circle class="dot" cx="16.00" cy="-0.00" r=".55"/><circle class="badge" cx="8.03" cy="33" r="2.4"/><text class="num" x="8.03" y="33">1</text></g>
+<g class="comp cat-power zone-battery" data-n="5" tabindex="0" role="button" aria-label="5. Main traction battery (16S LiFePO4)"><title>5. Main traction battery (16S LiFePO4)</title><rect class="part" x="46" y="-9" width="16" height="28" rx=".6"/><text class="short" x="54.00" y="5.00">Main pack 16S</text><polyline class="lead" points="38.03,30.60 38.03,23.20 54.00,5.00"/><circle class="dot" cx="54.00" cy="5.00" r=".55"/><circle class="badge" cx="38.03" cy="33" r="2.4"/><text class="num" x="38.03" y="33">5</text></g>
+<g class="comp cat-drive zone-drive" data-n="22" tabindex="0" role="button" aria-label="22. Rear transaxle and differential"><title>22. Rear transaxle and differential</title><rect class="part" x="75.2" y="-19" width="3.6" height="38" rx="1.2"/><rect class="part" x="73" y="-3" width="8" height="9" rx="1"/><text class="short" x="77.00" y="1.50">Transaxle</text><polyline class="lead" points="98.03,30.60 98.03,23.20 77.00,1.50"/><circle class="dot" cx="77.00" cy="1.50" r=".55"/><circle class="badge" cx="98.03" cy="33" r="2.4"/><text class="num" x="98.03" y="33">22</text></g>
+<g class="comp cat-struct zone-front" data-n="4" tabindex="0" role="button" aria-label="4. Animatronics and LED cable bundles"><title>4. Animatronics and LED cable bundles</title><rect class="part" x="28" y="-4" width="36" height="7" rx=".6"/><polyline class="lead" points="26.03,30.60 26.03,23.20 46.00,-0.50"/><circle class="dot" cx="46.00" cy="-0.50" r=".55"/><circle class="badge" cx="26.03" cy="33" r="2.4"/><text class="num" x="26.03" y="33">4</text></g>
+<g class="comp cat-power zone-battery" data-n="6" tabindex="0" role="button" aria-label="6. 12 V house battery (4S LiFePO4)"><title>6. 12 V house battery (4S LiFePO4)</title><rect class="part" x="46" y="-19" width="16" height="9" rx=".6"/><text class="short" x="54.00" y="-14.50">12 V pack 4S</text><polyline class="lead" points="31.53,-30.60 31.53,-23.20 54.00,-14.50"/><circle class="dot" cx="54.00" cy="-14.50" r=".55"/><circle class="badge" cx="31.53" cy="-33" r="2.4"/><text class="num" x="31.53" y="-33">6</text></g>
+<g class="comp cat-camp zone-rear" data-n="25" tabindex="0" role="button" aria-label="25. Stereo power amplifier"><title>25. Stereo power amplifier</title><rect class="part" x="106" y="-6" width="10" height="14" rx=".6"/><text class="short" x="111.00" y="1.00">Amp</text><polyline class="lead" points="116.03,30.60 116.03,23.20 111.00,1.00"/><circle class="dot" cx="111.00" cy="1.00" r=".55"/><circle class="badge" cx="116.03" cy="33" r="2.4"/><text class="num" x="116.03" y="33">25</text></g>
+<g class="comp cat-drive zone-drive" data-n="21" tabindex="0" role="button" aria-label="21. Traction motor"><title>21. Traction motor</title><rect class="part" x="72" y="-12" width="14" height="9" rx=".6"/><text class="short" x="79.00" y="-7.50">Motor</text><polyline class="lead" points="103.53,-30.60 103.53,-23.20 79.00,-7.50"/><circle class="dot" cx="79.00" cy="-7.50" r=".55"/><circle class="badge" cx="103.53" cy="-33" r="2.4"/><text class="num" x="103.53" y="-33">21</text></g>
+<g class="comp cat-camp zone-rear" data-n="23" tabindex="0" role="button" aria-label="23. 3000 W pure-sine inverter"><title>23. 3000 W pure-sine inverter</title><rect class="part" x="91" y="-2" width="6" height="20" rx=".6"/><polyline class="lead" points="110.03,30.60 110.03,23.20 94.00,8.00"/><circle class="dot" cx="94.00" cy="8.00" r=".55"/><circle class="badge" cx="110.03" cy="33" r="2.4"/><text class="num" x="110.03" y="33">23</text></g>
+<g class="comp cat-drive zone-front" data-n="2" tabindex="0" role="button" aria-label="2. Steering gear-stepper"><title>2. Steering gear-stepper</title><rect class="part" x="16" y="3" width="11" height="10" rx=".6"/><polyline class="lead" points="14.03,30.60 14.03,23.20 21.50,8.00"/><circle class="dot" cx="21.50" cy="8.00" r=".55"/><circle class="badge" cx="14.03" cy="33" r="2.4"/><text class="num" x="14.03" y="33">2</text></g>
+<g class="comp cat-camp zone-rear" data-n="26" tabindex="0" role="button" aria-label="26. Main battery charger (58.4 V)"><title>26. Main battery charger (58.4 V)</title><rect class="part" x="106" y="-18" width="10" height="10" rx=".6"/><text class="short" x="111.00" y="-13.00">Charger</text><polyline class="lead" points="115.53,-30.60 115.53,-23.20 111.00,-13.00"/><circle class="dot" cx="111.00" cy="-13.00" r=".55"/><circle class="badge" cx="115.53" cy="-33" r="2.4"/><text class="num" x="115.53" y="-33">26</text></g>
+<g class="comp cat-drive zone-electronics" data-n="17" tabindex="0" role="button" aria-label="17. Sevcon Gen4 motor controller"><title>17. Sevcon Gen4 motor controller</title><rect class="part" x="64" y="-5" width="7" height="11" rx=".6"/><polyline class="lead" points="80.03,30.60 80.03,23.20 67.50,0.50"/><circle class="dot" cx="67.50" cy="0.50" r=".55"/><circle class="badge" cx="80.03" cy="33" r="2.4"/><text class="num" x="80.03" y="33">17</text></g>
+<g class="comp cat-drive zone-front" data-n="3" tabindex="0" role="button" aria-label="3. Brake linear actuator"><title>3. Brake linear actuator</title><rect class="part" x="31" y="9" width="11" height="6" rx=".6"/><polyline class="lead" points="20.03,30.60 20.03,23.20 36.50,12.00"/><circle class="dot" cx="36.50" cy="12.00" r=".55"/><circle class="badge" cx="20.03" cy="33" r="2.4"/><text class="num" x="20.03" y="33">3</text></g>
+<g class="comp cat-drive zone-electronics" data-n="19" tabindex="0" role="button" aria-label="19. Animatronics stepper drivers (removable)"><title>19. Animatronics stepper drivers (removable)</title><rect class="part" x="64" y="-18" width="8" height="7" rx=".6"/><polyline class="lead" points="67.53,-30.60 67.53,-23.20 68.00,-14.50"/><circle class="dot" cx="68.00" cy="-14.50" r=".55"/><circle class="badge" cx="67.53" cy="-33" r="2.4"/><text class="num" x="67.53" y="-33">19</text></g>
+<g class="comp cat-power zone-battery" data-n="8" tabindex="0" role="button" aria-label="8. Main BMS (Bluetooth)"><title>8. Main BMS (Bluetooth)</title><rect class="part" x="61.5" y="-9" width="2.0" height="24" rx=".6"/><polyline class="lead" points="56.03,30.60 56.03,23.20 62.50,3.00"/><circle class="dot" cx="62.50" cy="3.00" r=".55"/><circle class="badge" cx="56.03" cy="33" r="2.4"/><text class="num" x="56.03" y="33">8</text></g>
+<g class="comp cat-conv zone-rear" data-n="24" tabindex="0" role="button" aria-label="24. 12 V converter for the LED / stereo bus"><title>24. 12 V converter for the LED / stereo bus</title><rect class="part" x="99" y="-7" width="5" height="9" rx=".6"/><polyline class="lead" points="109.53,-30.60 109.53,-23.20 101.50,-2.50"/><circle class="dot" cx="101.50" cy="-2.50" r=".55"/><circle class="badge" cx="109.53" cy="-33" r="2.4"/><text class="num" x="109.53" y="-33">24</text></g>
+<g class="comp cat-conv zone-battery" data-n="10" tabindex="0" role="button" aria-label="10. Isolated DC-DC 48→12 V"><title>10. Isolated DC-DC 48→12 V</title><rect class="part" x="48" y="17" width="7" height="5" rx=".6"/><polyline class="lead" points="32.03,30.60 32.03,23.20 51.50,19.50"/><circle class="dot" cx="51.50" cy="19.50" r=".55"/><circle class="badge" cx="32.03" cy="33" r="2.4"/><text class="num" x="32.03" y="33">10</text></g>
+<g class="comp cat-conv zone-battery" data-n="11" tabindex="0" role="button" aria-label="11. Isolated DC-DC 48→24 V"><title>11. Isolated DC-DC 48→24 V</title><rect class="part" x="55" y="17" width="7" height="5" rx=".6"/><polyline class="lead" points="50.03,30.60 50.03,23.20 58.50,19.50"/><circle class="dot" cx="58.50" cy="19.50" r=".55"/><circle class="badge" cx="50.03" cy="33" r="2.4"/><text class="num" x="50.03" y="33">11</text></g>
+<g class="comp cat-drive zone-electronics" data-n="18" tabindex="0" role="button" aria-label="18. Steering stepper driver"><title>18. Steering stepper driver</title><rect class="part" x="66" y="-11" width="6" height="5" rx=".6"/><polyline class="lead" points="73.53,-30.60 73.53,-23.20 69.00,-8.50"/><circle class="dot" cx="69.00" cy="-8.50" r=".55"/><circle class="badge" cx="73.53" cy="-33" r="2.4"/><text class="num" x="73.53" y="-33">18</text></g>
+<g class="comp cat-power zone-battery" data-n="7" tabindex="0" role="button" aria-label="7. 12 V fuse and 12 V bus (250 A)"><title>7. 12 V fuse and 12 V bus (250 A)</title><rect class="part" x="43" y="-19" width="4" height="6" rx=".6"/><polyline class="lead" points="25.53,-30.60 25.53,-23.20 45.00,-16.00"/><circle class="dot" cx="45.00" cy="-16.00" r=".55"/><circle class="badge" cx="25.53" cy="-33" r="2.4"/><text class="num" x="25.53" y="-33">7</text></g>
+<g class="comp cat-power zone-electronics" data-n="20" tabindex="0" role="button" aria-label="20. Distribution buses: 48 V, 24 V, 12 V"><title>20. Distribution buses: 48 V, 24 V, 12 V</title><rect class="part" x="62" y="-4" width="2" height="12" rx=".6"/><polyline class="lead" points="62.03,30.60 62.03,23.20 63.00,2.00"/><circle class="dot" cx="63.00" cy="2.00" r=".55"/><circle class="badge" cx="62.03" cy="33" r="2.4"/><text class="num" x="62.03" y="33">20</text></g>
+<g class="comp cat-power zone-battery" data-n="9" tabindex="0" role="button" aria-label="9. Smart shunt (phone app)"><title>9. Smart shunt (phone app)</title><rect class="part" x="59" y="-18" width="4" height="5" rx=".6"/><polyline class="lead" points="43.53,-30.60 43.53,-23.20 61.00,-15.50"/><circle class="dot" cx="61.00" cy="-15.50" r=".55"/><circle class="badge" cx="43.53" cy="-33" r="2.4"/><text class="num" x="43.53" y="-33">9</text></g>
+<g class="comp cat-power zone-electronics" data-n="13" tabindex="0" role="button" aria-label="13. Main 48 V positive bus"><title>13. Main 48 V positive bus</title><rect class="part" x="64" y="9" width="4" height="5" rx=".6"/><polyline class="lead" points="68.03,30.60 68.03,23.20 66.00,11.50"/><circle class="dot" cx="66.00" cy="11.50" r=".55"/><circle class="badge" cx="68.03" cy="33" r="2.4"/><text class="num" x="68.03" y="33">13</text></g>
+<g class="comp cat-power zone-electronics" data-n="15" tabindex="0" role="button" aria-label="15. Line contactor"><title>15. Line contactor</title><rect class="part" x="68" y="11" width="4" height="5" rx=".6"/><polyline class="lead" points="86.03,30.60 86.03,23.20 70.00,13.50"/><circle class="dot" cx="70.00" cy="13.50" r=".55"/><circle class="badge" cx="86.03" cy="33" r="2.4"/><text class="num" x="86.03" y="33">15</text></g>
+<g class="comp cat-power zone-electronics" data-n="14" tabindex="0" role="button" aria-label="14. Main battery fuse (about 250 A)"><title>14. Main battery fuse (about 250 A)</title><rect class="part" x="64" y="15" width="4" height="4" rx=".6"/><polyline class="lead" points="74.03,30.60 74.03,23.20 66.00,17.00"/><circle class="dot" cx="66.00" cy="17.00" r=".55"/><circle class="badge" cx="74.03" cy="33" r="2.4"/><text class="num" x="74.03" y="33">14</text></g>
+<g class="comp cat-power zone-sides" data-n="12" tabindex="0" role="button" aria-label="12. Battery disconnect switches (one each side)"><title>12. Battery disconnect switches (one each side)</title><rect class="part" x="56" y="21" width="4" height="3" rx=".6"/><polyline class="lead" points="44.03,30.60 44.03,23.20 58.00,22.50"/><circle class="dot" cx="58.00" cy="22.50" r=".55"/><circle class="badge" cx="44.03" cy="33" r="2.4"/><text class="num" x="44.03" y="33">12</text></g>
+<g class="comp cat-power zone-electronics" data-n="16" tabindex="0" role="button" aria-label="16. Old fuse (unused)"><title>16. Old fuse (unused)</title><rect class="part" x="69" y="6" width="3" height="3" rx=".6"/><polyline class="lead" points="92.03,30.60 92.03,23.20 70.50,7.50"/><circle class="dot" cx="70.50" cy="7.50" r=".55"/><circle class="badge" cx="92.03" cy="33" r="2.4"/><text class="num" x="92.03" y="33">16</text></g>
+<g class="comp cat-control zone-controls" data-n="29" tabindex="0" role="button" aria-label="29. Arduino Mega 2560 drive controller"><title>29. Arduino Mega 2560 drive controller</title><rect class="part" x="66" y="-18" width="8" height="9" rx=".6"/><polyline class="lead" points="79.53,-30.60 79.53,-23.20 70.00,-13.50"/><circle class="dot" cx="70.00" cy="-13.50" r=".55"/><circle class="badge" cx="79.53" cy="-33" r="2.4"/><text class="num" x="79.53" y="-33">29</text></g>
+<g class="comp cat-control zone-controls" data-n="27" tabindex="0" role="button" aria-label="27. Key switch"><title>27. Key switch</title><rect class="part" x="58" y="-20" width="5" height="5" rx=".6"/><polyline class="lead" points="37.53,-30.60 37.53,-23.20 60.50,-17.50"/><circle class="dot" cx="60.50" cy="-17.50" r=".55"/><circle class="badge" cx="37.53" cy="-33" r="2.4"/><text class="num" x="37.53" y="-33">27</text></g>
+<g class="comp cat-control zone-controls" data-n="35" tabindex="0" role="button" aria-label="35. PS2 wireless controller"><title>35. PS2 wireless controller</title><rect class="part" x="86" y="19" width="6" height="4" rx=".6"/><polyline class="lead" points="104.03,30.60 104.03,23.20 89.00,21.00"/><circle class="dot" cx="89.00" cy="21.00" r=".55"/><circle class="badge" cx="104.03" cy="33" r="2.4"/><text class="num" x="104.03" y="33">35</text></g>
+<g class="comp cat-control zone-controls" data-n="30" tabindex="0" role="button" aria-label="30. Brake actuator driver"><title>30. Brake actuator driver</title><rect class="part" x="67" y="-18" width="6" height="3" rx=".6"/><polyline class="lead" points="85.53,-30.60 85.53,-23.20 70.00,-16.50"/><circle class="dot" cx="70.00" cy="-16.50" r=".55"/><circle class="badge" cx="85.53" cy="-33" r="2.4"/><text class="num" x="85.53" y="-33">30</text></g>
+<g class="comp cat-control zone-controls" data-n="31" tabindex="0" role="button" aria-label="31. Relay module: FWD, RVS, FS1"><title>31. Relay module: FWD, RVS, FS1</title><rect class="part" x="67" y="-12" width="6" height="3" rx=".6"/><polyline class="lead" points="91.53,-30.60 91.53,-23.20 70.00,-10.50"/><circle class="dot" cx="70.00" cy="-10.50" r=".55"/><circle class="badge" cx="91.53" cy="-33" r="2.4"/><text class="num" x="91.53" y="-33">31</text></g>
+<g class="comp cat-conv zone-controls" data-n="28" tabindex="0" role="button" aria-label="28. 24→12 V logic converter"><title>28. 24→12 V logic converter</title><rect class="part" x="63" y="-15" width="3" height="4" rx=".6"/><polyline class="lead" points="49.53,-30.60 49.53,-23.20 64.50,-13.00"/><circle class="dot" cx="64.50" cy="-13.00" r=".55"/><circle class="badge" cx="49.53" cy="-33" r="2.4"/><text class="num" x="49.53" y="-33">28</text></g>
+<g class="comp cat-control zone-controls" data-n="32" tabindex="0" role="button" aria-label="32. Voltage regulator"><title>32. Voltage regulator</title><rect class="part" x="71" y="-18" width="3" height="3" rx=".6"/><polyline class="lead" points="97.53,-30.60 97.53,-23.20 72.50,-16.50"/><circle class="dot" cx="72.50" cy="-16.50" r=".55"/><circle class="badge" cx="97.53" cy="-33" r="2.4"/><text class="num" x="97.53" y="-33">32</text></g>
+<g class="comp cat-control zone-controls" data-n="34" tabindex="0" role="button" aria-label="34. PS2 wireless receiver"><title>34. PS2 wireless receiver</title><rect class="part" x="64" y="-18" width="2" height="3" rx=".6"/><polyline class="lead" points="55.53,-30.60 55.53,-23.20 65.00,-16.50"/><circle class="dot" cx="65.00" cy="-16.50" r=".55"/><circle class="badge" cx="55.53" cy="-33" r="2.4"/><text class="num" x="55.53" y="-33">34</text></g>
+<g class="comp cat-control zone-controls" data-n="33" tabindex="0" role="button" aria-label="33. Throttle DAC"><title>33. Throttle DAC</title><rect class="part" x="66.5" y="-14" width="2.0" height="2" rx=".6"/><polyline class="lead" points="61.53,-30.60 61.53,-23.20 67.50,-13.00"/><circle class="dot" cx="67.50" cy="-13.00" r=".55"/><circle class="badge" cx="61.53" cy="-33" r="2.4"/><text class="num" x="61.53" y="-33">33</text></g>
+<text class="edge" transform="translate(-2.2 0) rotate(-90)" text-anchor="middle">FRONT</text>
+<text class="edge" transform="translate(124.4 0) rotate(90)" text-anchor="middle">REAR</text>
+<text class="edge" x="125.5" y="-19.5">RIGHT</text><text class="edge" x="125.5" y="21">LEFT</text>
+<line class="tick" x1="-7" y1="-22.5" x2="-7" y2="22.5"/><line class="tick" x1="-8.2" y1="-22.5" x2="-5.8" y2="-22.5"/><line class="tick" x1="-8.2" y1="22.5" x2="-5.8" y2="22.5"/><text class="dim" transform="translate(-9 0) rotate(-90)">45 in</text>
+<line class="tick" x1="0" y1="41" x2="121" y2="41"/>
+<line class="tick" x1="0" y1="40" x2="0" y2="42"/>
+<text class="bay" x="15.0" y="39.4">Front tower</text>
+<line class="tick" x1="30" y1="40" x2="30" y2="42"/>
+<text class="bay" x="38.0" y="39.4">Front floor</text>
+<line class="tick" x1="46" y1="40" x2="46" y2="42"/>
+<text class="bay" x="54.5" y="39.4">Battery bay</text>
+<line class="tick" x1="63" y1="40" x2="63" y2="42"/>
+<text class="bay" x="68.5" y="39.4">Elec.</text>
+<line class="tick" x1="74" y1="40" x2="74" y2="42"/>
+<text class="bay" x="82.0" y="39.4">Motor bay</text>
+<line class="tick" x1="90" y1="40" x2="90" y2="42"/>
+<text class="bay" x="97.25" y="39.4">Rear bay A</text>
+<line class="tick" x1="104.5" y1="40" x2="104.5" y2="42"/>
+<text class="bay" x="112.75" y="39.4">Rear bay B</text>
+<line class="tick" x1="121" y1="40" x2="121" y2="42"/>
+<path d="M21 43.6 L23 43.6 L22 42 Z" fill="var(--muted)"/><text class="dim" x="22" y="46">front axle</text>
+<path d="M76 43.6 L78 43.6 L77 42 Z" fill="var(--muted)"/><text class="dim" x="77" y="46">rear axle</text>
+<text class="dim" x="49.5" y="46">55 in wheelbase</text>
+<text class="dim" x="0" y="46" text-anchor="start">0</text><text class="dim" x="121" y="46">121 in</text>
+</svg></div>
+   <div class="three" id="threeView" hidden><canvas id="cv"></canvas><div class="pins" id="pins"></div><p class="hint3d">Drag to orbit · scroll or pinch to zoom · click a part</p></div>
+  </div>
+  <aside class="detail" id="detail" aria-live="polite">
+   <figure><img id="dImg" alt=""><video id="dVid" controls playsinline preload="none" hidden></video></figure>
+   <div class="dhead"><span class="dn" id="dN"></span><h3 id="dName"></h3></div>
+   <p class="dcat" id="dCat"></p>
+   <dl class="dl">
+    <dt>Part</dt><dd id="dModel"></dd>
+    <dt>Evidence</dt><dd id="dSrc"></dd>
+    <dt>In video</dt><dd><span class="ts" id="dTime"></span><button type="button" class="play repo-only" id="dPlay" hidden>Play</button></dd>
+    <dt>Look for</dt><dd id="dHint"></dd>
+   </dl>
+   <blockquote id="dSaid"></blockquote>
+   <p class="notes" id="dNotes"></p>
+   <div class="step"><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button></div>
+  </aside>
+ </div>
+ <ul class="legend" id="legend"></ul>
+</section>
+
+<h2>Check before relying on it</h2>
+<ul class="flags">
+ <li><b>Motor type.</b> The Gen4 only runs 3-phase AC motors, but the Taylor-Dunn manual in the folder (MB-248-10) covers the DC GT-drive B 2-48. Read the motor nameplate and the Gen4's motor parameters before buying parts for the drive.</li>
+ <li><b>Steering motor.</b> The docs list a 17HS24-2104S (NEMA 17, no encoder) on a CL86T closed-loop driver, which expects an encoder motor. The stepper on the worm box looks larger than a NEMA 17. Read its label.</li>
+ <li><b>Two pin maps.</b> <code>Programming Architecture/config (1).h</code> and <code>Arduino/Loha_Drive_Controls/Config.h</code> put forward, reverse, seat and brake on different Mega pins. Confirm which sketch is flashed before rewiring.</li>
+ <li><b>Unreadable labels.</b> Cell capacity, BMS model, smart-shunt model, main fuse type and the 48→24 V converter rating are not legible in the video. Photograph them.</li>
+ <li><b>Failsafe today.</b> The firmware cuts throttle and applies the brake if the PS2 link drops for 500 ms or the throttle DAC fails 10 times in a row. The seat-switch input exists but is not wired, and FS1 is a gamepad button, not a pedal switch.</li>
+ <li><b>Tuning.</b> Reverse has little torque and steering is slow. The seller calls both software tuning: Gen4 parameters and the firmware's steering rate constants.</li>
+</ul>
+
+<h2>Starting it, as shown in the video</h2>
+<ol class="seq">
+ <li>Turn on a battery disconnect under the side skirt: lever towards the driver is on <span class="mut">(6:55)</span>.</li>
+ <li>Turn the key. The line contactor clicks <span class="mut">(7:26)</span>.</li>
+ <li>Switch on the PS2 controller and press Start. The receiver's RX light stops blinking once it links, and the brake releases <span class="mut">(13:21)</span>.</li>
+ <li>Choose a direction on the D-pad, then hold FS1 (top-right shoulder button) for the foot-safety signal <span class="mut">(12:29, 14:12)</span>.</li>
+ <li>Push the left stick to drive; the right stick steers <span class="mut">(14:17)</span>. The program ignores throttle unless that order is followed.</li>
+</ol>
+
+<h2>All 35 components</h2>
+<div class="scroll"><table id="inv"><thead><tr><th>#</th><th class="th"></th><th>Component</th><th>Part or model</th><th>Evidence</th><th>Video</th></tr></thead><tbody></tbody></table></div>
+
+<h2>Transcript</h2>
+<p class="mut" style="font-size:14px">Machine transcription, lightly cleaned: short acknowledgements (“okay”, “yeah”) are dropped and misheard part names are corrected; <code>[?]</code> marks a guess. Speakers are not separated: the seller explains, Zeke asks. Chips link to the parts introduced in each passage.</p>
+<div class="tx" id="tx"></div>
+
+<footer><p>Sources: <code>base vehicle walkthrough.mov</code> and <code>IMG_2821.jpeg</code> (28 Oct 2026); Taylor-Dunn <a href="https://www.doggett.com/images/doggett-toyotalift/brands-equipment/10_Taylor-Dunn/06_Personnel-Carriers/07_B-248-48V-GT/Model%20B_12-17-14_web.pdf">Model B-248 spec sheet</a> and manual MB-248-10; Sevcon Gen4 Product Manual V3.4; the builder's notes in <code>Complete/Programming Architecture</code> (voltage reference, inventory, README, config.h). Part positions are estimated from the video, not measured.</p></footer>
+</main>
+
+<script>
+const D={"components":[{"n":1,"slug":"front-tower","name":"Front tower frame","zone":"front","model":"Custom welded steel (former Loha Dragon neck mount)","source":"photo + video","t0":835,"t1":864,"key":845,"img":"keyframes/01-front-tower.jpg","hint":"The tall steel frame at the front end","said":"(not narrated; shown at the end of the demo)","notes":"Carried the dragon's neck animatronics. Cable bundles in grey conduit arch over it.","box":[2,30,-17,17,24,84],"shape":"steel","cat":"struct","cx":16.0,"cy":0.0},{"n":2,"slug":"steering-stepper","name":"Steering gear-stepper","zone":"front","model":"Worm-gear reducer (NMRV-style) + stepper; docs list 17HS24-2104S NEMA 17 driven by a CL86T","source":"video + docs","t0":271,"t1":311,"key":292,"img":"keyframes/02-steering-stepper.jpg","hint":"Aluminium worm gearbox with the taped stepper beside it, on wood blocking","said":"\u201cA geared stepper motor \u2026 controlled by that stepper motor driver, which is hooked up to the Arduino.\u201d He will supply the keyed shaft; buy the matching shaft coupler from McMaster-Carr.","notes":"Check the motor label: a CL86T is a closed-loop driver for encoder motors, and the 17HS24-2104S in the docs has no encoder. Ratio of the reducer is unknown.","box":[16,27,-13,-3,12,22],"shape":"drive","cat":"drive","cx":21.5,"cy":-8.0},{"n":3,"slug":"brake-actuator","name":"Brake linear actuator","zone":"front","model":"Progressive Automations PA-14P, 10 k\u03a9 pot feedback, 24 V (per docs)","source":"video + docs","t0":258,"t1":271,"key":269,"img":"keyframes/03-brake-actuator.jpg","hint":"Below the worm gearbox, among the conduit; feedback connector shown 6:03\u20136:37","said":"\u201cThe only linear actuator that I need is this one here that's the brake? \u2014 Correct.\u201d Shielded 3-wire feedback lead: power, ground, position. Temporarily wired; colours are on the schematic.","notes":"Pushes the stock hydraulic brake. Driven by the MDD10A (#30). Firmware calibrates min/max travel with START+L1 / START+R1.","box":[31,42,-15,-9,8,14],"shape":"drive","cat":"drive","cx":36.5,"cy":-12.0},{"n":4,"slug":"cable-bundles","name":"Animatronics and LED cable bundles","zone":"front","model":"Grey flexible conduit; leads tagged \u201cLA\u201d = linear actuator, 3-wire = LEDs","source":"video","t0":311,"t1":363,"key":326,"img":"keyframes/04-cable-bundles.jpg","hint":"The grey conduit runs between the electronics bay and the front tower","said":"\u201cThese are all linear actuators \u2026 these three, these are LEDs \u2026 These were for the steppers in the front, for the animatronics.\u201d","notes":"Not needed for driving. Candidate for removal or re-use as LED feeds.","box":[28,64,-3,4,20,26],"shape":"cable","cat":"struct","cx":46.0,"cy":0.5},{"n":5,"slug":"main-pack","name":"Main traction battery (16S LiFePO4)","zone":"battery","model":"16 prismatic LiFePO4 cells in series: 51.2 V nominal, 58.4 V full","source":"video (cell count, charger voltage)","t0":8,"t1":14,"key":17,"img":"keyframes/05-main-pack.jpg","hint":"The 16 cells below the two blue-taped rows","said":"\u201cWe have two battery systems here. This is the main battery.\u201d","notes":"Cell capacity is not visible in the video; read a cell label. The 58.4 V charger setting confirms 16 cells in series.","box":[46,62,-19,9,6,15],"shape":"battery","cat":"power","cx":54.0,"cy":-5.0},{"n":6,"slug":"aux-pack","name":"12 V house battery (4S LiFePO4)","zone":"battery","model":"4 LiFePO4 cells in series, 12.8 V nominal","source":"video","t0":14,"t1":23,"key":20,"img":"keyframes/06-aux-pack.jpg","hint":"Top two rows of cells, terminals covered in blue tape","said":"\u201cThen we have the four in series. Just the four in the back \u2026 the 12 volt is good for stereo, high-amp stereo.\u201d","notes":"Has its own BMS, fuse and bus.","box":[46,62,10,19,6,15],"shape":"battery","cat":"power","cx":54.0,"cy":14.5},{"n":7,"slug":"fuse-12v","name":"12 V fuse and 12 V bus (250 A)","zone":"battery","model":"250 A fuse + bus for the 4S pack","source":"video","t0":23,"t1":33,"key":27,"img":"keyframes/07-fuse-12v.jpg","hint":"Where the finger points, top left","said":"\u201cIt has its own fuse here, its own 12 volt bus here. That's 250 amps.\u201d","notes":"","box":[43,47,13,19,10,16],"shape":"fuse","cat":"power","cx":45.0,"cy":16.0},{"n":8,"slug":"bms","name":"Main BMS (Bluetooth)","zone":"battery","model":"BMS with Bluetooth app (model not legible)","source":"video","t0":33,"t1":45,"key":81,"img":"keyframes/08-bms.jpg","hint":"The long red unit along the right edge of the pack","said":"\u201cThis is the main BMS for the main battery here \u2026 It has a BMS Bluetooth; it will do basically the same thing.\u201d","notes":"Read the model off the label before ordering spares.","box":[61.5,63.5,-15,9,7,15],"shape":"bms","cat":"power","cx":62.5,"cy":-3.0},{"n":9,"slug":"smart-shunt","name":"Smart shunt (phone app)","zone":"battery","model":"Battery monitor shunt with app (model not legible)","source":"video","t0":33,"t1":45,"key":38,"img":"keyframes/09-smart-shunt.jpg","hint":"Under the hand at top right","said":"\u201cIt has a smart shunt, which links to a phone app. It'll tell you the voltage.\u201d","notes":"","box":[59,63,13,18,8,12],"shape":"bms","cat":"power","cx":61.0,"cy":15.5},{"n":10,"slug":"orion-12","name":"Isolated DC-DC 48\u219212 V","zone":"battery","model":"Victron Orion-Tr 48|12-20 (32\u201370 V in, 10\u201315 V out, 240 W / 20 A)","source":"label legible","t0":45,"t1":76,"key":73,"img":"keyframes/10-orion-12.jpg","hint":"Blue Victron unit under the front crossbar; label is readable","said":"\u201cThese two are joined by this DC converter, which steps the power down \u2026 to the 12 volt here, and that allows the stereo to pull off the main battery.\u201d","notes":"Its remote on/off lets the electronics cut the stereo at a set voltage so the main pack keeps run-home reserve.","box":[48,55,-22,-17,4,9],"shape":"dcdc","cat":"conv","cx":51.5,"cy":-19.5},{"n":11,"slug":"orion-24","name":"Isolated DC-DC 48\u219224 V","zone":"battery","model":"Victron Orion-Tr family, 48\u219224 V (rating not legible)","source":"video","t0":66,"t1":78,"key":78,"img":"keyframes/11-orion-24.jpg","hint":"The second blue Victron unit under the pack's near edge","said":"\u201cYou have two isolated converters here \u2026 they prevent any transients from going through. One's at 12 volt, one's at 24 volt.\u201d","notes":"Feeds the 24 V bus: brake actuator driver, LEDs, and the logic converter (#28).","box":[55,62,-22,-17,4,9],"shape":"dcdc","cat":"conv","cx":58.5,"cy":-19.5},{"n":12,"slug":"disconnects","name":"Battery disconnect switches (one each side)","zone":"sides","model":"Lever switches under the side skirts","source":"video","t0":415,"t1":445,"key":425,"img":"keyframes/12-disconnects.jpg","hint":"Hand under the diamond-plate skirt, next to the yellow knob","said":"\u201cIf it's this way, it's off, and if it's towards the driver, it's on \u2026 There's one on each side of the battery. We'll leave the other one [off] for now.\u201d","notes":"Switch the battery on here first, then the key.","box":[56,60,-24,-21,6,12],"shape":"switch","cat":"power","cx":58.0,"cy":-22.5},{"n":13,"slug":"main-bus","name":"Main 48 V positive bus","zone":"electronics","model":"Main battery-voltage bus","source":"video","t0":83,"t1":97,"key":85,"img":"keyframes/13-main-bus.jpg","hint":"Under the hand: the grey covered bus","said":"\u201cThis is the main bus for the battery voltage \u2026 all the inverters are connected to this and the chargers.\u201d","notes":"","box":[64,68,-14,-9,8,14],"shape":"bus","cat":"power","cx":66.0,"cy":-11.5},{"n":14,"slug":"main-fuse","name":"Main battery fuse (about 250 A)","zone":"electronics","model":"~250 A main fuse (type not legible)","source":"video","t0":97,"t1":125,"key":100,"img":"keyframes/14-main-fuse.jpg","hint":"White fuse holder with the red finned body, bottom of the frame","said":"\u201cThis is the fuse for the main battery \u2026 It's like a 250 amp.\u201d The seller will say where he bought it.","notes":"Carry a spare on playa.","box":[64,68,-19,-15,6,12],"shape":"fuse","cat":"power","cx":66.0,"cy":-17.0},{"n":15,"slug":"contactor","name":"Line contactor","zone":"electronics","model":"Main line contactor (switched by the Gen4)","source":"video","t0":125,"t1":139,"key":131,"img":"keyframes/15-contactor.jpg","hint":"The silver contactor with labelled coil wires","said":"\u201cThe Sevcon will tell the line contactor to turn on and that will enable power to the system \u2026 that way it's not permanently energized.\u201d","notes":"You can hear it click when the key is turned (7:32).","box":[68,72,-16,-11,8,14],"shape":"contactor","cat":"power","cx":70.0,"cy":-13.5},{"n":16,"slug":"old-fuse","name":"Old fuse (unused)","zone":"electronics","model":"Superseded fuse","source":"video","t0":139,"t1":146,"key":140,"img":"keyframes/16-old-fuse.jpg","hint":"Where the finger points","said":"\u201cThis here is an old fuse. It's not necessary. That was replaced by that.\u201d","notes":"Remove.","box":[69,72,-9,-6,8,12],"shape":"fuse","cat":"power","cx":70.5,"cy":-7.5},{"n":17,"slug":"gen4","name":"Sevcon Gen4 motor controller","zone":"electronics","model":"Sevcon Gen4 (manual: Gen4 Product Manual V3.4); drives 3-phase AC induction / PMAC motors","source":"video + docs","t0":146,"t1":175,"key":148,"img":"keyframes/17-gen4.jpg","hint":"The grey box under the hand at top right","said":"\u201cThis is your Sevcon Gen 4 controller \u2026 brand new.\u201d The US contact who sold it can do any engineering on it; his name is in the documentation.","notes":"Throttle comes in as 0\u20135 V from the DAC (#33); FWD/REV/FS1 come from the relays (#31).","box":[64,71,-6,5,6,13],"shape":"controller","cat":"drive","cx":67.5,"cy":-0.5},{"n":18,"slug":"steer-driver","name":"Steering stepper driver","zone":"electronics","model":"StepperOnline CL86T V3.0 closed-loop driver, 24\u201380 V (48 V recommended)","source":"label + docs","t0":175,"t1":187,"key":210,"img":"keyframes/18-steer-driver.jpg","hint":"The black driver labelled \u201cSteering\u201d","said":"\u201cThis is the steering driver here \u2026 the stepper motor controller.\u201d Later: \u201cThis is just a driver. It will drive any motor.\u201d","notes":"","box":[66,72,6,11,6,11],"shape":"driver","cat":"drive","cx":69.0,"cy":8.5},{"n":19,"slug":"anim-drivers","name":"Animatronics stepper drivers (removable)","zone":"electronics","model":"CL86T closed-loop drivers (neck steppers, per docs)","source":"video + docs","t0":187,"t1":197,"key":190,"img":"keyframes/19-anim-drivers.jpg","hint":"The drivers under the hand","said":"\u201cYou'll probably take those two out \u2026 those are basically for your animatronics.\u201d","notes":"Remove to free space.","box":[64,72,11,18,6,11],"shape":"driver","cat":"drive","cx":68.0,"cy":14.5},{"n":20,"slug":"buses","name":"Distribution buses: 48 V, 24 V, 12 V","zone":"electronics","model":"Labelled bus bars","source":"video","t0":197,"t1":212,"key":200,"img":"keyframes/20-buses.jpg","hint":"Where the finger points","said":"\u201cThis is the 24 volt bus, so that's good for your LEDs. And that's the 48 volt, and that's labelled. And this is the 12 volt bus; that's also good for LEDs depending on how many you're stringing.\u201d","notes":"","box":[62,64,-8,4,10,15],"shape":"bus","cat":"power","cx":63.0,"cy":-2.0},{"n":21,"slug":"motor","name":"Traction motor","zone":"drive","model":"Came with the vehicle, low hours; must be AC to run on the Gen4","source":"video","t0":215,"t1":226,"key":220,"img":"keyframes/21-motor.jpg","hint":"The ribbed motor with the vent grille","said":"\u201cThe motor came with the vehicle, relatively low mileage.\u201d","notes":"The Taylor-Dunn manual in the folder (MB-248-10) covers the DC GT-drive B 2-48, but the Gen4 only runs AC motors. Read the motor nameplate.","box":[72,86,3,12,6,14],"shape":"motor","cat":"drive","cx":79.0,"cy":7.5},{"n":22,"slug":"transaxle","name":"Rear transaxle and differential","zone":"drive","model":"Taylor-Dunn GT automotive-type drive axle (B 2-48)","source":"spec sheet + video","t0":220,"t1":226,"key":223,"img":"keyframes/22-transaxle.jpg","hint":"Differential housing below the motor; brake cables run off it","said":"(shown, not narrated)","notes":"Rear axle line about 55 in behind the front axle (spec-sheet wheelbase).","box":[73,81,-19,19,5,13],"shape":"axle","cat":"drive","cx":77,"cy":-1.5},{"n":23,"slug":"inverter","name":"3000 W pure-sine inverter","zone":"rear","model":"WZRELB 3000 W pure-sine inverter (label visible)","source":"label","t0":226,"t1":235,"key":226,"img":"keyframes/23-inverter.jpg","hint":"The long black inverter","said":"\u201cThis is an AC inverter. So you can run 3,000 watts \u2026 any AC electronics in your camp.\u201d","notes":"","box":[91,97,-18,2,6,12],"shape":"inverter","cat":"camp","cx":94.0,"cy":-8.0},{"n":24,"slug":"converter-12","name":"12 V converter for the LED / stereo bus","zone":"rear","model":"Aluminium finned step-down converter (tag \u201c38\u201d)","source":"video","t0":235,"t1":242,"key":236,"img":"keyframes/24-converter-12.jpg","hint":"Finned aluminium box with the white tag","said":"\u201cThis is, I believe, the 12-volt inverter for the 12-volt bus for the LEDs.\u201d","notes":"Speaker was unsure what it is; check the label.","box":[99,104,-2,7,6,10],"shape":"dcdc","cat":"conv","cx":101.5,"cy":2.5},{"n":25,"slug":"amp","name":"Stereo power amplifier","zone":"rear","model":"12 V car-audio amplifier","source":"video","t0":242,"t1":247,"key":245,"img":"keyframes/25-amp.jpg","hint":"The black amplifier in the next bay","said":"\u201cThat's a power amp on the 12-volt system for your stereo.\u201d","notes":"","box":[106,116,-8,6,6,9],"shape":"audio","cat":"camp","cx":111.0,"cy":-1.0},{"n":26,"slug":"charger","name":"Main battery charger (58.4 V)","zone":"rear","model":"Charger set to 58.4 V maximum (16S LiFePO4)","source":"video","t0":247,"t1":254,"key":250,"img":"keyframes/26-charger.jpg","hint":"The black box under the hand","said":"\u201cThis is the main battery charger at 58.4 volts. That's the maximum [for LiFePO4].\u201d","notes":"","box":[106,116,8,18,6,11],"shape":"charger","cat":"camp","cx":111.0,"cy":13.0},{"n":27,"slug":"key","name":"Key switch","zone":"controls","model":"Key switch in a white enclosure (loose)","source":"video","t0":445,"t1":452,"key":760,"img":"keyframes/27-key.jpg","hint":"White box with the key on a ring","said":"\u201cHere's the key \u2026 you'll have your key wherever you want \u2026 and that was the line contactor that you just heard.\u201d","notes":"Currently loose on top of the electronics bay; mount it in the driver pod.","box":[58,63,15,20,16,20],"shape":"key","cat":"control","cx":60.5,"cy":17.5},{"n":28,"slug":"logic-converter","name":"24\u219212 V logic converter","zone":"controls","model":"Small DC-DC converter","source":"video","t0":456,"t1":475,"key":465,"img":"keyframes/28-logic-converter.jpg","hint":"Where the finger points, beside the key box","said":"\u201cYour primary computerized systems, the power is coming from this 24 volt into this small converter here. The converter steps it down to 12 volts, which is what the Arduino is using.\u201d","notes":"","box":[63,66,11,15,14,17],"shape":"dcdc","cat":"conv","cx":64.5,"cy":13.0},{"n":29,"slug":"arduino","name":"Arduino Mega 2560 drive controller","zone":"controls","model":"Arduino Mega 2560 Rev3; firmware in Complete/Arduino/Loha_Drive_Controls","source":"label + docs","t0":472,"t1":478,"key":742,"img":"keyframes/29-arduino.jpg","hint":"The teal Arduino board in the middle of the stack","said":"\u201cConverter, Arduino Mega.\u201d On why a Mega: \u201cIt's really about the clock speed.\u201d","notes":"The Mega and Uno both run at 16 MHz; the Mega's advantage is pins, timers, serial ports and 8 KB RAM. The two config.h files in the folder use different pin maps, so confirm which firmware is flashed.","box":[66,74,9,18,18,20],"shape":"logic","cat":"control","cx":70.0,"cy":13.5},{"n":30,"slug":"mdd10a","name":"Brake actuator driver","zone":"controls","model":"Cytron MDD10A dual 10 A motor driver (5\u201330 V)","source":"docs + video","t0":478,"t1":488,"key":480,"img":"keyframes/30-mdd10a.jpg","hint":"Black board with capacitors at the top of the stack","said":"\u201cThis is the linear actuator [driver] for the brake. And that's the only thing that it's doing. Probably the only thing it should do since brakes are important.\u201d","notes":"","box":[67,73,15,18,20,21.5],"shape":"logic","cat":"control","cx":70.0,"cy":16.5},{"n":31,"slug":"relays","name":"Relay module: FWD, RVS, FS1","zone":"controls","model":"4-channel 5 V relay module, channels labelled FWD / RVS / FS1 / spare","source":"label","t0":488,"t1":557,"key":745,"img":"keyframes/31-relays.jpg","hint":"Blue relays labelled FWD, RVS, FS1","said":"\u201cThe relay switches talk to the Sevcon \u2026 the FS1 switch is the foot safety switch \u2026 and then reverse and forward.\u201d A seat switch is supported but not set up.","notes":"Recommendation from the builder: replace with industrial relays, because hobby relays fail.","box":[67,73,9,12,20,22],"shape":"logic","cat":"control","cx":70.0,"cy":10.5},{"n":32,"slug":"regulator","name":"Voltage regulator","zone":"controls","model":"Buck regulator module with display","source":"video","t0":611,"t1":616,"key":611,"img":"keyframes/32-regulator.jpg","hint":"Blue module with the small display at the top of the stack","said":"\u201cThis is just a voltage regulator. Nothing special.\u201d","notes":"","box":[71,74,15,18,20,21],"shape":"logic","cat":"control","cx":72.5,"cy":16.5},{"n":33,"slug":"dac","name":"Throttle DAC","zone":"controls","model":"MCP4725 12-bit I\u00b2C DAC, address 0x60 (per docs)","source":"docs + video","t0":652,"t1":702,"key":668,"img":"keyframes/33-dac.jpg","hint":"Where the finger points, lower left of the stack","said":"\u201cThe Sevcon expects an analog input for a potentiometer on the throttle \u2026 this isolates the throttle.\u201d","notes":"Throttle range in firmware: 410\u20133685 counts (about 10\u201390%).","box":[66.5,68.5,12,14,20,21],"shape":"logic","cat":"control","cx":67.5,"cy":13.0},{"n":34,"slug":"ps2-rx","name":"PS2 wireless receiver","zone":"controls","model":"2.4 GHz PlayStation 2 controller receiver","source":"video","t0":786,"t1":806,"key":788,"img":"keyframes/34-ps2-rx.jpg","hint":"Where the hand reaches, by the board's lower left","said":"\u201cRed power LED. If you see the blinking RX, it means it's not linked \u2026 you always press Start.\u201d He prefers wired for the final build.","notes":"Your plan is wired drive-by-wire, so this gets replaced.","box":[64,66,15,18,18,20],"shape":"logic","cat":"control","cx":65.0,"cy":16.5},{"n":35,"slug":"ps2","name":"PS2 wireless controller","zone":"controls","model":"DualShock-style wireless gamepad","source":"video","t0":816,"t1":904,"key":831,"img":"keyframes/35-ps2.jpg","hint":"The controller in hand","said":"Sequence of operation: battery on, key on, choose a direction, FS1, then the accelerator. \u201cReverse \u2026 doesn't have a lot of torque right now \u2026 steering is really slow.\u201d","notes":"Both are tuning settings (Gen4 parameters, firmware constants).","box":[86,92,-23,-19,22,24],"shape":"logic","cat":"control","cx":89.0,"cy":-21.0}],"cats":[["struct","Structure and cabling"],["power","Batteries and power distribution"],["conv","DC-DC conversion"],["drive","Drive, steering and brake"],["control","Control electronics"],["camp","Camp power, charging and audio"]],"zones":[["front","Front"],["battery","Battery bay"],["sides","Sides"],["electronics","Electronics bay"],["drive","Motor bay and rear axle"],["rear","Rear bays"],["controls","Control stack, on top of the electronics bay"]],"transcript":[{"t":0.0,"end":33.0,"text":"I'll just run the report that way. Most of this is documented, but I'll quickly go through what we've discussed. So we have two battery systems here. This is the main battery. Then we have the four in series. Just the four in the back. And this is on this BMS here. And this, the 12 volt is good for stereo, high amp stereo. You can run a full stereo off of this. And it has a fuse, its own fuse here. Its own 12 volt bus here. That's 250 amps.","refs":[5,6,7]},{"t":33.0,"end":65.0,"text":"This is the main BMS for the main battery here. It has a smart shunt, which links to a phone app. It'll tell you the voltage. It has a BMS, a Bluetooth. It will do basically the same thing. Currently, these two are joined by this DC converter, which steps the power down from this voltage to the 12 volt here. And that allows the stereo to pull off the main battery. There's a switch in the electronics that will enable you to shut that off at a certain level so that you get that run home voltage.","refs":[8,9,10]},{"t":66.0,"end":97.0,"text":"You have two isolated converters here. Those are good for power electronics. They prevent any transients from going through. One's at 12 volt, one's at 24 volt. I'm sorry, the red thing? Oh, that's your BMS. This is the main bus for the battery voltage. So anything that's pulling the 48 volts. All the inverters are connected to this and the chargers. So everything is connected to this main bus.","refs":[11,13]},{"t":97.0,"end":121.6,"text":"This is the fuse for the main battery. I'm sorry, what kind of fuse is that? It's like a 250 amp. What happens when it blows? Well, you have to replace it. That's what this thing here is? How would I know what to buy? Replace fuse, I see.","refs":[14,15]},{"t":125.6,"end":150.6,"text":"This is the line contactor. What does that mean? The Sevcon will tell the line contactor to turn on and that will enable power to the system. That way it's not permanently energized. This here is an old fuse. It's not necessary. That was replaced by that. This is your Sevcon Gen 4 controller. So that's the motor controller.","refs":[16,17]},{"t":150.6,"end":175.6,"text":"You replaced that. That's a new thing. Brand new. And the documentation for that is there, but the guy who will sell it to you, he's like the main dude in Boston, America. [unclear] So that's where I will and he'll do any engineering you need on it. But I don't think you will. It's nice to have that resource. And his name is in the documentation? Yeah, he's a good guy.","refs":[18]},{"t":175.6,"end":203.6,"text":"There's too much in here. You'll take some of this out. But this is the steering driver here. And what does that mean that it's a steering driver? It's like a stepper motor controller? Yeah, the stepper motor controller. So you'll probably take those two out to free up space. But those are basically for your animatronics. Yeah, I was using them for animatronics. This is the 24-volt bus. So that's good for your LEDs.","refs":[19,20]},{"t":203.6,"end":232.9,"text":"And that's the 54-volt [the 48 V bus] and that's labeled. And this is the 12-volt bus. That's also good for LEDs depending on how many you're stringing. So that's that compartment. The motor came with the vehicle, relatively low mileage. And this is an AC inverter. So you can run 3,000 watts.","refs":[21,22,23]},{"t":232.9,"end":258.9,"text":"So any AC electronics are in your camp. This is, I believe, the 12-volt inverter for the 12-volt bus for the LEDs. That's a power amp on the 12-volt system for your stereo. This is the main battery charger at 58.4 volts. That's the maximum [for LiFePO4]. And that's the rear compartment.","refs":[3,24,25,26]},{"t":258.9,"end":283.4,"text":"Coming forward, all we have here is the linear actuator for the brake system. And a geared stepper motor for the drive. So then that's just a regular stepper motor and that's controlled by that stepper motor driver which is hooked up to the Arduino.","refs":[2]},{"t":283.4,"end":309.4,"text":"And so then this gear basically is actually correct with the drive shaft. And so this thing I have to take off. Is that these screws? No. I will give you the key shaft and then buy the shaft coupler from McMaster-Carr. And those will match. But you're saying the shaft goes\u2026 I insert it from up here?","refs":[]},{"t":309.4,"end":338.4,"text":"I'll show you how to do that. We're done. So then what are these like? So these are\u2026 Are these labeled? How do I know what all these are? That's a good question. Oh, one is. These are linear actuators. These are all linear actuators. We can label these for you if you'd like, but these three, these are LEDs. So the three wires, LEDs primarily.","refs":[4]},{"t":338.4,"end":363.4,"text":"And those are already connected in on the other end? These were for the steppers in the front. For the animatronics. And if it says L.A., that was for a linear actuator. Okay. So that was like for the head moving up and down or something? Okay. So I'm not using that. So the only linear actuator that I need is this one here that's the brake? Correct. And where's the actual motor? Where's the actuator? This is it right here. Oh, that's it. Okay.","refs":[]},{"t":363.4,"end":388.4,"text":"So while we're on that topic, you're going to rewire. So it's temporarily wired in here. So you'll rewire it. And the colors are on the schematic. But this is the connector that goes back. This is a shielded connector. And that's just like four wires, three wires? Yeah, it's just three wires.","refs":[]},{"t":388.4,"end":415.4,"text":"And then the other two are just power and ground? Red and black? It's just power, ground, and then it tells you the position. And it's set up. I was trying to simplify. I pulled this board out. Let's do this board. So that everything is visible and it's not in a compound space. So let me go through this sequence.","refs":[]},{"t":415.4,"end":439.6,"text":"So on each side of the battery is the primary switch. And that switch is right here. This thing here? Okay. And what does it do? I go in and out. I see. Got it. If it's this way, it's off. And if it's towards the driver, it's on. So that enables the circuit to activate.","refs":[12]},{"t":439.6,"end":465.6,"text":"And there's one on each side? There's one on each side of the battery. We'll leave the other one. Oh, leave the other one for now? Here's the key. So you'll have your key wherever you want. And that was the line contactor that you just heard. So your primary computerized systems, the power is coming from this 24 volt.","refs":[27,28]},{"t":465.6,"end":491.6,"text":"Into this small converter here. The converter steps it down to 12 volts. Which is what the Arduino is using. Converter, Arduino Mega. This is the linear actuator. For the brake? For the brake. And that's the only thing that it's doing. Probably the only thing it should do since brakes are important. And these are the relay switches.","refs":[29,30,31]},{"t":491.6,"end":518.0,"text":"The relay switches talk to the Sevcon. Sevcon's producing, I think, 26 volts. And so the 26 volts is going to ground, and it's just grounding the switch to tell if it's high or low. The way that... So the relays are just there to move the 12 volts to 26 volts. Just to tell the Sevcon what to do.","refs":[]},{"t":518.0,"end":543.0,"text":"There are typically more safeties, and I've put them in there. There's typically a seat switch. So you sit down and it forces the driver to be in position. You may or may not want that. That's not currently set up. The FS1 switch is the foot safety switch, and this tells the computer that you are pressing the foot down on the accelerator. I see. That's like the golf cart mode. Yeah, that's golf cart.","refs":[]},{"t":543.0,"end":567.0,"text":"That way it doesn't get a stray signal. And then reverse and forward. And right now all that is controlled by that? Correct. And we can do that if you like. And hold on. What's this stuff? PWM. So when you set... So the suggestion for setting this up...","refs":[]},{"t":568.0,"end":593.0,"text":"There's a development board in there. A development for the Sevcon? For this. Oh, okay. And it's a board that you can put on top of this. And solder, hard solder, all of these pins in. So you solder all your pins in into one master board. And just put in the box and leave it alone.","refs":[]},{"t":593.0,"end":621.0,"text":"This is just... Because this is a world that I know more about. This is just a standard stepper motor controller. Is there anything special about this? This is just a driver. It will drive any motor. Any pulse. PWM [?]. And this is just a voltage regulator. Nothing special. Nothing special there. And then you just chose the Mega because you needed more pins than you can get on a smaller Arduino.","refs":[32]},{"t":621.0,"end":647.0,"text":"It's fast. It's better to use... You could use a smaller board. But... And how many... Because you're not really using that many pins. I'm not really optimizing for space. No, I got it. It's really just about having memory. It's really about the clock speed. It's just the clock speed. And then what is up here? The one recommendation... One recommendation is to put industrial... Relays. Relays in.","refs":[]},{"t":647.0,"end":675.4,"text":"Just because... Yeah, relays fail. Relays do fail. Relays will not fail. What is this thing here? This is the digital-to-analog controller. So the Sevcon expects a analog input. For a potentiometer... Oh, the brake. On the throttle. Oh, throttle. On the throttle. So this converts this accelerator and it tells it in analog where it wants you to go.","refs":[33]},{"t":675.4,"end":702.7,"text":"And that... You're doing that instead of analog out here because it's smoother or because it was easier or... Yeah, because the digital-to-analog controller is designed to deal with that. Just encapsulates it. You don't want to use the Arduino because, I mean, there's other things bouncing around in the program. So this isolates the throttle.","refs":[]},{"t":702.7,"end":727.1,"text":"So it's... It's just a little safer. This is... And then where's... [unclear] And the brake is not part of this? This is the brake. This is the brake. This is the direction control. Oh, I see. And this is the accelerator. And what about steering? And steering is done all by this. Through the Arduino or not? Through the Arduino.","refs":[]},{"t":727.1,"end":774.2,"text":"So the Arduino will tell the direction. And so where is this wired into here? I think it's over... I think it's right here. I see this pin. This black and... Two wires right here. I see them there. Oh, hold on. And direction. And all of these are carefully documented with the colors and I'll send you photos as well. So the sequence of operation is turn the battery on, key switch on, and for movement, the program requires a direction to be chosen, then the foot safety switch signal is your push on the gas, and then the accelerator.","refs":[]},{"t":774.2,"end":802.0,"text":"So it has to be in that sequence, direction chosen. Typically these golf carts... It's like a golf cart. I have one. Yeah, exactly. So it won't accept any other input. And then this is the receiver for the PlayStation 2. You can make up your own mind whether you want to do wireless or wired. I mean, I tend to think wired is good because there's a lot of things that share a frequency [?] right there.","refs":[34]},{"t":802.0,"end":826.7,"text":"But this is what I had and I had to get it working. So what you'll see is a red power LED. If you see the blinking RX, it means it's not linked. Right, you can't find it. So start... You always press... Start. Well... There's the power switch. It took me three hours, man. I think I lost the project at that point. So make sure that's on.","refs":[35]},{"t":826.7,"end":852.4,"text":"Start. Just to make sure you're clear. Yeah, yeah, clear a bit. You'll see that the brake, it sets so the brake automatically releases right now. And all of this needs to be tuned. But that's all... You're just saying software tuned. Yeah, software tuned. Like that's constants and stuff. Software tuned.","refs":[1]},{"t":852.6,"end":876.8,"text":"So this is FS1, foot safety one. The right, the right, top right, okay. Accelerator here. Oh, there we go. Reverse, same. It doesn't have a lot of torque right now on the reverse. That's fine. So that's a setting issue.","refs":[]},{"t":876.8,"end":902.1,"text":"So if you're on a slope and you're trying to get reverse, just know that's... And then steering right now is left. And then this is also really slow. But primarily because... Oh, it's trying to get ready for you, Zeke.","refs":[]},{"t":902.1,"end":905.1,"text":"So if you want to hear... Yeah, I'll stop.","refs":[]}]};
+const C=D.components, byN={};C.forEach(c=>byN[c.n]=c);
+const CATN=Object.fromEntries(D.cats), ZONEN=Object.fromEntries(D.zones);
+const repo=location.protocol==='file:'||/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
+const VIDEO='../base%20vehicle%20walkthrough.mov';
+const $=s=>document.querySelector(s);
+const mmss=t=>{t=Math.round(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+if(repo)document.querySelectorAll('.repo-only').forEach(e=>e.hidden=false);
+
+/* legend */
+$('#legend').innerHTML=D.cats.map(([k,v])=>`<li class="cat-${k}"><i></i>${v}</li>`).join('')+'<li class="stack"><i></i>Mounted on top of the electronics bay</li>';
+
+/* inventory */
+(function(){let h='';for(const [z,zn] of D.zones){const L=C.filter(c=>c.zone===z);if(!L.length)continue;
+ h+=`<tr class="zone"><td colspan="6">${zn}</td></tr>`;
+ for(const c of L)h+=`<tr class="row cat-${c.cat}" data-n="${c.n}" tabindex="0"><td class="n"><span>${c.n}</span></td><td class="th"><img loading="lazy" src="${c.img}" alt=""></td><td>${c.name}</td><td>${c.model}</td><td class="mut">${c.source}</td><td class="ts">${mmss(c.t0)}</td></tr>`;}
+ $('#inv tbody').innerHTML=h;
+ $('#inv tbody').addEventListener('click',e=>{const r=e.target.closest('tr.row');if(r){select(+r.dataset.n);$('.mapgrid').scrollIntoView({behavior:'smooth',block:'start'})}});
+ $('#inv tbody').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('tr.row');if(r){select(+r.dataset.n);$('.mapgrid').scrollIntoView({block:'start'})}}});
+})();
+
+/* transcript */
+(function(){$('#tx').innerHTML=D.transcript.map(p=>`<p><button type="button" class="ts" data-t="${p.t}">${mmss(p.t)}</button>${p.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')} ${p.refs.map(n=>`<button type="button" class="ref cat-${byN[n].cat}" data-n="${n}">${n} · ${byN[n].name}</button>`).join('')}</p>`).join('');
+ $('#tx').addEventListener('click',e=>{const r=e.target.closest('.ref');if(r){select(+r.dataset.n);$('.mapgrid').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const t=e.target.closest('.ts');if(t&&repo){playAt(+t.dataset.t);$('.mapgrid').scrollIntoView({behavior:'smooth',block:'start'})}});
+ if(!repo)document.querySelectorAll('.tx .ts').forEach(b=>{b.disabled=true;b.style.cursor='default'});
+})();
+
+/* selection */
+let cur=null;const svg=document.querySelector('#planView svg');
+function select(n,quiet){const c=byN[n];if(!c)return;cur=n;
+ const d=$('#detail');d.className='detail cat-'+c.cat;
+ $('#dN').textContent=c.n;$('#dName').textContent=c.name;
+ $('#dCat').textContent=CATN[c.cat]+' · '+ZONEN[c.zone];
+ $('#dModel').textContent=c.model;$('#dSrc').textContent=c.source;
+ $('#dTime').textContent=mmss(c.t0)+'–'+mmss(c.t1)+' · frame '+mmss(c.key);
+ $('#dHint').textContent=c.hint;$('#dSaid').textContent=c.said;
+ $('#dNotes').textContent=c.notes;$('#dNotes').hidden=!c.notes;
+ const img=$('#dImg');img.hidden=false;img.src=c.img;img.alt='Video frame at '+mmss(c.key)+': '+c.name;
+ const v=$('#dVid');if(!v.paused)v.pause();v.hidden=true;
+ svg.classList.add('has-sel');svg.querySelectorAll('.comp').forEach(g=>g.classList.toggle('sel',+g.dataset.n===n));
+ document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('sel',+p.dataset.n===n));
+ if(window.T3)T3.highlight(n);
+ if(!quiet){try{location.replace('#'+c.slug)}catch(e){}}
+}
+function playAt(t){const v=$('#dVid');if(!v.src)v.src=VIDEO;$('#dImg').hidden=true;v.hidden=false;
+ const go=()=>{try{v.currentTime=t}catch(e){};v.play().catch(()=>{})};
+ if(v.readyState>=1)go();else{v.addEventListener('loadedmetadata',go,{once:true});v.load()}}
+$('#dPlay').addEventListener('click',()=>{if(cur)playAt(byN[cur].t0)});
+$('#prev').addEventListener('click',()=>select(cur>1?cur-1:C.length));
+$('#next').addEventListener('click',()=>select(cur<C.length?cur+1:1));
+svg.addEventListener('click',e=>{const g=e.target.closest('.comp');if(g)select(+g.dataset.n)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.comp');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(+g.dataset.n)}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,video'))return;if(e.key==='ArrowRight'&&e.altKey===false&&document.activeElement.closest('#detail,.stage'))$('#next').click();if(e.key==='ArrowLeft'&&document.activeElement.closest('#detail,.stage'))$('#prev').click()});
+
+/* view switch */
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.view;
+ document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#planView').hidden=v!=='plan';$('#threeView').hidden=v!=='three';$('.tools3d').hidden=v!=='three';
+ if(v==='three')start3d();else if(window.T3)T3.pause();try{localStorage.setItem('bv-view',v)}catch(e){}}));
+
+/* ---------- 3D ---------- */
+let loading3d=false;
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.appendChild(s)})}
+async function start3d(){if(window.T3){T3.resume();return}if(loading3d)return;loading3d=true;
+ try{if(!window.THREE)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
+  if(!THREE.OrbitControls)await loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');
+  window.T3=build3d();if(cur)T3.highlight(cur);}
+ catch(err){$('#threeView').insertAdjacentHTML('beforeend','<div class="err3d">The 3D model needs three.js from cdnjs.cloudflare.com and jsdelivr.net, and one of them did not load. The plan view has the same information.</div>')}}
+
+function build3d(){
+ const cv=$('#cv'),wrap=$('#threeView'),pinsEl=$('#pins');
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(30,1.5,1,3000);
+ const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.12;ctl.maxPolarAngle=Math.PI*.495;ctl.minDistance=60;ctl.maxDistance=900;
+ S.add(new THREE.HemisphereLight(0xffffff,0x667080,.85));const sun=new THREE.DirectionalLight(0xffffff,.75);sun.position.set(-80,220,120);S.add(sun);
+ const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+ const P=(x,y,z)=>new THREE.Vector3(x-60.5,z,-y);  // vehicle inches -> scene
+ const mats={},meshesByN={},pickables=[];
+ function mat(key,opt){const m=new THREE.MeshStandardMaterial(Object.assign({roughness:.75,metalness:.08},opt||{}));m.userData.tok=key;mats[key+(opt&&opt.opacity?'_t':'')+Math.random()]=m;return m}
+ function box(b,m,parent){const [x0,x1,y0,y1,z0,z1]=b;const g=new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0);const me=new THREE.Mesh(g,m);me.position.copy(P((x0+x1)/2,(y0+y1)/2,(z0+z1)/2));(parent||S).add(me);return me}
+ /* ground */
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(420,260),mat('--paper'));ground.rotation.x=-Math.PI/2;S.add(ground);
+ /* chassis */
+ const steel=mat('--wheel',{metalness:.3,roughness:.6}),skin=mat('--line-soft',{metalness:.35,roughness:.5,transparent:true,opacity:.3,depthWrite:false});
+ [[19.5,21.5],[-21.5,-19.5]].forEach(([a,b])=>box([0,121,a,b,18,24],steel));
+ [[22,22.6],[-22.6,-22]].forEach(([a,b])=>box([0,121,a,b,8,24],skin));  // side skirts, see-through so the bays stay visible
+ [[0,2],[29.3,30.7],[45.3,46.7],[62.4,63.6],[73.4,74.6],[89.4,90.6],[103.8,105.2],[119,121]].forEach(([a,b])=>box([a,b,-19.5,19.5,20,24],steel));
+ box([-4,0,-21,21,10,13.5],mat('--c-power',{roughness:.9}));      // wooden 2x4 bumper (tinted)
+ const tyre=mat('--wheel',{roughness:.95});
+ for(const ax of [22,77])for(const s of [-1,1]){const w=new THREE.Mesh(new THREE.CylinderGeometry(9,9,5.7,28),tyre);w.rotation.x=Math.PI/2;w.position.copy(P(ax,s*19,9));S.add(w)}
+ /* battery-top texture */
+ function cellTex(rows,cols){const c=document.createElement('canvas');c.width=128;c.height=256;const g=c.getContext('2d');g.fillStyle='#2a2f3a';g.fillRect(0,0,128,256);g.strokeStyle='#9aa6b8';g.lineWidth=3;
+  for(let i=0;i<=rows;i++){g.beginPath();g.moveTo(0,i*256/rows);g.lineTo(128,i*256/rows);g.stroke()}for(let j=0;j<=cols;j++){g.beginPath();g.moveTo(j*128/cols,0);g.lineTo(j*128/cols,256);g.stroke()}
+  g.fillStyle='#d64a3a';for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){g.fillRect(j*128/cols+8,i*256/rows+6,10,8);g.fillRect((j+1)*128/cols-18,i*256/rows+6,10,8)}
+  const t=new THREE.CanvasTexture(c);return t}
+ /* components */
+ for(const c of C){const [x0,x1,y0,y1,z0,z1]=c.box;const grp=new THREE.Group();grp.userData.n=c.n;
+  const m=mat('--c-'+c.cat);m.userData.base=true;
+  if(c.shape==='motor'){const r=(y1-y0)/2,me=new THREE.Mesh(new THREE.CylinderGeometry(r,r,x1-x0,24),m);me.rotation.z=Math.PI/2;me.position.copy(P((x0+x1)/2,(y0+y1)/2,(z0+z1)/2));grp.add(me)}
+  else if(c.shape==='axle'){const t=new THREE.Mesh(new THREE.CylinderGeometry(1.8,1.8,y1-y0,16),m);t.rotation.x=Math.PI/2;t.position.copy(P(77,0,9));grp.add(t);box([73,81,-6,3,5,13],m,grp)}
+  else if(c.shape==='cable'){for(const dy of [-1.6,0,1.6]){const pts=[[64,22],[50,26],[36,27],[30,34],[22,62],[10,74],[3,70]].map(([x,z])=>P(x,dy,z));
+   const me=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,1.1,8,false),m);grp.add(me)}}
+  else if(c.shape==='steel'){for(const x of [4,28])for(const y of [-15,15])box([x-1,x+1,y-1,y+1,24,84],m,grp);
+   for(const y of [-15,15])box([3,29,y-1,y+1,82,84],m,grp);for(const x of [4,28])box([x-1,x+1,-16,16,82,84],m,grp);
+   box([3,29,-1,1,58,60],m,grp);for(const y of [-15,15])box([4,28,y-.6,y+.6,40,42],m,grp)}
+  else if(c.shape==='battery'){const mats6=[m,m,new THREE.MeshStandardMaterial({map:cellTex(c.n===5?8:2,2),roughness:.7}),m,m,m];
+   const g=new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0);const me=new THREE.Mesh(g,mats6);me.position.copy(P((x0+x1)/2,(y0+y1)/2,(z0+z1)/2));grp.add(me)}
+  else box(c.box,m,grp);
+  grp.traverse(o=>{if(o.isMesh){o.userData.n=c.n;pickables.push(o)}});
+  S.add(grp);meshesByN[c.n]=grp;}
+ /* covers */
+ const covers=new THREE.Group();covers.visible=false;S.add(covers);
+ box([46,63,-20,20,24,24.4],mat('--line',{transparent:true,opacity:.28}),covers);
+ for(const [a,b] of [[-18,-1],[1,18]])box([74.5,89.5,a,b,24,24.3],new THREE.MeshStandardMaterial({color:0xd8661c,roughness:.6}),covers);
+ for(const [a,b] of [[30,46],[90,121]])box([a,b,-20,20,24,24.3],mat('--line-soft',{metalness:.4,roughness:.45}),covers);
+ /* selection outline */
+ const outline=new THREE.Box3Helper(new THREE.Box3(),0xffffff);outline.visible=false;S.add(outline);
+ /* pins */
+ const pinEls={};pinsEl.innerHTML=C.map(c=>`<button type="button" class="pin cat-${c.cat}" data-n="${c.n}" title="${c.n}. ${c.name}">${c.n}</button>`).join('');
+ pinsEl.querySelectorAll('.pin').forEach(p=>{pinEls[p.dataset.n]=p;p.addEventListener('click',()=>select(+p.dataset.n))});
+ const anchor={};for(const c of C){const [x0,x1,y0,y1,z0,z1]=c.box;anchor[c.n]=c.shape==='steel'?P(16,0,86):c.shape==='cable'?P(40,0,28):P((x0+x1)/2,(y0+y1)/2,z1+1.2)}
+ /* theme */
+ function recolor(){for(const k in mats){const m=mats[k];const v=tok(m.userData.tok);if(v)m.color.set(v)}
+  R.setClearColor(new THREE.Color(tok('--card')||'#F7F8FA'));outline.material.color.set(tok('--flag')||'#B8348A');highlight(cur,true)}
+ /* camera presets */
+ const VIEWS={top:[[0,250,.01],[0,10,0]],iso:[[-135,175,150],[4,16,0]],side:[[0,40,270],[0,30,0]]};
+ let anim=null;function view(k,instant){const [p,t]=VIEWS[k];const to=new THREE.Vector3(...p),tt=new THREE.Vector3(...t);
+  if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){cam.position.copy(to);ctl.target.copy(tt);ctl.update();return}
+  anim={p0:cam.position.clone(),t0:ctl.target.clone(),p1:to,t1:tt,s:performance.now()}}
+ document.querySelectorAll('[data-cam]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-cam]').forEach(x=>x.setAttribute('aria-pressed',x===b));view(b.dataset.cam)}));
+ $('#optNums').addEventListener('change',e=>pinsEl.classList.toggle('off',!e.target.checked));
+ $('#optCovers').addEventListener('change',e=>{covers.visible=e.target.checked});
+ /* picking */
+ const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+ cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+ cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const r=cv.getBoundingClientRect();
+  ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+  const hit=ray.intersectObjects(pickables,false).filter(h=>h.object.visible)[0];if(hit)select(hit.object.userData.n)});
+ function highlight(n){for(const k in meshesByN){meshesByN[k].traverse(o=>{if(o.isMesh){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.emissive)m.emissive.setRGB(0,0,0)})}})}
+  const g=meshesByN[n];if(!g){outline.visible=false;return}
+  const col=new THREE.Color(tok('--c-'+byN[n].cat));g.traverse(o=>{if(o.isMesh){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.emissive)m.emissive.copy(col).multiplyScalar(.55)})}});
+  outline.box.setFromObject(g).expandByScalar(.8);outline.visible=true}
+ /* materials are shared per component, so give each component its own */
+ /* resize + loop */
+ function size(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ new ResizeObserver(size).observe(wrap);size();view('top',true);recolor();
+ const v3=new THREE.Vector3();let running=true;
+ function frame(now){if(!running)return;requestAnimationFrame(frame);
+  if(anim){const k=Math.min(1,(now-anim.s)/550),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.position.lerpVectors(anim.p0,anim.p1,e);ctl.target.lerpVectors(anim.t0,anim.t1,e);if(k>=1)anim=null}
+  ctl.update();R.render(S,cam);
+  const w=wrap.clientWidth,h=wrap.clientHeight;
+  for(const c of C){v3.copy(anchor[c.n]).project(cam);const el=pinEls[c.n];if(v3.z>1){el.style.display='none';continue}el.style.display='';
+   el.style.left=((v3.x+1)/2*w).toFixed(1)+'px';el.style.top=((1-v3.y)/2*h).toFixed(1)+'px'}}
+ requestAnimationFrame(frame);
+ const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',recolor);
+ new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ return {highlight,pause(){running=false},resume(){if(!running){running=true;size();requestAnimationFrame(frame)}}};
+}
+
+/* boot */
+const fromHash=C.find(c=>'#'+c.slug===location.hash);
+select(fromHash?fromHash.n:5,true);
+window.addEventListener('hashchange',()=>{const c=C.find(c=>'#'+c.slug===location.hash);if(c&&c.n!==cur)select(c.n,true)});
+try{if(localStorage.getItem('bv-view')==='three')document.querySelector('[data-view="three"]').click()}catch(e){}
+</script>
+
+</body>
+</html>

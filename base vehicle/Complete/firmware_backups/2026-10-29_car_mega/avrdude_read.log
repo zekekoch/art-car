@@ -1,0 +1,5 @@
+Reading flash memory ...
+Reading | ################################################## | 100% 33.23s
+Writing 262144 bytes to output file board_dump_full.hex
+
+Avrdude done.  Thank you.
