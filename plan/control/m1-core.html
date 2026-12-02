@@ -32,7 +32,7 @@
 <p class="lede">The Teensy 4.1 and everything it needs to stay alive: power from either battery, a 5 V rail, a protected 3.3 V supply for sensors, the CAN link to the driver's control box and a one-way link to the lights. Modules M2 to M5 plug into it.</p>
 
 <h2>What it does</h2>
-<p>M1 is the computer. It reads the driver's commands from the control box over CAN, and it owns every signal that goes to the other four modules: direction and throttle to M3, step pulses to M4, brake PWM to M5, a heartbeat to M2. It runs from 24 V or 12 V, whichever is present, and passes that same supply on to the brake driver.</p><p><b>Status:</b> schematic and board finished in KiCad; ERC and DRC clean. Nothing milled or built.</p>
+<p>M1 is the computer. It reads the driver's commands from the control box over CAN, and it owns every signal that goes to the other four modules: direction and throttle to M3, step pulses to M4, brake PWM to M5, a heartbeat to M2. It runs from 24 V or 12 V, whichever is present, and passes that same supply on to the brake driver.</p><p><b>Status:</b> schematic and board finished in KiCad; ERC and DRC clean. The board is milled, soldered and tested.</p>
 
 <h2>The circuit, stage by stage</h2>
 <figure>
@@ -114,7 +114,7 @@
 
 <h2>Not yet verified</h2>
 <ul>
-<li>Footprints for the WAGO blocks, SL headers, TO-220s, TSR 1-2450 and polyfuse have not been checked against physical parts. Print <a href="../../control/pcb/drive-core-m1/docs/assembly-bottom.pdf">assembly-bottom.pdf</a> at 100 % and lay the parts on it before milling.</li><li>D1 and D2 may need a heatsink at brake stall current.</li><li>The layout is machine-routed and passes DRC; nobody has reviewed it for noise or current sharing.</li><li>Every value is from datasheets and arithmetic. Nothing has been bench-tested.</li>
+<li>D1 and D2 may need a heatsink at brake stall current.</li><li>The layout is machine-routed and passes DRC; nobody has reviewed it for noise or current sharing.</li>
 </ul>
 
 <footer class="src"> · <a href="../control.html">All modules</a> · <a href="m2-safety.html">M2 Safety →</a></footer>

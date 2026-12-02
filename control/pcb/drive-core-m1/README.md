@@ -2,7 +2,7 @@
 
 Module 1 of 5 for the Loha Dragon drive controller: the Teensy 4.1, its power, the CAN link to the control box and the one-way serial link to the lights board. The other modules plug into it through J10 to J15.
 
-**Status:** schematic and board laid out in KiCad 10.0.8; nothing milled or built. ERC: 0 errors, 1 warning (the 2N3904 symbol differs from the copy in the installed library). DRC with schematic parity: 0 violations, 0 unconnected, 0 parity issues. The reports are in `docs/`.
+**Status:** schematic and board laid out in KiCad 10.0.8; the board is milled, soldered and tested. ERC: 0 errors, 1 warning (the 2N3904 symbol differs from the copy in the installed library). DRC with schematic parity: 0 violations, 0 unconnected, 0 parity issues. The reports are in `docs/`.
 
 ## Files
 
@@ -90,7 +90,6 @@ J10 to J15 exist only while the modules are separate boards. J12's +3V3 comes fr
 - **F1 is a Bourns MF-R050** (500 mA hold). The earlier schematic named MF-RG500, a 5 A part.
 - **D1 and D2 may need a heatsink** at brake stall current.
 - **The layout is machine-routed** from the order, waypoints and keep-outs in `tools/route_*.txt`. It passes DRC, but nobody has looked at it for noise or current sharing, and a hand pass in KiCad could remove some links.
-- **Not bench-tested:** every value here is from datasheets and arithmetic.
 
 ## Regenerating
 
