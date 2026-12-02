@@ -32,7 +32,7 @@ Before ordering, search the CSV for the manufacturer part number, not just the D
 - Line items come from the PDF that DigiKey attached to each email. 2019 to 2022 orders use the invoice. 2024 to 2026 orders use the order acknowledgement, because their invoices aren't in the mail. Quantities on an acknowledgement are what was ordered, not necessarily what shipped.
 - No line in any document shows a backorder or a cancellation. SO102904594 and SO103140617 were delayed and later shipped in full, per DigiKey's shipping emails.
 - A few 2021 invoice lines show the Molex part number in the DigiKey part column. They're kept as DigiKey printed them.
-- Parts bought from other sellers (Adafruit, Amazon, Mouser, LCSC) aren't here.
+- Parts bought from other sellers aren't here.
 - The original PDFs aren't in this repo because they show a shipping address. They're kept privately in the project files.
 
 ## Checked against the next-rev to-buy list
