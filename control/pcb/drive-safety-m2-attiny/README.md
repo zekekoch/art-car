@@ -95,7 +95,7 @@ Fuses: lfuse 0x62 (factory default, 1 MHz), hfuse 0xDD, efuse 0xFF.
 
 ## Next rev plan
 
-Agreed with Zeke on 1 December 2026 for the next revision. Plan only: the schematic, board and firmware above are unchanged.
+Agreed with Zeke on 1 December 2026 for the next revision. Plan only: the schematic, board and firmware above are unchanged. The M3 half of section 1 (the 74HCT08 and its resistors) is now drawn in `../drive-sevcon-m3-oneboard`; its J62 expects LOOP_C and an OK output from this board, with an assumed pin order.
 
 **Candidate chip: ATtiny1614 (SOIC-14).** It has a hardware USART for section 2, a factory-calibrated internal oscillator (about ±2 %, which settles the serial clock problem below) and single-pin UPDI programming in place of the 6-pin ISP header. Zeke is fine with SOIC parts as long as they mill cleanly; check the SOIC pads on the Othermill before committing. It is a different AVR family, so the firmware's pin and timer setup in `m2_safety.c` needs porting; `m2_logic.h` should carry over.
 

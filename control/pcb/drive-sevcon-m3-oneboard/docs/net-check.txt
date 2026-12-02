@@ -1,0 +1,16 @@
+One-board M3 netlist checks (tools/check_nets.py)
+50 parts, 43 nets
+
+1. Footprints
+
+2. Connections
+
+3. Power inputs driven (flags on: +3V3, +5V, GND, ISO_GND, LOOP_5V)
+
+4. Output conflicts
+
+5. Isolation
+  logic zone (26 nets): +3V3 +5V A_FS1 A_FWD A_REV A_SPARE DRV_FS1 DRV_FWD DRV_REV DRV_SPARE FS1 FS1_G FWD FWD_G GND LOOP_5V M2_OK OK_G REV REV_G SCL SDA SEV_CAN_RX SEV_CAN_TX SPARE_G SPARE_IN
+  battery zone (17 nets): CAN_TERM DAC_OUT FS1_A FS1_RTN FWD_A ISO_5V ISO_9V ISO_GND ISO_SCL ISO_SDA PWR_LED REV_A SEV_CANH SEV_CANL SPARE_A SPARE_B THROTTLE
+
+Result: PASS, 0 problems

@@ -88,11 +88,14 @@ Traction power off throughout; J51 not connected to the car for steps 1 to 4.
 - **Sevcon pin 19 input resistance.** R4 adds 470 Ω in series; against a typical analog input that is a negligible error, but I have not found the figure in the Gen4 manual.
 - **LP2950 heat with CAN fitted.** The ISO1050 can draw 50 to 70 mA from the isolated 5 V. The regulator then dissipates about 0.3 W, which a TO-92 handles but runs warm. Without CAN the load is under 20 mA.
 - **CAN ground.** The transceiver's ground is ISO_GND, which reaches the Sevcon through B1−. I left Sevcon pin 22 (CAN GND) unconnected to avoid a second ground path.
-- **PS1 and A1 footprints** are unassigned.
+- **PS1 and A1 footprints** are unassigned here; rev B (`../drive-sevcon-m3-oneboard`) assigns them.
+- **The J50 table** above doesn't match M1 rev A's J11 order (GND, SDA, SCL, FWD, REV, FS1, +3V3, +5V). Rev B follows M1.
 
 ## Next rev plan
 
-Decided with Zeke on 1 December 2026: the next M3 is **one board** instead of the PhotoMOS board plus this one, so there are fewer boards, cables and connectors to deal with. Plan only: the schematic and the PhotoMOS layout are unchanged.
+Decided with Zeke on 1 December 2026: the next M3 is **one board** instead of the PhotoMOS board plus this one, so there are fewer boards, cables and connectors to deal with.
+
+**The one-board schematic is drawn** (rev B, 2 December 2026) in `../drive-sevcon-m3-oneboard`, with every part's footprint assigned. It is not laid out yet. This folder and the PhotoMOS board stay as rev A. The plan below is what that schematic follows; its README has the pin tables, the LED current and back-powering numbers, and the open items.
 
 - **Two zones, one wide gap.** The isolation boundary doesn't fall between "relays" and "throttle": both straddle it. The logic zone holds the 74HCT08, the PhotoMOS LED side, the Teensy side of the I2C isolator and the DC-DC input, all on the Teensy's ground. The battery zone holds the PhotoMOS contacts, the DAC, its regulator, the isolated side of the I2C isolator and the optional CAN transceiver, all on traction battery negative (B1-). Only the PhotoMOS parts, the ISO1540 and the isolated DC-DC bridge the gap. Make the gap well over the 4 mm in the layout rule below, with no copper in it and nothing routed under the bridging parts; a milled slot under the isolators is worth considering.
 - **74HCT08 replaces the ULN2003**, as in M2's next-rev plan (`../drive-safety-m2-attiny/README.md`): powered from the loop-gated 5 V, each gate ANDs a Teensy pin with M2's OK signal and drives its PhotoMOS LED directly.
@@ -101,7 +104,7 @@ Decided with Zeke on 1 December 2026: the next M3 is **one board** instead of th
 Background from the call, not decided:
 
 - SOIC surface-mount parts are fine if they mill cleanly on the Othermill.
-- Connectors: leaning toward WAGO PCB lever terminals over screw terminals, because screws can loosen under vibration, or toward locking pluggable connectors so the board comes out without undoing every wire.
+- Connectors: leaning toward WAGO PCB lever terminals over screw terminals, because screws can loosen under vibration, or toward locking pluggable connectors so the board comes out without undoing every wire. Still open: the rev B schematic uses WAGO placeholders and swaps to Micro-Fit with one setting.
 
 ## Layout rule
 

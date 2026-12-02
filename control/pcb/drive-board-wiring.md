@@ -69,7 +69,7 @@ Outputs sink current, so step is active-low in firmware. 48 V, motor and encoder
 
 ### J5 Sevcon (M3, isolated side) — 2601-1105 + 2601-1104
 
-This table is the signal list. The M3 schematic splits it across two connectors: FWD, REV, FS1 and their returns are on the existing PhotoMOS board's J2, and THROTTLE, B-, CAN H and CAN L are on J51 of `control/pcb/drive-sevcon-m3`. Sevcon pin 22 (CAN GND) is left unconnected.
+This table is the signal list. The M3 schematic splits it across two connectors: FWD, REV, FS1 and their returns are on the existing PhotoMOS board's J2, and THROTTLE, B-, CAN H and CAN L are on J51 of `control/pcb/drive-sevcon-m3`. Sevcon pin 22 (CAN GND) is left unconnected. The one-board rev B schematic (`control/pcb/drive-sevcon-m3-oneboard`) puts them on J63 (switches) and J64 (throttle and CAN).
 
 | Pin | Net | To |
 |---|---|---|

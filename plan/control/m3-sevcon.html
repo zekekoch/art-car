@@ -32,7 +32,7 @@
 <p class="lede">Everything that touches the Sevcon Gen4, with nothing connecting the Teensy's ground to the battery negative. Board A closes the FWD, REV and FS1 inputs with isolated solid-state contacts. Board B makes the 0–5 V throttle on an isolated supply.</p>
 
 <h2>What it does</h2>
-<p>The Sevcon's inputs are referenced to the traction pack's negative terminal. Today the hobby relays isolate three of them, but the throttle DAC ties the Arduino's ground to the pack. M3 isolates all of it: light crosses the gap for the contacts, and a digital isolator plus a small isolated DC-DC converter carry the throttle.</p><p><b>Status:</b> board A (contacts) is laid out and passes ERC and DRC; not built. Board B (throttle) is schematic only.</p>
+<p>The Sevcon's inputs are referenced to the traction pack's negative terminal. Today the hobby relays isolate three of them, but the throttle DAC ties the Arduino's ground to the pack. M3 isolates all of it: light crosses the gap for the contacts, and a digital isolator plus a small isolated DC-DC converter carry the throttle.</p><p><b>Status:</b> board A (contacts) is laid out and passes ERC and DRC; not built. Board B (throttle) is schematic only.</p><p><b>Next rev, one board:</b> both boards merged, with a 74HCT08 in place of the ULN2003, is drawn as a schematic (rev B, 2 December 2026) but not laid out. Connector style is still open. See <a href="../../control/pcb/drive-sevcon-m3-oneboard/README.md">its README</a>.</p>
 
 <h2>The circuit, stage by stage</h2>
 <figure>
@@ -41,6 +41,9 @@
 </figure><figure>
   <a href="../../control/pcb/drive-sevcon-m3/docs/circuit.svg"><img src="../../control/pcb/drive-sevcon-m3/docs/circuit.svg" alt="M3 throttle board circuit diagram"></a>
   <figcaption>Board B, isolated throttle and optional CAN, redrawn for reading.</figcaption>
+</figure><figure>
+  <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/circuit.svg"><img src="../../control/pcb/drive-sevcon-m3-oneboard/docs/circuit.svg" alt="M3 one-board rev B circuit diagram"></a>
+  <figcaption>Next rev: both boards on one, the PhotoMOS LEDs gated by a 74HCT08 with M2's OK. Schematic only.</figcaption>
 </figure>
 <ol>
 <li><b>A: command in.</b> A Teensy pin going high turns on one channel of U1, a ULN2003A transistor array. An unpowered or floating input reads as off.</li><li><b>A: light across the gap.</b> The ULN output pulls current through a 390 Ω resistor and the LED inside a PhotoMOS relay (U2, U3). The LED supply is <code>+5V_SAFE</code> from M2, so M2 can open all three contacts at once.</li><li><b>A: contact out.</b> The PhotoMOS output is a dry contact between the Sevcon input pin and B1−. FS1's return goes through e-stop pole 1 first. A 3 mm LED per channel shows what is commanded.</li><li><b>B: isolated supply.</b> PS1 turns the board's 5 V into an isolated 9 V; U2 regulates it to exactly 5.0 V, because the DAC's output scales with its supply.</li><li><b>B: throttle.</b> U1 (ISO1540) carries I2C across the gap to the MCP4725 DAC. R4 and C6 filter its output; R5 pulls the throttle to 0 V whenever the board is unpowered.</li><li><b>B: optional CAN.</b> U3 (ISO1050) lets the Teensy read Sevcon telemetry. Leave it off the board unless wanted.</li>
@@ -103,6 +106,12 @@
 <tr><td><a href="../../control/pcb/drive-sevcon-m3/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
 <tr><td><a href="../../control/pcb/drive-sevcon-m3/README.md">README.md</a></td><td>Design notes</td></tr>
 <tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-sevcon-m3">whole folder</a></td><td>Everything, on GitHub</td></tr>
+<tr><td><b>Next rev, one board</b></td><td></td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-oneboard/drive-sevcon-m3-oneboard.kicad_pro">drive-sevcon-m3-oneboard.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/bom.csv">bom.csv</a></td><td>Parts list</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-oneboard/README.md">README.md</a></td><td>Design notes, pin tables, open items</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-sevcon-m3-oneboard">whole folder</a></td><td>Everything, on GitHub</td></tr>
 </table></div>
 
 <h2>Testing this board alone</h2>
@@ -128,7 +137,7 @@
 
 <h2>Not yet verified</h2>
 <ul>
-<li>A PhotoMOS usually fails shorted, where a relay usually fails open. A shorted FS1 channel is why FS1 also runs through the e-stop.</li><li>The PhotoMOS footprint has not been checked against a part. Print <a href="../../control/pcb/sevcon-photomos-interface/docs/bottom-copper-1to1.pdf">bottom-copper-1to1.pdf</a> at 100 % and set the parts on it.</li><li>Sevcon pin numbers (18, 11, 3, 19) come from Byron's spreadsheet. Check them against the installed connector before crimping.</li><li>The supply voltage of today's DAC, its I2C address and its header order.</li><li>Board B has no layout; PS1 and A1 have no footprints assigned.</li>
+<li>A PhotoMOS usually fails shorted, where a relay usually fails open. A shorted FS1 channel is why FS1 also runs through the e-stop.</li><li>The PhotoMOS footprint has not been checked against a part. Print <a href="../../control/pcb/sevcon-photomos-interface/docs/bottom-copper-1to1.pdf">bottom-copper-1to1.pdf</a> at 100 % and set the parts on it.</li><li>Sevcon pin numbers (18, 11, 3, 19) come from Byron's spreadsheet. Check them against the installed connector before crimping.</li><li>The supply voltage of today's DAC, its I2C address and its header order.</li><li>Board B has no layout; PS1 and A1 have no footprints assigned there (the one-board schematic assigns them).</li>
 </ul>
 
 <footer class="src"><a href="m2-safety.html">← M2 Safety</a> · <a href="../control.html">All modules</a> · <a href="m4-steering.html">M4 Steering →</a></footer>

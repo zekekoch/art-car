@@ -1,0 +1,34 @@
+Qty,Refs,Value,Footprint,MPN,Note
+1,A1,MCP4725 breakout,Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical,Adafruit 935 or the one on the car,Pin order assumed Adafruit 935: check
+1,C1,4.7u,Capacitor_SMD:C_1206_3216Metric,,PS1 input
+1,C2,4.7u,Capacitor_SMD:C_1206_3216Metric,,
+1,C3,10u 16V,Capacitor_THT:CP_Radial_D5.0mm_P2.50mm,,Electrolytic or tantalum: the LP2950 is not stable with a ceramic alone
+1,C4,100n,Capacitor_SMD:C_1206_3216Metric,,U1 side 1
+2,C5 C6,100n,Capacitor_SMD:C_1206_3216Metric,,
+1,C7,100n,Capacitor_SMD:C_1206_3216Metric,,"U3 side 1, optional"
+1,C8,100n,Capacitor_SMD:C_1206_3216Metric,,"U3 side 2, optional"
+1,C10,100n,Capacitor_SMD:C_1206_3216Metric,,U4
+1,D1,green,LED_THT:LED_D3.0mm,,Isolated supply is up
+1,J60,From M1 J11,m3_oneboard:WAGO_2601_1x08_Horizontal_Milled,WAGO 2601-1108,
+1,J61,"From M1 J14 (CAN, optional)",m3_oneboard:WAGO_2601_1x02_Horizontal_Milled,WAGO 2601-1102,
+1,J62,From M2 (next rev),m3_oneboard:WAGO_2601_1x03_Horizontal_Milled,WAGO 2601-1103,
+1,J63,Sevcon switches,m3_oneboard:WAGO_2601_1x06_Horizontal_Milled,WAGO 2601-1106,
+1,J64,Sevcon throttle and CAN,m3_oneboard:WAGO_2601_1x04_Horizontal_Milled,WAGO 2601-1104,
+1,J65,Spare command,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,Optional 0.1 in header for the SPARE channel; leave off if unused
+1,JP1,CAN term,Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,,Close only if this board is at the end of the bus
+1,PS1,B0509S-1WR3,Converter_DCDC:Converter_DCDC_TRACO_TME_03xxS_05xxS_12xxS_Single_THT,Mornsun B0509S-1WR3,Footprint is Traco TME SIP-4 (same pinout and pitch); check the body
+1,R1,680,Resistor_SMD:R_1206_3216Metric,,About 10 mA: the converter's minimum load
+2,R2 R3,4.7k,Resistor_SMD:R_1206_3216Metric,,
+1,R4,470,Resistor_SMD:R_1206_3216Metric,,
+5,R5 R15 R16 R17 R18,100k,Resistor_SMD:R_1206_3216Metric,,
+1,R6,120,Resistor_SMD:R_1206_3216Metric,,Optional
+1,R7,10k,Resistor_SMD:R_1206_3216Metric,,Optional. Keeps the bus recessive while the Teensy resets
+4,R10 R11 R12 R13,10k,Resistor_SMD:R_1206_3216Metric,,
+1,R14,10k,Resistor_SMD:R_1206_3216Metric,,One series resistor for all four B inputs
+1,R19,100k,Resistor_SMD:R_1206_3216Metric,,"OK pulled down at the gate: reset, unprogrammed or broken wire all read off"
+4,R20 R21 R22 R23,390,Resistor_SMD:R_1206_3216Metric,,
+1,U1,ISO1540,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,TI ISO1540DR,
+1,U2,LP2950-5.0,Package_TO_SOT_THT:TO-92_Inline_Wide,TI LP2950ACZ-5.0,
+1,U3,ISO1050DUB,Package_SO:SOP-8_6.62x9.15mm_P2.54mm,TI ISO1050DUBR,Optional: fit only to read the Sevcon over CAN
+1,U4,74HCT08,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,TI SN74HCT08DR,
+2,U5 U6,AQW210EHA,m3_oneboard:Panasonic_AQW21xEHA_SMD,Panasonic AQW210EHA,
