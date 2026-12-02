@@ -40,7 +40,7 @@
 <dl class="kv">
 <dt>Vehicle</dt><dd>Taylor-Dunn B 2-48 burden carrier, 48 V. Service manual: <a href="../base%20vehicle/byron-handover/Vehicle%20Drive/MB-248-10.pdf">MB-248-10</a>. Serial number, load plate and axle ratio not yet read off the car.</dd>
 <dt>Drive</dt><dd>Taylor-Dunn separately excited brushed DC motor on the GT rear transaxle; rear-wheel drive, wheelbase about 55″.</dd>
-<dt>Motor controller</dt><dd>Sevcon Gen4 DC (sep-ex), new. CAN node 1 at 500 kbit/s. Current settings: <a href="../base%20vehicle/loha.dcf">loha.dcf</a> (exported 9 November 2026).</dd>
+<dt>Motor controller</dt><dd>Sevcon Gen4 DC (sep-ex, for brushed DC motors), 36/48 V, part number 634F75601, new. Not an AC Gen4 and not a Millipak. CAN node 1 at 500 kbit/s. Throttle on pin 19 takes a pot or a 0–5 V / 0–10 V signal referenced to B−; this car feeds it a DAC voltage. Direction and foot switch on pins 18 (FWD), 11 (REV) and 3 (FS1). Current settings: <a href="../base%20vehicle/loha.dcf">loha.dcf</a> (exported 9 November 2026). All controller and vehicle facts with sources: <a href="../docs/vehicle-facts.md">vehicle facts</a>.</dd>
 <dt>Traction battery</dt><dd>16 LiFePO4 cells in series: 51.2 V nominal, 58.4 V full, with a Bluetooth BMS and a smart shunt. See <a href="power.html">Power</a>.</dd>
 <dt>House battery</dt><dd>4 LiFePO4 cells, 12.8 V, own BMS, 250 A fuse and bus.</dd>
 <dt>Steering</dt><dd>Stepper motor on a worm gearbox driving the steering shaft, StepperOnline CL86T closed-loop driver on 48 V.</dd>
@@ -82,7 +82,8 @@
 </ul>
 <h3>Sevcon Gen4</h3>
 <ul>
-<li><a href="../base%20vehicle/byron-handover/Vehicle%20Drive/Gen4%20Product%20Manual%20V3%204.pdf">Gen4 Product Manual V3.4</a> and <a href="../manuals/Gen4%20DC%20Product%20Guide.pdf">Gen4 DC Product Guide</a>.</li>
+<li><a href="../docs/vehicle-facts.md">Vehicle facts</a>: model, part number, throttle input and the 23-pin connector, checked against the DC guide.</li>
+<li><a href="../manuals/Gen4%20DC%20Product%20Guide.pdf">Gen4 DC Product Guide</a> is the manual for this controller. The <a href="../base%20vehicle/byron-handover/Vehicle%20Drive/Gen4%20Product%20Manual%20V3%204.pdf">Gen4 Product Manual V3.4</a> in the handover covers the AC Gen4; its wiring does not apply.</li>
 <li>Connector: <a href="../base%20vehicle/byron-handover/Vehicle%20Drive/sevcon_pinout_wireside.png">pinout, wire side</a> · <a href="../base%20vehicle/byron-handover/Vehicle%20Drive/sevcon_pinout_front.png">pinout, front</a> · <a href="../base%20vehicle/byron-handover/Vehicle%20Drive/sevcon_new_plug_keep_cut.png">which wires to keep and cut</a> · <a href="../base%20vehicle/byron-handover/Vehicle%20Drive/Wiring%20Diagram_Electricmotorsports_Raul.jpg">wiring diagram from Electric Motorsports</a>.</li>
 <li>Configuration tool: <a href="../base%20vehicle/byron-handover/BorgWarner%20SVT%20Sevcon%20interface%20tool/DVT-Manual.pdf">DVT manual</a> · <a href="../base%20vehicle/byron-handover/BorgWarner%20SVT%20Sevcon%20interface%20tool/Sevcon%20Software%20Instructions.pdf">software instructions</a>. Windows program, IXXAT USB-to-CAN adapter.</li>
 <li><a href="../base%20vehicle/loha.dcf">loha.dcf</a>: the controller's full parameter set. <a href="../scripts/sevcon_sniff.py">sevcon_sniff.py</a> reads the CAN bus.</li>
@@ -108,6 +109,7 @@
 <li><b>Payload.</b> The September review found six occupied pods exceed a B-248's listed 2,450–3,000 lb. Read this car's load plate and serial, weigh it, and decide how many pods it carries.</li>
 <li><b>Fit the body to this chassis.</b> The <a href="pods.html">pods</a>, <a href="roof.html">roof</a> and <a href="specification.html">specification</a> were drawn on a custom 54 × 120″ frame with receiver sleeves through its rails. Measure the Taylor-Dunn frame and redraw the mounts.</li>
 <li><b>Trailer.</b> Measure overall width and weight against the 57″ ramp opening and 1,810 lb ramp rating.</li>
+<li><b>Controller label.</b> Photograph the Gen4 DC label to confirm the part number and whether it is the 400 A or 500 A unit.</li>
 <li><b>Motor nameplate.</b> The walkthrough notes (items 17 and 21) guessed an AC motor; the commissioning record and the controller's own file say sep-ex DC. Photograph the plate to close it.</li>
 <li><b>Steering motor.</b> The docs list an open-loop NEMA 17 on a closed-loop driver. Read the motor label and the gearbox ratio.</li>
 <li>Labels still to read: cell capacity, BMS and shunt models, main fuse type. Listed on the <a href="power.html">power page</a>.</li>

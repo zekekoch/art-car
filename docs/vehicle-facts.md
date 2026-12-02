@@ -1,0 +1,68 @@
+# Vehicle facts
+
+One place for the base vehicle's hard facts: what is fitted, how it is wired, and where each fact comes from. When a doc elsewhere disagrees with this page, check the source listed here and fix the one that is wrong.
+
+Last checked 2 December 2026.
+
+## Motor controller
+
+| Fact | Value | Source |
+|---|---|---|
+| Model | Sevcon (BorgWarner) **Gen4 DC**, sep-ex, for brushed DC motors. Not an AC Gen4 and not a Millipak. | Controller's own parameter file `base vehicle/loha.dcf` (product name "Gen4 DC"); Byron's knowledge-transfer sheet |
+| Part number | 634F75601 | `base vehicle/byron-handover/Commissioning/Knowledge_Transfer_Integrated_2026-10-26.xlsx`, marked "Confirmed" |
+| Voltage class and size | 36/48 V. The Gen4 DC guide lists only Size 4 (400 A or 500 A armature, 50 A field). Which current rating this unit is has not been read off the label. | `manuals/Gen4 DC Product Guide.pdf`, table 4 |
+| Bought from | Electric Motorsports (Raul Aguilar), San Leandro, new | Knowledge-transfer sheet |
+| CAN | CANopen node 1, 500 kbit/s | `loha.dcf` |
+| Model plate photo | **None in the repo yet.** The walkthrough frame `base vehicle/walkthrough/keyframes/17-gen4.jpg` shows the box but not its label. Photograph the label and add it here. | |
+| Manual to use | `manuals/Gen4 DC Product Guide.pdf`. The handover's `Gen4 Product Manual V3 4.pdf` is the AC Gen4 manual; its wiring drawings do not apply. | |
+
+### Throttle input
+
+Pin 19 is "Pot 1 wiper in". Per the Gen4 DC guide it takes either a 3-wire pot (500 Ω to 10 kΩ, fed from the controller's 5 V on pin 7 or 10 V on pin 6) or a voltage source of 0 to 5 V or 0 to 10 V. It is referenced to the controller's B− terminal, and the guide says the throttle ground must run straight to B−, with no shared path. Leave at least 0.5 V between the top of the valid throttle range and the wire-off fault level.
+
+As commissioned by Byron (still in the controller): voltage input from an MCP4725 DAC, start voltage about 0.7 V, end voltage 1.5 V (`0x2910`, changed from 4.5 V). The DAC idles at about 0.50 V and Triangle sends about 1.45 V, which is near full demand, not 20 %. Pin 6 (pot supply) is cut and unused. M3 keeps the voltage-source approach, isolated and referenced to B−.
+
+### Signal connector
+
+23-way AMPSeal, Tyco 770680-1. Pin numbers from the Gen4 DC guide, table 17.
+
+| Pin | Gen4 DC function | Use on this car | M3 plan |
+|---|---|---|---|
+| 1 | Key switch in | Pack voltage with key on | not M3 |
+| 3 | Digital input 3, usually FS1 | FS1 (foot switch), switched to B− | FS1 pin 3: matches |
+| 8 | CAN High | CAN H | optional ISO1050 |
+| 11 | Digital input 2, usually REV | Reverse, switched to B− | REV pin 11: matches |
+| 15 | CAN Low | See note below | optional ISO1050 |
+| 16 | Output supply + (battery voltage to the contactor coil's high side) | Line contactor coil | not M3 |
+| 17 | Contactor out 1, low side, usually the line contactor | Line contactor coil | not M3 |
+| 18 | Digital input 1, usually FWD | Forward, switched to B− | FWD pin 18: matches |
+| 19 | Pot 1 wiper in (throttle) | Throttle from DAC | throttle pin 19: matches |
+| 22 | CAN ground (not B−) | CAN ground | optional ISO1050 |
+| 23 | CAN termination: link to pin 15 to switch in the internal 120 Ω | Jumper to 15 | |
+
+Cut and insulated in the new plug: 2, 4, 5, 6, 7, 9, 10, 12, 13, 14, 20, 21 (`sevcon_new_plug_keep_cut.png`).
+
+Digital inputs 1 to 3 are type A/B: about 68 to 82 kΩ to B+ and 70 kΩ to B−, so a switch to B− works as the car is wired now, and only about 1 mA flows.
+
+**Where the repo's pin pictures disagree with the guide.** `sevcon_pinout_wireside.png` and `sevcon_new_plug_keep_cut.png` label pin 23 "CAN Low" and pin 15 "CAN term". The guide has them the other way round: 15 is CAN Low and 23 is the termination link. With the 15–23 jumper in place it works either way. If the jumper is ever removed (for example, if another node becomes the bus end), the CAN Low wire must be on pin 15. The pictures also mark pins 16/17 as "which is which unverified"; per the guide, 16 is the battery-voltage supply and 17 the switched low side.
+
+## Earlier mix-ups, settled
+
+- **AC or DC.** The walkthrough notes (items 17 and 21) said the Gen4 drives AC motors and the motor "must be AC". That came from the AC Gen4 manual in the handover folder. The controller's own file, the part number and the commissioning record all say Gen4 DC sep-ex, so the motor is a separately excited brushed DC motor. The motor's nameplate is still unread.
+- **Throttle scale.** Older notes say Triangle is 20 % throttle. That was true with the 4.5 V end voltage; at 1.5 V it is about 92 %.
+
+## Base vehicle
+
+| Fact | Value | Source |
+|---|---|---|
+| Vehicle | Taylor-Dunn B 2-48 burden carrier, 48 V. Bought running from Byron, October 2026. Serial, load plate and axle ratio not read yet. | `plan/base-vehicle.html` |
+| Service manual | Taylor-Dunn MB-248-10 (covers the DC GT-drive B 2-48) | `base vehicle/byron-handover/Vehicle Drive/MB-248-10.pdf` |
+| Drive | Sep-ex brushed DC motor on the Taylor-Dunn GT rear transaxle; rear-wheel drive; wheelbase about 55 in | walkthrough, spec sheet |
+| Traction battery | 16S LiFePO4: 51.2 V nominal, 58.4 V full; Bluetooth BMS and smart shunt; disconnects, about 250 A main fuse, line contactor ahead of the Sevcon | `plan/power.html` |
+| Sevcon battery limits (reported) | Battery current limit 25 A, regen 0 A (`0x2870` / `0x2871`); "fully charged battery" set to 48 V, to be checked against the 58.4 V pack | `plan/power.html`, knowledge-transfer sheet |
+| House battery | 4S LiFePO4, 12.8 V, own BMS, 250 A fuse and bus | `plan/base-vehicle.html` |
+| DC buses | 48 V, 24 V and 12 V; Victron Orion-Tr isolated converters, so pack negative is not the 12 V or 24 V ground | `plan/power.html` |
+| Steering | Stepper on a worm gearbox; StepperOnline CL86T V3.0 closed-loop driver on 48 V | walkthrough |
+| Brake | Progressive Automations PA-14P actuator with position feedback on the stock hydraulic brake, 24 V | `plan/base-vehicle.html` |
+| Drive sequence | Direction first, then FS1, then throttle; the Sevcon refuses any other order | walkthrough, commissioning record |
+| Camp power | 58.4 V charger, WZRELB 3000 W pure-sine inverter, stereo | walkthrough |
