@@ -92,3 +92,39 @@ Fuses: lfuse 0x62 (factory default, 1 MHz), hfuse 0xDD, efuse 0xFF.
 - Interrupt priority: a heartbeat edge and a 1 ms tick landing together are handled one after the other; I have not measured the worst-case jitter this adds to the 4 ms and 30 ms limits.
 - The 4 to 30 ms window assumes the Teensy toggles its pin every 5 ms. Change `HB_MIN_MS` and `HB_MAX_MS` if the drive loop runs at a different rate.
 - Everything listed as unverified in the 74HCT123 README about the loop (PhotoMOS LED voltage, switch wetting current, F1 footprint) applies here too.
+
+## Next rev plan
+
+Agreed with Zeke on 1 December 2026 for the next revision. Plan only: the schematic, board and firmware above are unchanged.
+
+### 1. One 74HCT08 on M3 replaces Q1, Q2 and the ULN2003
+
+Today M2 switches +5V_SAFE with Q1 (2N3904) and Q2 (2N3906) plus R7 to R10, and the M3 PhotoMOS board drives its LEDs through a ULN2003. Next rev, one 74HCT08 (quad AND, DIP-14) on M3 does both jobs:
+
+- It runs from the loop-gated 5 V (LOOP_C, after the neutral switch and e-stop), so the PhotoMOS LED current still flows through both switches and opening either still cuts it with no chip involved.
+- Each gate ANDs one Teensy pin (FWD, REV, FS1) with the ATtiny's OK signal and sources its PhotoMOS LED directly through its resistor. Inputs are active-high.
+- The fourth gate is spare (SPARE channel, or a status output).
+
+Catches to design for:
+
+- **Back-powering.** An unpowered CMOS chip can be powered through its inputs from the Teensy and the ATtiny, which could hold an output up with the loop open. Put about 10 k in series on each input, or use a part with power-off (Ioff) protection, and check on the bench that every output stays low with the loop open and all inputs high.
+- **Output sag.** An HCT output drops under a few mA of load. Recalculate the 390 ohm LED resistors from the datasheet's VOH at the actual current so each AQW210EHA still gets at least Panasonic's 5 mA minimum.
+- **OK defaults low.** Pull the OK input down on M3, at the gate, so a floating ATtiny pin in reset, an unprogrammed chip or a broken OK wire all read as off.
+- **Self-check.** With Q2 gone the ATtiny can't read +5V_SAFE back. Decide what it checks instead, for example the gate outputs, or the OK line at the M3 end.
+- **Indicator LEDs.** The ULN2003's per-channel indicator LEDs go with it. Drop them, or hang them off the gate outputs and count their current.
+
+### 2. One-way serial status line to the Teensy
+
+SAFE_OK and NEUTRAL can't tell the Teensy why it was shut off. Add a status line:
+
+- ATtiny TX to a Teensy hardware serial RX, one-way only, through about 1 k in series, so nothing the Teensy does can affect M2.
+- J40 is full at 5 pins, so it becomes 6 (and M1's J10 with it). If the fault and heartbeat LEDs go (section 3), PB0 or PB1 frees up for TX; otherwise TX shares an ISP pin.
+- Slow baud, for example 9600. Send a status byte a few times a second with bits for: e-stop open, loop broken, heartbeat fault, latched, and Q2 or self-check fault. If the bytes stop, the Teensy treats M2 as faulted.
+- **Clock accuracy.** The ATtiny runs on its internal oscillator, which is only about ±10 % uncalibrated; async serial needs roughly ±3 %. Calibrate OSCCAL per chip, or have the Teensy measure the bit time from a sync pattern.
+- The Teensy shows the status on the dashboard UI.
+
+### 3. Remove most of M2's LEDs
+
+In the car the board won't be reachable, so state goes to the Teensy and the dashboard instead. Drop D1 loop, D3 safe, D4 apply and D5 fault with their 1 k resistors. Keep one LED, power or heartbeat, for bench work when the serial line itself is the problem.
+
+D1 runs from LOOP_C and D3 from +5V_SAFE, so removing them takes about 6 mA off the loop. Most of the roughly 40 mA on the safe rail today is on the M3 PhotoMOS board (its LEDs and per-channel indicators), which section 1 changes.
