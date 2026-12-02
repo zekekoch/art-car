@@ -32,7 +32,7 @@
 <p class="lede">The part of the drive board that does not trust the Teensy. It makes <code>+5V_SAFE</code>, the only supply for the LEDs that close the Sevcon's FWD, REV and FS1 contacts, and it tells M5 to apply the brake when that supply drops.</p>
 
 <h2>What it does</h2>
-<p>For the car to drive, three things must be true at once: the neutral switch is in drive, the e-stop is released, and the Teensy is toggling its heartbeat pin on schedule. M2 checks all three in hardware. If any fails, the Sevcon's inputs open within about 31 ms and the brake is applied for 3 seconds at limited current.</p><p><b>Status:</b> schematic checked; breadboard built and bench-tested, all nine steps pass; board laid out 1 December 2026, not milled. A no-code version using a 74HCT123 timer chip is kept as a fallback: <a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-safety-m2">drive-safety-m2</a>.</p>
+<p>For the car to drive, three things must be true at once: the neutral switch is in drive, the e-stop is released, and the Teensy is toggling its heartbeat pin on schedule. M2 checks all three in hardware. If any fails, the Sevcon's inputs open within about 31 ms and the brake is applied for 3 seconds at limited current.</p><p><b>Status:</b> schematic checked; breadboard built and bench-tested, all nine steps pass; board laid out 1 December 2026 and milled; the soldered board is under test (below). A no-code version using a 74HCT123 timer chip is kept as a fallback: <a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-safety-m2">drive-safety-m2</a>.</p>
 
 <h2>The circuit, stage by stage</h2>
 <figure>
@@ -113,12 +113,37 @@
 <tr><td>8</td><td>Move it back to drive</td><td>Safe on, no apply</td></tr>
 </table></div>
 
+<h2>Testing a soldered board</h2>
+<p>Needs: a multimeter, a 5 V supply on J40 (pin 4 is +5V, pin 3 is GND), a link across J7 pins 1 and 2 (neutral switch in drive), a link across J9 pins 1 and 2 (e-stop released), and one loose jumper wire. Find the pads on the <a href="../../control/pcb/drive-safety-m2-attiny/docs/board-bottom-labeled.svg">labeled copper-side drawing</a>. Nothing connected to J41 or J42 until the board passes.</p>
+<h3>1. No power, ATtiny out of its socket, both links fitted</h3>
+<div class="scroll"><table>
+<tr><th>Measure</th><th>Expect</th><th>If not</th></tr>
+<tr><td>J40 pin 3 to J41 pin 2, J42 pin 3, J43 pin 6 and socket pin 14</td><td>Continuity</td><td>A ground wire link is missing or not soldered</td></tr>
+<tr><td>J40 pin 3 to the square pad of each LED</td><td>Continuity</td><td>The square pad is the cathode. D2, D4 and D5 reach ground through the 35 mm wire link.</td></tr>
+<tr><td>J40 pin 4 to J40 pin 3</td><td>About 5 k&Omega;</td><td>Near 0 &Omega;: +5V is bridged to ground</td></tr>
+<tr><td>J40 pin 4 to J9 pin 2</td><td>A few ohms, through F1 and both links</td><td>Open: check F1 and the long LOOP_B wire link</td></tr>
+<tr><td>J41 pin 1 to J41 pin 2</td><td>4 to 5 k&Omega;</td><td>Near 0 &Omega;: +5V_SAFE is bridged to ground</td></tr>
+<tr><td>Each LED on the meter's diode range, red probe on the round pad</td><td>A faint glow, or a reading near 2 V</td><td>Glows only with the probes swapped: the LED is in backwards. No glow either way: the meter cannot drive it, so go by step 2.</td></tr>
+</table></div>
+<h3>2. Power on, ATtiny still out</h3>
+<div class="scroll"><table>
+<tr><th>Do</th><th>Expect</th></tr>
+<tr><td>Apply 5 V</td><td>Loop LED on, the other four off</td></tr>
+<tr><td>Read socket pin 1 against pin 14</td><td>5 V</td></tr>
+<tr><td>Read socket pins 12 and 13</td><td>5 V on each; 0 V on pin 13 with the J9 link pulled</td></tr>
+<tr><td>Jumper socket pin 1 to socket pin 10 (enable)</td><td>Safe LED on, loop LED stays bright, J41 pin 1 at about 4.9 V</td></tr>
+<tr><td>Remove the jumper</td><td>Safe LED off, J41 pin 1 at 0 V</td></tr>
+</table></div>
+<p>The jumper stands in for the chip raising enable, so this proves Q1, Q2 and their resistors before any firmware is involved. If the safe LED stays off, read Q1's middle lead (about 0.65 V with the jumper in) and the Q1 end of R9 (under 0.2 V) to find which transistor is not switching.</p>
+<h3>3. ATtiny in</h3>
+<p>Power off, fit the chip with its notch matching the socket, then flash it through J43 and run the lamp test and the eight steps above. The firmware only ever turns an LED fully on or off, so a dim glow is a fault, not a state.</p>
+
 <h2>Firmware</h2>
 <ul><li><a href="../../control/pcb/drive-safety-m2-attiny/firmware/m2_logic.h">m2_logic.h</a>: every decision, no hardware access, so the same file runs on the chip and in the test.</li><li><a href="../../control/pcb/drive-safety-m2-attiny/firmware/m2_safety.c">m2_safety.c</a>: pins, timer and interrupt setup. <a href="../../control/pcb/drive-safety-m2-attiny/firmware/m2_safety.hex">m2_safety.hex</a> is the built image.</li><li><a href="../../control/pcb/drive-safety-m2-attiny/firmware/test_host.c">test_host.c</a> · <a href="../../control/pcb/drive-safety-m2-attiny/firmware/lamp_test.c">lamp_test.c</a> · <a href="../../control/pcb/drive-safety-m2-attiny/firmware/Makefile">Makefile</a>.</li><li>Fuses: lfuse 0x62, hfuse 0xDD, efuse 0xFF (1 MHz internal oscillator, 2.7 V brown-out).</li></ul>
 
 <h2>Not yet verified</h2>
 <ul>
-<li>The board is not milled. Its enlarged pads have not been checked against physical parts.</li><li>The 4 to 30 ms window assumes the Teensy toggles the heartbeat every 5 ms. Change <code>HB_MIN_MS</code> and <code>HB_MAX_MS</code> if the drive loop runs at another rate.</li><li>PhotoMOS LED voltage from +5V_SAFE, switch wetting current through the loop, and the F1 footprint.</li>
+<li>No soldered board has passed the full test yet. On the first one the safe LED does not light and the fault and apply LEDs glow dimly while the heartbeat runs; the cause has not been found.</li><li>The wider programmer header pads (J43) were drawn after the first board was milled and have not been cut.</li><li>The 4 to 30 ms window assumes the Teensy toggles the heartbeat every 5 ms. Change <code>HB_MIN_MS</code> and <code>HB_MAX_MS</code> if the drive loop runs at another rate.</li><li>PhotoMOS LED voltage from +5V_SAFE, switch wetting current through the loop, and the F1 footprint.</li>
 </ul>
 
 <footer class="src"><a href="m1-core.html">← M1 Core</a> · <a href="../control.html">All modules</a> · <a href="m3-sevcon.html">M3 Sevcon →</a></footer>
