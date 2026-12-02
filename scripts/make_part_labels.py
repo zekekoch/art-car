@@ -187,14 +187,14 @@ def design_A(c, p, w, h):
         y -= body + 1
     b = bands(p["name"]) if p["prefix"] == "R" and "axial" in p["spec"] else None
     if b and y > m + 9:
-        draw(c, m, y, b, REG, 6, 0.25)
+        draw(c, m, y, b, REG, body)
     draw(c, m, m + 1, dk(p), REG, fit(dk(p), REG, inner, 6.5), 0.2)
 
 
 def tape_text_w(p):
     """22 mm unless a line won't fit even at the smallest size; then longer."""
-    need = max(width(p["name"], BOLD, 5), width(p["spec"], REG, 4.5),
-               width(dk(p), REG, 4.5)) + 1
+    need = max(width(p["name"], BOLD, 5), width(p["spec"], BOLD, 4.5),
+               width(dk(p), BOLD, 4.5)) + 1
     return max(TAPE_TEXT_W, need)
 
 
@@ -217,18 +217,19 @@ def tape_text(c, p, x0, h):
     line2 = p["spec"]
     if p["kind"] and p["prefix"] not in ("R", "C"):
         both = f'{p["spec"]} · {p["kind"]}' if p["spec"] else p["kind"]
-        if width(both, REG, 5.25) <= tw:
+        if width(both, BOLD, 5.25) <= tw:
             line2 = both
     s1 = fit(p["name"], BOLD, tw, 8.5, 5)
-    s2 = fit(line2, REG, tw, 6.5, 4.5)
-    s3 = fit(dk(p), REG, tw, 6, 4.5)
+    # all bold and solid black: thin or grey strokes print faint on tape
+    s2 = fit(line2, BOLD, tw, 6.5, 4.5)
+    s3 = fit(dk(p), BOLD, tw, 6, 4.5)
     block = s1 + s2 + s3 + 3
     y = (h + block) / 2 - s1 * 0.8
     draw(c, cx, y, p["name"], BOLD, s1, align="centre")
     y -= s2 + 1.5
-    draw(c, cx, y, line2, REG, s2, align="centre")
+    draw(c, cx, y, line2, BOLD, s2, align="centre")
     y -= s3 + 1.5
-    draw(c, cx, y, dk(p), REG, s3, 0.15, align="centre")
+    draw(c, cx, y, dk(p), BOLD, s3, align="centre")
 
 
 def design_T(c, p, w, h):
