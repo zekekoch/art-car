@@ -127,67 +127,49 @@ JX = 1540           # right-edge terminals (J51)
 
 
 # ================================================================ 1, 2: gated PhotoMOS channels
-ROWS = [("FWD", "J60.4", "from M1 J11.4 (Teensy)", "U5 (1 of 2)", ("8", "7"), ("J63.1", "FWD_A", "to Sevcon pin 18"), None),
-        ("REV", "J60.5", "from M1 J11.5 (Teensy)", "U5 (2 of 2)", ("6", "5"), ("J63.2", "REV_A", "to Sevcon pin 11"), None),
-        ("FS1", "J60.6", "from M1 J11.6 (Teensy)", "U6 (1 of 2)", ("8", "7"), ("J63.3", "FS1_A", "to Sevcon pin 3"),
-         ("J63.4", "FS1_RTN", "e-stop pole 1, then B1-")),
-        ("SPARE_IN", "J65.1", "optional 0.1 in header", "U6 (2 of 2)", ("6", "5"), ("J63.5", "SPARE_A", "spare contact pair"),
-         ("J63.6", "SPARE_B", "spare contact pair"))]
-BUS, GX = 322, 340
-PD = 250          # pull-down node
-text(GX + 25, 122, "U4  74HCT08", 13, INK, "middle", "bold")
-text(GX + 25, 137, "one AND gate per channel", 11, GREY, "middle")
+ROWS = [("FWD", "J60.4", "from M1 J11.4 (Teensy)", "U6 (2 of 2)", ("6", "5"), ("J63.5", "FWD_A", "to Sevcon pin 18"), None),
+        ("REV", "J60.5", "from M1 J11.5 (Teensy)", "U5 (1 of 2)", ("7", "8"), ("J63.3", "REV_A", "to Sevcon pin 11"), None),
+        ("FS1", "J60.6", "from M1 J11.6 (Teensy)", "U5 (2 of 2)", ("5", "6"), ("J63.1", "FS1_A", "to Sevcon pin 3"),
+         ("J63.2", "FS1_RTN", "e-stop pole 1, then B1-")),
+        ("SPARE_IN", "J65.1", "optional 0.1 in header", "U6 (1 of 2)", ("8", "7"), ("J66.1", "SPARE_A", "spare contact pair"),
+         ("J66.2", "SPARE_B", "spare contact pair"))]
+U4_IN, U4_OUT = [5, 3, 1, 7], [12, 14, 16, 10]
+GX = 300          # ULN2003A channel box, left edge
+text(GX + 40, 122, "U4  ULN2003A", 13, INK, "middle", "bold")
+text(GX + 40, 137, "one channel per PhotoMOS LED", 11, GREY, "middle")
 for i, (ch, jp, src, pm, (o1, o2), ra, rb) in enumerate(ROWS):
     y = 190 + i * 110
     k = ch.split("_")[0]
-    gi = ["1, 2", "4, 5", "9, 10", "12, 13"][i]; go = ["3", "6", "8", "11"][i]
-    term_l(TX, y - 12, jp, ch, src)
-    res(TX + 6, y - 12, 236, y - 12, "R1%d 10k" % i)
-    dot(PD, y - 12); line(236, y - 12, PD, y - 12)
-    res(PD, y - 12, PD, y + 52, "R1%d 100k" % (i + 5)); gnd(PD, y + 52)
-    if i == 0:
-        line(PD, y - 12, GX, y - 12)
-    else:
-        hop(PD, GX, y - 12, BUS)
-    dot(BUS, y + 12); line(BUS, y + 12, GX, y + 12)
-    andgate(GX, y)
-    text(GX + 18, y + 38, "pins " + gi + " / " + go, 10, GREY, "middle")
-    res(GX + 50, y, B1, y, "R2%d 390" % i)
-    text(GX + 54, y + 18, "DRV_" + k, 11, NET, "start", "bold")
+    term_l(TX, y + 28, jp, ch, src)
+    wire((TX + 6, y + 28), (GX, y + 28))
+    box(GX, y + 10, GX + 80, y + 46)
+    pl(GX, y + 28, str(U4_IN[i]) + " in"); pr(GX + 80, y + 28, "out " + str(U4_OUT[i]))
+    wire((GX + 80, y + 28), (B1, y + 28))
+    text(GX + 86, y + 44, "K_" + k, 11, NET, "start", "bold")
+    pwr(GX + 60, y, "+5V_SAFE"); res(GX + 60, y, B1, y, "R2%d 330" % i)
     # PhotoMOS: LED on the left, contact on the right
     box(B1, y - 30, B2, y + 45)
     text(BX, y - 38, pm + "  AQW210EHA", 13, INK, "middle", "bold")
-    pl(B1, y, ("1" if o1 == "8" else "3") + "  A"); pl(B1, y + 28, ("2" if o1 == "8" else "4") + "  K")
+    pl(B1, y, ("1" if o1 in "78" else "3") + "  A"); pl(B1, y + 28, ("2" if o1 in "78" else "4") + "  K")
     pr(B2, y, o1); pr(B2, y + 28, o2)
     text(B1 + 30, y + 15, "LED", 11, GREY); text(B2 - 30, y + 15, "contact", 11, GREY, "end")
-    wire((B1, y + 28), (452, y + 28), (452, y + 54)); gnd(452, y + 54)
     wire((B2, y), (JX - 6, y)); term_r(JX, y, *ra)
     if rb:
         wire((B2, y + 28), (JX - 6, y + 28)); term_r(JX, y + 28, *rb)
     else:
         wire((B2, y + 28), (720, y + 28), (720, y + 40)); ignd(720, y + 40)
         text(732, y + 32, "to ISO_GND on the board", 11, GREY)
-marker(GX + 25, 160, 1)
+marker(GX - 75, 128, 1)
 marker(B2 + 22, 160, 2)
 
-# OK from M2, shared by all four B inputs
-Y = 620
-term_l(TX, Y, "J62.2", "M2_OK", "from M2 (next rev)")
-res(TX + 6, Y, 236, Y, "R14 10k"); line(236, Y, PD, Y); dot(PD, Y)
-res(PD, Y, PD, Y + 56, "R19 100k"); gnd(PD, Y + 56)
-wire((PD, Y), (BUS, Y), (BUS, 202))
-text(BUS + 6, Y - 8, "OK_G", 13, NET, "start", "bold")
-text(BUS + 6, Y + 8, "pulled down at the gate: every channel is off unless M2 says OK", 11, GREY)
-
-# U4 supply: the loop-gated 5 V, so the LED current still runs through the neutral switch and e-stop
-Y = 712
-term_l(TX, Y, "J62.1", "LOOP_5V", "from M2")
-wire((TX + 6, Y), (410, Y))
-dot(330, Y); cap(330, Y, 752, "C10 100n"); gnd(330, 752)
-box(410, Y - 20, 490, Y + 20)
-text(450, Y - 3, "U4", 12, INK, "middle", "bold"); text(450, Y + 12, "14 VCC, 7 GND", 10, GREY, "middle")
-text(500, Y - 8, "LOOP_C, after the neutral switch and e-stop pole 2:", 11, GREY)
-text(500, Y + 6, "opening either cuts every PhotoMOS LED. J62.3 is GND.", 11, GREY)
+# +5V_SAFE: the only supply for the PhotoMOS LEDs
+Y = 640
+term_l(TX, Y, "J62.1", "+5V_SAFE", "from M2 J41.1")
+wire((TX + 6, Y), (330, Y)); pwr(330, Y, "+5V_SAFE")
+dot(260, Y); cap(260, Y, 680, "C10 100n"); gnd(260, 680)
+text(360, Y - 14, "Fed through the neutral switch, e-stop pole 2 and M2's Q2:", 11, GREY)
+text(360, Y, "any of the three cuts every PhotoMOS LED. J62.2 is GND.", 11, GREY)
+text(360, Y + 14, "U4 channels 2, 4 and 6 are parked: inputs to GND, outputs and COM to +5V_SAFE.", 11, GREY)
 
 MOFF[0] = 2
 o.append(f'<g transform="translate(0,{DY})">')
@@ -209,7 +191,7 @@ pl(B1, Y, "2  +Vin"); pr(B2, Y, "+Vo  4")
 pb(510, 270, "1  GND"); pb(610, 270, "0V  3")
 line(510, 270, 510, 290); gnd(510, 290)
 line(610, 270, 610, 290); ignd(610, 290)
-name_l(488, 300, "PS1  B0509S-1WR3", "isolated DC-DC, 5 V in, 9 V out, 1 W")
+name_l(488, 300, "PS1  NME0509SC", "isolated DC-DC, 5 V in, 9 V out, 1 W")
 marker(B1 + 20, 132, 1)
 
 wire((B2, Y), (970, Y))
@@ -288,7 +270,7 @@ dot(1350, SDA); cap(1350, SDA, 530, "C6 100n"); ignd(1350, 530)
 dot(1440, SDA); res(1440, SDA, 1440, 560, "R5 100k"); ignd(1440, 560)
 term_r(JX, SDA, "J64.1", "THROTTLE", "to Sevcon pin 19")
 marker(1395, SDA - 26, 5)
-term_r(JX, 600, "J64.2", "ISO_GND", "to B1- (battery negative)")
+term_r(JX, 600, "J64.2, 3", "ISO_GND", "to B1- (battery negative)")
 wire((JX - 6, 600), (1500, 600), (1500, 615)); ignd(1500, 615)
 
 # ================================================================ 6: optional CAN
@@ -319,8 +301,8 @@ wire((610, 715), (700, 715)); cap(700, 715, 758, "C8 100n"); ignd(700, 758)
 
 wire((B2, CH), (JX - 6, CH))
 wire((B2, CL), (JX - 6, CL))
-term_r(JX, CH, "J64.3", "SEV_CANH", "to Sevcon pin 8")
-term_r(JX, CL, "J64.4", "SEV_CANL", "to Sevcon pin 15")
+term_r(JX, CH, "J64.4", "SEV_CANH", "to Sevcon pin 8")
+term_r(JX, CL, "J64.5", "SEV_CANL", "to Sevcon pin 15")
 dot(860, CH); res(860, CH, 860, 856, "R6 120")
 # JP1: open solder jumper, two pads
 line(860, 856, 860, 864)
@@ -342,9 +324,9 @@ text(BX - 12, 104, "Teensy side (GND)", 13, "#dc2626", "end", "bold")
 bx, by = 1100, 568
 for i, t in enumerate((
     "What each stage does",
-    "1. U4 ANDs each Teensy command with M2's OK. It runs",
-    "    from LOOP_5V, so opening the loop cuts every LED.",
-    "2. Each gate output drives a PhotoMOS LED through 390R;",
+    "1. Each LED runs from +5V_SAFE through 330R. U4 sinks",
+    "    its cathode when the Teensy command is high.",
+    "2. The LED closes its PhotoMOS contact;",
     "    the contact closes the Sevcon input to B1-.",
     "3. PS1 makes an isolated 9 V from M1's 5 V.",
     "    R1 and D1 give it its minimum load.",
@@ -360,8 +342,8 @@ for i, t in enumerate((
 
 # ================================================================ legend
 ly = 1054 + DY
-gnd(52, ly - 6); text(74, ly + 4, "GND: Teensy-side ground, J60.1 and J62.3", 12)
-ignd(52, ly + 24); text(74, ly + 38, "ISO_GND: isolated ground, tied to battery negative through J64.2", 12)
+gnd(52, ly - 6); text(74, ly + 4, "GND: Teensy-side ground, J60.1 and J62.2", 12)
+ignd(52, ly + 24); text(74, ly + 38, "ISO_GND: isolated ground, tied to battery negative through J64.2 and J64.3", 12)
 term(620, ly); text(634, ly + 4, "off-board connection: connector pin, net, where it goes", 12)
 text(606, ly + 38, "H1 to H4: mounting holes, not connected", 12)
 text(1010, ly + 4, "A gap well over 4 mm between the sides; no tracks under PS1, U1, U3, U5 or U6.", 12, GREY)

@@ -1,0 +1,27 @@
+{
+ "title": "M3 Sevcon, one board",
+ "groups": [
+  ["GND (logic)", "#4a4a4a", ["GND"]],
+  ["B1- (ISO_GND)", "#7a4a1e", ["ISO_GND"]],
+  ["+5V_SAFE and LED drive", "#2e9a48", ["+5V_SAFE", "A_*", "K_*"]],
+  ["+5V, +3V3", "#e8452c", ["+5V", "+3V3"]],
+  ["Isolated 9 V and 5 V", "#b0308a", ["ISO_9V", "ISO_5V", "PWR_LED"]],
+  ["Commands from M1", "#3f78c4", ["FWD", "REV", "FS1", "SPARE_IN"]],
+  ["Sevcon contacts", "#8b1a1a", ["*_A", "*_B", "FS1_RTN"]],
+  ["I2C and throttle", "#e08a00", ["SDA", "SCL", "ISO_SDA", "ISO_SCL", "DAC_OUT", "THROTTLE"]],
+  ["CAN (optional)", "#7d6fc9", ["SEV_CAN*", "CAN_TERM"]]
+ ],
+ "names": {"D1": "isolated supply up", "JP1": "CAN terminator link", "A1": "MCP4725 breakout"},
+ "pins": {
+  "U4": {"1": "FS1 in", "2": "GND", "3": "REV in", "4": "GND", "5": "FWD in", "6": "GND", "7": "SPARE in", "8": "GND",
+         "9": "COM, +5V_SAFE", "10": "SPARE LED cathode", "11": "+5V_SAFE", "12": "FWD LED cathode", "13": "+5V_SAFE",
+         "14": "REV LED cathode", "15": "+5V_SAFE", "16": "FS1 LED cathode"},
+  "U5": {"1": "REV LED +", "2": "REV LED -", "3": "FS1 LED +", "4": "FS1 LED -", "5": "FS1_A", "6": "FS1_RTN", "7": "REV_A", "8": "B1-"},
+  "U6": {"1": "SPARE LED +", "2": "SPARE LED -", "3": "FWD LED +", "4": "FWD LED -", "5": "B1-", "6": "FWD_A", "7": "SPARE_B", "8": "SPARE_A"},
+  "U1": {"1": "+3V3", "2": "SDA", "3": "SCL", "4": "GND", "5": "B1-", "6": "ISO_SCL", "7": "ISO_SDA", "8": "ISO_5V"},
+  "U3": {"1": "+3V3", "2": "RXD", "3": "TXD", "4": "GND", "5": "B1-", "6": "CANL", "7": "CANH", "8": "ISO_5V"},
+  "U2": {"1": "ISO_5V out", "2": "B1-", "3": "ISO_9V in"},
+  "PS1": {"1": "GND", "2": "+5V", "3": "B1-", "4": "ISO_9V"},
+  "A1": {"1": "VDD", "2": "GND", "3": "SCL", "4": "SDA", "5": "A0", "6": "VOUT"}
+ }
+}

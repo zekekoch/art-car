@@ -8,7 +8,7 @@ when the CLI has it. This script adds checks ERC doesn't make and covers for a K
 3. Every net with a power input pin has a power output pin or a PWR_FLAG on it.
 4. No net has two outputs.
 5. Isolation: with the bridging parts (U1, U3, U5, U6, PS1) taken out, GND and ISO_GND
-   fall into separate groups, every net belongs to one of the two (J63's nets count as battery
+   fall into separate groups, every net belongs to one of the two (J63's and J66's nets count as battery
    side: they are only contact pairs on the board, wired to the Sevcon), and each bridging part
    has the pins listed in BRIDGE on each side.
 
@@ -70,6 +70,8 @@ for f in flags:
         if n:
             flagged.add(n)
 
+# J63's fourth pin carries a no-connect flag in the schematic; nothing else may be unconnected.
+UNUSED = {"unconnected-(J63-Pin_4-Pad4)"}
 say("One-board M3 netlist checks (tools/check_nets.py)")
 say("%d parts, %d nets" % (len(comps), len(nets)))
 say()
@@ -80,6 +82,8 @@ for r, c in sorted(comps.items()):
 say()
 say("2. Connections")
 for n, nodes in sorted(nets.items()):
+    if n in UNUSED:
+        continue
     if n.startswith("unconnected") or n.startswith("Net-("):
         fail("unnamed or unconnected net %s: %s" % (n, nodes))
     elif len(nodes) < 2:
@@ -112,16 +116,19 @@ for r, pins in by_part.items():
         continue
     for _, n in pins[1:]:
         parent[root(n)] = root(pins[0][1])
-# J63 carries only contact pairs, so nothing on the board ties it to ISO_GND, but its far end is the
+# J63 and J66 carry only contact pairs, so nothing on the board ties it to ISO_GND, but its far end is the
 # Sevcon and B1-: count it on the battery side.
-for _, n in by_part.get("J63", []):
-    parent[root(n)] = root("ISO_GND")
+for j in ("J63", "J66"):
+    for _, n in by_part.get(j, []):
+        parent[root(n)] = root("ISO_GND")
 g, b = root("GND"), root("ISO_GND")
 if g == b:
     fail("GND and ISO_GND are joined without going through a bridging part")
 logic = sorted(n for n in nets if root(n) == g)
 batt = sorted(n for n in nets if root(n) == b)
 for n in nets:
+    if n in UNUSED:
+        continue
     if root(n) not in (g, b):
         fail("net %s is in neither zone" % n)
 say("  logic zone (%d nets): %s" % (len(logic), " ".join(logic)))

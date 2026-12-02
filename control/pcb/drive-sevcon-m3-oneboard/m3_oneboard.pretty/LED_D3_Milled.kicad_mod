@@ -1,0 +1,219 @@
+(footprint "LED_D3_Milled"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "3 mm LED, 2.54 mm leads. Pad 1 (square) is the cathode. Pads enlarged for an unplated milled board.")
+	(tags "LED")
+	(property "Reference" "REF**"
+		(at 1.27 -2.96 0)
+		(layer "F.SilkS")
+		(uuid "9a3e0384-bf13-478a-a0a7-110bb39be9f4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED_D3_Milled"
+		(at 1.27 2.96 0)
+		(layer "F.Fab")
+		(uuid "f6b7a731-289a-41f1-9bdf-9ed746cab408")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "11df1f5f-97c4-4cf0-a731-dae09eb07099")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4b42773a-1296-4e07-b1fb-e2faa0b4cf31")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "KiLib_Generator" "LED/THT"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "b46fe860-7afb-45f4-9683-6e419d6fca9d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.15 -2.21)
+		(end 3.69 2.21)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "a23bf938-f1b5-4e7f-885a-d48b460a5b80")
+	)
+	(fp_line
+		(start -0.29 -1.236)
+		(end -0.29 -1.08)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b1cbad5c-1fb6-4ba4-aac1-25f9882d728e")
+	)
+	(fp_line
+		(start -0.29 1.08)
+		(end -0.29 1.236)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2b057484-f549-4199-9eeb-4ae6eda3d173")
+	)
+	(fp_line
+		(start -0.23 -1.16619)
+		(end -0.23 1.16619)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1c1bb1f5-2082-411d-9f6d-6b4cf5417106")
+	)
+	(fp_arc
+		(start -0.29 -1.235516)
+		(mid 1.36566 -1.987699)
+		(end 2.941437 -1.08)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "634ad5d6-7517-4d9b-ab4f-ad23ef471cdc")
+	)
+	(fp_arc
+		(start -0.23 -1.16619)
+		(mid 3.17 0)
+		(end -0.23 1.16619)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "745a1159-34b2-417d-8463-9ad25d1d14ea")
+	)
+	(fp_arc
+		(start 0.229039 -1.08)
+		(mid 1.27 -1.5)
+		(end 2.310961 -1.08)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9f8f33c2-062b-4c23-8939-fff7f2ac9c4f")
+	)
+	(fp_arc
+		(start 2.310961 1.08)
+		(mid 1.27 1.5)
+		(end 0.229039 1.08)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e4811a46-d6f2-4fdd-8253-c5ac94db4d8f")
+	)
+	(fp_arc
+		(start 2.941437 1.08)
+		(mid 1.36566 1.987699)
+		(end -0.29 1.235516)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8f87e06d-f04b-4227-8fd4-26ff66a114a0")
+	)
+	(fp_circle
+		(center 1.27 0)
+		(end 2.77 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "136ade1a-dc5e-4a14-8877-abca91c80d74")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 1.27 0 0)
+		(layer "F.Fab")
+		(uuid "12eedecc-011f-4c40-b4d8-66b7cc73d608")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(point
+		(at 1.27 0)
+		(size 2)
+		(layer "F.Fab")
+		(uuid "2a8d55e2-149f-495a-ab5b-0225e4dbc7c6")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.8 2.4)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "55c66758-3f82-4853-a81f-7730129df635")
+	)
+	(pad "2" thru_hole oval
+		(at 2.54 0)
+		(size 1.8 2.4)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "b6901565-cfe5-4243-be9d-a117108a9188")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D3.0mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -1,0 +1,766 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -8 161.0 93.0" width="1449" height="837">
+<rect x="-3" y="-8" width="161.0" height="93.0" fill="#fff"/>
+<text x="0" y="-3" font-family="Helvetica,Arial,sans-serif" font-size="3" font-weight="bold" fill="#111">M1 Core, bottom (copper side): surface-mount parts, drawn as you see it with the copper facing you</text>
+<rect x="0" y="0" width="65.00" height="80.00" fill="#fcfcfa" stroke="#333" stroke-width="0.3"/>
+<g stroke="#e3e3e3" stroke-linecap="round" fill="none">
+<line x1="26.00" y1="60.40" x2="22.60" y2="60.40" stroke-width="0.40"/>
+<line x1="31.00" y1="47.20" x2="33.46" y2="47.20" stroke-width="0.40"/>
+<line x1="33.70" y1="67.41" x2="37.26" y2="67.58" stroke-width="0.40"/>
+<line x1="37.60" y1="67.94" x2="37.60" y2="72.02" stroke-width="0.40"/>
+<line x1="28.40" y1="50.00" x2="25.40" y2="49.00" stroke-width="0.40"/>
+<line x1="25.40" y1="49.00" x2="25.50" y2="49.06" stroke-width="0.40"/>
+<line x1="35.00" y1="48.60" x2="37.60" y2="46.00" stroke-width="0.40"/>
+<line x1="28.40" y1="54.00" x2="30.00" y2="55.20" stroke-width="0.40"/>
+<line x1="27.91" y1="55.64" x2="28.40" y2="54.00" stroke-width="0.40"/>
+<line x1="28.40" y1="50.00" x2="29.40" y2="47.40" stroke-width="0.40"/>
+<line x1="35.00" y1="48.60" x2="35.40" y2="49.00" stroke-width="0.40"/>
+<line x1="22.60" y1="60.40" x2="22.60" y2="58.97" stroke-width="0.40"/>
+<line x1="29.40" y1="47.40" x2="29.50" y2="47.46" stroke-width="0.40"/>
+<line x1="25.50" y1="49.06" x2="25.50" y2="49.06" stroke-width="0.40"/>
+<line x1="37.60" y1="46.00" x2="37.53" y2="45.91" stroke-width="0.40"/>
+<line x1="17.40" y1="57.80" x2="17.40" y2="57.83" stroke-width="0.40"/>
+<line x1="34.31" y1="47.64" x2="35.00" y2="48.60" stroke-width="0.40"/>
+<line x1="17.40" y1="57.80" x2="10.00" y2="57.80" stroke-width="0.40"/>
+<line x1="35.40" y1="49.00" x2="35.47" y2="49.00" stroke-width="0.40"/>
+<line x1="10.00" y1="54.60" x2="10.00" y2="54.38" stroke-width="0.40"/>
+<line x1="26.00" y1="60.40" x2="27.14" y2="56.80" stroke-width="0.40"/>
+<line x1="27.35" y1="56.45" x2="27.53" y2="56.27" stroke-width="0.40"/>
+<line x1="22.60" y1="60.40" x2="22.50" y2="60.50" stroke-width="0.40"/>
+<line x1="34.80" y1="61.20" x2="33.48" y2="64.96" stroke-width="0.40"/>
+<line x1="33.40" y1="65.45" x2="33.40" y2="67.10" stroke-width="0.40"/>
+<line x1="10.16" y1="54.11" x2="14.00" y2="52.00" stroke-width="0.40"/>
+<line x1="29.40" y1="47.40" x2="31.00" y2="47.20" stroke-width="0.40"/>
+<line x1="21.43" y1="57.80" x2="17.40" y2="57.80" stroke-width="0.40"/>
+<line x1="35.40" y1="74.00" x2="35.47" y2="73.91" stroke-width="0.40"/>
+<line x1="28.40" y1="54.00" x2="28.40" y2="50.00" stroke-width="0.40"/>
+<line x1="37.11" y1="72.91" x2="35.40" y2="74.00" stroke-width="0.40"/>
+<line x1="26.00" y1="60.40" x2="26.00" y2="60.50" stroke-width="0.40"/>
+<line x1="10.00" y1="57.80" x2="10.00" y2="54.60" stroke-width="0.40"/>
+<line x1="37.26" y1="67.58" x2="37.60" y2="67.94" stroke-width="0.40"/>
+<line x1="33.46" y1="47.20" x2="34.31" y2="47.64" stroke-width="0.40"/>
+<line x1="27.14" y1="56.80" x2="27.35" y2="56.45" stroke-width="0.40"/>
+<line x1="27.53" y1="56.27" x2="27.91" y2="55.64" stroke-width="0.40"/>
+<line x1="10.00" y1="54.38" x2="10.16" y2="54.11" stroke-width="0.40"/>
+<line x1="37.60" y1="72.02" x2="37.11" y2="72.91" stroke-width="0.40"/>
+<line x1="33.40" y1="67.10" x2="33.70" y2="67.41" stroke-width="0.40"/>
+<line x1="22.60" y1="58.97" x2="21.43" y2="57.80" stroke-width="0.40"/>
+<line x1="33.48" y1="64.96" x2="33.40" y2="65.45" stroke-width="0.40"/>
+<line x1="29.95" y1="58.28" x2="32.20" y2="57.80" stroke-width="0.40"/>
+<line x1="37.60" y1="58.72" x2="37.60" y2="64.57" stroke-width="0.40"/>
+<line x1="20.60" y1="60.40" x2="20.60" y2="61.83" stroke-width="0.40"/>
+<line x1="2.20" y1="44.08" x2="2.20" y2="57.60" stroke-width="0.40"/>
+<line x1="4.60" y1="58.60" x2="4.50" y2="58.54" stroke-width="0.40"/>
+<line x1="10.40" y1="41.40" x2="10.40" y2="45.60" stroke-width="0.40"/>
+<line x1="35.40" y1="66.20" x2="35.47" y2="66.29" stroke-width="0.40"/>
+<line x1="38.80" y1="54.00" x2="38.73" y2="54.00" stroke-width="0.40"/>
+<line x1="2.20" y1="57.60" x2="2.20" y2="57.80" stroke-width="0.40"/>
+<line x1="4.60" y1="61.00" x2="17.40" y2="60.80" stroke-width="0.40"/>
+<line x1="26.00" y1="63.00" x2="27.43" y2="63.00" stroke-width="0.40"/>
+<line x1="11.60" y1="41.40" x2="11.60" y2="38.80" stroke-width="0.40"/>
+<line x1="37.60" y1="42.00" x2="37.53" y2="42.09" stroke-width="0.40"/>
+<line x1="11.60" y1="26.20" x2="11.60" y2="26.40" stroke-width="0.40"/>
+<line x1="11.60" y1="26.40" x2="11.55" y2="26.35" stroke-width="0.40"/>
+<line x1="32.20" y1="52.20" x2="32.60" y2="52.20" stroke-width="0.40"/>
+<line x1="17.40" y1="60.80" x2="20.60" y2="60.40" stroke-width="0.40"/>
+<line x1="4.60" y1="58.60" x2="4.60" y2="61.00" stroke-width="0.40"/>
+<line x1="32.60" y1="49.00" x2="32.53" y2="49.00" stroke-width="0.40"/>
+<line x1="11.60" y1="23.80" x2="11.55" y2="23.81" stroke-width="0.40"/>
+<line x1="28.60" y1="60.40" x2="29.19" y2="58.92" stroke-width="0.40"/>
+<line x1="10.40" y1="48.40" x2="10.46" y2="48.40" stroke-width="0.40"/>
+<line x1="28.60" y1="61.83" x2="28.60" y2="60.40" stroke-width="0.40"/>
+<line x1="11.60" y1="41.40" x2="10.40" y2="41.40" stroke-width="0.40"/>
+<line x1="24.20" y1="53.21" x2="24.20" y2="52.00" stroke-width="0.40"/>
+<line x1="10.40" y1="45.60" x2="10.47" y2="45.60" stroke-width="0.40"/>
+<line x1="37.60" y1="42.00" x2="35.17" y2="41.44" stroke-width="0.40"/>
+<line x1="16.60" y1="41.40" x2="16.60" y2="52.00" stroke-width="0.40"/>
+<line x1="21.77" y1="63.00" x2="26.00" y2="63.00" stroke-width="0.40"/>
+<line x1="32.60" y1="52.20" x2="32.60" y2="49.00" stroke-width="0.40"/>
+<line x1="17.40" y1="60.80" x2="17.40" y2="60.78" stroke-width="0.40"/>
+<line x1="10.40" y1="41.40" x2="7.24" y2="41.40" stroke-width="0.40"/>
+<line x1="20.60" y1="60.40" x2="20.50" y2="60.50" stroke-width="0.40"/>
+<line x1="16.60" y1="52.00" x2="16.60" y2="53.21" stroke-width="0.40"/>
+<line x1="32.20" y1="57.80" x2="32.12" y2="57.80" stroke-width="0.40"/>
+<line x1="16.60" y1="41.40" x2="11.60" y2="41.40" stroke-width="0.40"/>
+<line x1="11.60" y1="26.40" x2="11.60" y2="26.20" stroke-width="0.40"/>
+<line x1="32.60" y1="52.20" x2="34.28" y2="51.83" stroke-width="0.40"/>
+<line x1="11.60" y1="26.20" x2="11.60" y2="23.80" stroke-width="0.40"/>
+<line x1="38.80" y1="54.00" x2="38.62" y2="57.04" stroke-width="0.40"/>
+<line x1="37.80" y1="57.40" x2="37.62" y2="58.48" stroke-width="0.40"/>
+<line x1="24.20" y1="52.00" x2="24.16" y2="52.00" stroke-width="0.40"/>
+<line x1="34.83" y1="41.40" x2="16.60" y2="41.40" stroke-width="0.40"/>
+<line x1="6.77" y1="41.48" x2="3.23" y2="42.66" stroke-width="0.40"/>
+<line x1="26.00" y1="63.00" x2="26.00" y2="66.60" stroke-width="0.40"/>
+<line x1="10.40" y1="45.60" x2="10.40" y2="48.40" stroke-width="0.40"/>
+<line x1="17.59" y1="54.20" x2="23.21" y2="54.20" stroke-width="0.40"/>
+<line x1="4.60" y1="61.00" x2="4.50" y2="61.08" stroke-width="0.40"/>
+<line x1="2.20" y1="57.80" x2="4.60" y2="58.60" stroke-width="0.40"/>
+<line x1="32.20" y1="57.80" x2="32.20" y2="52.20" stroke-width="0.40"/>
+<line x1="28.60" y1="60.40" x2="28.54" y2="60.50" stroke-width="0.40"/>
+<line x1="38.24" y1="57.40" x2="37.80" y2="57.40" stroke-width="0.40"/>
+<line x1="38.04" y1="51.92" x2="38.80" y2="54.00" stroke-width="0.40"/>
+<line x1="16.60" y1="52.00" x2="16.54" y2="52.00" stroke-width="0.40"/>
+<line x1="36.61" y1="65.87" x2="35.40" y2="66.20" stroke-width="0.40"/>
+<line x1="34.52" y1="51.79" x2="37.80" y2="51.60" stroke-width="0.40"/>
+<line x1="37.80" y1="51.60" x2="37.91" y2="51.71" stroke-width="0.40"/>
+<line x1="16.60" y1="53.21" x2="17.59" y2="54.20" stroke-width="0.40"/>
+<line x1="37.62" y1="58.48" x2="37.60" y2="58.72" stroke-width="0.40"/>
+<line x1="35.17" y1="41.44" x2="34.83" y2="41.40" stroke-width="0.40"/>
+<line x1="37.60" y1="64.57" x2="36.61" y2="65.87" stroke-width="0.40"/>
+<line x1="34.28" y1="51.83" x2="34.52" y2="51.79" stroke-width="0.40"/>
+<line x1="7.24" y1="41.40" x2="6.77" y2="41.48" stroke-width="0.40"/>
+<line x1="20.60" y1="61.83" x2="21.77" y2="63.00" stroke-width="0.40"/>
+<line x1="3.23" y1="42.66" x2="2.20" y2="44.08" stroke-width="0.40"/>
+<line x1="27.43" y1="63.00" x2="28.60" y2="61.83" stroke-width="0.40"/>
+<line x1="29.19" y1="58.92" x2="29.95" y2="58.28" stroke-width="0.40"/>
+<line x1="23.21" y1="54.20" x2="24.20" y2="53.21" stroke-width="0.40"/>
+<line x1="37.91" y1="51.71" x2="38.04" y2="51.92" stroke-width="0.40"/>
+<line x1="38.62" y1="57.04" x2="38.24" y2="57.40" stroke-width="0.40"/>
+<line x1="37.60" y1="43.40" x2="37.53" y2="43.36" stroke-width="0.40"/>
+<line x1="29.40" y1="44.60" x2="29.50" y2="44.54" stroke-width="0.40"/>
+<line x1="29.40" y1="44.60" x2="24.51" y2="44.77" stroke-width="0.40"/>
+<line x1="23.37" y1="45.36" x2="19.93" y2="49.84" stroke-width="0.40"/>
+<line x1="19.00" y1="52.00" x2="19.08" y2="52.00" stroke-width="0.40"/>
+<line x1="30.16" y1="43.84" x2="29.40" y2="44.60" stroke-width="0.40"/>
+<line x1="19.72" y1="50.19" x2="19.00" y2="52.00" stroke-width="0.40"/>
+<line x1="37.60" y1="43.40" x2="31.22" y2="43.40" stroke-width="0.40"/>
+<line x1="19.93" y1="49.84" x2="19.72" y2="50.19" stroke-width="0.40"/>
+<line x1="31.22" y1="43.40" x2="30.16" y2="43.84" stroke-width="0.40"/>
+<line x1="24.51" y1="44.77" x2="23.37" y2="45.36" stroke-width="0.40"/>
+<line x1="25.40" y1="46.20" x2="23.98" y2="47.44" stroke-width="0.40"/>
+<line x1="29.40" y1="46.00" x2="26.55" y2="46.00" stroke-width="0.40"/>
+<line x1="37.60" y1="44.60" x2="32.76" y2="44.96" stroke-width="0.40"/>
+<line x1="21.60" y1="52.00" x2="21.62" y2="52.00" stroke-width="0.40"/>
+<line x1="26.25" y1="46.03" x2="25.40" y2="46.20" stroke-width="0.40"/>
+<line x1="30.81" y1="46.00" x2="29.40" y2="46.00" stroke-width="0.40"/>
+<line x1="25.50" y1="46.14" x2="25.50" y2="46.14" stroke-width="0.40"/>
+<line x1="31.81" y1="45.39" x2="31.47" y2="45.73" stroke-width="0.40"/>
+<line x1="25.40" y1="46.20" x2="25.50" y2="46.14" stroke-width="0.40"/>
+<line x1="22.36" y1="50.10" x2="21.60" y2="52.00" stroke-width="0.40"/>
+<line x1="23.68" y1="47.81" x2="22.46" y2="49.90" stroke-width="0.40"/>
+<line x1="37.60" y1="44.60" x2="37.53" y2="44.64" stroke-width="0.40"/>
+<line x1="32.76" y1="44.96" x2="31.81" y2="45.39" stroke-width="0.40"/>
+<line x1="22.46" y1="49.90" x2="22.36" y2="50.10" stroke-width="0.40"/>
+<line x1="26.55" y1="46.00" x2="26.25" y2="46.03" stroke-width="0.40"/>
+<line x1="31.47" y1="45.73" x2="30.81" y2="46.00" stroke-width="0.40"/>
+<line x1="23.98" y1="47.44" x2="23.68" y2="47.81" stroke-width="0.40"/>
+<line x1="25.30" y1="55.60" x2="12.84" y2="55.60" stroke-width="0.40"/>
+<line x1="11.40" y1="56.00" x2="11.46" y2="56.00" stroke-width="0.40"/>
+<line x1="26.80" y1="52.00" x2="26.80" y2="54.10" stroke-width="0.40"/>
+<line x1="26.80" y1="52.00" x2="26.70" y2="52.00" stroke-width="0.40"/>
+<line x1="12.37" y1="55.68" x2="11.40" y2="56.00" stroke-width="0.40"/>
+<line x1="12.84" y1="55.60" x2="12.37" y2="55.68" stroke-width="0.40"/>
+<line x1="26.80" y1="54.10" x2="25.30" y2="55.60" stroke-width="0.40"/>
+<line x1="44.30" y1="42.00" x2="42.40" y2="42.00" stroke-width="0.40"/>
+<line x1="38.80" y1="28.20" x2="38.80" y2="23.00" stroke-width="0.40"/>
+<line x1="38.80" y1="28.20" x2="41.00" y2="28.80" stroke-width="0.40"/>
+<line x1="61.52" y1="11.36" x2="62.61" y2="11.91" stroke-width="0.40"/>
+<line x1="38.80" y1="23.00" x2="38.80" y2="28.20" stroke-width="0.40"/>
+<line x1="41.00" y1="34.00" x2="41.00" y2="33.97" stroke-width="0.40"/>
+<line x1="41.00" y1="18.80" x2="41.00" y2="18.73" stroke-width="0.40"/>
+<line x1="42.40" y1="42.00" x2="42.48" y2="42.09" stroke-width="0.40"/>
+<line x1="59.00" y1="30.80" x2="59.00" y2="30.78" stroke-width="0.40"/>
+<line x1="47.60" y1="63.40" x2="47.52" y2="63.40" stroke-width="0.40"/>
+<line x1="63.13" y1="49.27" x2="62.95" y2="49.45" stroke-width="0.40"/>
+<line x1="45.60" y1="63.40" x2="44.60" y2="66.20" stroke-width="0.40"/>
+<line x1="44.60" y1="66.20" x2="44.52" y2="66.29" stroke-width="0.40"/>
+<line x1="41.00" y1="28.80" x2="41.00" y2="28.89" stroke-width="0.40"/>
+<line x1="43.80" y1="54.00" x2="45.60" y2="57.60" stroke-width="0.40"/>
+<line x1="41.00" y1="34.00" x2="38.80" y2="33.20" stroke-width="0.40"/>
+<line x1="38.40" y1="11.00" x2="38.34" y2="11.00" stroke-width="0.40"/>
+<line x1="46.40" y1="35.80" x2="47.60" y2="36.80" stroke-width="0.40"/>
+<line x1="38.80" y1="28.20" x2="38.80" y2="33.20" stroke-width="0.40"/>
+<line x1="47.40" y1="34.00" x2="47.50" y2="33.97" stroke-width="0.40"/>
+<line x1="56.93" y1="11.20" x2="60.85" y2="11.20" stroke-width="0.40"/>
+<line x1="45.60" y1="57.60" x2="45.60" y2="63.40" stroke-width="0.40"/>
+<line x1="47.00" y1="50.00" x2="43.80" y2="54.00" stroke-width="0.40"/>
+<line x1="41.00" y1="23.80" x2="41.00" y2="23.81" stroke-width="0.40"/>
+<line x1="38.80" y1="18.00" x2="38.80" y2="14.70" stroke-width="0.40"/>
+<line x1="43.80" y1="54.00" x2="43.81" y2="54.00" stroke-width="0.40"/>
+<line x1="52.60" y1="35.40" x2="59.00" y2="30.80" stroke-width="0.40"/>
+<line x1="38.20" y1="7.00" x2="38.14" y2="7.00" stroke-width="0.40"/>
+<line x1="63.40" y1="12.98" x2="63.40" y2="48.62" stroke-width="0.40"/>
+<line x1="45.60" y1="63.40" x2="47.52" y2="63.40" stroke-width="0.40"/>
+<line x1="47.52" y1="63.40" x2="47.60" y2="63.40" stroke-width="0.40"/>
+<line x1="38.80" y1="23.00" x2="38.80" y2="18.00" stroke-width="0.40"/>
+<line x1="47.40" y1="34.00" x2="46.40" y2="35.80" stroke-width="0.40"/>
+<line x1="38.40" y1="11.00" x2="38.80" y2="18.00" stroke-width="0.40"/>
+<line x1="45.60" y1="57.60" x2="45.67" y2="57.60" stroke-width="0.40"/>
+<line x1="62.95" y1="12.15" x2="63.13" y2="12.33" stroke-width="0.40"/>
+<line x1="38.80" y1="33.20" x2="38.80" y2="28.20" stroke-width="0.40"/>
+<line x1="38.80" y1="18.00" x2="41.00" y2="18.80" stroke-width="0.40"/>
+<line x1="41.00" y1="34.00" x2="47.40" y2="34.00" stroke-width="0.40"/>
+<line x1="62.59" y1="49.60" x2="47.33" y2="49.80" stroke-width="0.40"/>
+<line x1="45.80" y1="36.78" x2="45.80" y2="40.50" stroke-width="0.40"/>
+<line x1="46.40" y1="35.80" x2="46.07" y2="36.13" stroke-width="0.40"/>
+<line x1="38.80" y1="23.00" x2="41.00" y2="23.80" stroke-width="0.40"/>
+<line x1="38.80" y1="33.20" x2="41.00" y2="34.00" stroke-width="0.40"/>
+<line x1="47.00" y1="50.00" x2="47.00" y2="50.08" stroke-width="0.40"/>
+<line x1="39.10" y1="14.35" x2="56.67" y2="11.22" stroke-width="0.40"/>
+<line x1="38.20" y1="7.00" x2="38.40" y2="11.00" stroke-width="0.40"/>
+<line x1="47.11" y1="49.89" x2="47.00" y2="50.00" stroke-width="0.40"/>
+<line x1="38.80" y1="18.00" x2="38.80" y2="23.00" stroke-width="0.40"/>
+<line x1="47.40" y1="34.00" x2="41.00" y2="34.00" stroke-width="0.40"/>
+<line x1="47.33" y1="49.80" x2="47.11" y2="49.89" stroke-width="0.40"/>
+<line x1="45.80" y1="40.50" x2="44.30" y2="42.00" stroke-width="0.40"/>
+<line x1="62.95" y1="49.45" x2="62.59" y2="49.60" stroke-width="0.40"/>
+<line x1="60.85" y1="11.20" x2="61.52" y2="11.36" stroke-width="0.40"/>
+<line x1="63.40" y1="48.62" x2="63.13" y2="49.27" stroke-width="0.40"/>
+<line x1="46.07" y1="36.13" x2="45.80" y2="36.78" stroke-width="0.40"/>
+<line x1="63.13" y1="12.33" x2="63.40" y2="12.98" stroke-width="0.40"/>
+<line x1="38.80" y1="14.70" x2="39.10" y2="14.35" stroke-width="0.40"/>
+<line x1="56.67" y1="11.22" x2="56.93" y2="11.20" stroke-width="0.40"/>
+<line x1="62.61" y1="11.91" x2="62.95" y2="12.15" stroke-width="0.40"/>
+<line x1="42.58" y1="57.38" x2="42.80" y2="57.60" stroke-width="0.40"/>
+<line x1="60.90" y1="48.60" x2="47.00" y2="48.60" stroke-width="0.40"/>
+<line x1="41.20" y1="54.00" x2="41.27" y2="54.00" stroke-width="0.40"/>
+<line x1="41.20" y1="54.00" x2="42.31" y2="56.96" stroke-width="0.40"/>
+<line x1="44.16" y1="49.04" x2="42.77" y2="50.43" stroke-width="0.40"/>
+<line x1="47.00" y1="48.60" x2="45.22" y2="48.60" stroke-width="0.40"/>
+<line x1="42.80" y1="57.60" x2="42.73" y2="57.60" stroke-width="0.40"/>
+<line x1="42.49" y1="50.82" x2="42.00" y2="51.80" stroke-width="0.40"/>
+<line x1="42.00" y1="51.80" x2="41.20" y2="54.00" stroke-width="0.40"/>
+<line x1="62.40" y1="14.50" x2="62.40" y2="47.10" stroke-width="0.40"/>
+<line x1="59.00" y1="13.00" x2="60.90" y2="13.00" stroke-width="0.40"/>
+<line x1="42.77" y1="50.43" x2="42.49" y2="50.82" stroke-width="0.40"/>
+<line x1="45.22" y1="48.60" x2="44.16" y2="49.04" stroke-width="0.40"/>
+<line x1="62.40" y1="47.10" x2="60.90" y2="48.60" stroke-width="0.40"/>
+<line x1="60.90" y1="13.00" x2="62.40" y2="14.50" stroke-width="0.40"/>
+<line x1="42.31" y1="56.96" x2="42.58" y2="57.38" stroke-width="0.40"/>
+<line x1="35.00" y1="57.80" x2="35.08" y2="57.80" stroke-width="0.40"/>
+<line x1="31.00" y1="60.40" x2="31.00" y2="62.00" stroke-width="0.40"/>
+<line x1="35.00" y1="57.80" x2="33.89" y2="59.23" stroke-width="0.40"/>
+<line x1="33.15" y1="59.74" x2="31.00" y2="60.40" stroke-width="0.40"/>
+<line x1="36.20" y1="54.00" x2="36.19" y2="54.00" stroke-width="0.40"/>
+<line x1="36.20" y1="54.00" x2="35.00" y2="57.80" stroke-width="0.40"/>
+<line x1="31.08" y1="61.94" x2="31.08" y2="61.94" stroke-width="0.40"/>
+<line x1="31.00" y1="60.40" x2="31.08" y2="60.50" stroke-width="0.40"/>
+<line x1="31.00" y1="62.00" x2="31.08" y2="61.94" stroke-width="0.40"/>
+<line x1="33.89" y1="59.23" x2="33.15" y2="59.74" stroke-width="0.40"/>
+<line x1="11.60" y1="16.20" x2="11.55" y2="16.19" stroke-width="0.40"/>
+<line x1="11.60" y1="16.20" x2="4.60" y2="16.20" stroke-width="0.40"/>
+<line x1="4.60" y1="16.20" x2="4.50" y2="16.19" stroke-width="0.40"/>
+<line x1="4.60" y1="18.80" x2="4.50" y2="18.73" stroke-width="0.40"/>
+<line x1="11.60" y1="18.80" x2="11.55" y2="18.73" stroke-width="0.40"/>
+<line x1="11.60" y1="18.80" x2="4.60" y2="18.80" stroke-width="0.40"/>
+<line x1="11.60" y1="21.20" x2="4.60" y2="21.20" stroke-width="0.40"/>
+<line x1="11.60" y1="21.20" x2="11.55" y2="21.27" stroke-width="0.40"/>
+<line x1="4.60" y1="21.20" x2="4.50" y2="21.27" stroke-width="0.40"/>
+<line x1="11.60" y1="28.80" x2="11.55" y2="28.89" stroke-width="0.40"/>
+<line x1="4.60" y1="26.40" x2="4.50" y2="26.35" stroke-width="0.40"/>
+<line x1="11.60" y1="28.80" x2="4.60" y2="26.40" stroke-width="0.40"/>
+<line x1="7.60" y1="48.40" x2="7.60" y2="45.60" stroke-width="0.40"/>
+<line x1="7.60" y1="56.00" x2="4.60" y2="56.00" stroke-width="0.40"/>
+<line x1="8.54" y1="56.00" x2="7.60" y2="56.00" stroke-width="0.40"/>
+<line x1="8.60" y1="56.00" x2="8.54" y2="56.00" stroke-width="0.40"/>
+<line x1="7.60" y1="45.60" x2="7.53" y2="45.60" stroke-width="0.40"/>
+<line x1="7.60" y1="48.40" x2="7.54" y2="48.40" stroke-width="0.40"/>
+<line x1="7.60" y1="56.00" x2="7.60" y2="48.40" stroke-width="0.40"/>
+<line x1="8.60" y1="56.00" x2="8.54" y2="56.00" stroke-width="0.40"/>
+<line x1="4.60" y1="56.00" x2="4.50" y2="56.00" stroke-width="0.40"/>
+<line x1="4.60" y1="63.60" x2="4.50" y2="63.62" stroke-width="0.40"/>
+<line x1="35.40" y1="68.80" x2="35.47" y2="68.83" stroke-width="0.40"/>
+<line x1="35.40" y1="68.80" x2="32.00" y2="68.80" stroke-width="0.40"/>
+<line x1="20.00" y1="68.80" x2="4.60" y2="63.60" stroke-width="0.40"/>
+<line x1="20.00" y1="68.80" x2="20.00" y2="68.83" stroke-width="0.40"/>
+<line x1="32.00" y1="68.80" x2="20.00" y2="68.80" stroke-width="0.40"/>
+<line x1="4.56" y1="66.18" x2="4.50" y2="66.16" stroke-width="0.40"/>
+<line x1="28.64" y1="72.40" x2="28.29" y2="73.39" stroke-width="0.40"/>
+<line x1="27.14" y1="74.20" x2="16.60" y2="74.20" stroke-width="0.40"/>
+<line x1="16.60" y1="74.20" x2="4.64" y2="66.23" stroke-width="0.40"/>
+<line x1="35.40" y1="71.40" x2="30.06" y2="71.40" stroke-width="0.40"/>
+<line x1="16.60" y1="74.20" x2="16.60" y2="74.29" stroke-width="0.40"/>
+<line x1="35.40" y1="71.40" x2="35.47" y2="71.37" stroke-width="0.40"/>
+<line x1="30.06" y1="71.40" x2="28.64" y2="72.40" stroke-width="0.40"/>
+<line x1="4.64" y1="66.23" x2="4.56" y2="66.18" stroke-width="0.40"/>
+<line x1="28.29" y1="73.39" x2="27.14" y2="74.20" stroke-width="0.40"/>
+<line x1="33.40" y1="18.80" x2="27.20" y2="18.80" stroke-width="0.40"/>
+<line x1="35.60" y1="14.40" x2="35.60" y2="18.00" stroke-width="0.40"/>
+<line x1="27.20" y1="28.80" x2="27.26" y2="28.89" stroke-width="0.40"/>
+<line x1="35.60" y1="18.00" x2="35.60" y2="23.00" stroke-width="0.40"/>
+<line x1="33.40" y1="28.80" x2="33.38" y2="28.89" stroke-width="0.40"/>
+<line x1="27.20" y1="34.00" x2="27.26" y2="33.97" stroke-width="0.40"/>
+<line x1="33.40" y1="34.00" x2="33.38" y2="33.97" stroke-width="0.40"/>
+<line x1="33.40" y1="18.80" x2="33.38" y2="18.73" stroke-width="0.40"/>
+<line x1="33.40" y1="23.80" x2="27.20" y2="23.80" stroke-width="0.40"/>
+<line x1="33.40" y1="28.80" x2="27.20" y2="28.80" stroke-width="0.40"/>
+<line x1="35.40" y1="11.00" x2="35.39" y2="11.00" stroke-width="0.40"/>
+<line x1="27.20" y1="23.80" x2="27.26" y2="23.81" stroke-width="0.40"/>
+<line x1="33.40" y1="23.80" x2="33.38" y2="23.81" stroke-width="0.40"/>
+<line x1="35.40" y1="11.00" x2="35.60" y2="14.40" stroke-width="0.40"/>
+<line x1="35.60" y1="23.00" x2="33.40" y2="23.80" stroke-width="0.40"/>
+<line x1="35.60" y1="23.00" x2="35.60" y2="28.20" stroke-width="0.40"/>
+<line x1="35.12" y1="33.38" x2="33.40" y2="34.00" stroke-width="0.40"/>
+<line x1="35.60" y1="28.20" x2="35.60" y2="32.69" stroke-width="0.40"/>
+<line x1="33.40" y1="34.00" x2="27.20" y2="34.00" stroke-width="0.40"/>
+<line x1="35.60" y1="7.00" x2="35.40" y2="11.00" stroke-width="0.40"/>
+<line x1="27.20" y1="18.80" x2="27.26" y2="18.73" stroke-width="0.40"/>
+<line x1="35.60" y1="18.00" x2="33.40" y2="18.80" stroke-width="0.40"/>
+<line x1="35.60" y1="28.20" x2="33.40" y2="28.80" stroke-width="0.40"/>
+<line x1="35.60" y1="32.69" x2="35.12" y2="33.38" stroke-width="0.40"/>
+<line x1="11.60" y1="34.00" x2="11.55" y2="33.97" stroke-width="0.40"/>
+<line x1="11.60" y1="34.00" x2="4.64" y2="35.19" stroke-width="0.40"/>
+<line x1="4.56" y1="35.20" x2="4.50" y2="35.20" stroke-width="0.40"/>
+<line x1="4.64" y1="35.19" x2="4.56" y2="35.20" stroke-width="0.40"/>
+<line x1="11.60" y1="31.40" x2="4.60" y2="32.60" stroke-width="0.40"/>
+<line x1="4.60" y1="32.60" x2="4.50" y2="32.66" stroke-width="0.40"/>
+<line x1="11.60" y1="31.40" x2="11.55" y2="31.43" stroke-width="0.40"/>
+<line x1="47.35" y1="31.40" x2="41.00" y2="31.40" stroke-width="0.40"/>
+<line x1="47.45" y1="31.41" x2="47.50" y2="31.43" stroke-width="0.40"/>
+<line x1="41.00" y1="31.40" x2="41.00" y2="31.43" stroke-width="0.40"/>
+<line x1="47.35" y1="31.40" x2="47.45" y2="31.41" stroke-width="0.40"/>
+<line x1="52.60" y1="71.40" x2="52.50" y2="71.37" stroke-width="0.40"/>
+<line x1="44.60" y1="71.40" x2="44.52" y2="71.37" stroke-width="0.40"/>
+<line x1="52.60" y1="71.40" x2="44.60" y2="71.40" stroke-width="0.40"/>
+<line x1="48.60" y1="68.80" x2="44.60" y2="68.80" stroke-width="0.40"/>
+<line x1="52.60" y1="68.80" x2="48.60" y2="68.80" stroke-width="0.40"/>
+<line x1="48.50" y1="68.83" x2="48.50" y2="68.83" stroke-width="0.40"/>
+<line x1="44.60" y1="68.80" x2="44.52" y2="68.83" stroke-width="0.40"/>
+<line x1="52.60" y1="68.80" x2="52.50" y2="68.83" stroke-width="0.40"/>
+<line x1="48.60" y1="68.80" x2="48.50" y2="68.83" stroke-width="0.40"/>
+<line x1="50.60" y1="29.86" x2="50.60" y2="43.10" stroke-width="0.40"/>
+<line x1="42.40" y1="44.60" x2="42.48" y2="44.64" stroke-width="0.40"/>
+<line x1="59.00" y1="28.20" x2="59.00" y2="28.24" stroke-width="0.40"/>
+<line x1="59.00" y1="28.20" x2="52.06" y2="28.37" stroke-width="0.40"/>
+<line x1="49.10" y1="44.60" x2="42.40" y2="44.60" stroke-width="0.40"/>
+<line x1="52.06" y1="28.37" x2="50.60" y2="29.86" stroke-width="0.40"/>
+<line x1="50.60" y1="43.10" x2="49.10" y2="44.60" stroke-width="0.40"/>
+<line x1="42.40" y1="43.40" x2="42.48" y2="43.36" stroke-width="0.40"/>
+<line x1="59.00" y1="25.60" x2="50.95" y2="25.77" stroke-width="0.40"/>
+<line x1="47.98" y1="43.40" x2="42.40" y2="43.40" stroke-width="0.40"/>
+<line x1="59.00" y1="25.60" x2="59.00" y2="25.70" stroke-width="0.40"/>
+<line x1="49.48" y1="27.35" x2="49.60" y2="29.60" stroke-width="0.40"/>
+<line x1="49.60" y1="29.60" x2="49.60" y2="39.80" stroke-width="0.40"/>
+<line x1="49.60" y1="39.80" x2="49.48" y2="41.98" stroke-width="0.40"/>
+<line x1="49.48" y1="41.98" x2="47.98" y2="43.40" stroke-width="0.40"/>
+<line x1="50.95" y1="25.77" x2="49.48" y2="27.35" stroke-width="0.40"/>
+<line x1="44.95" y1="23.69" x2="43.45" y2="25.33" stroke-width="0.40"/>
+<line x1="59.00" y1="23.20" x2="59.00" y2="23.16" stroke-width="0.40"/>
+<line x1="59.00" y1="23.20" x2="46.06" y2="23.20" stroke-width="0.40"/>
+<line x1="41.00" y1="26.40" x2="41.00" y2="26.35" stroke-width="0.40"/>
+<line x1="42.85" y1="25.73" x2="41.00" y2="26.40" stroke-width="0.40"/>
+<line x1="43.45" y1="25.33" x2="42.85" y2="25.73" stroke-width="0.40"/>
+<line x1="46.06" y1="23.20" x2="44.95" y2="23.69" stroke-width="0.40"/>
+<line x1="41.00" y1="21.20" x2="41.00" y2="21.27" stroke-width="0.40"/>
+<line x1="59.00" y1="20.60" x2="41.00" y2="21.20" stroke-width="0.40"/>
+<line x1="59.00" y1="20.60" x2="59.00" y2="20.62" stroke-width="0.40"/>
+<line x1="59.00" y1="18.00" x2="41.00" y2="16.20" stroke-width="0.40"/>
+<line x1="59.00" y1="18.00" x2="59.00" y2="18.08" stroke-width="0.40"/>
+<line x1="41.00" y1="16.20" x2="41.00" y2="16.19" stroke-width="0.40"/>
+<line x1="44.60" y1="74.00" x2="44.52" y2="73.91" stroke-width="0.40"/>
+<line x1="59.00" y1="15.60" x2="60.32" y2="15.60" stroke-width="0.40"/>
+<line x1="49.00" y1="63.40" x2="50.40" y2="63.40" stroke-width="0.40"/>
+<line x1="42.89" y1="72.91" x2="44.60" y2="74.00" stroke-width="0.40"/>
+<line x1="59.00" y1="15.60" x2="59.00" y2="15.54" stroke-width="0.40"/>
+<line x1="48.20" y1="47.00" x2="47.00" y2="47.20" stroke-width="0.40"/>
+<line x1="49.00" y1="63.40" x2="49.00" y2="64.82" stroke-width="0.40"/>
+<line x1="61.40" y1="16.68" x2="61.40" y2="45.00" stroke-width="0.40"/>
+<line x1="48.40" y1="65.80" x2="46.83" y2="67.21" stroke-width="0.40"/>
+<line x1="48.40" y1="65.80" x2="48.60" y2="66.00" stroke-width="0.40"/>
+<line x1="49.60" y1="51.60" x2="49.00" y2="63.40" stroke-width="0.40"/>
+<line x1="47.00" y1="47.20" x2="42.40" y2="46.00" stroke-width="0.40"/>
+<line x1="42.40" y1="67.60" x2="42.40" y2="72.02" stroke-width="0.40"/>
+<line x1="60.01" y1="46.50" x2="53.00" y2="47.00" stroke-width="0.40"/>
+<line x1="53.00" y1="47.00" x2="48.20" y2="47.00" stroke-width="0.40"/>
+<line x1="42.40" y1="46.00" x2="42.48" y2="45.91" stroke-width="0.40"/>
+<line x1="50.40" y1="63.40" x2="50.48" y2="63.40" stroke-width="0.40"/>
+<line x1="45.82" y1="67.60" x2="42.40" y2="67.60" stroke-width="0.40"/>
+<line x1="48.20" y1="47.00" x2="48.20" y2="46.60" stroke-width="0.40"/>
+<line x1="47.00" y1="47.20" x2="47.00" y2="47.12" stroke-width="0.40"/>
+<line x1="48.73" y1="65.47" x2="48.40" y2="65.80" stroke-width="0.40"/>
+<line x1="48.60" y1="66.00" x2="48.50" y2="65.91" stroke-width="0.40"/>
+<line x1="60.32" y1="15.60" x2="61.40" y2="16.68" stroke-width="0.40"/>
+<line x1="46.83" y1="67.21" x2="45.82" y2="67.60" stroke-width="0.40"/>
+<line x1="61.40" y1="45.00" x2="60.01" y2="46.50" stroke-width="0.40"/>
+<line x1="42.40" y1="72.02" x2="42.89" y2="72.91" stroke-width="0.40"/>
+<line x1="49.00" y1="64.82" x2="48.73" y2="65.47" stroke-width="0.40"/>
+<line x1="28.60" y1="66.60" x2="28.54" y2="66.60" stroke-width="0.40"/>
+<line x1="31.08" y1="64.86" x2="31.08" y2="64.86" stroke-width="0.40"/>
+<line x1="31.00" y1="64.80" x2="31.08" y2="64.86" stroke-width="0.40"/>
+<line x1="31.00" y1="64.80" x2="28.60" y2="66.60" stroke-width="0.40"/>
+<line x1="33.40" y1="31.40" x2="33.38" y2="31.43" stroke-width="0.40"/>
+<line x1="33.40" y1="31.40" x2="18.40" y2="31.40" stroke-width="0.40"/>
+<line x1="18.40" y1="31.40" x2="18.45" y2="31.43" stroke-width="0.40"/>
+<line x1="18.40" y1="26.40" x2="18.45" y2="26.35" stroke-width="0.40"/>
+<line x1="33.40" y1="26.40" x2="18.40" y2="26.40" stroke-width="0.40"/>
+<line x1="33.40" y1="26.40" x2="33.38" y2="26.35" stroke-width="0.40"/>
+<line x1="33.40" y1="21.20" x2="18.40" y2="21.20" stroke-width="0.40"/>
+<line x1="33.40" y1="21.20" x2="33.38" y2="21.27" stroke-width="0.40"/>
+<line x1="18.40" y1="21.20" x2="18.45" y2="21.27" stroke-width="0.40"/>
+<line x1="33.40" y1="16.20" x2="18.40" y2="16.20" stroke-width="0.40"/>
+<line x1="33.40" y1="16.20" x2="33.38" y2="16.19" stroke-width="0.40"/>
+<line x1="18.40" y1="16.20" x2="18.45" y2="16.19" stroke-width="0.40"/>
+<line x1="16.60" y1="71.37" x2="16.60" y2="71.37" stroke-width="0.40"/>
+<line x1="20.00" y1="71.40" x2="20.00" y2="71.37" stroke-width="0.40"/>
+<line x1="16.60" y1="71.40" x2="16.60" y2="71.37" stroke-width="0.40"/>
+<line x1="20.00" y1="71.40" x2="16.60" y2="71.40" stroke-width="0.40"/>
+<line x1="24.34" y1="23.81" x2="24.34" y2="23.81" stroke-width="0.40"/>
+<line x1="24.40" y1="23.80" x2="24.34" y2="23.81" stroke-width="0.40"/>
+<line x1="18.40" y1="23.80" x2="18.45" y2="23.81" stroke-width="0.40"/>
+<line x1="24.40" y1="23.80" x2="18.40" y2="23.80" stroke-width="0.40"/>
+<line x1="24.34" y1="18.73" x2="24.34" y2="18.73" stroke-width="0.40"/>
+<line x1="18.40" y1="18.80" x2="18.45" y2="18.73" stroke-width="0.40"/>
+<line x1="24.40" y1="18.80" x2="24.34" y2="18.73" stroke-width="0.40"/>
+<line x1="24.40" y1="18.80" x2="18.40" y2="18.80" stroke-width="0.40"/>
+<line x1="24.40" y1="34.00" x2="24.34" y2="33.97" stroke-width="0.40"/>
+<line x1="24.40" y1="34.00" x2="18.40" y2="34.00" stroke-width="0.40"/>
+<line x1="18.40" y1="34.00" x2="18.45" y2="33.97" stroke-width="0.40"/>
+<line x1="24.34" y1="33.97" x2="24.34" y2="33.97" stroke-width="0.40"/>
+<line x1="24.34" y1="28.89" x2="24.34" y2="28.89" stroke-width="0.40"/>
+<line x1="18.40" y1="28.80" x2="18.45" y2="28.89" stroke-width="0.40"/>
+<line x1="24.40" y1="28.80" x2="24.34" y2="28.89" stroke-width="0.40"/>
+<line x1="24.40" y1="28.80" x2="18.40" y2="28.80" stroke-width="0.40"/>
+</g>
+<rect x="13.10" y="50.80" width="1.80" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="15.64" y="50.80" width="1.80" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="18.18" y="50.80" width="1.80" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="20.72" y="50.80" width="1.80" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="23.26" y="50.80" width="1.80" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="25.80" y="50.80" width="1.80" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="42.91" y="52.60" width="1.80" height="2.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="40.37" y="52.60" width="1.80" height="2.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="37.83" y="52.60" width="1.80" height="2.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="35.29" y="52.60" width="1.80" height="2.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="2.40" y="2.40" width="3.20" height="3.20" rx="0.4" fill="#e3e3e3"/>
+<rect x="3.10" y="15.29" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="3.10" y="17.83" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="3.10" y="20.37" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="3.10" y="22.91" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="3.10" y="25.45" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="3.10" y="55.10" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="3.10" y="57.64" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="3.10" y="60.18" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="3.10" y="62.72" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="3.10" y="65.26" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="34.70" y="5.60" width="1.80" height="2.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="37.24" y="5.60" width="1.80" height="2.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="59.40" y="2.40" width="3.20" height="3.20" rx="0.4" fill="#e3e3e3"/>
+<rect x="3.10" y="34.30" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="3.10" y="31.76" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="46.30" y="30.53" width="2.40" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="46.30" y="33.07" width="2.40" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="2.40" y="74.40" width="3.20" height="3.20" rx="0.4" fill="#e3e3e3"/>
+<rect x="51.10" y="70.47" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="51.10" y="67.93" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="57.60" y="29.88" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="57.60" y="27.34" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="57.60" y="24.80" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="57.60" y="22.26" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="57.60" y="19.72" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="57.60" y="17.18" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="57.60" y="14.64" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="57.60" y="12.10" width="2.80" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="25.10" y="65.40" width="1.80" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="27.64" y="65.40" width="1.80" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="39.70" y="15.29" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="39.70" y="17.83" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="39.70" y="20.37" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="39.70" y="22.91" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="39.70" y="25.45" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="39.70" y="27.99" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="39.70" y="30.53" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="39.70" y="33.07" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="32.08" y="33.07" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="32.08" y="30.53" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="32.08" y="27.99" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="32.08" y="25.45" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="32.08" y="22.91" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="32.08" y="20.37" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="32.08" y="17.83" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="32.08" y="15.29" width="2.60" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="18.80" y="70.47" width="2.40" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="18.80" y="67.93" width="2.40" height="1.80" rx="0.4" fill="#e3e3e3"/>
+<rect x="25.15" y="59.30" width="1.70" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="27.69" y="59.30" width="1.70" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="30.23" y="59.30" width="1.70" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="59.40" y="74.40" width="3.20" height="3.20" rx="0.4" fill="#e3e3e3"/>
+<rect x="21.75" y="59.30" width="1.50" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="19.75" y="59.30" width="1.50" height="2.40" rx="0.4" fill="#e3e3e3"/>
+<rect x="17.25" y="23.06" width="2.40" height="1.50" rx="0.4" fill="#d0342c"/>
+<rect x="17.25" y="20.52" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="17.25" y="17.98" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="17.25" y="15.44" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="10.35" y="15.44" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="10.35" y="17.98" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="10.35" y="20.52" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="10.35" y="23.06" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="26.70" y="17.85" width="1.12" height="1.75" rx="0.4" fill="#c4c4c4"/>
+<rect x="23.78" y="17.85" width="1.12" height="1.75" rx="0.4" fill="#c4c4c4"/>
+<rect x="10.90" y="55.12" width="1.12" height="1.75" rx="0.4" fill="#c4c4c4"/>
+<rect x="7.97" y="55.12" width="1.12" height="1.75" rx="0.4" fill="#c4c4c4"/>
+<rect x="46.10" y="46.55" width="1.80" height="1.15" rx="0.4" fill="#c4c4c4"/>
+<rect x="46.10" y="49.50" width="1.80" height="1.15" rx="0.4" fill="#c4c4c4"/>
+<rect x="42.15" y="56.70" width="1.15" height="1.80" rx="0.4" fill="#c4c4c4"/>
+<rect x="45.10" y="56.70" width="1.15" height="1.80" rx="0.4" fill="#c4c4c4"/>
+<rect x="30.20" y="61.38" width="1.75" height="1.12" rx="0.4" fill="#c4c4c4"/>
+<rect x="30.20" y="64.30" width="1.75" height="1.12" rx="0.4" fill="#c4c4c4"/>
+<rect x="34.50" y="56.90" width="1.15" height="1.80" rx="0.4" fill="#c4c4c4"/>
+<rect x="31.55" y="56.90" width="1.15" height="1.80" rx="0.4" fill="#c4c4c4"/>
+<rect x="34.82" y="10.10" width="1.15" height="1.80" rx="0.4" fill="#c4c4c4"/>
+<rect x="37.77" y="10.10" width="1.15" height="1.80" rx="0.4" fill="#c4c4c4"/>
+<rect x="26.70" y="22.94" width="1.12" height="1.75" rx="0.4" fill="#c4c4c4"/>
+<rect x="23.78" y="22.94" width="1.12" height="1.75" rx="0.4" fill="#c4c4c4"/>
+<rect x="34.90" y="48.10" width="1.15" height="1.80" rx="0.4" fill="#c4c4c4"/>
+<rect x="31.95" y="48.10" width="1.15" height="1.80" rx="0.4" fill="#c4c4c4"/>
+<rect x="16.50" y="57.25" width="1.80" height="1.15" rx="0.4" fill="#c4c4c4"/>
+<rect x="16.50" y="60.20" width="1.80" height="1.15" rx="0.4" fill="#c4c4c4"/>
+<rect x="28.62" y="46.90" width="1.75" height="1.12" rx="0.4" fill="#c4c4c4"/>
+<rect x="28.62" y="43.97" width="1.75" height="1.12" rx="0.4" fill="#c4c4c4"/>
+<rect x="26.70" y="33.09" width="1.12" height="1.75" rx="0.4" fill="#c4c4c4"/>
+<rect x="23.78" y="33.09" width="1.12" height="1.75" rx="0.4" fill="#c4c4c4"/>
+<rect x="47.62" y="65.34" width="1.75" height="1.12" rx="0.4" fill="#c4c4c4"/>
+<rect x="47.62" y="68.27" width="1.75" height="1.12" rx="0.4" fill="#c4c4c4"/>
+<rect x="6.95" y="44.70" width="1.15" height="1.80" rx="0.4" fill="#c4c4c4"/>
+<rect x="9.90" y="44.70" width="1.15" height="1.80" rx="0.4" fill="#c4c4c4"/>
+<rect x="26.70" y="28.02" width="1.12" height="1.75" rx="0.4" fill="#c4c4c4"/>
+<rect x="23.78" y="28.02" width="1.12" height="1.75" rx="0.4" fill="#c4c4c4"/>
+<rect x="41.50" y="45.61" width="1.95" height="0.60" rx="0.4" fill="#d0342c"/>
+<rect x="41.50" y="44.33" width="1.95" height="0.60" rx="0.4" fill="#c4c4c4"/>
+<rect x="41.50" y="43.06" width="1.95" height="0.60" rx="0.4" fill="#c4c4c4"/>
+<rect x="41.50" y="41.80" width="1.95" height="0.60" rx="0.4" fill="#c4c4c4"/>
+<rect x="36.55" y="41.80" width="1.95" height="0.60" rx="0.4" fill="#c4c4c4"/>
+<rect x="36.55" y="43.06" width="1.95" height="0.60" rx="0.4" fill="#c4c4c4"/>
+<rect x="36.55" y="44.33" width="1.95" height="0.60" rx="0.4" fill="#c4c4c4"/>
+<rect x="36.55" y="45.61" width="1.95" height="0.60" rx="0.4" fill="#c4c4c4"/>
+<rect x="15.72" y="73.73" width="1.75" height="1.12" rx="0.4" fill="#c4c4c4"/>
+<rect x="15.72" y="70.81" width="1.75" height="1.12" rx="0.4" fill="#c4c4c4"/>
+<rect x="43.35" y="73.58" width="2.35" height="0.65" rx="0.4" fill="#d0342c"/>
+<rect x="43.35" y="71.05" width="2.35" height="0.65" rx="0.4" fill="#c4c4c4"/>
+<rect x="43.35" y="68.50" width="2.35" height="0.65" rx="0.4" fill="#c4c4c4"/>
+<rect x="43.35" y="65.97" width="2.35" height="0.65" rx="0.4" fill="#c4c4c4"/>
+<rect x="34.30" y="65.97" width="2.35" height="0.65" rx="0.4" fill="#c4c4c4"/>
+<rect x="34.30" y="68.50" width="2.35" height="0.65" rx="0.4" fill="#c4c4c4"/>
+<rect x="34.30" y="71.05" width="2.35" height="0.65" rx="0.4" fill="#c4c4c4"/>
+<rect x="34.30" y="73.58" width="2.35" height="0.65" rx="0.4" fill="#c4c4c4"/>
+<rect x="24.62" y="48.50" width="1.75" height="1.12" rx="0.4" fill="#c4c4c4"/>
+<rect x="24.62" y="45.58" width="1.75" height="1.12" rx="0.4" fill="#c4c4c4"/>
+<rect x="49.90" y="62.50" width="1.15" height="1.80" rx="0.4" fill="#c4c4c4"/>
+<rect x="46.95" y="62.50" width="1.15" height="1.80" rx="0.4" fill="#c4c4c4"/>
+<rect x="6.97" y="47.53" width="1.12" height="1.75" rx="0.4" fill="#c4c4c4"/>
+<rect x="9.90" y="47.53" width="1.12" height="1.75" rx="0.4" fill="#c4c4c4"/>
+<rect x="17.25" y="33.22" width="2.40" height="1.50" rx="0.4" fill="#d0342c"/>
+<rect x="17.25" y="30.68" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="17.25" y="28.14" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="17.25" y="25.60" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="10.35" y="25.60" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="10.35" y="28.14" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="10.35" y="30.68" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<rect x="10.35" y="33.22" width="2.40" height="1.50" rx="0.4" fill="#c4c4c4"/>
+<circle cx="14.00" cy="52.00" r="0.50" fill="#fff"/>
+<circle cx="16.54" cy="52.00" r="0.50" fill="#fff"/>
+<circle cx="19.08" cy="52.00" r="0.50" fill="#fff"/>
+<circle cx="21.62" cy="52.00" r="0.50" fill="#fff"/>
+<circle cx="24.16" cy="52.00" r="0.50" fill="#fff"/>
+<circle cx="26.70" cy="52.00" r="0.50" fill="#fff"/>
+<circle cx="43.81" cy="54.00" r="0.45" fill="#fff"/>
+<circle cx="41.27" cy="54.00" r="0.45" fill="#fff"/>
+<circle cx="38.73" cy="54.00" r="0.45" fill="#fff"/>
+<circle cx="36.19" cy="54.00" r="0.45" fill="#fff"/>
+<circle cx="4.00" cy="4.00" r="1.60" fill="#fff"/>
+<circle cx="4.50" cy="16.19" r="0.55" fill="#fff"/>
+<circle cx="4.50" cy="18.73" r="0.55" fill="#fff"/>
+<circle cx="4.50" cy="21.27" r="0.55" fill="#fff"/>
+<circle cx="4.50" cy="23.81" r="0.55" fill="#fff"/>
+<circle cx="4.50" cy="26.35" r="0.55" fill="#fff"/>
+<circle cx="4.50" cy="56.00" r="0.55" fill="#fff"/>
+<circle cx="4.50" cy="58.54" r="0.55" fill="#fff"/>
+<circle cx="4.50" cy="61.08" r="0.55" fill="#fff"/>
+<circle cx="4.50" cy="63.62" r="0.55" fill="#fff"/>
+<circle cx="4.50" cy="66.16" r="0.55" fill="#fff"/>
+<circle cx="35.60" cy="7.00" r="0.55" fill="#fff"/>
+<circle cx="38.14" cy="7.00" r="0.55" fill="#fff"/>
+<circle cx="61.00" cy="4.00" r="1.60" fill="#fff"/>
+<circle cx="4.50" cy="35.20" r="0.55" fill="#fff"/>
+<circle cx="4.50" cy="32.66" r="0.55" fill="#fff"/>
+<circle cx="47.50" cy="31.43" r="0.50" fill="#fff"/>
+<circle cx="47.50" cy="33.97" r="0.50" fill="#fff"/>
+<circle cx="4.00" cy="76.00" r="1.60" fill="#fff"/>
+<circle cx="52.50" cy="71.37" r="0.55" fill="#fff"/>
+<circle cx="52.50" cy="68.83" r="0.55" fill="#fff"/>
+<circle cx="59.00" cy="30.78" r="0.55" fill="#fff"/>
+<circle cx="59.00" cy="28.24" r="0.55" fill="#fff"/>
+<circle cx="59.00" cy="25.70" r="0.55" fill="#fff"/>
+<circle cx="59.00" cy="23.16" r="0.55" fill="#fff"/>
+<circle cx="59.00" cy="20.62" r="0.55" fill="#fff"/>
+<circle cx="59.00" cy="18.08" r="0.55" fill="#fff"/>
+<circle cx="59.00" cy="15.54" r="0.55" fill="#fff"/>
+<circle cx="59.00" cy="13.00" r="0.55" fill="#fff"/>
+<circle cx="26.00" cy="66.60" r="0.45" fill="#fff"/>
+<circle cx="28.54" cy="66.60" r="0.45" fill="#fff"/>
+<circle cx="41.00" cy="16.19" r="0.45" fill="#fff"/>
+<circle cx="41.00" cy="18.73" r="0.45" fill="#fff"/>
+<circle cx="41.00" cy="21.27" r="0.45" fill="#fff"/>
+<circle cx="41.00" cy="23.81" r="0.45" fill="#fff"/>
+<circle cx="41.00" cy="26.35" r="0.45" fill="#fff"/>
+<circle cx="41.00" cy="28.89" r="0.45" fill="#fff"/>
+<circle cx="41.00" cy="31.43" r="0.45" fill="#fff"/>
+<circle cx="41.00" cy="33.97" r="0.45" fill="#fff"/>
+<circle cx="33.38" cy="33.97" r="0.45" fill="#fff"/>
+<circle cx="33.38" cy="31.43" r="0.45" fill="#fff"/>
+<circle cx="33.38" cy="28.89" r="0.45" fill="#fff"/>
+<circle cx="33.38" cy="26.35" r="0.45" fill="#fff"/>
+<circle cx="33.38" cy="23.81" r="0.45" fill="#fff"/>
+<circle cx="33.38" cy="21.27" r="0.45" fill="#fff"/>
+<circle cx="33.38" cy="18.73" r="0.45" fill="#fff"/>
+<circle cx="33.38" cy="16.19" r="0.45" fill="#fff"/>
+<circle cx="20.00" cy="71.37" r="0.50" fill="#fff"/>
+<circle cx="20.00" cy="68.83" r="0.50" fill="#fff"/>
+<circle cx="26.00" cy="60.50" r="0.45" fill="#fff"/>
+<circle cx="28.54" cy="60.50" r="0.45" fill="#fff"/>
+<circle cx="31.08" cy="60.50" r="0.45" fill="#fff"/>
+<circle cx="61.00" cy="76.00" r="1.60" fill="#fff"/>
+<circle cx="22.50" cy="60.50" r="0.40" fill="#fff"/>
+<circle cx="20.50" cy="60.50" r="0.40" fill="#fff"/>
+<circle cx="30.00" cy="55.20" r="1.0" fill="#e3e3e3"/><circle cx="30.00" cy="55.20" r="0.45" fill="#fff"/>
+<circle cx="34.80" cy="61.20" r="1.0" fill="#e3e3e3"/><circle cx="34.80" cy="61.20" r="0.45" fill="#fff"/>
+<circle cx="11.60" cy="26.20" r="1.0" fill="#e3e3e3"/><circle cx="11.60" cy="26.20" r="0.45" fill="#fff"/>
+<circle cx="11.60" cy="38.80" r="1.0" fill="#e3e3e3"/><circle cx="11.60" cy="38.80" r="0.45" fill="#fff"/>
+<circle cx="47.60" cy="36.80" r="1.0" fill="#e3e3e3"/><circle cx="47.60" cy="36.80" r="0.45" fill="#fff"/>
+<circle cx="52.60" cy="35.40" r="1.0" fill="#e3e3e3"/><circle cx="52.60" cy="35.40" r="0.45" fill="#fff"/>
+<circle cx="48.20" cy="46.60" r="1.0" fill="#e3e3e3"/><circle cx="48.20" cy="46.60" r="0.45" fill="#fff"/>
+<circle cx="49.60" cy="51.60" r="1.0" fill="#e3e3e3"/><circle cx="49.60" cy="51.60" r="0.45" fill="#fff"/>
+<circle cx="4.00" cy="4.00" r="1.6" fill="#fff" stroke="#999" stroke-width="0.2"/>
+<circle cx="61.00" cy="4.00" r="1.6" fill="#fff" stroke="#999" stroke-width="0.2"/>
+<circle cx="4.00" cy="76.00" r="1.6" fill="#fff" stroke="#999" stroke-width="0.2"/>
+<circle cx="61.00" cy="76.00" r="1.6" fill="#fff" stroke="#999" stroke-width="0.2"/>
+<g font-family="Helvetica,Arial,sans-serif" font-size="1.8" text-anchor="middle" fill="#b5b5b5">
+<rect x="12.67" y="50.67" width="15.36" height="2.66" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="20.35" y="52.60">A1</text>
+<rect x="34.10" y="49.47" width="11.72" height="6.79" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="39.96" y="53.46">PS1</text>
+<rect x="1.54" y="13.28" width="7.12" height="15.68" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="5.10" y="21.72">J63</text>
+<rect x="1.54" y="53.09" width="7.12" height="15.68" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="5.10" y="61.53">J64</text>
+<rect x="32.77" y="2.84" width="7.90" height="7.12" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="36.72" y="7.00">J62</text>
+<rect x="0.34" y="30.13" width="7.12" height="7.90" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="3.90" y="34.68">J66</text>
+<rect x="46.12" y="30.05" width="2.76" height="5.30" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="47.50" y="33.30">J65</text>
+<rect x="48.34" y="66.30" width="7.12" height="7.90" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="51.90" y="70.85">J61</text>
+<rect x="54.84" y="10.39" width="7.12" height="23.30" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="58.40" y="22.64">J60</text>
+<rect x="25.10" y="64.61" width="4.34" height="3.98" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="27.27" y="67.20">D1</text>
+<rect x="32.08" y="14.86" width="10.22" height="20.44" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="37.19" y="25.68">U4</text>
+<rect x="18.62" y="67.45" width="2.76" height="5.30" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="20.00" y="70.70">JP1</text>
+<rect x="25.15" y="58.65" width="6.78" height="4.45" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="28.54" y="61.48">U2</text>
+<rect x="18.88" y="57.88" width="5.42" height="5.24" fill="none" stroke="#cfcfcf" stroke-width="0.15" stroke-dasharray="0.6 0.6"/>
+<text x="21.59" y="61.10">C3</text>
+</g>
+<rect x="10.35" y="14.95" width="9.50" height="10.10" fill="#dcdcdc" fill-opacity="0.55"/>
+<polyline points="19.85,24.60 19.85,23.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="18.20,15.07 18.20,23.93" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="18.20,23.93 17.20,24.93" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="17.20,24.93 11.80,24.93" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="17.00,14.95 13.00,14.95" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="17.00,25.05 13.00,25.05" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="11.80,15.07 18.20,15.07" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="11.80,24.93 11.80,15.07" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="17.25" y="23.06" width="2.40" height="1.50" rx="0.4" fill="#d0342c"/>
+<rect x="23.78" y="17.85" width="4.05" height="1.75" rx="0.3" fill="#f3dfc1" stroke="#333" stroke-width="0.15"/>
+<rect x="7.97" y="55.12" width="4.05" height="1.75" rx="0.3" fill="#f3dfc1" stroke="#333" stroke-width="0.15"/>
+<rect x="46.10" y="46.55" width="1.80" height="4.10" rx="0.3" fill="#cfe3f5" stroke="#333" stroke-width="0.15"/>
+<rect x="42.15" y="56.70" width="4.10" height="1.80" rx="0.3" fill="#cfe3f5" stroke="#333" stroke-width="0.15"/>
+<rect x="30.20" y="61.38" width="1.75" height="4.05" rx="0.3" fill="#f3dfc1" stroke="#333" stroke-width="0.15"/>
+<rect x="31.55" y="56.90" width="4.10" height="1.80" rx="0.3" fill="#cfe3f5" stroke="#333" stroke-width="0.15"/>
+<rect x="34.82" y="10.10" width="4.10" height="1.80" rx="0.3" fill="#cfe3f5" stroke="#333" stroke-width="0.15"/>
+<rect x="23.78" y="22.94" width="4.05" height="1.75" rx="0.3" fill="#f3dfc1" stroke="#333" stroke-width="0.15"/>
+<rect x="31.95" y="48.10" width="4.10" height="1.80" rx="0.3" fill="#cfe3f5" stroke="#333" stroke-width="0.15"/>
+<rect x="16.50" y="57.25" width="1.80" height="4.10" rx="0.3" fill="#cfe3f5" stroke="#333" stroke-width="0.15"/>
+<rect x="28.62" y="43.97" width="1.75" height="4.05" rx="0.3" fill="#f3dfc1" stroke="#333" stroke-width="0.15"/>
+<rect x="23.78" y="33.09" width="4.05" height="1.75" rx="0.3" fill="#f3dfc1" stroke="#333" stroke-width="0.15"/>
+<rect x="47.62" y="65.34" width="1.75" height="4.05" rx="0.3" fill="#f3dfc1" stroke="#333" stroke-width="0.15"/>
+<rect x="6.95" y="44.70" width="4.10" height="1.80" rx="0.3" fill="#cfe3f5" stroke="#333" stroke-width="0.15"/>
+<rect x="23.78" y="28.02" width="4.05" height="1.75" rx="0.3" fill="#f3dfc1" stroke="#333" stroke-width="0.15"/>
+<rect x="36.55" y="41.55" width="6.90" height="4.90" fill="#dcdcdc" fill-opacity="0.55"/>
+<polyline points="40.97,46.45 38.05,46.45 38.05,41.55 41.95,41.55 41.95,45.47 40.97,46.45" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="41.50" y="45.61" width="1.95" height="0.60" rx="0.4" fill="#d0342c"/>
+<rect x="15.72" y="70.81" width="1.75" height="4.05" rx="0.3" fill="#f3dfc1" stroke="#333" stroke-width="0.15"/>
+<rect x="34.30" y="65.53" width="11.40" height="9.15" fill="#dcdcdc" fill-opacity="0.55"/>
+<polyline points="42.31,74.67 36.69,74.67 36.69,65.53 43.31,65.53 43.31,73.67 42.31,74.67" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="43.35" y="73.58" width="2.35" height="0.65" rx="0.4" fill="#d0342c"/>
+<rect x="24.62" y="45.58" width="1.75" height="4.05" rx="0.3" fill="#f3dfc1" stroke="#333" stroke-width="0.15"/>
+<rect x="46.95" y="62.50" width="4.10" height="1.80" rx="0.3" fill="#cfe3f5" stroke="#333" stroke-width="0.15"/>
+<rect x="6.97" y="47.53" width="4.05" height="1.75" rx="0.3" fill="#f3dfc1" stroke="#333" stroke-width="0.15"/>
+<rect x="10.35" y="25.11" width="9.50" height="10.10" fill="#dcdcdc" fill-opacity="0.55"/>
+<polyline points="19.85,34.76 19.85,33.16" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="18.20,25.23 18.20,34.09" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="18.20,34.09 17.20,35.09" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="17.20,35.09 11.80,35.09" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="17.00,25.11 13.00,25.11" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="17.00,35.21 13.00,35.21" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="11.80,25.23 18.20,25.23" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="11.80,35.09 11.80,25.23" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="17.25" y="33.22" width="2.40" height="1.50" rx="0.4" fill="#d0342c"/>
+<g font-family="Helvetica,Arial,sans-serif" text-anchor="middle" fill="#fff" stroke="#fff" stroke-linejoin="round">
+<g font-size="1.76" stroke-width="0.39"><text x="15.10" y="19.68" font-weight="bold">U5</text><text x="15.10" y="21.67">AQW210EHA</text></g>
+<text x="25.80" y="19.14" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R22</tspan> 330</text>
+<text x="10.00" y="56.43" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R4</tspan> 470</text>
+<text transform="rotate(-90 47.00 48.60)" x="47.00" y="49.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C4</tspan> 100n</text>
+<text x="44.20" y="58.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C1</tspan> 4.7u</text>
+<text transform="rotate(-90 31.08 63.40)" x="31.08" y="63.83" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R1</tspan> 680</text>
+<text x="33.60" y="58.21" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C2</tspan> 4.7u</text>
+<text x="36.87" y="11.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C10</tspan> 100n</text>
+<text x="25.80" y="24.22" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R21</tspan> 330</text>
+<text x="34.00" y="49.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C5</tspan> 100n</text>
+<text transform="rotate(-90 17.40 59.30)" x="17.40" y="59.71" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C8</tspan> 100n</text>
+<text transform="rotate(-90 29.50 46.00)" x="29.50" y="46.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R3</tspan> 4.7k</text>
+<text x="25.80" y="34.38" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R23</tspan> 330</text>
+<text transform="rotate(-90 48.50 67.37)" x="48.50" y="67.80" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R7</tspan> 10k</text>
+<text x="9.00" y="46.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C6</tspan> 100n</text>
+<text x="25.80" y="29.30" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R20</tspan> 330</text>
+<g font-size="1.64" stroke-width="0.36"><text x="40.00" y="43.70" font-weight="bold">U1</text><text x="40.00" y="45.56">ISO1540</text></g>
+<text transform="rotate(-90 16.60 72.83)" x="16.60" y="73.26" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R6</tspan> 120</text>
+<g font-size="1.90" stroke-width="0.42"><text x="40.00" y="69.76" font-weight="bold">U3</text><text x="40.00" y="71.91">ISO1050DUB</text></g>
+<text transform="rotate(-90 25.50 47.60)" x="25.50" y="48.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R2</tspan> 4.7k</text>
+<text x="49.00" y="63.81" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C7</tspan> 100n</text>
+<text x="9.00" y="48.81" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R5</tspan> 100k</text>
+<g font-size="1.76" stroke-width="0.39"><text x="15.10" y="29.84" font-weight="bold">U6</text><text x="15.10" y="31.83">AQW210EHA</text></g>
+</g>
+<g font-family="Helvetica,Arial,sans-serif" text-anchor="middle" fill="#111" stroke="none">
+<g font-size="1.76" stroke-width="0.39"><text x="15.10" y="19.68" font-weight="bold">U5</text><text x="15.10" y="21.67">AQW210EHA</text></g>
+<text x="25.80" y="19.14" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R22</tspan> 330</text>
+<text x="10.00" y="56.43" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R4</tspan> 470</text>
+<text transform="rotate(-90 47.00 48.60)" x="47.00" y="49.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C4</tspan> 100n</text>
+<text x="44.20" y="58.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C1</tspan> 4.7u</text>
+<text transform="rotate(-90 31.08 63.40)" x="31.08" y="63.83" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R1</tspan> 680</text>
+<text x="33.60" y="58.21" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C2</tspan> 4.7u</text>
+<text x="36.87" y="11.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C10</tspan> 100n</text>
+<text x="25.80" y="24.22" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R21</tspan> 330</text>
+<text x="34.00" y="49.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C5</tspan> 100n</text>
+<text transform="rotate(-90 17.40 59.30)" x="17.40" y="59.71" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C8</tspan> 100n</text>
+<text transform="rotate(-90 29.50 46.00)" x="29.50" y="46.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R3</tspan> 4.7k</text>
+<text x="25.80" y="34.38" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R23</tspan> 330</text>
+<text transform="rotate(-90 48.50 67.37)" x="48.50" y="67.80" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R7</tspan> 10k</text>
+<text x="9.00" y="46.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C6</tspan> 100n</text>
+<text x="25.80" y="29.30" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R20</tspan> 330</text>
+<g font-size="1.64" stroke-width="0.36"><text x="40.00" y="43.70" font-weight="bold">U1</text><text x="40.00" y="45.56">ISO1540</text></g>
+<text transform="rotate(-90 16.60 72.83)" x="16.60" y="73.26" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R6</tspan> 120</text>
+<g font-size="1.90" stroke-width="0.42"><text x="40.00" y="69.76" font-weight="bold">U3</text><text x="40.00" y="71.91">ISO1050DUB</text></g>
+<text transform="rotate(-90 25.50 47.60)" x="25.50" y="48.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R2</tspan> 4.7k</text>
+<text x="49.00" y="63.81" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C7</tspan> 100n</text>
+<text x="9.00" y="48.81" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R5</tspan> 100k</text>
+<g font-size="1.76" stroke-width="0.39"><text x="15.10" y="29.84" font-weight="bold">U6</text><text x="15.10" y="31.83">AQW210EHA</text></g>
+</g>
+<g font-family="Helvetica,Arial,sans-serif" font-size="2.1" fill="#111">
+<text x="71.0" y="2.0" font-weight="bold" font-size="2.4">Parts on this side</text>
+<text x="71.0" y="5.3" font-weight="bold">100k</text><text x="105.0" y="5.3">R5</text><text x="125.0" y="5.3" fill="#777" font-size="1.6">R_1206_3216Metric</text>
+<text x="71.0" y="8.6" font-weight="bold">10k</text><text x="105.0" y="8.6">R7</text><text x="125.0" y="8.6" fill="#777" font-size="1.6">R_1206_3216Metric</text>
+<text x="71.0" y="11.9" font-weight="bold">120</text><text x="105.0" y="11.9">R6</text><text x="125.0" y="11.9" fill="#777" font-size="1.6">R_1206_3216Metric</text>
+<text x="71.0" y="15.2" font-weight="bold">330</text><text x="105.0" y="15.2">R20 R21 R22 R23</text><text x="125.0" y="15.2" fill="#777" font-size="1.6">R_1206_3216Metric</text>
+<text x="71.0" y="18.5" font-weight="bold">4.7k</text><text x="105.0" y="18.5">R2 R3</text><text x="125.0" y="18.5" fill="#777" font-size="1.6">R_1206_3216Metric</text>
+<text x="71.0" y="21.8" font-weight="bold">470</text><text x="105.0" y="21.8">R4</text><text x="125.0" y="21.8" fill="#777" font-size="1.6">R_1206_3216Metric</text>
+<text x="71.0" y="25.1" font-weight="bold">680</text><text x="105.0" y="25.1">R1</text><text x="125.0" y="25.1" fill="#777" font-size="1.6">R_1206_3216Metric</text>
+<text x="71.0" y="28.4" font-weight="bold">100n</text><text x="105.0" y="28.4">C4 C5 C6 C7 C8 C10</text><text x="125.0" y="28.4" fill="#777" font-size="1.6">C_1206_3216Metric</text>
+<text x="71.0" y="31.7" font-weight="bold">4.7u</text><text x="105.0" y="31.7">C1 C2</text><text x="125.0" y="31.7" fill="#777" font-size="1.6">C_1206_3216Metric</text>
+<text x="71.0" y="35.0" font-weight="bold">AQW210EHA</text><text x="105.0" y="35.0">U5 U6</text><text x="125.0" y="35.0" fill="#777" font-size="1.6">Panasonic_AQW21xEHA_SMD</text>
+<text x="71.0" y="38.3" font-weight="bold">ISO1050DUB</text><text x="105.0" y="38.3">U3</text><text x="125.0" y="38.3" fill="#777" font-size="1.6">SOP-8_6.62x9.15mm_P2.54mm</text>
+<text x="71.0" y="41.6" font-weight="bold">ISO1540</text><text x="105.0" y="41.6">U1</text><text x="125.0" y="41.6" fill="#777" font-size="1.6">SOIC-8_3.9x4.9mm_P1.27mm</text>
+<rect x="71.0" y="45.8" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="75.0" y="47.6">pin 1 of each header; on diodes the cathode (band); on C1 the + lead</text>
+</g>
+</svg>

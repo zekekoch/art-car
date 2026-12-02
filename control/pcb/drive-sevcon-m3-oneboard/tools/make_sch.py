@@ -1,4 +1,4 @@
-"""Generate the KiCad schematic for the one-board M3: the PhotoMOS contacts, the 74HCT08 gating,
+"""Generate the KiCad schematic for the one-board M3: the PhotoMOS contacts and their ULN2003A driver,
 the isolated throttle DAC and the optional isolated CAN transceiver on one board.
 
 Same method as ../drive-sevcon-m3/tools/make_sch.py: every pin gets a short wire stub and a
@@ -8,8 +8,8 @@ is written in the KiCad 7 format (20230121) so the build runs on KiCad 7 and up.
 The sheet is split by a dashed line: logic zone (GND, the Teensy's ground) on the left,
 battery zone (ISO_GND, which is B1-) on the right. Only U1, U3, U5, U6 and PS1 sit on the line.
 
-CONNECTOR STYLE IS NOT DECIDED. Set M3_CONN=wago (WAGO 2601 lever blocks, milled pads) or
-M3_CONN=microfit (Molex Micro-Fit 3.0, latching, pluggable) before running; see CONN below.
+Connectors are Molex SL vertical headers (M3_CONN=sl, the default), as on M1 and M2: nothing on
+this board carries more than a few tens of mA. M3_CONN=wago or M3_CONN=microfit swap the family.
 """
 import sys, os, copy, math, uuid as _uuid
 sys.path.insert(0, os.path.dirname(__file__))
@@ -19,8 +19,8 @@ PROJ = sys.argv[1]
 NAME = "drive-sevcon-m3-oneboard"
 LIB = "m3_oneboard"
 SYMDIR = os.environ.get("KICAD_SYMBOL_DIR", "/usr/share/kicad/symbols")
-CONN = os.environ.get("M3_CONN", "wago")      # placeholder until Zeke picks; see README "Connectors"
-assert CONN in ("wago", "microfit"), CONN
+CONN = os.environ.get("M3_CONN", "sl")        # Zeke, 2 Dec 2026: SL where possible, WAGO only for heavy wire
+assert CONN in ("sl", "wago", "microfit"), CONN
 
 _ns = _uuid.UUID("5b1f3c2e-7d84-4a96-b0e1-2f6c8a4d9e17")
 def uid(tag):
@@ -170,12 +170,14 @@ def dashed(x1, y1, x2, y2, width=0.5):
 # ====================================================================== footprints
 FP_R = "Resistor_SMD:R_1206_3216Metric"
 FP_C = "Capacitor_SMD:C_1206_3216Metric"
-FP_LED = "LED_THT:LED_D3.0mm"
+FP_LED = LIB + ":LED_D3_Milled"
 FP_MH = "MountingHole:MountingHole_3.2mm_M3"
 FP_PM = LIB + ":Panasonic_AQW21xEHA_SMD"
 
 def FP_CONN(n):
     """Field connector footprint and MPN for n poles, by the CONN switch."""
+    if CONN == "sl":    # milled-board footprints from tools/make_fp.py; sizes chosen from the headers Zeke owns (2, 5 and 8 pin)
+        return LIB + ":SL_1x%02d_Milled" % n, "Molex 70543-%04d" % (n - 1)
     if CONN == "wago":
         return LIB + ":WAGO_2601_1x%02d_Horizontal_Milled" % n, "WAGO 2601-11%02d" % n
     return ("Connector_Molex:Molex_Micro-Fit_3.0_43650-%02d15_1x%02d_P3.00mm_Vertical" % (n, n),
@@ -220,55 +222,56 @@ DIV = 203.2          # the isolation line on the sheet
 # ====================================================================== logic zone
 conn("J60", "From M1 J11", 25.4, 58.42, ["GND", "SDA", "SCL", "FWD", "REV", "FS1", "+3V3", "+5V"], mirror=True)
 conn("J61", "From M1 J14 (CAN, optional)", 25.4, 99.06, ["SEV_CAN_RX", "SEV_CAN_TX"], mirror=True)
-conn("J62", "From M2 (next rev)", 25.4, 124.46, ["LOOP_5V", "M2_OK", "GND"], mirror=True)
-place("J65", "Connector_Generic:Conn_01x02", "Spare command", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+conn("J62", "From M2 J41", 25.4, 124.46, ["+5V_SAFE", "GND"], mirror=True)
+place("J65", "Connector_Generic:Conn_01x02", "Spare command", LIB + ":PinHeader_1x02_Milled",
       25.4, 152.4, mirror=True, fields={"Note": "Optional 0.1 in header for the SPARE channel; leave off if unused"},
       conns={"1": "SPARE_IN", "2": "GND"}, ref_at=(25.4, 144.78), val_at=(25.4, 160.02))
 
-# 74HCT08: each gate ANDs one command with M2's OK and sources its PhotoMOS LED
-GATES = [(1, "1", "2", "3", "FWD"), (2, "4", "5", "6", "REV"), (3, "9", "10", "8", "FS1"), (4, "12", "13", "11", "SPARE")]
-for unit, a, b, y, ch in GATES:
-    Y = 40.64 + (unit - 1) * 22.86
-    place("U4", LIB + ":74HCT08", "74HCT08", "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm", 154.94, Y, unit=unit,
-          fields={"MPN": "TI SN74HCT08DR"}, conns={a: ch + "_G", b: "OK_G", y: "DRV_" + ch},
-          ref_at=(154.94, Y - 6.35), val_at=(154.94, Y + 6.35))
-place("U4", LIB + ":74HCT08", "74HCT08", "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm", 154.94, 139.7, unit=5,
-      fields={"MPN": "TI SN74HCT08DR"}, conns={"14": "LOOP_5V", "7": "GND"},
-      ref_at=(160.02, 132.08), val_at=(160.02, 147.32))
+# ULN2003A (DIP-16). Channels 1, 3, 5 and 7 each sink one PhotoMOS LED's cathode; the anodes are fed from
+# +5V_SAFE. Inputs have the chip's own 2.7k series resistor and pull-down, so a floating or unpowered pin reads
+# off and nothing can back-power +5V_SAFE through them.
+# Channels 2, 4 and 6 are deliberately unused, inputs to GND and outputs to +5V_SAFE, as on the PhotoMOS rev A
+# board: on one copper layer that puts a +5V_SAFE pad between every pair of cathode pads, joined under the chip,
+# so each LED resistor reaches its supply without crossing a cathode track. An off output tied to its own
+# clamp rail carries nothing.
+place("U4", "Transistor_Array:ULN2003A", "ULN2003A", LIB + ":DIP-16_Milled", 154.94, 78.74,
+      fields={"MPN": "TI ULN2003AN", "Note": "DIP-16, soldered or in a socket"},
+      conns={"1": "FS1", "3": "REV", "5": "FWD", "7": "SPARE_IN", "2": "GND", "4": "GND", "6": "GND", "8": "GND",
+             "16": "K_FS1", "14": "K_REV", "12": "K_FWD", "10": "K_SPARE",
+             "15": "+5V_SAFE", "13": "+5V_SAFE", "11": "+5V_SAFE", "9": "+5V_SAFE"},
+      ref_at=(149.86, 60.96), val_at=(160.02, 60.96))
 
 L = Grid([66.04, 104.14], 38.1)
-L.heading("Gate inputs: 10k in series against back-powering, 100k to GND so a floating input reads off")
-for ch, src in (("FWD", "FWD"), ("REV", "REV"), ("FS1", "FS1"), ("SPARE", "SPARE_IN")):
-    L.R("R1%d" % ("FWD REV FS1 SPARE".split().index(ch)), "10k", src, ch + "_G")
-    L.R("R1%d" % (5 + "FWD REV FS1 SPARE".split().index(ch)), "100k", ch + "_G", "GND")
-L.R("R14", "10k", "M2_OK", "OK_G", Note="One series resistor for all four B inputs")
-L.R("R19", "100k", "OK_G", "GND", Note="OK pulled down at the gate: reset, unprogrammed or broken wire all read off")
-L.heading("PhotoMOS LED drive from each gate output (see README for the current)")
+L.heading("PhotoMOS LED anodes from +5V_SAFE (see README for the current)")
 for i, ch in enumerate(("FWD", "REV", "FS1", "SPARE")):
-    L.R("R2%d" % i, "390", "DRV_" + ch, "A_" + ch)
+    L.R("R2%d" % i, "330", "+5V_SAFE", "A_" + ch)
 L.heading("Bypass on the logic side")
-L.C("C10", "100n", "LOOP_5V", "GND", Note="U4")
+L.C("C10", "100n", "+5V_SAFE", "GND", Note="+5V_SAFE rail, near R20 to R23")
 L.C("C1", "4.7u", "+5V", "GND", Note="PS1 input")
 L.C("C4", "100n", "+3V3", "GND", Note="U1 side 1")
 L.C("C7", "100n", "+3V3", "GND", Note="U3 side 1, optional")
 L.R("R7", "10k", "+3V3", "SEV_CAN_TX", Note="Optional. Keeps the bus recessive while the Teensy resets")
 
 # ====================================================================== the bridging parts, on the line
-# U5 = FWD (unit 1) + REV (unit 2); U6 = FS1 + SPARE. LED anode 1/3, cathode 2/4, contacts 8-7 / 6-5.
-PM = [("U5", 1, "FWD", "FWD_A", ISO), ("U5", 2, "REV", "REV_A", ISO),
-      ("U6", 1, "FS1", "FS1_A", "FS1_RTN"), ("U6", 2, "SPARE", "SPARE_A", "SPARE_B")]
-for i, (u, unit, ch, na, nb) in enumerate(PM):
+# U5 = REV (unit 1) + FS1 (unit 2); U6 = SPARE (unit 1) + FWD (unit 2). LED anode 1/3, cathode 2/4, contacts 8-7 / 6-5.
+# The pairing and which contact pin is which follow the board: seen from the plain side the copper-side chips
+# run pin 4 to pin 1 down the logic edge and pin 5 to pin 8 down the battery edge, and the channels come out
+# in J60's and J63's order. A PhotoMOS contact has no polarity.
+PM = [("U6", 2, "FWD", {"6": "FWD_A", "5": ISO}), ("U5", 1, "REV", {"7": "REV_A", "8": ISO}),
+      ("U5", 2, "FS1", {"5": "FS1_A", "6": "FS1_RTN"}), ("U6", 1, "SPARE", {"8": "SPARE_A", "7": "SPARE_B"})]
+for i, (u, unit, ch, contacts) in enumerate(PM):
     Y = 40.64 + i * 22.86
-    an, kn, o1, o2 = ("1", "2", "8", "7") if unit == 1 else ("3", "4", "6", "5")
+    an, kn = ("1", "2") if unit == 1 else ("3", "4")
+    cn = {an: "A_" + ch, kn: "K_" + ch}; cn.update(contacts)
     place(u, LIB + ":AQW210EHA", "AQW210EHA", FP_PM, DIV, Y, unit=unit, fields={"MPN": "Panasonic AQW210EHA"},
-          conns={an: "A_" + ch, kn: "GND", o1: na, o2: nb}, ref_at=(DIV, Y - 7.62), val_at=(DIV, Y + 7.62))
+          conns=cn, ref_at=(DIV, Y - 7.62), val_at=(DIV, Y + 7.62))
 
 place("U1", "Isolator:ISO1540", "ISO1540", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", DIV, 139.7,
       fields={"MPN": "TI ISO1540DR"},
       conns={"1": "+3V3", "2": "SDA", "3": "SCL", "4": "GND", "5": ISO, "6": "ISO_SCL", "7": "ISO_SDA", "8": "ISO_5V"},
       ref_at=(DIV, 129.54), val_at=(DIV, 149.86))
-place("PS1", LIB + ":B0509S-1WR3", "B0509S-1WR3", "Converter_DCDC:Converter_DCDC_TRACO_TME_03xxS_05xxS_12xxS_Single_THT",
-      DIV, 172.72, fields={"MPN": "Mornsun B0509S-1WR3", "Note": "Footprint is Traco TME SIP-4 (same pinout and pitch); check the body"},
+place("PS1", LIB + ":B0509S-1WR3", "NME0509SC", LIB + ":SIP-4_DCDC_Milled",
+      DIV, 172.72, fields={"MPN": "Murata NME0509SC", "Note": "Mornsun B0509S-1WR3 fits the same pads"},
       conns={"2": "+5V", "1": "GND", "4": "ISO_9V", "3": ISO}, ref_at=(DIV, 162.56), val_at=(DIV, 182.88))
 place("U3", "Interface_CAN_LIN:ISO1050DUB", "ISO1050DUB", "Package_SO:SOP-8_6.62x9.15mm_P2.54mm", DIV, 205.74,
       fields={"MPN": "TI ISO1050DUBR", "Note": "Optional: fit only to read the Sevcon over CAN"},
@@ -276,18 +279,18 @@ place("U3", "Interface_CAN_LIN:ISO1050DUB", "ISO1050DUB", "Package_SO:SOP-8_6.62
       ref_at=(DIV, 195.58), val_at=(DIV, 215.9))
 
 # ====================================================================== battery zone
-place("U2", "Regulator_Linear:LP2950-5.0_TO92", "LP2950-5.0", "Package_TO_SOT_THT:TO-92_Inline_Wide", 261.62, 172.72,
+place("U2", "Regulator_Linear:LP2950-5.0_TO92", "LP2950-5.0", LIB + ":TO-92_Wide_Milled", 261.62, 172.72,
       fields={"MPN": "TI LP2950ACZ-5.0"}, conns={"3": "ISO_9V", "2": ISO, "1": "ISO_5V"},
       ref_at=(261.62, 165.1), val_at=(270.51, 165.1))
-place("A1", LIB + ":MCP4725_Breakout", "MCP4725 breakout", "Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical",
-      261.62, 139.7, fields={"MPN": "Adafruit 935 or the one on the car", "Note": "Pin order assumed Adafruit 935: check"},
+place("A1", LIB + ":MCP4725_Breakout", "MCP4725 breakout", LIB + ":PinSocket_1x06_Milled",
+      261.62, 139.7, fields={"MPN": "Adafruit 935 or the one on the car", "Note": "Pin order assumed Adafruit 935: check. Solder its header pins straight in, or fit a 6-pin socket"},
       conns={"1": "ISO_5V", "4": "ISO_SDA", "3": "ISO_SCL", "5": ISO, "2": ISO, "6": "DAC_OUT"},
       ref_at=(261.62, 127.0), val_at=(261.62, 152.4))
 
 B = Grid([307.34, 345.44], 38.1)
 B.heading("Isolated supply: 9 V isolated, regulated to 5.0 V, the DAC's reference")
 B.C("C2", "4.7u", "ISO_9V", ISO)
-B.two("C3", "Device:C_Polarized", "10u 16V", "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm", "ISO_5V", ISO,
+B.two("C3", "Device:C_Polarized", "10u 16V", LIB + ":CP_D5_P2_Milled", "ISO_5V", ISO,
       Note="Electrolytic or tantalum: the LP2950 is not stable with a ceramic alone")
 B.R("R1", "680", "ISO_9V", "PWR_LED", Note="About 10 mA: the converter's minimum load")
 B.two("D1", "Device:LED", "green", FP_LED, ISO, "PWR_LED", rot=0, Note="Isolated supply is up")
@@ -302,14 +305,15 @@ B.R("R5", "100k", "THROTTLE", ISO)
 B.heading("Optional CAN: leave U3, C7, C8, R6, R7 and JP1 off unless you want Sevcon telemetry")
 B.C("C8", "100n", "ISO_5V", ISO, Note="U3 side 2, optional")
 B.R("R6", "120", "SEV_CANH", "CAN_TERM", Note="Optional")
-B.two("JP1", "Jumper:SolderJumper_2_Open", "CAN term", "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
-      "CAN_TERM", "SEV_CANL", rot=0, Note="Close only if this board is at the end of the bus")
+B.two("JP1", "Jumper:SolderJumper_2_Open", "CAN term", LIB + ":PinHeader_1x02_Milled",
+      "CAN_TERM", "SEV_CANL", rot=0, Note="Two holes 2.54 mm apart (a solder-jumper gap is too fine to mill): fit a header and shunt, or a wire, only if this board is at the end of the bus")
 
-conn("J63", "Sevcon switches", 396.24, 58.42, ["FWD_A", "REV_A", "FS1_A", "FS1_RTN", "SPARE_A", "SPARE_B"], mirror=False)
-conn("J64", "Sevcon throttle and CAN", 396.24, 101.6, ["THROTTLE", ISO, "SEV_CANH", "SEV_CANL"], mirror=False)
+conn("J63", "Sevcon switches", 396.24, 53.34, ["FS1_A", "FS1_RTN", "REV_A", None, "FWD_A"], mirror=False)
+conn("J66", "Spare contact (optional)", 396.24, 83.82, ["SPARE_A", "SPARE_B"], mirror=False)
+conn("J64", "Sevcon throttle and CAN", 396.24, 114.3, ["THROTTLE", ISO, ISO, "SEV_CANL", "SEV_CANH"], mirror=False)
 
 # ====================================================================== flags, holes, notes
-for i, net in enumerate(["GND", "+5V", "+3V3", "LOOP_5V"]):
+for i, net in enumerate(["GND", "+5V", "+3V3"]):    # no flag on +5V_SAFE: U4's parked outputs share it
     flag(net, 25.4 + i * 17.78, 182.88)
 flag(ISO, 307.34, 203.2)
 for i in range(4):
@@ -321,21 +325,21 @@ text("LOGIC ZONE: GND, the Teensy's ground", 20.32, 22.86, size=2)
 text("BATTERY ZONE: ISO_GND = B1- (traction battery negative)", DIV + 5.08, 22.86, size=2)
 text("Only U1, U3, U5, U6 and PS1 cross the line. In layout: a gap well over 4 mm with no copper in it,\n"
      "nothing routed under the bridging parts, and consider a milled slot under U1 and U3.", DIV + 5.08, 236.22)
-text("J63: 1 Sevcon 18 (FWD)  2 Sevcon 11 (REV)  3 Sevcon 3 (FS1)  4 e-stop pole 1, then B1-\n"
-     "     5, 6 spare contact pair\n"
-     "J64: 1 Sevcon 19 (throttle)  2 B1-  3 Sevcon 8 (CAN H)  4 Sevcon 15 (CAN L)\n"
+text("J63: 1 Sevcon 3 (FS1)  2 e-stop pole 1, then B1-  3 Sevcon 11 (REV)  4 unused  5 Sevcon 18 (FWD)\n"
+     "J66: spare contact pair\n"
+     "J64: 1 Sevcon 19 (throttle)  2, 3 B1-  4 Sevcon 15 (CAN L)  5 Sevcon 8 (CAN H)\n"
      "     Sevcon 23 is the termination link, not CAN L: jumper 23 to 15 to terminate at the Sevcon.\n"
      "FWD and REV contacts return to ISO_GND on the board; FS1 returns only through the e-stop.", 297.18, 162.56)
-text("J62 pin order is an assumption: M2's next rev isn't drawn yet. LOOP_5V is LOOP_C, after the neutral\n"
-     "switch and e-stop pole 2, so the PhotoMOS LED current still flows through both switches.\n"
-     "Connector style is open: footprints are %s placeholders, swapped by M3_CONN in tools/build.sh." % CONN,
+text("J62 is pin for pin with M2 rev A's J41. +5V_SAFE is the loop-fed rail after the neutral switch, e-stop pole 2\n"
+     "and M2's Q2, so the PhotoMOS LED current still flows through both switches, and M2 can cut it.\n"
+     "Connectors: %s (M3_CONN in tools/build.sh). J60 to J64 and J66 are all signal level." % CONN,
      20.32, 228.6)
 
 sch = ["kicad_sch", ["version", 20230121], ["generator", "eeschema"],
        ["uuid", ROOT], ["paper", Q("A3")],
        ["title_block", ["title", Q("Drive controller: M3 Sevcon, one board")], ["date", Q("2026-12-02")],
         ["rev", Q("B")], ["company", Q("Loha Dragon base vehicle")],
-        ["comment", 1, Q("74HCT08-gated PhotoMOS switches, isolated throttle DAC, optional isolated CAN")],
+        ["comment", 1, Q("ULN2003A-driven PhotoMOS switches, isolated throttle DAC, optional isolated CAN")],
         ["comment", 2, Q("Merges sevcon-photomos-interface rev A and drive-sevcon-m3 rev A; not laid out")]],
        ["lib_symbols"] + list(lib_ids.values())]
 sch += items + symbols

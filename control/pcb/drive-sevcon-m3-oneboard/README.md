@@ -1,77 +1,105 @@
 # Drive controller M3: Sevcon, one board (rev B)
 
-Rev B schematic, 2 December 2026. Not laid out, not built, not bench-tested.
+Rev B, 2 December 2026. Schematic and board laid out in KiCad 10.0.8; not milled, not built, not bench-tested.
 
-This is the one-board M3 that Zeke and Claude agreed on 1 December 2026. It merges two rev A designs onto one board:
+This is the one-board M3. It merges two rev A designs:
 
 - `../sevcon-photomos-interface` rev A: the PhotoMOS contacts for FWD, REV and FS1.
 - `../drive-sevcon-m3` rev A: the isolated throttle DAC and the optional isolated CAN transceiver.
 
-On the new board a 74HCT08 replaces the PhotoMOS board's ULN2003, as in M2's next-rev plan (`../drive-safety-m2-attiny/README.md`, section 1). Both rev A folders are unchanged and still describe the boards that can be built today.
+It is drawn to work with **M1 rev A and M2 rev A as built**. J60 is pin for pin with M1's J11, and J62 with M2's J41. Both rev A folders are unchanged.
 
-- Schematic: `drive-sevcon-m3-oneboard.kicad_sch`, PDF in `docs/schematic.pdf`, SVG in `docs/schematic.svg`
+- Schematic: `drive-sevcon-m3-oneboard.kicad_sch`, PDF in `docs/schematic.pdf`. ERC: 0 errors, 0 warnings (`docs/erc-report.txt`)
+- Board: `drive-sevcon-m3-oneboard.kicad_pcb`. DRC with schematic parity: 0 violations, 0 unconnected, 0 parity issues (`docs/drc-report.txt`)
 - Circuit redrawn for reading: `docs/circuit.svg`
-- Netlist: `docs/netlist.net` (50 parts, 43 nets)
-- Parts: `docs/bom.csv`
-- Checks: `docs/net-check.txt` (see "Rules check" below; KiCad's ERC has not been run yet)
+- Netlist: `docs/netlist.net` (41 parts, 40 nets); parts: `docs/bom.csv`; netlist and isolation checks: `docs/net-check.txt`
+
+An earlier draft gated the LEDs with a 74HCT08, from M2's next-rev plan (`../drive-safety-m2-attiny/README.md`, section 1). That plan is deferred and Zeke has no 74HCT08, so the driver is the ULN2003A the PhotoMOS rev A board used.
 
 ## Two zones
 
-The board has one isolation gap, and both the contacts and the throttle straddle it.
-
 | Zone | Ground | What is in it |
 |---|---|---|
-| Logic | GND, the Teensy's ground | U4 (74HCT08), the PhotoMOS LED sides, U1 side 1, PS1 input, U3 side 1, J60, J61, J62, J65 |
-| Battery | ISO_GND = B1−, traction battery negative | The PhotoMOS contacts, U2, A1, U1 side 2, PS1 output, U3 side 2, J63, J64 |
+| Logic | GND, the Teensy's ground | U4 (ULN2003A), the PhotoMOS LED sides, U1 side 1, PS1 input, U3 side 1, J60, J61, J62, J65 |
+| Battery | ISO_GND = B1−, traction battery negative | The PhotoMOS contacts, U2, A1, U1 side 2, PS1 output, U3 side 2, J63, J64, J66 |
 
-Only U1 (ISO1540), U3 (ISO1050, optional), U5 and U6 (AQW210EHA) and PS1 (B0509S) cross the gap. `tools/check_nets.py` confirms this from the netlist: with those five parts taken out, no net in one zone connects to the other.
-
-**Layout rule.** Make the gap well over 4 mm of bare board, with no copper in it and nothing routed under the bridging parts. A milled slot under U1 and U3 is worth considering. PS1's SIP-4 body puts its pins 2 (+Vin) and 3 (0V) only about 1 mm of copper apart; that is the part, not the layout, and it is the same on rev A.
+Only U1 (ISO1540), U3 (ISO1050, optional), U5 and U6 (AQW210EHA) and PS1 cross between them. `tools/check_nets.py` confirms this from the netlist, and `tools/make_pcb.py` checks the finished copper.
 
 ## Circuit
 
 The numbers match `docs/circuit.svg`.
 
-1. **Gating.** U4 runs from LOOP_5V, which is M2's LOOP_C, after the neutral switch and e-stop pole 2. Each gate ANDs one Teensy command (FWD, REV, FS1, SPARE) with M2_OK. Opening either switch removes U4's supply, so every PhotoMOS LED goes dark with no chip involved.
-   - Each command input has 10 k in series (R10 to R13) and 100 k to GND (R15 to R18), so a floating or unpowered Teensy pin reads as off.
-   - M2_OK has one 10 k in series (R14) and is pulled down at the gate by R19 (100 k). A resetting or unprogrammed ATtiny, or a broken OK wire, reads as off.
-2. **Contacts.** Each gate output drives its PhotoMOS LED through 390 Ω (R20 to R23). The contact closes the Sevcon input to B1−.
+1. **LED supply and driver.** Each PhotoMOS LED's anode is fed through 330 Ω (R20 to R23) from +5V_SAFE, M2's loop-fed rail: +5 V through F1, the neutral switch, e-stop pole 2 and M2's Q2. Opening either switch, or M2 turning Q2 off, removes the LED supply with no chip on this board involved.
+   - U4 (ULN2003A, DIP-16) sinks each LED's cathode when its Teensy command is high. Channels 1, 3, 5 and 7 carry FS1, REV, FWD and SPARE.
+   - The Teensy pins connect straight to U4's inputs. Each input has the chip's own 2.7 k series resistor and pull-down, so a floating or unpowered pin reads as off, and nothing can back-power +5V_SAFE through them. M2's self-check, which needs +5V_SAFE low while its enable is low, is unaffected.
+   - **Channels 2, 4 and 6 are deliberately unused**, inputs tied to GND and outputs tied to +5V_SAFE, as on the PhotoMOS rev A board. On one copper layer that puts a +5V_SAFE pad between every pair of cathode pads, joined by a track under the chip, so each LED resistor reaches its supply without crossing a cathode track. An off output tied to its own clamp rail carries nothing.
+2. **Contacts.** A lit LED closes its PhotoMOS contact, which closes the Sevcon input to B1−.
    - FWD and REV return to ISO_GND on the board.
-   - FS1's return leaves on J63 pin 4, goes through e-stop pole 1 and then to B1−, as on rev A.
-   - The SPARE channel is a floating contact pair on J63 pins 5 and 6. It is driven from the optional header J65.
-3. **Isolated supply.** PS1 (Mornsun B0509S-1WR3) makes an isolated 9 V from M1's 5 V. R1 and D1 draw about 10 mA, its minimum load.
+   - FS1's return leaves on J63 pin 2, goes through e-stop pole 1 and then to B1−, as on rev A.
+   - The SPARE channel is a floating contact pair on J66, driven from the optional header J65.
+3. **Isolated supply.** PS1 (Murata NME0509SC) makes an isolated 9 V from M1's 5 V. R1 and D1 draw about 10 mA so its output doesn't float high unloaded.
 4. **Regulator.** U2 (LP2950-5.0) regulates that to 5.0 V (ISO_5V), the DAC's reference.
 5. **I2C isolator.** U1 (ISO1540). Side 1 uses M1's pull-ups; R2 and R3 are the isolated side's.
-6. **DAC.** A1 is an MCP4725 breakout on a 6-pin socket, A0 tied low.
+6. **DAC.** A1 is an MCP4725 breakout on a row of six holes, A0 tied low.
 7. **Throttle out.** R4 and C6 filter it. R5 holds THROTTLE at 0 V whenever the isolated side has no power.
 8. **Optional CAN.** U3 (ISO1050) with C7, C8, R6, R7 and JP1. Leave them all off unless you want Sevcon telemetry on Teensy CAN3.
 
-Stages 3 to 8 are rev A's throttle board, unchanged apart from reference names on the connectors.
-
 ### PhotoMOS LED current
 
-Worked from datasheet figures only; measure it on the bench.
+Datasheet arithmetic; measure it on the bench.
 
-- **Worst case:** U4's output high is about 4.0 V at this load with LOOP_5V a little under 5 V, and the AQW210EHA LED drops up to 1.5 V. (4.0 − 1.5) / 390 Ω ≈ **6.4 mA**.
-- **Typical:** about 4.6 V and 1.25 V, so ≈ **8.6 mA**.
-- Panasonic's turn-on is 3.0 mA and its recommended minimum is 5 mA, so 390 Ω stays.
-- Four channels on at once draw about 34 mA through U4's supply pin. The 74HCT08's limit is 50 mA, so there is margin, but not a lot. Don't add indicator LEDs to the gate outputs without recounting.
+- **Typical:** +5V_SAFE at 4.7 V (about 0.3 V under M1's 5 V, Q2's drop), LED 1.25 V, ULN2003A output 0.9 V: (4.7 − 1.25 − 0.9) / 330 Ω ≈ **7.7 mA**.
+- **Worst case:** 4.45 V, 1.5 V and 1.0 V: ≈ **5.9 mA**.
+- Panasonic's turn-on is 3.0 mA and its recommended minimum is 5 mA. The rev A board's 390 Ω gives 5.0 mA worst case from +5V_SAFE, so this board uses 330 Ω.
+- Four channels on at once draw about 31 mA through M2's Q2 and F1 (100 mA).
 
-### Back-powering
+## Board
 
-With the loop open, U4 has no supply, but the Teensy and M2 still drive its inputs. Through the 10 k resistors, each high input can push at most about 0.3 to 0.45 mA into U4's protection diodes, about 1.3 mA if all five are high. Even if all of it reached one LED, that is under half the 3 mA a PhotoMOS needs to turn on. Bench test step 4 checks this for real.
+65 x 80 mm, single-sided FR-1, copper on the bottom, M3 holes in the corners. Laid out like M1 Core: through-hole parts go in from the plain side; the 1206 parts, U1, U3, U5 and U6 sit on the copper side. Rules as on M1: 0.4 mm clearance and 0.4 mm tracks throughout, so a 1/64" end mill fits every gap. Drills: 0.8, 0.9, 1.0, 1.1 and 3.2 mm.
+
+The first layout was 100 x 80 mm with a straight gap down the middle. Zeke's sketch of 2 December 2026 put the Sevcon connectors against the PhotoMOS parts and the lower parts further left; this layout follows it.
+
+- **The isolation gap is 4.0 mm of bare board, and it is bent.** Seen from the plain side it runs down beside U5 and U6 (x = 48 to 52 mm), turns left under U4 (y = 36 to 40 mm), then runs down through U1, PS1 and U3 (x = 23 to 27 mm). The logic zone is the top left and a strip down the left edge. The battery zone is the right-hand column and everything below the turn.
+- **4 mm is a chosen margin, not a physical limit.** The pack is under 60 V; the gap keeps the Teensy's ground off the traction pack and allows for copper slivers, dust and damp on a hand-milled board. `make_pcb.py` fails the build if any track, pad, wire link or link hole is outside its own zone.
+- **Where it is narrower, the part sets it:** 3.0 mm between U1's pad rows (the ISO1540 is a narrow SOIC) and 0.74 mm between PS1's pins 2 and 3, which sit 2.54 mm apart on the converter itself. Beside PS1 the tracks from those two pins leave upward or downward and turn away from the gap within 3.6 mm.
+- **U4, U5, U6 and J63 share one 2.54 mm ladder.** Each U4 output is level with the PhotoMOS LED pad it drives, each resistor sits on its own row between them, and J63's pins are level with the contact pads, so those tracks are straight and a few millimetres long.
+- **J62 sits straight above U4.** +5V_SAFE and GND drop from its two pins into two tracks that run under the chip, with C10 across them.
+- **J60 has +5V at the top and GND at the bottom.** FS1, REV and FWD fan straight to U4. +5V and +3V3 leave J60 on its edge side and run down the left edge; SDA and SCL come down beside J65; all four turn right into U1 and PS1 in the order those parts need.
+- **Logic ground for the lower parts** runs from the top of U4 over the top of J60 and down the left edge, outside +5V and +3V3. It is a long way round, about 80 mm, for a few milliamps.
+- **Parts used as bridges:** +5V passes between C4's pads, SDA between R3's and ISO_5V between R4's.
+- **A0** is tied to the breakout's GND pin by a track under its row of pins.
+- **Each net is one tree.** A branch joins the copper its net already has at the nearest point (`~` in `tools/route_order.txt`), so no two tracks of the same net run side by side.
+- **Corners are rounded** (Zeke's preference). Where two tracks of a net meet at an angle the corner is an arc, 1.5 mm radius where there is room and smaller where the legs are short. A corner stays sharp if even a 0.3 mm arc would come within clearance of another net or leave its zone. `CORNER_R` sets the radius.
+- **The breakout must overhang upward,** toward U4. Below its row of pins are U2 and C3, which stand taller than a header.
+
+### Wire links
+
+Four, drawn on F.Cu in KiCad and red in `docs/board.svg`; two of them only if CAN is fitted. Each is a straight preformed breadboard jumper on the plain side, soldered into two 0.9 mm holes with 2 mm pads. Coordinates are mm from the board's top-left corner, seen from the plain side.
+
+| Net | From | To | Wire | Why |
+|---|---|---|---|---|
+| GND | 12.4, 35.4 | 17.4, 36.8 | 2-pitch (5.1 mm) | J60's GND pin, over SCL and SDA, to the GND track beside J65 |
+| ISO_GND | 53.4, 26.2 | 53.4, 38.8 | 5-pitch (12.7 mm) | The REV and FWD contact returns (U5 pin 8, U6 pin 5) to B1−. Its upper hole is on U6 pin 5's pad |
+| +3V3 | 16.8, 46.6 | 15.4, 51.6 | 2-pitch (5.1 mm) | Only for CAN: +3V3 over +5V and GND to U3, R7 and C7 |
+| ISO_5V | 35.0, 55.2 | 30.2, 61.2 | 3-pitch (7.6 mm) | Only for CAN: isolated 5 V to U3 |
+
+The ISO_GND link exists because B1− is kept off J63, so that no short between neighbouring J63 pins can look like a direction command. Zeke chose to keep it (2 December 2026).
+
+### Files for the mill and the bench
+
+| File | What |
+|---|---|
+| `fab/` | Bottom copper and outline Gerbers, Excellon drill (`.xln` and `.txt`) for Bantam |
+| `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | Assembly drawings; the bottom one is mirrored, as seen from the copper side |
+| `docs/populate-top.svg`, `docs/populate-bottom.svg` | Placement sheets for soldering each side, with the wire links |
+| `docs/board-bottom-labeled.svg` | The copper side with every track, part and pin named, for probing |
+| `docs/board.svg` | Both sides overlaid, top view |
 
 ## Connectors
 
-**Connector style is open.** Zeke hasn't chosen between WAGO PCB lever terminals (screws loosen under vibration) and locking pluggable connectors (the board comes out without undoing every wire). The footprints are WAGO 2601 placeholders. To switch every connector at once:
+Molex SL vertical headers, 2.54 mm pitch (70543 series), as on M1 and M2. Nothing on this board carries more than a few tens of mA. Pin 1 is the square pad. Sizes are the ones Zeke owns in quantity: 2, 5 and 8 pin.
 
-```bash
-M3_CONN=microfit tools/build.sh
-```
-
-That puts Molex Micro-Fit 3.0 vertical headers (43650 series) on J60 to J64. To try another family, add it to `FP_CONN` in `tools/make_sch.py`; it's one function. The pin order below doesn't change.
-
-**J60, from M1 J11** (8 poles)
+**J60, from M1 J11** (8 pin, left edge, pin 1 at the bottom)
 
 | J60 | Net | M1 J11 pin |
 |---|---|---|
@@ -84,84 +112,104 @@ That puts Molex Micro-Fit 3.0 vertical headers (43650 series) on J60 to J64. To 
 | 7 | +3V3 | 7 |
 | 8 | +5V | 8 |
 
-This follows M1 rev A's actual J11 order (`../drive-core-m1/README.md`), so a straight one-to-one cable works. The J50 table in `../drive-sevcon-m3/README.md` lists a different order; M1 rev A is what was built into the layout.
+The cable is one to one. M1's J11 is two 4-pin headers in line, so the M1 end takes two 4-pin housings and this end one 8-pin housing.
 
-**J61, from M1 J14** (2 poles, optional CAN): 1 SEV_CAN_RX, 2 SEV_CAN_TX.
+**J61, from M1 J14** (2 pin, optional CAN, lower left beside U3): 1 SEV_CAN_RX, 2 SEV_CAN_TX.
 
-**J62, from M2** (3 poles; **next rev, assumed**)
-
-| J62 | Net | M2 next rev |
-|---|---|---|
-| 1 | LOOP_5V | LOOP_C, after the neutral switch and e-stop pole 2 |
-| 2 | M2_OK | ATtiny OK output, high = OK |
-| 3 | GND | GND |
-
-M2's next rev isn't drawn yet, so this pinout is a placeholder. Match it to M2 when M2 is drawn.
+**J62, from M2 J41** (2 pin, top edge above U4, straight cable): 1 +5V_SAFE, 2 GND.
 
 **J65, spare command** (0.1 in header, optional): 1 SPARE_IN, 2 GND.
 
-**J63, Sevcon switches** (6 poles; battery potential)
+**J63, Sevcon switches** (5 pin, right edge beside U5 and U6; battery potential)
 
 | J63 | Net | To |
 |---|---|---|
-| 1 | FWD_A | Sevcon pin 18 |
-| 2 | REV_A | Sevcon pin 11 |
-| 3 | FS1_A | Sevcon pin 3 |
-| 4 | FS1_RTN | e-stop pole 1, then B1− |
-| 5 | SPARE_A | spare contact |
-| 6 | SPARE_B | spare contact |
+| 1 | FS1_A | Sevcon pin 3 |
+| 2 | FS1_RTN | e-stop pole 1, then B1− |
+| 3 | REV_A | Sevcon pin 11 |
+| 4 | not connected | |
+| 5 | FWD_A | Sevcon pin 18 |
 
-**J64, Sevcon throttle and CAN** (4 poles; battery potential)
+**J66, spare contact** (2 pin, optional, right edge below J63; battery potential): 1 SPARE_A, 2 SPARE_B.
+
+**J64, Sevcon throttle and CAN** (5 pin, right edge, lower half; battery potential)
 
 | J64 | Net | To |
 |---|---|---|
 | 1 | THROTTLE | Sevcon pin 19 |
 | 2 | ISO_GND | B1− |
-| 3 | SEV_CANH | Sevcon pin 8 (optional) |
+| 3 | ISO_GND | B1− (second wire, or spare) |
 | 4 | SEV_CANL | Sevcon pin 15 (optional) |
+| 5 | SEV_CANH | Sevcon pin 8 (optional) |
 
 Sevcon pin 23 is not CAN Low; it is the termination link. Jumper 23 to 15 to switch in the Sevcon's internal 120 Ω when it is an end of the bus.
 
-The battery side is split so that B1− (J64 pin 2) never sits next to a switch input.
+`M3_CONN=wago` or `M3_CONN=microfit` before `tools/build.sh --sch` swaps the connector family in the schematic. The board placement is written for SL.
+
+## PhotoMOS and U4 pin assignment
+
+Chosen for the board: seen from the plain side, a copper-side DIP-8 runs pin 4 to pin 1 down its logic edge and pin 5 to pin 8 down its battery edge. A PhotoMOS contact has no polarity, so either contact pin can be the Sevcon side.
+
+| Channel | U4 in / out | PhotoMOS | LED pins (A, K) | Contact pins |
+|---|---|---|---|---|
+| FS1 | 1 / 16 | U5, second half | 3, 4 | 5 FS1_A, 6 FS1_RTN |
+| REV | 3 / 14 | U5, first half | 1, 2 | 7 REV_A, 8 B1− |
+| FWD | 5 / 12 | U6, second half | 3, 4 | 6 FWD_A, 5 B1− |
+| SPARE | 7 / 10 | U6, first half | 1, 2 | 8 SPARE_A, 7 SPARE_B |
 
 ## Footprints
 
-Every part has one, including PS1 and A1.
-
 | Part | Footprint |
 |---|---|
-| U4 74HCT08 | SOIC-14 |
-| U5, U6 AQW210EHA | `m3_oneboard:Panasonic_AQW21xEHA_SMD`, copied from the PhotoMOS board |
+| U4 ULN2003A | DIP-16, pads enlarged for the milled board; fits the chip or a socket |
+| U5, U6 AQW210EHA | `m3_oneboard:Panasonic_AQW21xEHA_SMD`, copied from the PhotoMOS board, courtyard trimmed so two sit end to end |
 | U1 ISO1540 | SOIC-8 |
 | U3 ISO1050DUB | SOP-8, 2.54 mm pitch |
-| U2 LP2950-5.0 | TO-92 inline, wide |
-| PS1 B0509S-1WR3 | Traco TME SIP-4 (same pitch and pinout) |
-| A1 MCP4725 breakout | 1 × 6 pin socket, 2.54 mm |
-| R, C | 1206, except C3 (radial electrolytic, 5 mm) |
+| U2 LP2950-5.0 | TO-92, leads spread to 2.54 mm |
+| PS1 NME0509SC | SIP-4, 2.54 mm, from KiCad's Traco TME footprint (same pinout) |
+| A1 MCP4725 breakout | Row of six holes, 2.54 mm: a socket strip, or the breakout's header pins soldered straight in |
+| R, C | 1206 surface-mount, except C3 (radial electrolytic, 5 mm can, 2.0 mm leads) |
 | D1 | 3 mm LED |
-| JP1 | 2-pad solder jumper, open |
-| J60 to J64 | WAGO 2601 milled placeholders in `m3_oneboard.pretty`, see Connectors |
+| JP1 | Two holes 2.54 mm apart for a header and shunt or a wire; a solder-jumper gap is too fine to mill |
+| J60 to J64, J66 | Molex SL, pads enlarged |
 | J65 | 1 × 2 pin header |
-| H1 to H4 | M3 mounting holes |
+
+The through-hole footprints are written by `tools/make_fp.py` with the pad and drill sizes M1 and M2 use.
+
+## Parts on hand
+
+Checked against `control/orders/digikey-parts-owned.csv` on 2 December 2026. That file lists what was ordered from DigiKey, not what is left after M1 and M2 were built.
+
+**Not in the DigiKey orders:**
+
+- **MCP4725 breakout (A1).** Adafruit 935, or the one on the car.
+- **ISO1050DUB (U3).** Only for the CAN option.
+- **6-pin socket strip for A1 and a DIP-16 socket for U4.** Both optional: the breakout's pins and the chip can be soldered straight in.
+
+**Bought, but check the count on the bench:**
+
+- **2-pin SL headers:** 6 bought; M1 and M2 use four between them. This board needs one (J62), plus one each for J61 and J66 if CAN and the spare contact are fitted.
+- **ULN2003AN (DIP):** 2 bought, one needed.
+- **NME0509SC:** 3 bought, one needed. The schematic first named Mornsun's B0509S-1WR3, which was never ordered; the Murata part has the same SIP-4 pinout.
+
+Everything else is in the orders with margin: AQW210EHA (10), ISO1540 (5), LP2950ACZ-5.0 (10), 10 µF 50 V radial (10), 100 nF and 4.7 µF 1206, every resistor value in 1206 (330, 470, 680, 4.7 k, 10 k, 100 k, 120), 3 mm green LEDs, 5-pin SL headers (28), 8-pin SL headers (3), SL housings and crimp terminals.
 
 ## Rules check
 
-KiCad's ERC hasn't been run. This build machine has KiCad 7.0.11, whose `kicad-cli` has no ERC command. On a Mac with KiCad 8 or newer, `tools/build.sh` runs it and writes `docs/erc-report.txt`.
-
-In its place, `tools/check_nets.py` reads the exported netlist and checks: every part has a footprint, no net has a single connection, every power input is driven, no two outputs share a net, and the isolation described above. Result: **PASS, 0 problems** (`docs/net-check.txt`).
+- **ERC:** KiCad 10.0.8, 0 errors, 0 warnings.
+- **DRC:** with schematic parity, 0 violations, 0 unconnected, 0 parity issues.
+- **`tools/check_nets.py`** reads the netlist and checks that every part has a footprint, no net has a single connection, every power input is driven, no two outputs share a net, and that with the five bridging parts removed no net joins the two zones. Result: PASS.
+- **`tools/make_pcb.py`** checks every track, pad, wire link and link hole against its zone.
 
 ## Assumptions and unverified
 
-- **J62 pinout and the M2 signals.** LOOP_5V and M2_OK come from M2's next rev, which isn't drawn.
-- **A1 pin order** is assumed to be Adafruit 935's (VDD, GND, SCL, SDA, A0, VOUT). Check the breakout that's on the car.
-- **PS1 footprint** is Traco's TME SIP-4. The pitch and pinout match the B0509S; check the body size against a real part.
-- **LED current** is datasheet arithmetic. Measure at least 5 mA per channel on the bench.
-- **Back-powering** is arithmetic too; bench test step 4 checks it.
-- **M2 self-check.** With Q2 gone, the ATtiny can't read +5V_SAFE back. What it checks instead is still open (M2's next-rev plan).
-- **Indicator LEDs** from the ULN2003 board are dropped. The dashboard is meant to show state instead.
-- **SPARE channel** is wired to J65 and a floating contact pair. Leave J65 off if nothing uses it.
-- **FWD and REV returns** are tied to ISO_GND on the board, as rev A tied them to B1− in the harness.
-- **The AQW footprint** is the KiCad 10 copy from the PhotoMOS board; it has not been checked against a part.
+- **The layout is machine-routed** from the order and waypoints in `tools/route_order.txt`. It passes DRC, but nobody has looked at it by eye in KiCad, and a hand pass could remove a link.
+- **Footprints have not been checked against parts.** Print `docs/assembly-bottom.pdf` at 100 % and lay the parts on it before milling: the AQW footprint, the SIP-4 body of the NME0509SC, the 2.0 mm electrolytic and the enlarged pads.
+- **NME0509SC pinout** is taken as 1 −Vin, 2 +Vin, 3 0 V, 4 +Vout on four pins in a row, the same as the B0509S. Check it against Murata's datasheet before soldering.
+- **A1 pin order** is assumed to be Adafruit 935's (VDD, GND, SCL, SDA, A0, VOUT). Check the breakout that's on the car, and that its board fits upward from its pins: there is about 14 mm from the row to the gap's turn, with nothing through-hole in the way.
+- **+5V_SAFE under load.** It is about 0.3 V under 5 V by M2's README; measure it with the LEDs on, since the LED current depends on it.
+- **Indicator LEDs** from the PhotoMOS rev A board are dropped. The dashboard is meant to show state instead.
+- **J63 and J64 pin orders are new on this board.** They follow the copper, and nothing is wired to them yet.
 - Everything still listed under "Unverified" in `../drive-sevcon-m3/README.md` (today's DAC supply, the MCP4725 address, Sevcon pin 19's input resistance, LP2950 heat with CAN, CAN ground) applies here too.
 
 ## Bench test
@@ -170,28 +218,28 @@ Traction power off throughout; J63 and J64 not connected to the car for steps 1 
 
 1. **Isolation.** With nothing powered, measure J60 pin 1 (GND) to J64 pin 2 (ISO_GND): open circuit.
 2. **Supply and throttle.** Run steps 1, 3 and 4 of the rev A bench test in `../drive-sevcon-m3/README.md`, reading J60 for J50 and J64 for J51.
-3. **Contacts.** Power J60 and J62 with LOOP_5V and M2_OK at 5 V. Drive FWD, REV, FS1 and SPARE high one at a time; each closes only its own J63 pair. Measure the LED current (the drop across its 390 Ω) at 5 mA or more.
-4. **Loop open.** Remove LOOP_5V with every command and M2_OK still high. Every J63 pair must read open, and U4's outputs must read low.
-5. **OK low.** Restore LOOP_5V, then disconnect M2_OK. Every J63 pair must read open.
+3. **Contacts.** Power J60, and J62 pin 1 at 5 V. Drive FS1, REV, FWD and SPARE high (3.3 V) one at a time. Each closes only its own contact: J63 pins 1 to 2 for FS1, J63 pin 3 to J64 pin 2 for REV, J63 pin 5 to J64 pin 2 for FWD, J66 pins 1 to 2 for SPARE. Measure the LED current (the drop across its 330 Ω) at 5 mA or more.
+4. **Supply off.** Remove the 5 V from J62 with every command still high. Every contact must read open, and J62 pin 1 must read 0 V.
+5. **With M2.** Connect M2's J41 in place of the bench supply. Contacts close only with the loop closed and the heartbeat running; press and release the e-stop with the Teensy holding commands high, and M2 must re-enable without a fault.
 
 ## Regenerating
-
-`tools/build.sh` rewrites the symbol library, footprints and schematic from `tools/make_lib.py` and `tools/make_sch.py`, then exports the PDF, SVG and netlist and reruns the BOM, net checks and circuit drawing. **It overwrites any edits made in KiCad**, as on rev A.
 
 ```bash
 KICAD_APP=/Applications/KiCad/KiCad.app tools/build.sh
 ```
 
-The files are written in KiCad 7's format so that `kicad-cli` 7 can export them; KiCad 8 and 10 open them as they are.
+This rewrites the symbol library, footprints, schematic and board, runs ERC and DRC, and exports `fab/` and `docs/`. **It overwrites the schematic and the board**, so use it only until you start editing in KiCad. `tools/build.sh --sch` stops after the schematic.
+
+- Part positions are in `tools/placement.py`; the routing order and the points each track passes through are in `tools/route_order.txt`.
+- `tools/make_pcb.py` routes with `tools/router.c`, M1's grid router, which adds a wire link where a track can't get through.
+- The schematic and symbol library are written in KiCad 7's format; the footprints and the board are KiCad 10 files.
 
 ## Files
 
 | File | What |
 |---|---|
-| `drive-sevcon-m3-oneboard.kicad_pro` | Project file: open this one in KiCad |
-| `drive-sevcon-m3-oneboard.kicad_sch` | Schematic (generated) |
-| `m3_oneboard.kicad_sym`, `m3_oneboard.pretty/` | Project symbols and footprints (generated, apart from the AQW footprint) |
-| `docs/schematic.pdf`, `docs/schematic.svg` | Schematic exports |
-| `docs/circuit.svg` | Circuit redrawn for reading |
-| `docs/netlist.net`, `docs/bom.csv`, `docs/net-check.txt` | Netlist, parts list, check results |
-| `tools/` | Generators and checks |
+| `drive-sevcon-m3-oneboard.kicad_pro` | Project file: open this one in KiCad. Holds the Othermill design rules |
+| `drive-sevcon-m3-oneboard.kicad_sch`, `.kicad_pcb` | Schematic and board (generated) |
+| `m3_oneboard.kicad_sym`, `m3_oneboard.pretty/` | Project symbols and footprints |
+| `docs/`, `fab/` | Exports, reports and drawings listed above |
+| `tools/` | Generators, placement, routing order and checks |

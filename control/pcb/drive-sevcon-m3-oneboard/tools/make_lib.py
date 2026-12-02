@@ -7,7 +7,6 @@ Symbols:
   B0509S-1WR3        Mornsun isolated DC-DC, SIP-4 (same as rev A)
   MCP4725_Breakout   6-pin MCP4725 breakout, pins numbered in Adafruit 935 order (see README)
   AQW210EHA          cloned from Relay_SolidState:TLP222A-2, same 2 x 1-Form-A DIP-8 pinout (as rev A)
-  74HCT08            cloned from 74xx:74LS08, same quad AND2 pinout
 Footprints (m3_oneboard.pretty):
   Panasonic_AQW21xEHA_SMD          copied from ../sevcon-photomos-interface (not written here)
   WAGO_2601_1xNN_Horizontal_Milled same pad pattern as M1's (drive-core-m1/tools/make_fp.py)
@@ -91,15 +90,7 @@ aqw = clone("Relay_SolidState", "TLP222A-2", "AQW210EHA", {
     "ki_keywords": "PhotoMOS photorelay solid state relay 2 Form A",
     "ki_fp_filters": "*AQW21*"})
 
-hct = clone("74xx", "74LS08", "74HCT08", {
-    "Value": "74HCT08",
-    "Footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
-    "Datasheet": "https://www.ti.com/lit/ds/symlink/sn74hct08.pdf",
-    "ki_description": "Quad 2-input AND, HCT (TTL-level inputs, 5 V supply)",
-    "ki_keywords": "HCT and2",
-    "ki_fp_filters": "SOIC*3.9x8.7mm*P1.27mm*"})
-
-lib = ["kicad_symbol_lib", ["version", 20220914], ["generator", "kicad_symbol_editor"], dcdc, dac, aqw, hct]
+lib = ["kicad_symbol_lib", ["version", 20220914], ["generator", "kicad_symbol_editor"], dcdc, dac, aqw]
 open(out + "/%s.kicad_sym" % NAME, "w").write(dump(lib) + "\n")
 open(out + "/sym-lib-table", "w").write(
     '(sym_lib_table\n  (lib (name "%s")(type "KiCad")(uri "${KIPRJMOD}/%s.kicad_sym")(options "")(descr "Project parts"))\n)\n'
