@@ -1,0 +1,7 @@
+Manufacturer Part Number,Label Name,Kind,Spec,Mount,Prefix,Bin
+CFR-25JB-52-10K,10kΩ,Resistor,5% · ¼W · axial,TH,R,R-07
+2N3904BU,2N3904,NPN transistor,40V 200mA · TO-92,TH,Q,Q-01
+ATTINY84A-PU,ATtiny84A,8-bit MCU · 8KB flash,DIP-14,TH,U,U-03
+0705430004,SL header 5-pin,"Shrouded, vertical",2.54mm · Molex SL,TH,J,J-14
+IO-XLR4-F-BH,XLR4 female jack,"PCB mount, horizontal",B series · 4-pin,TH,J,J-31
+SN65HVD230DR,SN65HVD230,3.3V CAN transceiver,SOIC-8,SMD,U,U-12
