@@ -24,7 +24,10 @@ Print files go to control/orders/labels/print/:
                             each) with cut marks between labels, so the
                             tape's leader is spent once per strip, not
                             once per label
-    test-TH.pdf, test-SMD.pdf   with --test: one label of each kind
+    test-TH-rotate.pdf, test-SMD-rotate.pdf   with --test: one label of
+                            each kind on two pages, turned each way on a
+                            portrait page; print both, keep the --rotate
+                            (page 1 = 90, page 2 = 270) that came out upright
 Needs reportlab; the PNG previews also need pdftoppm (poppler) and Pillow.
 """
 import argparse
@@ -135,7 +138,8 @@ def wrap_chunks(s, font, size, max_w, max_lines):
 def draw(c, x, y, s, font, size, grey=0.0, align="left"):
     c.setFillColorRGB(grey, grey, grey)
     c.setFont(font, size)
-    {"left": c.drawString, "centre": c.drawCentredString}[align](x, y, clean(s))
+    {"left": c.drawString, "centre": c.drawCentredString,
+     "right": c.drawRightString}[align](x, y, clean(s))
 
 
 # --------------------------------------------- resistor band reminder
@@ -284,17 +288,65 @@ def load(mpns=None):
 
 
 # ---------------------------------------------------------------- output
-def render(design, parts, path):
+ROTATE = 0      # degrees, set by --rotate; see page()
+
+
+def page(c, w, h, rotate=None):
+    """Start a page for a w x h label (as read), turned for the printer.
+
+    The LabelWriter driver's paper is portrait (narrow side across the
+    feed), so a landscape page gets turned by the print dialog and comes
+    out sideways. With rotate 90 or 270 the PDF page is portrait and the
+    label is drawn turned a quarter turn on it, top of the text facing the
+    page's left (90) or right (270) edge."""
+    r = ROTATE if rotate is None else rotate
+    if r == 90:
+        c.setPageSize((h, w))
+        c.translate(h, 0)
+        c.rotate(90)
+    elif r == 270:
+        c.setPageSize((h, w))
+        c.translate(0, w)
+        c.rotate(-90)
+    else:
+        c.setPageSize((w, h))
+
+
+def render(design, parts, path, rotate=None, mark=None):
     title, fn, size = DESIGNS[design]
     c = canvas.Canvas(path)
     c.setTitle(f"Parts labels: {title}")
     for p in parts:
         w, h = size(p)
-        c.setPageSize((w, h))
+        page(c, w, h, rotate)
         fn(c, p, w, h)
+        if mark:
+            # small page number for test prints, in a corner that's blank
+            if design == "A":
+                draw(c, w - MARGIN, h - MARGIN - 6, mark, REG, 6, 0.4, align="right")
+            else:
+                draw(c, 1.2 * mm, h / 2 - 2, mark, REG, 5, 0.4, align="centre")
         c.showPage()
     c.save()
     print(path, len(parts), "labels")
+
+
+def render_test(design, p, path):
+    """Two pages of one label, turned each way, to find which prints upright."""
+    title, fn, size = DESIGNS[design]
+    c = canvas.Canvas(path)
+    c.setTitle(f"Rotation test: {title}")
+    w, h = size(p)
+    for n, r in enumerate((90, 270), 1):
+        page(c, w, h, r)
+        fn(c, p, w, h)
+        if design == "A":
+            draw(c, w - MARGIN, h - MARGIN - 6, str(n), BOLD, 7, 0.3, align="right")
+        else:
+            draw(c, 1.0 * mm, h / 2 - 2, str(n), BOLD, 5.5, 0.3, align="centre")
+        c.showPage()
+    c.save()
+    print(path, "rotation test, pages 1 (90) and 2 (270)")
 
 
 def chunks(parts, per):
@@ -315,7 +367,7 @@ def render_strips(parts, path, per):
     strips = chunks(parts, per)
     for s in strips:
         w = strip_len(s)
-        c.setPageSize((w, TAPE_H))
+        page(c, w, TAPE_H)
         design_S(c, s, w, TAPE_H)
         c.showPage()
     c.save()
@@ -330,7 +382,9 @@ def pages(pdf, tmp, tag, dpi=300):
                     os.path.join(tmp, tag)], check=True)
     files = sorted((f for f in os.listdir(tmp) if f.startswith(tag + "-")),
                    key=lambda f: int(f.rsplit("-", 1)[1].split(".")[0]))
-    return [Image.open(os.path.join(tmp, f)).convert("RGB") for f in files]
+    imgs = [Image.open(os.path.join(tmp, f)).convert("RGB") for f in files]
+    # review sheets show labels as read, whatever way they print
+    return [i.rotate(-ROTATE, expand=True) for i in imgs] if ROTATE else imgs
 
 
 def sheet(imgs, cols, path, title=None, scale=1.0):
@@ -377,8 +431,13 @@ def main():
                     help="also write test-TH.pdf and test-SMD.pdf, one label each")
     ap.add_argument("--per-strip", type=int, default=PER_STRIP,
                     help=f"SMD labels per tape strip (default {PER_STRIP})")
+    ap.add_argument("--rotate", type=int, choices=(0, 90, 270), default=0,
+                    help="turn each label a quarter turn on a portrait page "
+                         "(see --test for which way prints upright)")
     ap.add_argument("--no-png", action="store_true", help="skip PNG previews")
     a = ap.parse_args()
+    global ROTATE
+    ROTATE = a.rotate
     tmp = tempfile.mkdtemp()
     try:
         sub = "preview" if a.sample else "print"
@@ -393,8 +452,8 @@ def main():
         tag = f"-{a.month}" if a.month else ""
         if a.test:
             by = {p["mpn"]: p for p in everything}
-            render("A", [by[TEST_TH]], os.path.join(out, "test-TH.pdf"))
-            render("T", [by[TEST_SMD]], os.path.join(out, "test-SMD.pdf"))
+            render_test("A", by[TEST_TH], os.path.join(out, "test-TH-rotate.pdf"))
+            render_test("T", by[TEST_SMD], os.path.join(out, "test-SMD-rotate.pdf"))
         if a.sample:
             fa = os.path.join(out, "design-A.pdf")
             ft = os.path.join(out, "design-T.pdf")
