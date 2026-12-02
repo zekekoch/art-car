@@ -6,16 +6,16 @@ human label names (control/orders/labels/label-names.csv), and writes one
 PDF per design, sized to the label so it prints 1:1 from the DYMO driver.
 Each PDF has one page per part.
 
-    python3 scripts/make_part_labels.py                 # all designs, 30336 labels
+    python3 scripts/make_part_labels.py                 # all designs, 30347 labels
     python3 scripts/make_part_labels.py --design A      # one design
     python3 scripts/make_part_labels.py --size 30330    # another label stock
     python3 scripts/make_part_labels.py --preview       # also PNGs + compare.png
 
 Designs (see DESIGNS below):
     A  Value first     big name, then kind + spec, MPN in the footer
-    B  Category tab    black tab with the ref-designator letter and TH/SMD
+    B  Centered        like the old cup labels: name, kind, spec, MPN
     C  QR reorder      QR to the DigiKey search for the MPN
-    D  Bin ID          a short bin code (R-07, U-12) you can sort drawers by
+    D  Bin ID          case code + cup number (SL-14), matching the handle tape
     E  Tape strip      for the D1 tape side (12 mm), long thin strip
 
 Needs reportlab (pip install reportlab). --preview also needs pdftoppm
@@ -44,13 +44,14 @@ OUT_DIR = os.path.join(ROOT, "control", "orders", "labels", "preview")
 
 # Label stock, landscape (width, height). LabelWriter side unless noted.
 SIZES = {
+    "30347": (1.5 * inch, 1.0 * inch),     # 1" x 1-1/2" (Zeke's stock)
     "30336": (2.125 * inch, 1.0 * inch),   # 1" x 2-1/8" multipurpose
     "30330": (2.0 * inch, 0.75 * inch),    # 3/4" x 2" return address
     "11355": (51 * mm, 19 * mm),           # 19 x 51 mm multipurpose
     "30332": (1.0 * inch, 1.0 * inch),     # 1" square
 }
-TAPE_H = 12 * mm      # D1 tape side, 12 mm tape
-MARGIN = 5            # points; the LabelWriter can't print the last ~0.06"
+TAPE_H = 12 * mm      # D1 tape side, 1/2" (12 mm) tape
+MARGIN = 4            # points; the LabelWriter can't print the last ~0.06"
 
 
 # ---------------------------------------------------------------- fonts
@@ -107,6 +108,21 @@ def wrap(text, font, size, max_w, max_lines):
         while pdfmetrics.stringWidth(lines[-1] + "…", font, size) > max_w and lines[-1]:
             lines[-1] = lines[-1][:-1]
         lines[-1] += "…"
+    return lines
+
+
+def wrap_chunks(text, font, size, max_w, max_lines):
+    """Wrap 'a · b · c' at the dots first, so no line starts or ends with one."""
+    lines = []
+    for chunk in text.split(" · "):
+        trial = (lines[-1] + " · " + chunk) if lines else chunk
+        if lines and pdfmetrics.stringWidth(trial, font, size) <= max_w:
+            lines[-1] = trial
+        else:
+            lines.extend(wrap(chunk, font, size, max_w, max_lines))
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        lines[-1] = lines[-1].rstrip() + "…"
     return lines
 
 
@@ -180,70 +196,87 @@ def dk_url(p):
     return "https://www.digikey.com/en/products/result?keywords=" + p["mpn"]
 
 
+def footer(c, p, x, w, m, right_gap=0, size=6.0):
+    fs = fit(p["mpn"], REG, w - x - m - right_gap, size, 4.5)
+    text(c, x, m + 1, p["mpn"], REG, fs, (0.25, 0.25, 0.25))
+
+
 def design_A(c, p, w, h):
     """Value first: big name, then kind + spec, MPN footer."""
     m = MARGIN
     inner = w - 2 * m
-    size = fit(p["name"], BOLD, inner, 22)
-    text(c, m, h - m - size * 0.78, p["name"], BOLD, size)
-    y = h - m - size * 0.78 - 10
-    for line in wrap(f'{p["kind"]} · {p["spec"]}', REG, 9, inner, 2):
-        text(c, m, y, line, REG, 9)
-        y -= 10
+    size = fit(p["name"], BOLD, inner, 20, 8)
+    y = h - m - size * 0.75
+    text(c, m, y, p["name"], BOLD, size)
+    y -= 10
+    body = 7.5 if w < 2 * inch else 9
+    lines = wrap_chunks(f'{p["kind"]} · {p["spec"]}', REG, body, inner, 3)
+    for line in lines:
+        text(c, m, y, line, REG, body)
+        y -= body + 1
     b = bands_text(p["name"]) if p["prefix"] == "R" and p["mount"] == "TH" else None
-    if b:
-        text(c, m, y, b, REG, 6.5, (0.25, 0.25, 0.25))
-    fs = fit(p["mpn"], REG, inner - 24, 6.5)
-    text(c, m, m + 1, p["mpn"], REG, fs, (0.25, 0.25, 0.25))
-    pill(c, w - m, m + 1, p["mount"])
+    if b and y > m + 9:
+        text(c, m, y, b, REG, 6, (0.25, 0.25, 0.25))
+    tw = pill(c, w - m, m + 1, p["mount"], size=6)
+    footer(c, p, m, w, m, tw + 3)
 
 
 def design_B(c, p, w, h):
-    """Category tab: inverted letter tab on the left, details right."""
+    """Centered, like the old cup labels: name, kind, spec, part number."""
     m = MARGIN
-    tab = 26
+    inner = w - 2 * m
+    cx = w / 2
+    size = fit(p["name"], BOLD, inner, 15, 7)
+    if size < 10:   # long names: two lines beat tiny type
+        names = wrap(p["name"], BOLD, 11, inner, 2)
+        size = min(fit(l, BOLD, inner, 11, 7) for l in names)
+    else:
+        names = [p["name"]]
+    body = 7.5 if w < 2 * inch else 8.5
+    lines = wrap_chunks(p["kind"], REG, body, inner, 2) + \
+        wrap_chunks(p["spec"], REG, body, inner, 1)
+    foot = 6.5
+    block = len(names) * (size + 1) + len(lines) * (body + 1.5)
+    top = m + foot + 4
+    y = top + (h - m - top + block) / 2 - size * 0.8
     c.setFillColorRGB(0, 0, 0)
-    c.rect(0, 0, m + tab, h, stroke=0, fill=1)
-    c.setFillColorRGB(1, 1, 1)
-    c.setFont(BOLD, 24)
-    c.drawCentredString(m + tab / 2, h / 2 - 2, p["prefix"])
-    c.setFont(BOLD, 7)
-    c.drawCentredString(m + tab / 2, m + 2, p["mount"])
+    for l in names:
+        c.setFont(BOLD, size)
+        c.drawCentredString(cx, y, clean(l))
+        y -= size + 1
+    y -= 1
+    for l in lines:
+        c.setFont(REG, body)
+        c.drawCentredString(cx, y, clean(l))
+        y -= body + 1.5
+    s = p["mpn"] + "   " + p["mount"]
+    fs = fit(s, REG, inner, foot, 4.5)
+    c.setFillColorRGB(0.25, 0.25, 0.25)
+    c.setFont(REG, fs)
+    c.drawCentredString(cx, m + 1, s)
     c.setFillColorRGB(0, 0, 0)
-    x = m + tab + 5
-    inner = w - x - m
-    size = fit(p["name"], BOLD, inner, 15)
-    y = h - m - size * 0.8
-    text(c, x, y, p["name"], BOLD, size)
-    y -= 11
-    for line in wrap(p["kind"], REG, 8, inner, 1) + wrap(p["spec"], REG, 8, inner, 1):
-        text(c, x, y, line, REG, 8)
-        y -= 9.5
-    fs = fit(p["mpn"], REG, inner, 6.5)
-    text(c, x, m + 1, p["mpn"], REG, fs, (0.25, 0.25, 0.25))
 
 
 def design_C(c, p, w, h):
-    """QR reorder: QR to DigiKey's search for the MPN on the left."""
+    """QR reorder: name across the top, QR bottom-right to DigiKey's search."""
     m = MARGIN
-    q = h - 2 * m + 4          # QR has its own quiet zone; let it eat the margin
-    widget = qr.QrCodeWidget(dk_url(p), barLevel="M")
+    inner = w - 2 * m
+    q = 40 if w < 2 * inch else h - 2 * m + 4   # 40 pt = 0.56", ~4 dots/module at 300 dpi
+    widget = qr.QrCodeWidget(dk_url(p), barLevel="L", barBorder=0)
     x0, y0, x1, y1 = widget.getBounds()
     d = Drawing(q, q, transform=[q / (x1 - x0), 0, 0, q / (y1 - y0), 0, 0])
     d.add(widget)
-    renderPDF.draw(d, c, m - 3, m - 2)
-    x = m + q - 1
-    inner = w - x - m
-    size = fit(p["name"], BOLD, inner, 13)
-    y = h - m - size * 0.8
-    text(c, x, y, p["name"], BOLD, size)
-    y -= 10
-    for line in wrap(f'{p["kind"]} · {p["spec"]}', REG, 7, inner, 3):
-        text(c, x, y, line, REG, 7)
-        y -= 8
-    fs = fit(p["mpn"], REG, inner - 20, 6)
-    text(c, x, m + 1, p["mpn"], REG, fs, (0.25, 0.25, 0.25))
-    pill(c, w - m, m + 1, p["mount"], size=6)
+    renderPDF.draw(d, c, w - m - q, m)
+    size = fit(p["name"], BOLD, inner, 14, 8)
+    y = h - m - size * 0.78
+    text(c, m, y, p["name"], BOLD, size)
+    y -= 9
+    col = inner - q - 3
+    for line in wrap_chunks(f'{p["kind"]} · {p["spec"]}', REG, 6.5, col, 4):
+        text(c, m, y, line, REG, 6.5)
+        y -= 7.5
+    tw = pill(c, m + pdfmetrics.stringWidth(p["mount"], BOLD, 6) + 5, m + 9, p["mount"], size=6)
+    footer(c, p, m, w, m, q + 3, size=5.5)
 
 
 def design_D(c, p, w, h):
@@ -251,7 +284,7 @@ def design_D(c, p, w, h):
     m = MARGIN
     inner = w - 2 * m
     code = p["bin"]
-    cs = 13
+    cs = 12
     cw = pdfmetrics.stringWidth(code, BOLD, cs) + 6
     c.setFillColorRGB(0, 0, 0)
     c.roundRect(m, h - m - cs - 2, cw, cs + 3, 2, stroke=0, fill=1)
@@ -259,15 +292,22 @@ def design_D(c, p, w, h):
     c.setFont(BOLD, cs)
     c.drawString(m + 3, h - m - cs + 1.2, code)
     c.setFillColorRGB(0, 0, 0)
-    pill(c, w - m, h - m - cs + 2, p["mount"])
-    size = fit(p["name"], BOLD, inner, 14)
+    pill(c, w - m, h - m - cs + 2, p["mount"], size=6)
+    size = fit(p["name"], BOLD, inner, 13, 8)
     y = h - m - cs - 4 - size * 0.85
     text(c, m, y, p["name"], BOLD, size)
-    y -= 10
-    for line in wrap(f'{p["kind"]} · {p["spec"]}', REG, 7.5, inner, 1):
-        text(c, m, y, line, REG, 7.5)
-    fs = fit(p["mpn"] + "  ·  " + p["mfr"], REG, inner, 6.5)
-    text(c, m, m + 1, p["mpn"] + "  ·  " + p["mfr"], REG, fs, (0.25, 0.25, 0.25))
+    y -= 9
+    body = 6.5 if w < 2 * inch else 7.5
+    for line in wrap_chunks(f'{p["kind"]} · {p["spec"]}', REG, body, inner, 2):
+        if y < m + 8:
+            break
+        text(c, m, y, line, REG, body)
+        y -= body + 1
+    foot = p["mpn"] + "  ·  " + p["mfr"]
+    if pdfmetrics.stringWidth(foot, REG, 5.5) > inner:
+        foot = p["mpn"]
+    fs = fit(foot, REG, inner, 6, 4.5)
+    text(c, m, m + 1, foot, REG, fs, (0.25, 0.25, 0.25))
 
 
 def tape_length(p):
@@ -291,18 +331,18 @@ DESIGNS = {
           "Line 1: the part's name, as big as fits. Line 2: kind and spec. "
           "Footer: manufacturer part number and TH/SMD. Through-hole resistors "
           "add their band colours."),
-    "B": ("Category tab", design_B,
-          "Black tab: ref-designator letter (R, C, D, Q, U, J, SW…) and TH/SMD. "
-          "Then name, kind, spec, and the MPN in the footer."),
+    "B": ("Centered, like your old cup labels", design_B,
+          "Name (two lines if long), kind, spec, all centered; MPN and TH/SMD "
+          "at the bottom. No category: the case handle already says it."),
     "C": ("QR reorder", design_C,
-          "QR code opens DigiKey's search for the MPN (works for any reseller "
-          "part number). Name, kind and spec beside it, MPN and TH/SMD below."),
+          "Name across the top, kind and spec beside a small QR code that opens "
+          "DigiKey's search for the MPN. TH/SMD and MPN at the bottom."),
     "D": ("Bin ID", design_D,
-          "A short bin code (letter + number, e.g. R-07) you sort drawers by, "
-          "then name, kind and spec, MPN and maker in the footer."),
-    "E": ("Tape strip (D1 12 mm)", design_E,
-          "For the tape side. One strip: name and spec in bold, kind and MPN "
-          "underneath. Length grows with the text."),
+          "Case code + cup number (SL-14 = SL Molex case, cup 14), matching a "
+          "code added to the case's handle tape. Then name, kind, spec, MPN."),
+    "E": ("Tape strip (1/2 in D1 tape)", design_E,
+          "Tape side, same 1/2 in tape as your case handles. Name and spec on "
+          "top, kind and MPN under. Length grows with the text."),
 }
 
 
@@ -423,8 +463,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--design", choices=sorted(DESIGNS), action="append",
                     help="design letter (repeatable); default all")
-    ap.add_argument("--size", choices=sorted(SIZES), default="30336",
-                    help="LabelWriter stock for designs A-D (default 30336)")
+    ap.add_argument("--size", choices=sorted(SIZES), default="30347",
+                    help="LabelWriter stock for designs A-D (default 30347)")
     ap.add_argument("--mount", choices=["TH", "SMD"], help="only TH or SMD parts")
     ap.add_argument("--out", default=OUT_DIR)
     ap.add_argument("--preview", action="store_true",
