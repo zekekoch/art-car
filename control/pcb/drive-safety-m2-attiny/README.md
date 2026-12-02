@@ -97,6 +97,8 @@ Fuses: lfuse 0x62 (factory default, 1 MHz), hfuse 0xDD, efuse 0xFF.
 
 Agreed with Zeke on 1 December 2026 for the next revision. Plan only: the schematic, board and firmware above are unchanged.
 
+**Candidate chip: ATtiny1614 (SOIC-14).** It has a hardware USART for section 2, a factory-calibrated internal oscillator (about ±2 %, which settles the serial clock problem below) and single-pin UPDI programming in place of the 6-pin ISP header. Zeke is fine with SOIC parts as long as they mill cleanly; check the SOIC pads on the Othermill before committing. It is a different AVR family, so the firmware's pin and timer setup in `m2_safety.c` needs porting; `m2_logic.h` should carry over.
+
 ### 1. One 74HCT08 on M3 replaces Q1, Q2 and the ULN2003
 
 Today M2 switches +5V_SAFE with Q1 (2N3904) and Q2 (2N3906) plus R7 to R10, and the M3 PhotoMOS board drives its LEDs through a ULN2003. Next rev, one 74HCT08 (quad AND, DIP-14) on M3 does both jobs:
@@ -120,7 +122,7 @@ SAFE_OK and NEUTRAL can't tell the Teensy why it was shut off. Add a status line
 - ATtiny TX to a Teensy hardware serial RX, one-way only, through about 1 k in series, so nothing the Teensy does can affect M2.
 - J40 is full at 5 pins, so it becomes 6 (and M1's J10 with it). If the fault and heartbeat LEDs go (section 3), PB0 or PB1 frees up for TX; otherwise TX shares an ISP pin.
 - Slow baud, for example 9600. Send a status byte a few times a second with bits for: e-stop open, loop broken, heartbeat fault, latched, and Q2 or self-check fault. If the bytes stop, the Teensy treats M2 as faulted.
-- **Clock accuracy.** The ATtiny runs on its internal oscillator, which is only about ±10 % uncalibrated; async serial needs roughly ±3 %. Calibrate OSCCAL per chip, or have the Teensy measure the bit time from a sync pattern.
+- **Clock accuracy.** The ATtiny84's internal oscillator is only about ±10 % uncalibrated; async serial needs roughly ±3 %. The ATtiny1614 above fixes this. If the ATtiny84 stays, calibrate OSCCAL per chip, or have the Teensy measure the bit time from a sync pattern.
 - The Teensy shows the status on the dashboard UI.
 
 ### 3. Remove most of M2's LEDs
