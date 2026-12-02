@@ -11,14 +11,21 @@ Two layouts, both from control/orders/labels/label-names.csv:
        centred lines (name, package and rating, dk: part number) on a
        fixed-length strip with trim marks at each end.
 
-    python3 scripts/make_part_labels.py --sample      # sample parts + compare.png
-    python3 scripts/make_part_labels.py               # every part, print files
-                                                      # + contact sheets to review
+    python3 scripts/make_part_labels.py --sample         # sample parts + compare.png
+    python3 scripts/make_part_labels.py                  # every part
+    python3 scripts/make_part_labels.py --month 2026-11  # parts from that month's orders
+    python3 scripts/make_part_labels.py --month 2026-11 --test   # one of each, to test
 
-Print files go to control/orders/labels/print/: labels-TH.pdf (through-hole
-and off-board parts, design A) and tape-SMD.pdf (SMD parts, design T). Each
-PDF page is one label at its real size. Needs reportlab; the PNG previews
-also need pdftoppm (poppler) and Pillow.
+Print files go to control/orders/labels/print/:
+    labels-TH[-month].pdf   through-hole and off-board parts, design A, one
+                            label per page at real size
+    tape-SMD[-month].pdf    SMD parts, design T, laid end to end in long
+                            strips (one strip per page, --per-strip labels
+                            each) with cut marks between labels, so the
+                            tape's leader is spent once per strip, not
+                            once per label
+    test-TH.pdf, test-SMD.pdf   with --test: one label of each kind
+Needs reportlab; the PNG previews also need pdftoppm (poppler) and Pillow.
 """
 import argparse
 import csv
@@ -35,6 +42,7 @@ from reportlab.pdfgen import canvas
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LABELS = os.path.join(ROOT, "control", "orders", "labels")
 NAMES_CSV = os.path.join(LABELS, "label-names.csv")
+OWNED_CSV = os.path.join(ROOT, "control", "orders", "digikey-parts-owned.csv")
 
 LABEL = (1.5 * inch, 1.0 * inch)     # 30347, landscape
 MARGIN = 4                           # pt; the LabelWriter can't print the last ~0.06"
@@ -42,6 +50,7 @@ TAPE_H = 12 * mm                     # 1/2" D1 tape
 TAPE_TEXT_W = 22 * mm                # fits a small WENTAI lid
 TAPE_LEAD = 2 * mm                   # blank tape outside the trim marks
 CAP_NAME = "SL header 5-pin"         # no name prints bigger than this one
+PER_STRIP = 8                        # SMD labels per tape strip (default)
 
 SAMPLE = ["CFR-25JB-52-10K", "2N3904BU", "ATTINY84A-PU", "0705430004",
           "IO-XLR4-F-BH", "SN65HVD230DR", "RC1206FR-0710KL"]
@@ -189,14 +198,18 @@ def tape_len(p):
     return tape_text_w(p) + 2 * TAPE_LEAD
 
 
-def design_T(c, p, w, h):
-    """Tape: three centred lines, trim marks at the ends of the text block."""
-    cx, tw = w / 2, tape_text_w(p)
+def tape_ticks(c, x, h):
+    """Cut/trim mark: short ticks at the top and bottom edge of the tape."""
     c.setLineWidth(0.5)
     c.setStrokeColorRGB(0, 0, 0)
-    for x in (TAPE_LEAD, w - TAPE_LEAD):
-        c.line(x, h - 2.5, x, h - 0.5)
-        c.line(x, 0.5, x, 2.5)
+    c.line(x, h - 3, x, h - 0.5)
+    c.line(x, 0.5, x, 3)
+
+
+def tape_text(c, p, x0, h):
+    """The three centred lines of one SMD label, its segment starting at x0."""
+    tw = tape_text_w(p)
+    cx = x0 + tape_len(p) / 2
     line2 = p["spec"]
     if p["kind"] and p["prefix"] not in ("R", "C"):
         both = f'{p["spec"]} · {p["kind"]}' if p["spec"] else p["kind"]
@@ -214,6 +227,30 @@ def design_T(c, p, w, h):
     draw(c, cx, y, dk(p), REG, s3, 0.15, align="centre")
 
 
+def design_T(c, p, w, h):
+    """Tape, one label: three centred lines, trim marks at each end."""
+    for x in (TAPE_LEAD, w - TAPE_LEAD):
+        tape_ticks(c, x, h)
+    tape_text(c, p, 0, h)
+
+
+def strip_len(parts):
+    return sum(tape_len(p) for p in parts)
+
+
+def design_S(c, parts, w, h):
+    """Tape strip: several SMD labels end to end, a cut mark between each.
+
+    Each label keeps TAPE_LEAD of blank tape on both sides, so a cut on the
+    mark leaves the same margin as a single label."""
+    x = 0
+    tape_ticks(c, TAPE_LEAD, h)
+    for p in parts:
+        tape_text(c, p, x, h)
+        x += tape_len(p)
+        tape_ticks(c, x if p is not parts[-1] else x - TAPE_LEAD, h)
+
+
 DESIGNS = {
     "A": ("Label (30347) for the Stanley cups", design_A, lambda p: LABEL),
     "T": ("1/2 in tape for the SMD boxes, trim at the ticks", design_T,
@@ -222,6 +259,15 @@ DESIGNS = {
 
 
 # ------------------------------------------------------------------ data
+def by_month(parts, month):
+    """Keep parts with at least one DigiKey order dated in month (YYYY-MM)."""
+    with open(OWNED_CSV, newline="") as f:
+        orders = {r["DigiKey Part Number"]: r["Orders"] for r in csv.DictReader(f)}
+    return [p for p in parts
+            if any(o.strip().startswith(month)
+                   for o in orders.get(p["dk"], "").split(";"))]
+
+
 def load(mpns=None):
     out = []
     with open(NAMES_CSV, newline="") as f:
@@ -249,6 +295,33 @@ def render(design, parts, path):
         c.showPage()
     c.save()
     print(path, len(parts), "labels")
+
+
+def chunks(parts, per):
+    """Split into as few strips as per allows, sized evenly."""
+    n = max(1, -(-len(parts) // per))
+    k, r = divmod(len(parts), n)
+    out, i = [], 0
+    for j in range(n):
+        m = k + (1 if j < r else 0)
+        out.append(parts[i:i + m])
+        i += m
+    return out
+
+
+def render_strips(parts, path, per):
+    c = canvas.Canvas(path)
+    c.setTitle("Parts labels: 1/2 in tape strips for the SMD boxes")
+    strips = chunks(parts, per)
+    for s in strips:
+        w = strip_len(s)
+        c.setPageSize((w, TAPE_H))
+        design_S(c, s, w, TAPE_H)
+        c.showPage()
+    c.save()
+    print(path, len(parts), "labels on", len(strips), "strips:",
+          ", ".join(f"{len(s)} ({strip_len(s) / mm:.0f} mm)" for s in strips))
+    return strips
 
 
 def pages(pdf, tmp, tag, dpi=300):
@@ -290,10 +363,20 @@ def sheet(imgs, cols, path, title=None, scale=1.0):
     print(path)
 
 
+TEST_TH = "CFR-25JB-52-4K7"      # fullest label: name, spec, bands, long dk:
+TEST_SMD = "ISO1640BDR"          # typical SMD tape label
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--sample", action="store_true",
                     help="only the sample parts; writes preview/ and compare.png")
+    ap.add_argument("--month", metavar="YYYY-MM",
+                    help="only parts with a DigiKey order dated in this month")
+    ap.add_argument("--test", action="store_true",
+                    help="also write test-TH.pdf and test-SMD.pdf, one label each")
+    ap.add_argument("--per-strip", type=int, default=PER_STRIP,
+                    help=f"SMD labels per tape strip (default {PER_STRIP})")
     ap.add_argument("--no-png", action="store_true", help="skip PNG previews")
     a = ap.parse_args()
     tmp = tempfile.mkdtemp()
@@ -301,26 +384,42 @@ def main():
         sub = "preview" if a.sample else "print"
         out = os.path.join(LABELS, sub)
         os.makedirs(out, exist_ok=True)
-        parts = load(SAMPLE if a.sample else None)
+        everything = load()
+        parts = load(SAMPLE) if a.sample else everything
+        if a.month:
+            parts = by_month(parts, a.month)
         th = [p for p in parts if p["mount"] != "SMD"]
         smd = [p for p in parts if p["mount"] == "SMD"]
-        fa = os.path.join(out, "design-A.pdf" if a.sample else "labels-TH.pdf")
-        ft = os.path.join(out, "design-T.pdf" if a.sample else "tape-SMD.pdf")
-        render("A", th, fa)
-        render("T", smd, ft)
-        if a.no_png:
-            return
-        ia, it = pages(fa, tmp, "a"), pages(ft, tmp, "t")
+        tag = f"-{a.month}" if a.month else ""
+        if a.test:
+            by = {p["mpn"]: p for p in everything}
+            render("A", [by[TEST_TH]], os.path.join(out, "test-TH.pdf"))
+            render("T", [by[TEST_SMD]], os.path.join(out, "test-SMD.pdf"))
         if a.sample:
+            fa = os.path.join(out, "design-A.pdf")
+            ft = os.path.join(out, "design-T.pdf")
+            render("A", th, fa)
+            render("T", smd, ft)
+            if a.no_png:
+                return
+            ia, it = pages(fa, tmp, "a"), pages(ft, tmp, "t")
             sheet(ia, len(ia), os.path.join(out, "design-A.png"))
             sheet(it, len(it), os.path.join(out, "design-T.png"))
             sheet(ia + it, len(ia), os.path.join(out, "compare.png"),
                   "A on 30347 labels (Stanley cups)  ·  T on 1/2 in tape (SMD boxes)")
-        else:
-            sheet(ia, 8, os.path.join(out, "review-labels-TH.png"),
-                  f"Labels, through-hole and off-board: {len(th)}", scale=0.5)
-            sheet(it, 8, os.path.join(out, "review-tape-SMD.png"),
-                  f"Tape, SMD: {len(smd)}", scale=0.6)
+            return
+        fa = os.path.join(out, f"labels-TH{tag}.pdf")
+        ft = os.path.join(out, f"tape-SMD{tag}.pdf")
+        render("A", th, fa)
+        strips = render_strips(smd, ft, a.per_strip)
+        if a.no_png:
+            return
+        when = f" from {a.month} orders" if a.month else ""
+        sheet(pages(fa, tmp, "a"), 8, os.path.join(out, f"review-labels-TH{tag}.png"),
+              f"Labels, through-hole and off-board{when}: {len(th)}", scale=0.5)
+        sheet(pages(ft, tmp, "t"), 1, os.path.join(out, f"review-tape-SMD{tag}.png"),
+              f"Tape, SMD{when}: {len(smd)} labels on {len(strips)} strips, "
+              "cut at the ticks", scale=0.6)
     finally:
         shutil.rmtree(tmp)
 
