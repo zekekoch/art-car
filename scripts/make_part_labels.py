@@ -289,7 +289,8 @@ def load(mpns=None):
 
 
 # ---------------------------------------------------------------- output
-ROTATE = 0      # degrees, set by --rotate; see page()
+ROTATE = 90     # degrees, set by --rotate; see page(). 90 prints upright
+                # on the LabelWriter Duo, both label and tape (tested 12-02)
 
 
 def page(c, w, h, rotate=None):
@@ -432,7 +433,7 @@ def main():
                     help="also write test-TH.pdf and test-SMD.pdf, one label each")
     ap.add_argument("--per-strip", type=int, default=PER_STRIP,
                     help=f"SMD labels per tape strip (default {PER_STRIP})")
-    ap.add_argument("--rotate", type=int, choices=(0, 90, 270), default=0,
+    ap.add_argument("--rotate", type=int, choices=(0, 90, 270), default=90,
                     help="turn each label a quarter turn on a portrait page "
                          "(see --test for which way prints upright)")
     ap.add_argument("--no-png", action="store_true", help="skip PNG previews")
