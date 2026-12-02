@@ -74,10 +74,12 @@
 <tr><td>R14</td><td>10 k</td><td>Reset pull-up</td></tr>
 <tr><td>R3, R12, R15, R17, R18</td><td>1 k</td><td>LED resistors</td></tr>
 <tr><td>C3</td><td>100 nF</td><td>Decoupling</td></tr>
-<tr><td>J40</td><td>Molex SL header, 5 pin</td><td>To M1 J10: SAFE_OK, HEARTBEAT, GND, +5V, NEUTRAL</td></tr>
-<tr><td>J7, J9</td><td>Molex SL headers, 3 and 2 pin</td><td>Neutral switch; e-stop pole 2</td></tr>
-<tr><td>J41, J42</td><td>Molex SL headers, 2 and 3 pin</td><td>+5V_SAFE to M3; APPLY and NEUTRAL to M5</td></tr>
-<tr><td>J43</td><td>2×3 header</td><td>AVR ISP programming</td></tr>
+<tr><td>From Core (J40)</td><td>Molex SL header, 5 pin</td><td>To M1's J10. Pins 1 to 5: SAFE_OK, HEARTBEAT, GND, +5V, NEUTRAL</td></tr>
+<tr><td>To Neutral (J7)</td><td>Molex SL header, 3 pin</td><td>Neutral switch. Pins 1 to 3: LOOP_A, LOOP_B, NEUTRAL. Pins 1 and 2 joined means drive.</td></tr>
+<tr><td>To E-stop (J9)</td><td>Molex SL header, 2 pin</td><td>E-stop pole 2. Pins 1 and 2: LOOP_B, LOOP_C. Joined means released.</td></tr>
+<tr><td>To Sevcon Interface (J41)</td><td>Molex SL header, 2 pin</td><td>To M3. Pins 1 and 2: +5V_SAFE, GND</td></tr>
+<tr><td>To Brake (J42)</td><td>Molex SL header, 3 pin</td><td>To M5's J31. Pins 1 to 3: APPLY, NEUTRAL, GND</td></tr>
+<tr><td>Programmer (J43)</td><td>2×3 header</td><td>AVR ISP programming</td></tr>
 </table></div>
 
 <h2>Files</h2>
@@ -103,7 +105,7 @@
 <li><b>Logic on the desktop.</b> <code>make -C firmware test</code> runs 17 scenarios against a model of the circuit. No hardware.</li>
 <li><b>Flash.</b> <code>make -C firmware fuses</code> once per chip, then <code>make -C firmware flash</code>.</li>
 <li><b>Lamp test.</b> <code>make -C firmware lamptest</code> lights each LED in turn. It raises enable and APPLY regardless of the heartbeat, so never run it with M3 or M5 connected. Re-flash the real firmware afterwards.</li>
-<li><b>With a spare Teensy</b> running <a href="../../control/pcb/drive-safety-m2/docs/heartbeat_test/heartbeat_test.ino">heartbeat_test.ino</a>: Teensy VIN to +5V, GND to GND, pin 28 to HEARTBEAT.</li>
+<li><b>With a spare Teensy</b> running <a href="../../control/pcb/drive-safety-m2/docs/heartbeat_test/heartbeat_test.ino">heartbeat_test.ino</a>: Teensy VIN to +5V, GND to GND, pin 28 to HEARTBEAT. On the board those are From Core (J40) pins 4, 3 and 2.</li>
 </ol>
 <div class="scroll"><table>
 <tr><th>Step</th><th>Do</th><th>Expect</th></tr>
@@ -118,36 +120,36 @@
 </table></div>
 
 <h2>Testing a soldered board</h2>
-<p>Needs: a multimeter, a 5 V supply on J40 (pin 4 is +5V, pin 3 is GND), a link across J7 pins 1 and 2 (neutral switch in drive), a link across J9 pins 1 and 2 (e-stop released), and one loose jumper wire. Find the pads on the <a href="../../control/pcb/drive-safety-m2-attiny/docs/board-bottom-labeled.svg">labeled copper-side drawing</a>. Nothing connected to J41 or J42 until the board passes.</p>
+<p>Needs: a multimeter, a 5 V supply on From Core (J40; pin 4 is +5V, pin 3 is GND), a link across To Neutral (J7) pins 1 and 2 (neutral switch in drive), a link across the two pins of To E-stop (J9) (e-stop released), and one loose jumper wire. Find the pads on the <a href="../../control/pcb/drive-safety-m2-attiny/docs/board-bottom-labeled.svg">labeled copper-side drawing</a>. Nothing connected to To Sevcon Interface (J41) or To Brake (J42) until the board passes.</p>
 <h3>1. No power, ATtiny out of its socket, both links fitted</h3>
 <div class="scroll"><table>
-<tr><th>Measure</th><th>Expect</th><th>If not</th></tr>
-<tr><td>J40 pin 3 to J41 pin 2, J42 pin 3, J43 pin 6 and socket pin 14</td><td>Continuity</td><td>A ground wire link is missing or not soldered</td></tr>
-<tr><td>J40 pin 3 to the square pad of each LED</td><td>Continuity</td><td>The square pad is the cathode. D2, D4 and D5 reach ground through the 35 mm wire link.</td></tr>
-<tr><td>J40 pin 4 to J40 pin 3</td><td>About 5 k&Omega;</td><td>Near 0 &Omega;: +5V is bridged to ground</td></tr>
-<tr><td>J40 pin 4 to J9 pin 2</td><td>A few ohms, through F1 and both links</td><td>Open: check F1 and the long LOOP_B wire link</td></tr>
-<tr><td>J41 pin 1 to J41 pin 2</td><td>4 to 5 k&Omega;</td><td>Near 0 &Omega;: +5V_SAFE is bridged to ground</td></tr>
-<tr><td>Each LED on the meter's diode range, red probe on the round pad</td><td>A faint glow, or a reading near 2 V</td><td>Glows only with the probes swapped: the LED is in backwards. No glow either way: the meter cannot drive it, so go by step 2.</td></tr>
+<tr><th>One probe on</th><th>Other probe on</th><th>Expect</th><th>If not</th></tr>
+<tr><td>From Core (J40) pin 3, GND</td><td>To Sevcon Interface (J41) pin 2, To Brake (J42) pin 3, Programmer (J43) pin 6, and socket pin 14</td><td>Continuity</td><td>A ground wire link is missing or not soldered</td></tr>
+<tr><td>From Core (J40) pin 3, GND</td><td>The square pad of each LED</td><td>Continuity</td><td>The square pad is the cathode. The heartbeat, apply and fault LEDs reach ground through the 35 mm wire link.</td></tr>
+<tr><td>From Core (J40) pin 4, +5V</td><td>From Core (J40) pin 3, GND</td><td>About 5 k&Omega;</td><td>Near 0 &Omega;: +5V is bridged to ground</td></tr>
+<tr><td>From Core (J40) pin 4, +5V</td><td>To E-stop (J9) pin 2</td><td>A few ohms, through the fuse and both links</td><td>Open: check the fuse and the long LOOP_B wire link</td></tr>
+<tr><td>To Sevcon Interface (J41) pin 1, +5V_SAFE</td><td>To Sevcon Interface (J41) pin 2, GND</td><td>4 to 5 k&Omega;</td><td>Near 0 &Omega;: +5V_SAFE is bridged to ground</td></tr>
+<tr><td>Each LED's round pad, red probe, meter on its diode range</td><td>The same LED's square pad</td><td>A faint glow, or a reading near 2 V</td><td>Glows only with the probes swapped: the LED is in backwards. No glow either way: the meter cannot drive it, so go by step 2.</td></tr>
 </table></div>
 <h3>2. Power on, ATtiny still out</h3>
 <div class="scroll"><table>
 <tr><th>Do</th><th>Expect</th></tr>
 <tr><td>Apply 5 V</td><td>Loop LED on, the other four off</td></tr>
 <tr><td>Read socket pin 1 against pin 14</td><td>5 V</td></tr>
-<tr><td>Read socket pins 12 and 13</td><td>5 V on each; 0 V on pin 13 with the J9 link pulled</td></tr>
-<tr><td>Jumper socket pin 1 to socket pin 10 (enable)</td><td>Safe LED on, loop LED stays bright, J41 pin 1 at about 4.9 V</td></tr>
-<tr><td>Remove the jumper</td><td>Safe LED off, J41 pin 1 at 0 V</td></tr>
+<tr><td>Read socket pins 12 and 13</td><td>5 V on each; 0 V on pin 13 with the To E-stop (J9) link pulled</td></tr>
+<tr><td>Jumper socket pin 1 to socket pin 10 (enable)</td><td>Safe LED on, loop LED stays bright, To Sevcon Interface (J41) pin 1 at about 4.9 V</td></tr>
+<tr><td>Remove the jumper</td><td>Safe LED off, To Sevcon Interface (J41) pin 1 at 0 V</td></tr>
 </table></div>
-<p>The jumper stands in for the chip raising enable, so this proves Q1, Q2 and their resistors before any firmware is involved. If the safe LED stays off, read Q1's middle lead (about 0.65 V with the jumper in) and the Q1 end of R9 (under 0.2 V) to find which transistor is not switching.</p>
+<p>The jumper stands in for the chip raising enable, so this proves the two transistors and their resistors before any firmware is involved. If the safe LED stays off, read the middle lead of Q1 (about 0.65 V with the jumper in) and the Q1 end of R9 (under 0.2 V) to find which transistor is not switching.</p>
 <h3>3. ATtiny in</h3>
-<p>Power off, fit the chip with its notch matching the socket, then flash it through J43 and run the lamp test and the eight steps above. The firmware only ever turns an LED fully on or off, so a dim glow is a fault, not a state.</p>
+<p>Power off, fit the chip with its notch matching the socket, then flash it through Programmer (J43) and run the lamp test and the eight steps above. The firmware only ever turns an LED fully on or off, so a dim glow is a fault, not a state.</p>
 
 <h2>Firmware</h2>
 <ul><li><a href="../../control/pcb/drive-safety-m2-attiny/firmware/m2_logic.h">m2_logic.h</a>: every decision, no hardware access, so the same file runs on the chip and in the test.</li><li><a href="../../control/pcb/drive-safety-m2-attiny/firmware/m2_safety.c">m2_safety.c</a>: pins, timer and interrupt setup. <a href="../../control/pcb/drive-safety-m2-attiny/firmware/m2_safety.hex">m2_safety.hex</a> is the built image.</li><li><a href="../../control/pcb/drive-safety-m2-attiny/firmware/test_host.c">test_host.c</a> · <a href="../../control/pcb/drive-safety-m2-attiny/firmware/lamp_test.c">lamp_test.c</a> · <a href="../../control/pcb/drive-safety-m2-attiny/firmware/Makefile">Makefile</a>.</li><li>Fuses: lfuse 0x62, hfuse 0xDD, efuse 0xFF (1 MHz internal oscillator, 2.7 V brown-out).</li></ul>
 
 <h2>Not yet verified</h2>
 <ul>
-<li>The wider programmer header pads (J43) were drawn after the first board was milled and have not been cut.</li><li>The 4 to 30 ms window assumes the Teensy toggles the heartbeat every 5 ms. Change <code>HB_MIN_MS</code> and <code>HB_MAX_MS</code> if the drive loop runs at another rate.</li><li>PhotoMOS LED voltage from +5V_SAFE, switch wetting current through the loop, and the F1 footprint.</li>
+<li>The wider pads on Programmer (J43) were drawn after the first board was milled and have not been cut.</li><li>The 4 to 30 ms window assumes the Teensy toggles the heartbeat every 5 ms. Change <code>HB_MIN_MS</code> and <code>HB_MAX_MS</code> if the drive loop runs at another rate.</li><li>PhotoMOS LED voltage from +5V_SAFE, switch wetting current through the loop, and the F1 footprint.</li>
 </ul>
 
 <footer class="src"><a href="m1-core.html">← M1 Core</a> · <a href="../control.html">All modules</a> · <a href="m3-sevcon.html">M3 Sevcon →</a></footer>

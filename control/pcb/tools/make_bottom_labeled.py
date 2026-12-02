@@ -12,6 +12,7 @@ labels.json is optional and holds what the board file can't tell:
     "title":  heading
     "groups": [[name in the key, colour, [nets; +5V* is a prefix, *_B a suffix, *FWD* anywhere]], ...]  first match wins
     "names":  {"D1": "loop"}                 written after the reference in place of the value
+                                             (a connector is headed "name (J40)" instead)
     "pins":   {"U1": {"1": "VCC", ...}}      what each chip pin does, for the table
     "pin_names": {"J43": {"1": "MISO"}}      a shorter name for a connector pin than its net
 """
@@ -63,6 +64,12 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def conn_title(fp):
+    """A connector's heading: its friendly name with the reference after it, or the reference and value."""
+    ref = fp.GetReference()
+    return "%s (%s)" % (NAMES[ref], ref) if ref in NAMES else "%s  %s" % (ref, fp.GetValue())
+
+
 def is_conn(ref):
     return ref.rstrip("0123456789") in ("J", "JP")
 
@@ -100,7 +107,7 @@ ML, MR = max(8, need["L"] + 3), max(8, need["R"] + 3)
 MT, MB = max(13, need["T"] + 12), max(6, need["B"] + 6)
 for fp, pads in parts:                                 # room for connector titles on the left and right
     if is_conn(fp.GetReference()) and pads and edge_of(pads) in ("L", "R"):
-        t = len("%s  %s" % (fp.GetReference(), NAMES.get(fp.GetReference(), fp.GetValue()))) * 0.87 + 4
+        t = len(conn_title(fp)) * 0.87 + 4
         if edge_of(pads) == "L":
             ML = max(ML, t)
         else:
@@ -267,7 +274,7 @@ for fp, pads in parts:
             if q[2].GetNumber() not in seen:
                 seen.add(q[2].GetNumber())
                 uniq.append(q)
-        title = "%s  %s" % (ref, NAMES.get(ref, val))
+        title = conn_title(fp)
         if not side:                                  # inboard: names beside the pads
             horiz = max(q[0] for q in uniq) - min(q[0] for q in uniq) >= max(q[1] for q in uniq) - min(q[1] for q in uniq)
             one_row = (max(q[1] for q in uniq) - min(q[1] for q in uniq) < 0.5) if horiz else (max(q[0] for q in uniq) - min(q[0] for q in uniq) < 0.5)

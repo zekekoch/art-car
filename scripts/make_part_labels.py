@@ -48,7 +48,12 @@ NAMES_CSV = os.path.join(LABELS, "label-names.csv")
 OWNED_CSV = os.path.join(ROOT, "control", "orders", "digikey-parts-owned.csv")
 
 LABEL = (1.5 * inch, 1.0 * inch)     # 30347, landscape
-MARGIN = 4                           # pt; the LabelWriter can't print the last ~0.06"
+# Blank edges of the 30347 label as read, in pt. The DYMO driver only sends
+# the label's imageable area (4.08-69.12 x 4.32-91.68 pt of the 72 x 108
+# portrait page), so about 16 pt at the right-hand end never prints; these
+# are that area turned to reading direction (--rotate 90), plus ~0.7 pt.
+MARGIN_L, MARGIN_R = 5, 17
+MARGIN_T, MARGIN_B = 5, 4
 TAPE_H = 12 * mm                     # 1/2" D1 tape
 TAPE_TEXT_W = 22 * mm                # fits a small WENTAI lid
 TAPE_LEAD = 2 * mm                   # blank tape outside the trim marks
@@ -173,11 +178,11 @@ def dk(p):
 # --------------------------------------------------------------- designs
 def design_A(c, p, w, h):
     """Label: name big, kind + spec, dk: number at the bottom."""
-    m = MARGIN
-    inner = w - 2 * m
+    m = MARGIN_L
+    inner = w - MARGIN_L - MARGIN_R
     cap = fit(CAP_NAME, BOLD, inner, 30)
-    size = fit(p["name"], BOLD, inner, cap, 8)
-    y = h - m - cap * 0.75          # same baseline on every label
+    size = fit(p["name"], BOLD, inner, cap, 6)
+    y = h - MARGIN_T - cap * 0.75   # same baseline on every label
     draw(c, m, y, p["name"], BOLD, size)
     y -= 10
     body = 7.5
@@ -186,9 +191,9 @@ def design_A(c, p, w, h):
         draw(c, m, y, line, REG, body)
         y -= body + 1
     b = bands(p["name"]) if p["prefix"] == "R" and "axial" in p["spec"] else None
-    if b and y > m + 9:
+    if b and y > MARGIN_B + 9:
         draw(c, m, y, b, REG, body)
-    draw(c, m, m + 1, dk(p), REG, fit(dk(p), REG, inner, 6.5), 0.2)
+    draw(c, m, MARGIN_B + 1, dk(p), REG, fit(dk(p), REG, inner, 6.5), 0.2)
 
 
 def tape_text_w(p):
@@ -325,7 +330,7 @@ def render(design, parts, path, rotate=None, mark=None):
         if mark:
             # small page number for test prints, in a corner that's blank
             if design == "A":
-                draw(c, w - MARGIN, h - MARGIN - 6, mark, REG, 6, 0.4, align="right")
+                draw(c, w - MARGIN_R, h - MARGIN_T - 6, mark, REG, 6, 0.4, align="right")
             else:
                 draw(c, 1.2 * mm, h / 2 - 2, mark, REG, 5, 0.4, align="centre")
         c.showPage()
@@ -343,7 +348,7 @@ def render_test(design, p, path):
         page(c, w, h, r)
         fn(c, p, w, h)
         if design == "A":
-            draw(c, w - MARGIN, h - MARGIN - 6, str(n), BOLD, 7, 0.3, align="right")
+            draw(c, w - MARGIN_R, h - MARGIN_T - 6, str(n), BOLD, 7, 0.3, align="right")
         else:
             draw(c, 1.0 * mm, h / 2 - 2, str(n), BOLD, 5.5, 0.3, align="centre")
         c.showPage()

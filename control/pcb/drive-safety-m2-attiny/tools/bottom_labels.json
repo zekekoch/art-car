@@ -48,7 +48,12 @@
   "D3": "safe",
   "D4": "apply",
   "D5": "fault",
-  "J43": "programmer"
+  "J43": "Programmer",
+  "J40": "From Core",
+  "J7": "To Neutral",
+  "J9": "To E-stop",
+  "J41": "To Sevcon Interface",
+  "J42": "To Brake"
  },
  "pins": {
   "U1": {
