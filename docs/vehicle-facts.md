@@ -44,7 +44,7 @@ Cut and insulated in the new plug: 2, 4, 5, 6, 7, 9, 10, 12, 13, 14, 20, 21 (`se
 
 Digital inputs 1 to 3 are type A/B: about 68 to 82 kΩ to B+ and 70 kΩ to B−, so a switch to B− works as the car is wired now, and only about 1 mA flows.
 
-**Where the repo's pin pictures disagree with the guide.** `sevcon_pinout_wireside.png` and `sevcon_new_plug_keep_cut.png` label pin 23 "CAN Low" and pin 15 "CAN term". The guide has them the other way round: 15 is CAN Low and 23 is the termination link. With the 15–23 jumper in place it works either way. If the jumper is ever removed (for example, if another node becomes the bus end), the CAN Low wire must be on pin 15. The pictures also mark pins 16/17 as "which is which unverified"; per the guide, 16 is the battery-voltage supply and 17 the switched low side.
+**Pin pictures corrected 2 Dec 2026.** `sevcon_pinout_front.png`, `sevcon_pinout_wireside.png` and `sevcon_new_plug_keep_cut.png` used to label pin 23 "CAN Low" and pin 15 "CAN term", and the M3 docs wired CAN Low to 23. The guide has them the other way round: 15 is CAN Low and 23 is the termination link. With the 15–23 jumper in place it worked either way, but if the jumper is ever removed (for example, if another node becomes the bus end), the CAN Low wire must be on pin 15. The pictures, the M3 README, `drive-board-wiring.md`, the control page and the M3 circuit drawing now say pin 15. The pictures also used to mark pins 16/17 as "which is which unverified"; per the guide, 16 is the battery-voltage supply and 17 the switched low side, and the pinout pictures now say so.
 
 ## Earlier mix-ups, settled
 

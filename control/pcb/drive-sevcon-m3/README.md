@@ -43,7 +43,9 @@ With both in place, nothing connects the Teensy's ground to the battery negative
 | 1 | THROTTLE | Sevcon pin 19 |
 | 2 | ISO_GND | B1− |
 | 3 | SEV_CANH | Sevcon pin 8 (optional) |
-| 4 | SEV_CANL | Sevcon pin 23 (optional) |
+| 4 | SEV_CANL | Sevcon pin 15 (optional) |
+
+Sevcon pin 23 is not CAN Low: it is the termination link. Jumper 23 to 15 to switch in the Sevcon's internal 120 Ω when it is an end of the bus (Gen4 DC guide, table 17).
 
 ## Wiring the existing PhotoMOS board into the new system
 

@@ -284,7 +284,7 @@
 <text x="1552" y="813" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">to Sevcon pin 8</text>
 <circle cx="1540" cy="900" r="6" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
 <text x="1552" y="898" font-size="13" fill="#0b5cad" text-anchor="start" font-weight="bold">J51.4  SEV_CANL</text>
-<text x="1552" y="913" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">to Sevcon pin 23</text>
+<text x="1552" y="913" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">to Sevcon pin 15</text>
 <circle cx="860" cy="800" r="4" fill="#1d1d1f"/>
 <line x1="860" y1="800" x2="860" y2="808.0" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
 <line x1="860" y1="848.0" x2="860" y2="856" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>

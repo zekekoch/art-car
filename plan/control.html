@@ -74,7 +74,8 @@
 <tr><td>REV</td><td>11</td><td>Reverse selected</td></tr>
 <tr><td>FS1</td><td>3</td><td>Foot switch: the driver is asking to move. Must close after a direction is chosen</td></tr>
 <tr><td>Throttle</td><td>19</td><td>0–5 V analog. Today 0.5 V is neutral and the Sevcon's full-scale point is set to 1.5 V</td></tr>
-<tr><td>CAN H / L</td><td>8 / 23</td><td>CANopen, node 1, 500 kbit/s. Used by the DVT tool; optional for the drive board</td></tr>
+<tr><td>CAN H / L</td><td>8 / 15</td><td>CANopen, node 1, 500 kbit/s. Used by the DVT tool; optional for the drive board</td></tr>
+<tr><td>CAN termination</td><td>23</td><td>Not CAN Low. Jumper 23 to 15 to switch in the Sevcon's internal 120 Ω when it ends the bus</td></tr>
 </table></div>
 <p>Two settings were changed to get the car moving and are recorded in the <a href="../base%20vehicle/byron-handover/Commissioning/Commissioning_Green_Light_Checklist_2026-10-26.md">commissioning checklist</a>: throttle end voltage (0x2910) from 4.5 V to 1.5 V, and reverse maximum speed (0x2920:06) from about 500 to 1,000 rpm. Manuals, pinout drawings and the parameter file are listed on the <a href="base-vehicle.html">base vehicle page</a>.</p>
 

@@ -243,7 +243,7 @@ wire((610, 715), (700, 715)); cap(700, 715, 758, "C8 100n"); ignd(700, 758)
 wire((B2, CH), (JX - 6, CH))
 wire((B2, CL), (JX - 6, CL))
 term_r(JX, CH, "J51.3", "SEV_CANH", "to Sevcon pin 8")
-term_r(JX, CL, "J51.4", "SEV_CANL", "to Sevcon pin 23")
+term_r(JX, CL, "J51.4", "SEV_CANL", "to Sevcon pin 15")
 dot(860, CH); res(860, CH, 860, 856, "R6 120")
 # JP1: open solder jumper, two pads
 line(860, 856, 860, 864)

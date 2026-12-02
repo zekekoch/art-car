@@ -80,10 +80,10 @@ This table is the signal list. The M3 schematic splits it across two connectors:
 | 5 | THROTTLE | Sevcon pin 19 |
 | 6 | SEV_B- | B1- (common for FWD, REV and the DAC) |
 | 7 | SEV_CANH | Sevcon pin 8 (optional) |
-| 8 | SEV_CANL | Sevcon pin 23 (optional) |
+| 8 | SEV_CANL | Sevcon pin 15 (optional) |
 | 9 | SEV_CANGND | Sevcon pin 22 (optional) |
 
-Sevcon pin numbers are from `base vehicle/byron-handover/Vehicle Drive/sevcon_pinout_wireside.png`. Everything on J5 is at pack potential; keep 4 mm of bare board between it and the rest.
+Sevcon pin numbers are from the Gen4 DC guide, table 17 (see `docs/vehicle-facts.md`); `sevcon_pinout_wireside.png` agrees since 2 Dec 2026. Sevcon pin 23 is not CAN Low: it is the termination link. Jumper 23 to 15 to switch in the Sevcon's internal 120 Ω when it is an end of the bus (Gen4 DC guide, table 17). Everything on J5 is at pack potential; keep 4 mm of bare board between it and the rest.
 
 ### J6 Control box (M1 and M2) — 2601-1104 + 2601-1102
 
