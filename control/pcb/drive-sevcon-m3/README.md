@@ -88,6 +88,19 @@ Traction power off throughout; J51 not connected to the car for steps 1 to 4.
 - **CAN ground.** The transceiver's ground is ISO_GND, which reaches the Sevcon through B1−. I left Sevcon pin 22 (CAN GND) unconnected to avoid a second ground path.
 - **PS1 and A1 footprints** are unassigned.
 
+## Next rev plan
+
+Decided with Zeke on 1 December 2026: the next M3 is **one board** instead of the PhotoMOS board plus this one, so there are fewer boards, cables and connectors to deal with. Plan only: the schematic and the PhotoMOS layout are unchanged.
+
+- **Two zones, one wide gap.** The isolation boundary doesn't fall between "relays" and "throttle": both straddle it. The logic zone holds the 74HCT08, the PhotoMOS LED side, the Teensy side of the I2C isolator and the DC-DC input, all on the Teensy's ground. The battery zone holds the PhotoMOS contacts, the DAC, its regulator, the isolated side of the I2C isolator and the optional CAN transceiver, all on traction battery negative (B1-). Only the PhotoMOS parts, the ISO1540 and the isolated DC-DC bridge the gap. Make the gap well over the 4 mm in the layout rule below, with no copper in it and nothing routed under the bridging parts; a milled slot under the isolators is worth considering.
+- **74HCT08 replaces the ULN2003**, as in M2's next-rev plan (`../drive-safety-m2-attiny/README.md`): powered from the loop-gated 5 V, each gate ANDs a Teensy pin with M2's OK signal and drives its PhotoMOS LED directly.
+- **Target blank:** Zeke's 3 x 4 inch (76 x 102 mm) PCB. A rough estimate from the call is about 40 x 50 mm for the relay part and 35 x 45 mm for the throttle part, roughly 50 x 70 mm together before the gap; check that once laid out.
+
+Background from the call, not decided:
+
+- SOIC surface-mount parts are fine if they mill cleanly on the Othermill.
+- Connectors: leaning toward WAGO PCB lever terminals over screw terminals, because screws can loosen under vibration, or toward locking pluggable connectors so the board comes out without undoing every wire.
+
 ## Layout rule
 
 Everything named ISO_ or SEV_ is at battery potential. Keep 4 mm of bare board between it and any Teensy-side copper, with no tracks under U1, U3 or PS1, as on the PhotoMOS board.
