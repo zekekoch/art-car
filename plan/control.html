@@ -40,7 +40,7 @@
 <div class="scroll"><table>
 <tr><th>Module</th><th>Responsibility</th><th>Status</th></tr>
 <tr><td><b><a href="control/m1-core.html">M1 Core</a></b></td><td>Teensy 4.1, its power from 24 V or 12 V, CAN to the control box, serial link to the lights board. Every other module plugs into it.</td><td>Schematic and board laid out; not milled</td></tr>
-<tr><td><b><a href="control/m2-safety.html">M2 Safety</a></b></td><td>Hardware watchdog and e-stop loop. Makes <code>+5V_SAFE</code>, the only supply that can close the Sevcon's inputs, and applies the brake when it drops.</td><td>Breadboard built and bench-tested; board laid out, not milled</td></tr>
+<tr><td><b><a href="control/m2-safety.html">M2 Safety</a></b></td><td>Hardware watchdog and e-stop loop. Makes <code>+5V_SAFE</code>, the only supply that can close the Sevcon's inputs, and applies the brake when it drops.</td><td>Board milled, soldered and tested, 2 December 2026</td></tr>
 <tr><td><b><a href="control/m3-sevcon.html">M3 Sevcon</a></b></td><td>Isolated contacts for FWD, REV and FS1, and an isolated 0–5 V throttle. Two boards.</td><td>Contacts board laid out; throttle board schematic only</td></tr>
 <tr><td><b><a href="control/m4-steering.html">M4 Steering</a></b></td><td>Step, direction and enable out to the CL86T driver; alarm, in-position and wheel-angle back.</td><td>Schematic only</td></tr>
 <tr><td><b><a href="control/m5-brake.html">M5 Brake</a></b></td><td>H-bridge for the brake actuator, with a selector that lets M2 take the brake away from the Teensy.</td><td>Schematic only</td></tr>

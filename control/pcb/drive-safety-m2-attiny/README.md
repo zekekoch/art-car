@@ -1,6 +1,6 @@
 # Drive controller M2 Safety: ATtiny84 option
 
-Rev A, 11 November 2026. Chosen on 11 November 2026 over `../drive-safety-m2` (74HCT123), which stays as the no-code fallback. Breadboard built and bench-tested (all nine steps pass); board laid out 1 December 2026, not milled.
+Rev A, 11 November 2026. Chosen on 11 November 2026 over `../drive-safety-m2` (74HCT123), which stays as the no-code fallback. Breadboard built and bench-tested (all nine steps pass); board laid out 1 December 2026, milled, soldered and tested on 2 December 2026.
 
 - Schematic: `drive-safety-m2-attiny.kicad_sch`, PDF in `docs/schematic.pdf` — rules check 0 errors, 27 nets; through-hole footprints throughout
 - Firmware: `firmware/m2_safety.c` and `firmware/m2_logic.h` — compiles to 710 bytes for the ATtiny84A; 17 scenario checks pass on the desktop (`make -C firmware test`)
