@@ -81,9 +81,15 @@ Four, drawn on F.Cu in KiCad and red in `docs/board.svg`; two of them only if CA
 | Net | From | To | Wire | Why |
 |---|---|---|---|---|
 | GND | 12.4, 35.4 | 17.4, 36.8 | 2-pitch (5.1 mm) | J60's GND pin, over SCL and SDA, to the GND track beside J65 |
-| ISO_GND | 53.4, 26.2 | 53.4, 38.8 | 5-pitch (12.7 mm) | The REV and FWD contact returns (U5 pin 8, U6 pin 5) to B1−. Its upper hole is on U6 pin 5's pad |
+| ISO_GND | 53.4, 26.2 | 53.4, 38.8 | 5-pitch (12.7 mm) | The REV and FWD contact returns (U5 pin 8, U6 pin 5) to B1−. **Flawed: its upper hole is inside U6 pin 5's pad, under the lead. See below** |
 | +3V3 | 16.8, 46.6 | 15.4, 51.6 | 2-pitch (5.1 mm) | Only for CAN: +3V3 over +5V and GND to U3, R7 and C7 |
 | ISO_5V | 35.0, 55.2 | 30.2, 61.2 | 3-pitch (7.6 mm) | Only for CAN: isolated 5 V to U3 |
+
+**Flaw in the ISO_GND link, found 3 December 2026 on the built board.** Its upper hole (53.4, 26.2) sits in the middle of U6 pin 5's surface-mount pad (53.5, 26.4), so with U6 soldered the lead covers the hole and the wire cannot be soldered there. The copper it has to reach is a small island: U5 pin 8 (REV return), U6 pin 5 (FWD return) and the 2.5 mm of track between them. Without the link, FWD and REV close onto nothing.
+
+*Fix on the rev B board as built:* leave the top-side jumper out and fit the link on the copper side. Solder about 20 mm of thin insulated wire (30 AWG wire-wrap wire) from the lower link pad (53.4, 38.8) to U6 pin 5's lead, or to the bare track between U6 pin 5 and U5 pin 8. Run it outboard of U6, between U6's pins 5 to 8 and J63/J66: it crosses FWD_A, SPARE_B and SPARE_A, which is why it must be insulated. Keep it off U6's body side, which is the isolation gap. Check: U5 pin 8 and U6 pin 5 read under 1 Ω to ISO_GND (J64 pin 2), and ISO_GND still reads open to GND (J60 pin 1).
+
+*Fix for the next revision:* no link hole inside or touching a surface-mount pad. Give the island its own 2 mm link pad clear of U6, and add a check to `tools/make_pcb.py` that fails the build when a link hole lands within 1 mm of a surface-mount pad. The other three links are clear of pads on this board, though the +3V3 link's upper pad (16.8, 46.6) overlaps C4 pin 1's pad by 0.15 mm; that link is CAN-only and is not fitted.
 
 The ISO_GND link exists because B1− is kept off J63, so that no short between neighbouring J63 pins can look like a direction command. Zeke chose to keep it (2 December 2026).
 
@@ -208,7 +214,7 @@ Everything else is in the orders with margin: AQW210EHA (10), ISO1540 (5), LP295
 - **The layout is machine-routed** from the order and waypoints in `tools/route_order.txt`. It passes DRC, but nobody has looked at it by eye in KiCad, and a hand pass could remove a link.
 - **Footprints have not been checked against parts.** Print `docs/assembly-bottom.pdf` at 100 % and lay the parts on it before milling: the AQW footprint, the SIP-4 body of the NME0509SC, the 2.0 mm electrolytic and the enlarged pads.
 - **NME0509SC pinout** is taken as 1 −Vin, 2 +Vin, 3 0 V, 4 +Vout on four pins in a row, the same as the B0509S. Check it against Murata's datasheet before soldering.
-- **A1 pin order** is assumed to be Adafruit 935's (VDD, GND, SCL, SDA, A0, VOUT). Check the breakout that's on the car, and that its board fits upward from its pins: there is about 14 mm from the row to the gap's turn, with nothing through-hole in the way.
+- **A1 pin order** is assumed to be Adafruit 935's (VDD, GND, SCL, SDA, A0, VOUT). **The SparkFun MCP4725 breakout does not fit this order** (found 3 December 2026): its header reads OUT, GND, SCL, SDA, VCC, GND. With OUT at the centre end, OUT and the first GND land on the right pads (VOUT and A0, which is tied to ISO_GND), but SCL and SDA are swapped and VCC and the second GND are swapped. Fit header pins for OUT and the first GND only, and cross the other two pairs with short insulated wires: SCL to the SCL pad, SDA to the SDA pad, VCC to the VDD pad at the J64 end, second GND to the GND pad or left off. Its I2C address is also not the Adafruit board's 0x62: scan the bus. The next revision should pick one breakout and say which. Check the breakout that's on the car, and that its board fits upward from its pins: there is about 14 mm from the row to the gap's turn, with nothing through-hole in the way.
 - **+5V_SAFE under load.** It is about 0.3 V under 5 V by M2's README; measure it with the LEDs on, since the LED current depends on it.
 - **Indicator LEDs** from the PhotoMOS rev A board are dropped. The dashboard is meant to show state instead.
 - **J63 and J64 pin orders are new on this board.** They follow the copper, and nothing is wired to them yet.
