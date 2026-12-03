@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Base vehicle — Art car v2</title>
 <link rel="stylesheet" href="../site.css">
+<style>
+.basevehicle3d{position:relative;aspect-ratio:3/2;width:100%;border:1px solid var(--line-soft);background:#fff;margin:18px 0 8px}
+.basevehicle3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.basevehicle3d .bar3d{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.basevehicle3d button{font:inherit;padding:4px 10px;border:1px solid var(--line-soft);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+.basevehicle3d button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.basevehicle3d label{margin-left:6px;color:var(--muted)}
+.basevehicle3d .hint3d{position:absolute;left:12px;bottom:8px;margin:0;font-size:12px;color:var(--muted);pointer-events:none}
+.basevehicle3d .err3d{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted);max-width:none}
+@media (max-width:600px){.basevehicle3d{aspect-ratio:1/1}}
+</style>
 </head>
 <body>
 <header class="site"><div class="in">
@@ -27,7 +38,7 @@
 </div></header>
 
 <main>
-<p class="eyebrow">Plan of record · base vehicle · rev 1 December 2026</p>
+<p class="eyebrow">Plan of record · base vehicle · rev 2 December 2026</p>
 <h1>Base vehicle</h1>
 <p class="lede">The car is built on a Taylor-Dunn B 2-48 burden carrier bought running from Byron in October 2026. He had rebuilt it as the chassis of the Loha Dragon: lithium pack, a new Sevcon Gen4 controller, and steering and brake moved by motors so the whole car drives from a hand controller. We keep the chassis, drive and power system, and replace the control electronics.</p>
 
@@ -39,7 +50,7 @@
 <h2>What we bought</h2>
 <dl class="kv">
 <dt>Vehicle</dt><dd>Taylor-Dunn B 2-48 burden carrier, 48 V. Service manual: <a href="../base%20vehicle/byron-handover/Vehicle%20Drive/MB-248-10.pdf">MB-248-10</a>. Serial number, load plate and axle ratio not yet read off the car.</dd>
-<dt>Drive</dt><dd>Taylor-Dunn separately excited brushed DC motor on the GT rear transaxle; rear-wheel drive, wheelbase about 55″.</dd>
+<dt>Drive</dt><dd>Taylor-Dunn separately excited brushed DC motor on the GT rear transaxle; rear-wheel drive, wheelbase 54½″ (<a href="#measured">measured</a>).</dd>
 <dt>Motor controller</dt><dd>Sevcon Gen4 DC (sep-ex, for brushed DC motors), 36/48 V, part number 634F75601, new. Not an AC Gen4 and not a Millipak. CAN node 1 at 500 kbit/s. Throttle on pin 19 takes a pot or a 0–5 V / 0–10 V signal referenced to B−; this car feeds it a DAC voltage. Direction and foot switch on pins 18 (FWD), 11 (REV) and 3 (FS1). Current settings: <a href="../base%20vehicle/loha.dcf">loha.dcf</a> (exported 9 November 2026). All controller and vehicle facts with sources: <a href="../docs/vehicle-facts.md">vehicle facts</a>.</dd>
 <dt>Traction battery</dt><dd>16 LiFePO4 cells in series: 51.2 V nominal, 58.4 V full, with a Bluetooth BMS and a smart shunt. See <a href="power.html">Power</a>.</dd>
 <dt>House battery</dt><dd>4 LiFePO4 cells, 12.8 V, own BMS, 250 A fuse and bus.</dd>
@@ -55,6 +66,49 @@
   <a href="../base%20vehicle/walkthrough/plan.svg"><img src="../base%20vehicle/walkthrough/plan.svg" alt="Plan view of the base vehicle with numbered components"></a>
   <figcaption>Plan view from the walkthrough. Open <a href="../base%20vehicle/walkthrough/index.html">the walkthrough page</a> to click a number and see the part.</figcaption>
 </figure>
+
+<h2 id="measured">Measured frame and the 1:12 model</h2>
+<p>The frame was measured by hand on 2 December 2026. Those numbers drive three things from one file, <a href="../base%20vehicle/measure/measurements.json">measurements.json</a>: the drawings, the 3D model below, and the parts for a 1:12 print. The tower is being removed, so none of them show it.</p>
+
+<div class="basevehicle3d" role="img" aria-label="Interactive 3D model of the base vehicle frame: a flat rectangular frame with five bays and four wheels in wells"></div>
+<p class="muted">The model simplifies the car on purpose: level, one solid body, every bay a rectangular opening 13″ deep inside the 1½″ perimeter tube, wheel wells cut right through.</p>
+
+<figure>
+  <a href="../base%20vehicle/measure/views.svg"><img src="../base%20vehicle/measure/views.svg" alt="Top, left side, front and rear line drawings of the base vehicle with dimensions in inches"></a>
+  <figcaption>Top, left side, front and rear, to one scale, in inches. Solid lines are measured; dashed grey is an estimate; dotted boxes are bays below the deck.</figcaption>
+</figure>
+
+<div class="scroll"><table>
+<tr><th>Measure</th><th class="n">Inches</th><th>Note</th></tr>
+<tr><td>Frame length</td><td class="n">119</td><td>9′ 11″, rear face to front face</td></tr>
+<tr><td>Frame width</td><td class="n">46 / 45 / 45</td><td>Front / middle / rear. The front is slightly wider</td></tr>
+<tr><td>Diagonals</td><td class="n">127 / 127</td><td>Equal, so the frame is square</td></tr>
+<tr><td>Perimeter tube</td><td class="n">1½</td><td>Steel tube around the top of the frame</td></tr>
+<tr><td>Wheelbase</td><td class="n">54½</td><td>By eye from above</td></tr>
+<tr><td>Front face to front axle</td><td class="n">29½</td><td>By eye. Drawn at 30¾</td></tr>
+<tr><td>Rear axle to rear face</td><td class="n">32½</td><td>By eye. Drawn at 33¾: the three axle figures sum 2½ short of 119, split between the overhangs</td></tr>
+<tr><td>Deck top, front</td><td class="n">19½ / 19</td><td>Left / right corner, off the floor</td></tr>
+<tr><td>Deck top, rear</td><td class="n">25¾</td><td>Open: more than the rake explains</td></tr>
+<tr><td>Frame underside</td><td class="n">9 / 11</td><td>Front / rear. The frame is raked and settles under load; drawn level</td></tr>
+<tr><td>Lowest point</td><td class="n">3</td><td>Bracket holding the rear axle</td></tr>
+<tr><td>Wheel wells</td><td class="n">21 × 9, 20½ × 9</td><td>Front, rear</td></tr>
+<tr><td>Wheels</td><td class="n">about 17</td><td>Diameter. Width (5.7) is still an estimate</td></tr>
+<tr><td>Front bay</td><td class="n">16½ × 42½</td><td rowspan="5">Length × width of the opening. Sizes are measured; positions along the frame are placed for the model. All drawn 13″ deep</td></tr>
+<tr><td>Battery bay</td><td class="n">22¼ × 38</td></tr>
+<tr><td>Electronics bay</td><td class="n">7 × 32</td></tr>
+<tr><td>Motor opening</td><td class="n">18 × 11½</td></tr>
+<tr><td>Back bay</td><td class="n">17 × 38</td></tr>
+</table></div>
+<p>Full record, with what was corrected and what is still unmeasured: <a href="../base%20vehicle/measure/measurements.md">measurements.md</a>. The blank sheet used on the day: <a href="../base%20vehicle/measure/measurement-sheet.pdf">measurement-sheet.pdf</a>.</p>
+
+<h3>Printing the 1:12 model</h3>
+<p>At 1:12 the body is 252 × 97 × 29 mm. Print it deck up with no supports; the only overhangs are the four 44 mm tube bridges over the wheel wells. Wheels press onto a 3 mm axle that turns in the body.</p>
+<ul class="models">
+<li><a class="m" href="../model/base-vehicle/base-plate.3mf">base-plate.3mf</a>: body, four wheels and two axles on one plate.</li>
+<li>Separate parts: <a class="m" href="../model/base-vehicle/base-body.stl">base-body.stl</a> · <a class="m" href="../model/base-vehicle/base-wheel.stl">base-wheel.stl</a> (print 4) · <a class="m" href="../model/base-vehicle/base-axle.stl">base-axle.stl</a> (print 2, or use a 3 mm rod).</li>
+<li><a class="m" href="../model/base-vehicle/base-assembled.stl">base-assembled.stl</a>: wheels on, for fitting pods against.</li>
+<li><a class="m" href="../model/base-vehicle/make_base_model.py">make_base_model.py</a> rebuilds all of these and the viewer data; <a class="m" href="../base%20vehicle/measure/make_views.py">make_views.py</a> redraws the four views.</li>
+</ul>
 
 <h2>Kept, replaced, removed</h2>
 <div class="scroll"><table>
@@ -107,7 +161,7 @@
 <h2>Open items</h2>
 <ol>
 <li><b>Payload.</b> The September review found six occupied pods exceed a B-248's listed 2,450–3,000 lb. Read this car's load plate and serial, weigh it, and decide how many pods it carries.</li>
-<li><b>Fit the body to this chassis.</b> The <a href="pods.html">pods</a>, <a href="roof.html">roof</a> and <a href="specification.html">specification</a> were drawn on a custom 54 × 120″ frame with receiver sleeves through its rails. Measure the Taylor-Dunn frame and redraw the mounts.</li>
+<li><b>Fit the body to this chassis.</b> The <a href="pods.html">pods</a>, <a href="roof.html">roof</a> and <a href="specification.html">specification</a> were drawn on a custom 54 × 120″ frame with receiver sleeves through its rails. The Taylor-Dunn frame is <a href="#measured">measured</a> at 119 × 45″; redraw the mounts on it. Cross members, attachment points, track and tire width are still to measure.</li>
 <li><b>Trailer.</b> Measure overall width and weight against the 57″ ramp opening and 1,810 lb ramp rating.</li>
 <li><b>Controller label.</b> Photograph the Gen4 DC label to confirm the part number and whether it is the 400 A or 500 A unit.</li>
 <li><b>Motor nameplate.</b> The walkthrough notes (items 17 and 21) guessed an AC motor; the commissioning record and the controller's own file say sep-ex DC. Photograph the plate to close it.</li>
@@ -117,5 +171,8 @@
 
 <footer class="src">Sources: <a href="../base%20vehicle/walkthrough/index.html">walkthrough</a> · <a href="../base%20vehicle/byron-handover/Commissioning/Commissioning_Green_Light_Checklist_2026-10-26.md">commissioning checklist</a> · <a href="../base%20vehicle/loha.dcf">loha.dcf</a>. The custom chassis this replaced is under <a href="../history.html#custom-drivetrain">History</a>.</footer>
 </main>
+<script src="../model/drivetrain/three.min.js"></script>
+<script src="../model/base-vehicle/base-model.js"></script>
+<script src="../model/base-vehicle/viewer.js"></script>
 </body>
 </html>
