@@ -47,5 +47,6 @@ The Sevcon connector table is in `docs/vehicle-facts.md`. A board's connector an
 ## Writing
 
 - Name a pin and give its number together: "CAN Ground (Sevcon pin 22)", never a bare "pin 22". This holds for every connector and every mention, in replies as well as in docs.
+- Name a board connector by what it connects to, with its reference after: "M1's Sevcon connector (J11)", "M3's Sevcon switches connector (J63)", "To Brake (J42)", never a bare "J11". The same goes for its pins: "REV on M3's M1 connector (J60 pin 5)". Bare letter-number references are hard to recall in the middle of a test (Zeke, 2 December 2026). A board's short names are in its `tools/bottom_labels.json` under `names`; LEDs get their function name the same way ("safe LED (D3)").
 - Capacitor values as Zeke's bins label them: 0.1 µF, not 100 nF.
 - SVGs must open correctly in Adobe Illustrator: no `paint-order`; see `docs/bench.md`.

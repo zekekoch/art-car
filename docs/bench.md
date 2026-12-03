@@ -5,7 +5,8 @@ What is on the bench and the preferences that follow from it. This is the checke
 ## Computers
 
 - An iMac and a MacBook Air, both with a checkout at `~/dev/art-car`. Cloud sessions (Cowork, Duet) work on their own clone.
-- **KiCad 10.0.8** is at `/Applications/KiCad/KiCad.app` on the Air (seen 20 November 2026). Not checked on the iMac.
+- **KiCad 10.0.8** is at `/Applications/KiCad/KiCad.app` on the Air (seen 20 November 2026).
+- **KiCad 10.0.8** is at the same path on the iMac (checked 3 December 2026: `kicad-cli version` prints 10.0.8). It can run ERC: `kicad-cli sch erc` on the M3 rev B schematic reported 0 violations. `kicad-cli` is not on the `PATH`; call it by the full path below. The Python with `pcbnew` and the stock footprints are at the same paths as on the Air.
   - CLI: `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`
   - Python with `pcbnew`: `/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3`
   - Stock footprints: `.../Contents/SharedSupport/footprints`
@@ -15,15 +16,20 @@ What is on the bench and the preferences that follow from it. This is the checke
 
 ## Making boards
 
-- **Mill:** an original Othermill, run from Bantam Tools software. End mills: 1/64" and 1/32".
+- **Mill:** an original Othermill upgraded to an Othermill Pro (Zeke, 3 December 2026), run from Bantam Tools software. End mills: 1/64" and 1/32".
 - **Stock:** single-sided FR-1, blanks 4 x 5 in. Boards are single-sided wherever possible; "slightly double-sided" (wire links on the plain side) is acceptable.
 - **Bantam does not list `.drl` files.** Export the Excellon drill file as `.xln` and `.txt` (the build scripts do).
+- **Measure the blank and enter that thickness in Bantam.** A board came out milled too deep (reported 1 December 2026). The likely cause: Bantam's material thickness was set to 1.40 mm and FR-1 is usually about 1.6 mm. If the stock is thicker than the setting, every cut goes deeper by the difference, which ruins traces and breaks 1/64" end mills. Measure with calipers before each job.
 - **These are bottom-copper jobs.** M1 was milled mirrored once (23 November 2026). Compare the Bantam preview with `docs/assembly-bottom.pdf` before cutting.
 - **Check for bridges before power.** The mill left copper between a Teensy pin and its neighbour on M1 (3.3 V shorted to GND, 25 November 2026), and a link pad's solder bridged to SDA (3 December 2026).
 - **Wire links** use premade breadboard jumpers (AUSTOR 560-piece kit, 24 AWG, U-shaped; 2, 5, 7, 10, 12, 15, 17, 20, 22, 25, 50, 75, 100 and 125 mm). Link holes sit a whole number of 0.1 in apart. Two wires in one hole need a 1.3 mm hole, not 0.9 mm.
 - **Programmer:** USBtinyISP, driven by the `avrdude` that ships with Arduino.
 - **3D printer:** Bambu Lab, for scale models.
-- **Labels:** DYMO LabelWriter Duo; designs in `control/orders/labels/`.
+- **Labels:** DYMO LabelWriter 450 DUO; designs in `control/orders/labels/`.
+  - It is two print queues on the iMac: `DYMO_LabelWriter_450_DUO_Tape` (1/2 in, 12 mm D1 tape) and `DYMO_LabelWriter_450_DUO_Label` (30347 labels, 1 x 1-1/2 in).
+  - Tape command that printed upright and at true scale (Zeke, 3 December 2026; a 12 mm x 266 mm strip drawn by `make_part_labels.page()` at its default turn of 90): `lp -d DYMO_LabelWriter_450_DUO_Tape -o MediaType=12mm -o PageSize=Custom.<W>x<H> -o DymoContinuousPaper=1 -o scaling=100 file.pdf`, with W and H the PDF page in points (34 x the strip's length).
+  - The tape queue's saved default is `MediaType=24mm`, so always pass `MediaType=12mm`.
+  - Stick-on connector and pin labels for the boards go on the tape, not on the 30347 labels (Zeke, 3 December 2026). `scripts/make_connector_labels.py` draws them, into the board's `docs/connector-labels.pdf`.
 
 ## Parts
 

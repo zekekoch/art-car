@@ -29,7 +29,7 @@ The commit a board was milled from is tagged `<board>-rev<letter>-milled`. M1 re
 
 | What | Where | State |
 |---|---|---|
-| Mega sketch running on the car | separate repo, `github.com/zekekoch/loha-drive` | On the MacBook Air, branch `button-drive-dpad-steer` has no upstream and the release-debounce change flashed to the car on 10 November 2026 is uncommitted (checked 3 Dec 2026). |
+| Mega sketch running on the car | separate repo, `github.com/zekekoch/loha-drive` | On the MacBook Air, branch `button-drive-dpad-steer` has no upstream and the release-debounce change flashed to the car on 10 November 2026 is uncommitted (checked 3 Dec 2026). The iMac has no clone of it (checked 3 Dec 2026). |
 | M2 Safety firmware | `control/pcb/drive-safety-m2-revA/firmware` | Flashed and running on the built board. |
 | M3 bench sketch | `control/pcb/drive-sevcon-m3-revB/docs/m3_bench_test` | Runs on M1's Teensy. |
 | Teensy drive firmware | none | Not started. |
@@ -44,4 +44,3 @@ The commit a board was milled from is tagged `<board>-rev<letter>-milled`. M1 re
 - Move the generator code shared by the boards (`sexpr.py` and the SVG writers) into `control/pcb/tools/`.
 - Generate each site page's connector rows from its board README, so the pin orders are written once. Today the site pages copy them by hand.
 - Commit and push `loha-drive`; decide whether it moves into this repo.
-- Run the memory harvest on the iMac: move anything in its private Claude memory for this project into `docs/bench.md` or `CLAUDE.md`, then delete it.
