@@ -18,3 +18,4 @@ Record it in `docs/vehicle-facts.md` with the date, the readings and how they we
 ## Writing
 
 - Name a pin and give its number together: "CAN Ground (Sevcon pin 22)", never a bare "pin 22".
+- Name a board connector by what it connects to, with its reference after: "M1's Sevcon connector (J11)", "M3's Sevcon switches connector (J63)", never a bare "J11". The same goes for its pins: "REV on M3's M1 connector (J60 pin 5)".

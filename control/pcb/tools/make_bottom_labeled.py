@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw a board's copper side as you see it with the board turned over, with everything named, for probing.
 
-    make_bottom_labeled.py board.kicad_pcb out.svg [labels.json]
+    make_bottom_labeled.py board.kicad_pcb out.svg [labels.json] [--top]
 
 Tracks are coloured by net group and named along their length. Every part carries its reference and value,
 connector pins are named outside the board edge, chip pins are numbered and listed in a table beside the
@@ -15,6 +15,10 @@ labels.json is optional and holds what the board file can't tell:
                                              (a connector is headed "name (J40)" instead)
     "pins":   {"U1": {"1": "VCC", ...}}      what each chip pin does, for the table
     "pin_names": {"J43": {"1": "MISO"}}      a shorter name for a connector pin than its net
+
+--top draws the part side instead, not mirrored, with the copper shown faint as if seen through the board and
+the wire links solid. A socketed module's pads then carry the module's own pin names ("Teensy pin 3" in "pins"
+is written "3"), and each pin's net is written beside it, so the drawing can be read against the module.
 """
 import json
 import math
@@ -24,8 +28,10 @@ import sys
 import pcbnew
 
 MM = 1e6
-PCB, OUT = sys.argv[1], sys.argv[2]
-CFG = json.load(open(sys.argv[3])) if len(sys.argv) > 3 and os.path.exists(sys.argv[3]) else {}
+TOP = "--top" in sys.argv
+ARGS = [a for a in sys.argv[1:] if a != "--top"]
+PCB, OUT = ARGS[0], ARGS[1]
+CFG = json.load(open(ARGS[2])) if len(ARGS) > 2 and os.path.exists(ARGS[2]) else {}
 b = pcbnew.LoadBoard(PCB)
 bb = b.GetBoardEdgesBoundingBox()
 OX, OY, W, H = bb.GetLeft() / MM, bb.GetTop() / MM, bb.GetWidth() / MM, bb.GetHeight() / MM
@@ -85,7 +91,10 @@ def edge_of(pads):
     """Which board edge a connector sits on: 'L', 'R', 'T', 'B' in the mirrored drawing, or '' if inboard."""
     cx = sum(p.GetPosition().x for p in pads) / len(pads) / MM - OX
     cy = sum(p.GetPosition().y for p in pads) / len(pads) / MM - OY
-    d, side = min((W - cx, "L"), (cx, "R"), (cy, "T"), (H - cy, "B"))      # mirrored: board right edge is drawn left
+    if TOP:
+        d, side = min((cx, "L"), (W - cx, "R"), (cy, "T"), (H - cy, "B"))
+    else:
+        d, side = min((W - cx, "L"), (cx, "R"), (cy, "T"), (H - cy, "B"))  # mirrored: board right edge is drawn left
     return side if d <= EDGE_REACH else ""
 
 
@@ -114,8 +123,8 @@ for fp, pads in parts:                                 # room for connector titl
             MR = max(MR, t)
 
 
-def X(x):                                              # board units -> drawing mm, mirrored
-    return ML + W - (x / MM - OX)
+def X(x):                                              # board units -> drawing mm, mirrored unless --top
+    return ML + (x / MM - OX) if TOP else ML + W - (x / MM - OX)
 
 
 def Y(y):
@@ -255,6 +264,14 @@ def beside(s, pp, cx, cy, own, size=1.25):
     text(x, y, s, size, rot=rot)
 
 
+def module_pin(ref, num):
+    """--top: the pin's name as printed on a socketed module ("Teensy pin 18/SDA" -> "18"), else the pad number."""
+    s = PINS.get(ref, {}).get(num, "")
+    if not TOP or not s:
+        return num
+    return s.split(" pin ")[-1].split("/")[0]
+
+
 chips = []
 for fp, pads in parts:
     ref, val = fp.GetReference(), fp.GetValue()
@@ -317,7 +334,13 @@ for fp, pads in parts:
             tall = (y1 - y0) >= (x1 - x0)
             if p.GetDrillSize().x and max(x1 - x0, y1 - y0) >= 2.3:   # room on the pad beside the hole
                 d = (max(x1 - x0, y1 - y0) / 2 - 0.48) * (1 if (cy > y if tall else cx > x) else -1)
-                text(x + (0 if tall else d), y + (d if tall else 0) + 0.3, p.GetNumber(), 0.8, fill="#fff", halo=False)
+                mp = module_pin(ref, p.GetNumber())
+                text(x + (0 if tall else d), y + (d if tall else 0) + 0.3, mp, 0.8 if len(mp) < 3 else 0.62, fill="#fff", halo=False)
+                if TOP and tall and len(pads) >= 20 and nm(p.GetNetname()):      # a module's pin: its net, written inward
+                    if cy > y:
+                        text(x + 0.42, y1 + 0.5, nm(p.GetNetname()), 1.05, anchor="end", rot=-90, fill=colour(p.GetNetname()))
+                    else:
+                        text(x + 0.42, y0 - 0.5, nm(p.GetNetname()), 1.05, anchor="start", rot=-90, fill=colour(p.GetNetname()))
             elif p.GetNumber() == "1" or not p.GetDrillSize().x:      # small pads: number just outside the pad
                 out = -1 if (cy > y if tall else cx > x) else 1
                 if tall:
@@ -325,7 +348,8 @@ for fp, pads in parts:
                 else:
                     text((x0 - 0.2) if out < 0 else (x1 + 0.2), y + 0.27, p.GetNumber(), 0.75, anchor="end" if out < 0 else "start", weight="normal")
         if any(p.GetDrillSize().x for p in pads):
-            text(*first_clear([(cx + dx, cy + 0.5 + dy, label, 1.5, "middle", 0) for dy in (0, -2.2, 2.2) for dx in (0, -8, 8)]))
+            dxs = (0, -8, 8, -16, 16, -24, 24) if TOP else (0, -8, 8)
+            text(*first_clear([(cx + dx, cy + 0.5 + dy, label, 1.5, "middle", 0) for dy in (0, -2.2, 2.2) for dx in dxs]))
         else:
             beside(label, pbx, cx, cy, own, 1.3)
         continue
@@ -399,8 +423,9 @@ for net in sorted({s[3] for s in segs if nm(s[3])} - {n for n, _ in placed}):   
 # ---- wire links (on the other side) ---------------------------------------
 link_svg = []
 for a, c, net in links:
-    link_svg.append('<line x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f" stroke="%s" stroke-width="0.45" '
-                    'stroke-dasharray="1.1 0.8" opacity="0.9"/>' % (*a, *c, colour(net)))
+    link_svg.append('<line x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f" stroke="%s" stroke-width="%s" %s '
+                    'opacity="0.9"/>' % (*a, *c, colour(net), "0.7" if TOP else "0.45",
+                                         'stroke-linecap="round"' if TOP else 'stroke-dasharray="1.1 0.8"'))
 for a, c, net in sorted(links, key=lambda l: -math.dist(l[0], l[1])):
     if math.dist(a, c) < 9:
         continue
@@ -419,7 +444,7 @@ for ref, val, pads in chips:
         if p.GetNumber() in seen:
             continue
         seen.add(p.GetNumber())
-        rows.append(("pin", (p.GetNumber(), p.GetNetname(), PINS.get(ref, {}).get(p.GetNumber(), ""))))
+        rows.append(("pin", (module_pin(ref, p.GetNumber()), p.GetNetname(), PINS.get(ref, {}).get(p.GetNumber(), ""))))
     rows.append(("gap", None))
 rows.append(("head", "Track colours"))
 used = {colour(n) for _, _, _, n in segs} | {colour(n) for _, _, n in pad_pts}
@@ -453,8 +478,9 @@ for i, (kind, v) in enumerate(rows):
         panel.append('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="0.8"/>' % (px, py - 0.45, px + 4, py - 0.45, v[1]))
         text(px + 5.2, py, v[0], 1.3, anchor="start", weight="normal", halo=False, into=panel)
     elif kind == "link":
-        panel.append('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="#555" stroke-width="0.45" stroke-dasharray="1.1 0.8"/>' % (px, py - 0.45, px + 4, py - 0.45))
-        text(px + 5.2, py, "wire link on the part side", 1.3, anchor="start", weight="normal", halo=False, into=panel)
+        panel.append('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="#555" stroke-width="%s"/>' % (
+            px, py - 0.45, px + 4, py - 0.45, "0.7" if TOP else '0.45" stroke-dasharray="1.1 0.8'))
+        text(px + 5.2, py, "wire link on this side" if TOP else "wire link on the part side", 1.3, anchor="start", weight="normal", halo=False, into=panel)
     elif kind == "sq":
         panel.append('<rect x="%.2f" y="%.2f" width="1.8" height="1.8" fill="#777"/>' % (px + 1.1, py - 1.4))
         text(px + 5.2, py, "square pad: pin 1, LED cathode", 1.3, anchor="start", weight="normal", halo=False, into=panel)
@@ -466,13 +492,20 @@ out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %.1f %.1f" width="%
        '<rect width="100%" height="100%" fill="#fff"/>',
        '<rect x="%g" y="%g" width="%g" height="%g" fill="#f6ecd9" stroke="#8a7a5c" stroke-width="0.25"/>' % (ML, MT, W, H)]
 title = CFG.get("title") or os.path.basename(PCB).replace(".kicad_pcb", "")
-text(3, 4.4, title + ": copper side, seen from below", 2.2, anchor="start", halo=False, into=out)
-text(3, 7.4, "Mirrored left to right from the part side. Dashed outlines are parts soldered on this side.",
-     1.3, anchor="start", weight="normal", fill="#444", halo=False, into=out)
+if TOP:
+    text(3, 4.4, title + ": part side, seen from above", 2.2, anchor="start", halo=False, into=out)
+    text(3, 7.4, "Tracks are on the far side, drawn faint as if seen through the board. Dashed outlines are parts soldered on the copper side.",
+         1.3, anchor="start", weight="normal", fill="#444", halo=False, into=out)
+else:
+    text(3, 4.4, title + ": copper side, seen from below", 2.2, anchor="start", halo=False, into=out)
+    text(3, 7.4, "Mirrored left to right from the part side. Dashed outlines are parts soldered on this side.",
+         1.3, anchor="start", weight="normal", fill="#444", halo=False, into=out)
 for fp, pads in parts:                                # mounting holes with no pad at all
     if not list(fp.Pads()):
         p = fp.GetPosition()
         out.append('<circle cx="%.2f" cy="%.2f" r="1.6" fill="#fff" stroke="#8a7a5c" stroke-width="0.2"/>' % (X(p.x), Y(p.y)))
+if TOP:                                              # copper faint; pads stay solid, since their holes come through
+    zones, copper = ['<g opacity="0.45">'] + zones, copper + ["</g>"]
 out += zones + copper + pads_svg + bodies + link_svg + labels + panel + ["</svg>"]
 open(OUT, "w").write("\n".join(out))
 print("%s: %d track names, %d link segments, %d chip tables" % (os.path.basename(OUT), len(placed), len(links), len(chips)))

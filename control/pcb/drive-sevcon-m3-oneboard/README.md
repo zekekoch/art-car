@@ -1,6 +1,6 @@
 # Drive controller M3: Sevcon, one board (rev B)
 
-Rev B, 2 December 2026. Schematic and board laid out in KiCad 10.0.8. Milled and soldered 3 December 2026, with two hand fixes (the ISO_GND link and the DAC breakout's pin order, both below); not bench-tested yet.
+Rev B, 2 December 2026. Schematic and board laid out in KiCad 10.0.8. Milled and soldered 3 December 2026, with two hand fixes (the ISO_GND link and the DAC breakout's pin order, both below). Bench testing started 3 December 2026 with `docs/m3_bench_test/m3_bench_test.ino`: the isolated supply and the DAC's I2C link work; every step on the board alone passes; the test with M2 is next (see Bench test).
 
 This is the one-board M3. It merges two rev A designs:
 
@@ -214,7 +214,7 @@ Everything else is in the orders with margin: AQW210EHA (10), ISO1540 (5), LP295
 - **The layout is machine-routed** from the order and waypoints in `tools/route_order.txt`. It passes DRC, but nobody has looked at it by eye in KiCad, and a hand pass could remove a link.
 - **Footprints have not been checked against parts.** Print `docs/assembly-bottom.pdf` at 100 % and lay the parts on it before milling: the AQW footprint, the SIP-4 body of the NME0509SC, the 2.0 mm electrolytic and the enlarged pads.
 - **NME0509SC pinout** is taken as 1 −Vin, 2 +Vin, 3 0 V, 4 +Vout on four pins in a row, the same as the B0509S. Check it against Murata's datasheet before soldering.
-- **A1 pin order** is assumed to be Adafruit 935's (VDD, GND, SCL, SDA, A0, VOUT). **The SparkFun MCP4725 breakout does not fit this order** (found 3 December 2026): its header reads OUT, GND, SCL, SDA, VCC, GND. With OUT at the centre end, OUT and the first GND land on the right pads (VOUT and A0, which is tied to ISO_GND), but SCL and SDA are swapped and VCC and the second GND are swapped. Fit header pins for OUT and the first GND only, and cross the other two pairs with short insulated wires: SCL to the SCL pad, SDA to the SDA pad, VCC to the VDD pad at the J64 end, second GND to the GND pad or left off. Its I2C address is also not the Adafruit board's 0x62: scan the bus. The next revision should pick one breakout and say which. Check the breakout that's on the car, and that its board fits upward from its pins: there is about 14 mm from the row to the gap's turn, with nothing through-hole in the way.
+- **A1 pin order** is assumed to be Adafruit 935's (VDD, GND, SCL, SDA, A0, VOUT). **The SparkFun MCP4725 breakout does not fit this order** (found 3 December 2026): its header reads OUT, GND, SCL, SDA, VCC, GND. With OUT at the centre end, OUT and the first GND land on the right pads (VOUT and A0, which is tied to ISO_GND), but SCL and SDA are swapped and VCC and the second GND are swapped. Fit header pins for OUT and the first GND only, and cross the other two pairs with short insulated wires: SCL to the SCL pad, SDA to the SDA pad, VCC to the VDD pad at the J64 end, second GND to the GND pad or left off. Its I2C address is 0x60 (scanned 3 December 2026 through U1, with both crossovers fitted), not the Adafruit board's 0x62. Its EEPROM held the factory 2048, so it powered up at 2.5 V until 0 is written to the EEPROM (`E` in the bench sketch). The next revision should pick one breakout and say which. Check the breakout that's on the car, and that its board fits upward from its pins: there is about 14 mm from the row to the gap's turn, with nothing through-hole in the way.
 - **+5V_SAFE under load.** It is about 0.3 V under 5 V by M2's README; measure it with the LEDs on, since the LED current depends on it.
 - **Indicator LEDs** from the PhotoMOS rev A board are dropped. The dashboard is meant to show state instead.
 - **J63 and J64 pin orders are new on this board.** They follow the copper, and nothing is wired to them yet.
@@ -223,6 +223,17 @@ Everything else is in the orders with margin: AQW210EHA (10), ISO1540 (5), LP295
 ## Bench test
 
 Traction power off throughout; J63 and J64 not connected to the car for steps 1 to 5.
+
+`docs/m3_bench_test/m3_bench_test.ino` runs on M1's Teensy with J11 plugged into J60, and M1 powered from J1 (USB alone leaves +5V off). It scans for the DAC, writes throttle codes or volts, zeroes the DAC's EEPROM, toggles or walks FS1, REV and FWD, and makes M2's heartbeat. Without M1, a bare Teensy needs 4.7 k pull-ups from SDA and SCL to 3.3 V and 3.3 V on J60 pin 7; the wiring is at the top of the sketch.
+
+Results, 3 December 2026, on M1:
+
+- D1 lit; A1's VDD against J64 pin 2 (ISO_GND) read 5 V.
+- First scan found nothing, with SDA held low. The cause was on M1, not here: a solder bridge from a GND link pad to SDA (`../drive-core-m1/README.md`, wire links). With that cleared, the scan found the MCP4725 at 0x60, output 2048, EEPROM 2048.
+- Contacts: FS1 closes on its command. REV and FWD each read 25.2 Ω closed, measured at the relays (U5 pins 7 to 8, U6 pins 6 to 5) with the ULN2003A's outputs at 0.7 V. The meter's leads read 0.3 Ω shorted, so the contacts are about 25 Ω, the AQW210EHA's upper limit.
+- REV and FWD first looked dead because they were metered against the FS1 return (J63 pin 2). They close to ISO_GND (J64 pin 2); J63 pin 2 connects to nothing but the FS1 contact until the car's e-stop wiring takes it to B1−.
+- Passed, as reported by Zeke; the readings themselves were not written down: isolation (J60 pin 1 to J64 pin 2 open); REV and FWD at the connectors, each closing only on its own command; LED current (1.65 V or more across each 330 Ω); every contact open with the 5 V off J62; the DAC's EEPROM zeroed and the DAC waking at 0; throttle at 0, 2048 and 4095; throttle falling to 0 V with the 5 V removed.
+- Still to do: the test with M2 (step 5 below), and matching today's throttle voltages on the car.
 
 1. **Isolation.** With nothing powered, measure J60 pin 1 (GND) to J64 pin 2 (ISO_GND): open circuit.
 2. **Supply and throttle.** Run steps 1, 3 and 4 of the rev A bench test in `../drive-sevcon-m3/README.md`, reading J60 for J50 and J64 for J51.

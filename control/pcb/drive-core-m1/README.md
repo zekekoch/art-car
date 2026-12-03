@@ -15,6 +15,7 @@ Module 1 of 5 for the Loha Dragon drive controller: the Teensy 4.1, its power, t
 | `docs/board.svg` | The board, top view: copper blue, wire links red |
 | `docs/populate-top.svg`, `docs/populate-bottom.svg` | Placement diagrams for soldering: reference and value on each part, copper faint. The bottom is drawn as seen from the copper side |
 | `docs/board-bottom-labeled.svg` | The copper side seen from below, with every track, part and connector pin named and a table of the Teensy pins, for probing. Made by `../tools/make_bottom_labeled.py` from the board and `tools/bottom_labels.json` |
+| `docs/board-top-labeled.svg` | The part side seen from above, for probing with the board the right way up: each Teensy pin carries the number printed on the Teensy and its net, connector pins are named, the copper is drawn faint and the wire links solid. Same tool with `--top` |
 | `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | Assembly drawings. The bottom one is mirrored, as seen from the copper side. |
 | `docs/schematic.pdf`, `docs/netlist.net` | Schematic (A3) and netlist |
 | `docs/circuit.svg`, `docs/breadboard.svg`, `docs/breadboard.md` | Hand-drawn circuit and the breadboard layout |
@@ -77,6 +78,8 @@ J10 to J15 exist only while the modules are separate boards. J12's +3V3 comes fr
 | +5V | 97.2, 74.2 | 97.2, 85.4 | hand-cut, 11 mm |
 
   `LINK_PITCHES` and `BENDY` near the top of `tools/make_pcb.py` set the jumper lengths on hand and which nets may use hand-cut wire.
+
+  **Link pads sit too close to other tracks to solder by hand. Found 3 December 2026.** The lower pad of the 4-pitch GND link (14.2, 52.0; L6 on `docs/populate-top.svg`) is 0.75 mm from the SDA track where it runs under J11. Its solder bridged to SDA, which read 0.3 Ω to GND at J11 pins 1 and 2. The I2C scan showed SDA held low and found nothing on the bus, so M3's DAC could not be reached until the bridge was cleared. The board passes DRC: 0.4 mm suits the end mill, but not a 2 mm pad with a wire soldered into it. Other link pads with less than 0.8 mm to another net's track, worth a look under a magnifier: GND (11.0, 42.4) to +3V3, CAN_RX (17.6, 33.2) to GND, +5V (89.2, 67.8) to LIGHTS_TX, +5V (97.2, 74.2) to LIGHTS_B, +5V (72.2, 19.6) and (75.8, 23.2) to VM, +3V3 (15.8, 29.4) to GND. For the next revision, give link pads their own clearance in `tools/make_pcb.py`, 1.2 mm or more to any other net, and fail the build below it. The same kind of flaw is on M3 rev B (a link hole inside a surface-mount pad).
 
 - **Pins chosen for the layout:** STEER_POT is on pin 27 (A13) and HEARTBEAT on pin 28, both on the lower pin row above their connectors. The wiring doc's first pin map had them on 16 (A2) and 5; that cost two more jumpers.
 - **Resistors used as bridges:** R7 sits across the 5 V track to J13 and R5 across the SAFE_OK divider's ground, so those crossings need no jumper. The 5 V track to J13 and that ground are 0.4 mm where they pass between the pads; both carry signal-level current.

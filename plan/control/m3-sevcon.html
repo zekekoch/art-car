@@ -35,7 +35,7 @@
 
 <h2>What it does</h2>
 <p>The Sevcon's inputs are referenced to the traction pack's negative terminal. Today the hobby relays isolate three of them, but the throttle DAC ties the Arduino's ground to the pack. M3 isolates all of it: light crosses the gap for the contacts, and a digital isolator plus a small isolated DC-DC converter carry the throttle.</p>
-<p><b>Status:</b> rev B is milled and soldered (3 December 2026), with two fixes made by hand, listed under <a href="#asbuilt">As built</a>. Bench testing is next. It plugs into M1 rev A and M2 rev A as built.</p>
+<p><b>Status:</b> rev B is milled and soldered (3 December 2026), with two fixes made by hand, listed under <a href="#asbuilt">As built</a>. Bench testing started 3 December 2026: every test of the board alone (sections 1 to 4 below) passes. The test with M2 is next. It plugs into M1 rev A and M2 rev A as built.</p>
 <p>Rev B merges the two rev A designs, a PhotoMOS contact board and a throttle board, which were never built. Their files are linked at the bottom of the <a href="#files">file list</a>.</p>
 
 <h2>The circuit, stage by stage</h2>
@@ -129,17 +129,19 @@
 </ol>
 <h3>3. Throttle</h3>
 <ol>
-<li>Connect the Teensy to J60 pin 2 (SDA) and pin 3 (SCL). Scan I2C and note the address: 0x60 is likely for the SparkFun breakout, 0x62 for Adafruit's.</li>
-<li>Write 0, 2048 and 4095. J64 pin 1 (THROTTLE) against J64 pin 2 reads about 0 V, 2.5 V and 5.0 V.</li>
+<li>Plug M1's J11 into J60, power M1 from J1 and load <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/m3_bench_test/m3_bench_test.ino">m3_bench_test.ino</a>. It scans I2C on start: the SparkFun breakout on this board answers at 0x60 (Adafruit's would be 0x62). Without M1, a bare Teensy needs 4.7 k pull-ups from SDA and SCL to 3.3 V, and 3.3 V on J60 pin 7.</li>
+<li>Send <code>E</code> to write 0 to the DAC's EEPROM, cycle the power and send <code>d</code>: output and EEPROM both read 0. This breakout arrived set to 2048, so it powered up at 2.5 V.</li>
+<li>Write 0, 2048 and 4095 (<code>z</code>, <code>m</code>, <code>x</code>). J64 pin 1 (THROTTLE) against J64 pin 2 reads about 0 V, 2.5 V and 5.0 V.</li>
 <li>Remove the 5 V. J64 pin 1 falls to 0 V.</li>
 </ol>
 <h3>4. Contacts</h3>
 <ol>
 <li>With J60 powered, put 5 V on J62 pin 1 (<code>+5V_SAFE</code>) and ground on J62 pin 2. Every contact reads open.</li>
-<li>Take each command to 3.3 V, one at a time. Only its own contact closes (25 Ω or less):
+<li>Take each command to 3.3 V, one at a time (<code>1</code>, <code>r</code>, <code>f</code>, or <code>w</code> to walk them). Only its own contact closes (25 Ω or less):
 <br>FS1, J60 pin 6: J63 pin 1 to J63 pin 2.
 <br>REV, J60 pin 5: J63 pin 3 to J64 pin 2.
-<br>FWD, J60 pin 4: J63 pin 5 to J64 pin 2.</li>
+<br>FWD, J60 pin 4: J63 pin 5 to J64 pin 2.
+<br>REV and FWD close to battery ground (J64 pin 2), not to the FS1 return (J63 pin 2), which on the bench connects to nothing else.</li>
 <li>With a command held high, the drop across its 330 Ω resistor is 1.65 V or more (5 mA).</li>
 <li><b>Safe supply off.</b> With every command still high, remove the 5 V from J62 pin 1. Every contact opens. This is what M2, the neutral switch and the e-stop do.</li>
 </ol>
@@ -150,11 +152,11 @@
 </ol>
 
 <h2>Firmware</h2>
-<ul><li>No firmware on the board. The Teensy drives FWD, REV and FS1 on pins 2, 3 and 4 (high = contact closed) and the DAC over I2C on pins 18 and 19.</li><li>Use the I2C address the scan finds; it depends on which breakout is fitted.</li><li>Write 0 to the MCP4725's EEPROM once, so it powers up at zero throttle.</li></ul>
+<ul><li>No firmware on the board. The Teensy drives FWD, REV and FS1 on pins 2, 3 and 4 (high = contact closed) and the DAC over I2C on pins 18 and 19.</li><li>Bench test: <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/m3_bench_test/m3_bench_test.ino">m3_bench_test.ino</a>.</li><li>The DAC on this board is at I2C address 0x60 (SparkFun breakout). Scan again if the breakout is changed.</li><li>Write 0 to the MCP4725's EEPROM once, so it powers up at zero throttle.</li></ul>
 
 <h2>Not yet verified</h2>
 <ul>
-<li>Nothing on this board has been bench-tested yet.</li><li>A PhotoMOS usually fails shorted, where a relay usually fails open. A shorted FS1 channel is why FS1 also runs through the e-stop.</li><li><code>+5V_SAFE</code> under load: it sits about 0.3 V under 5 V, and the PhotoMOS LED current depends on it.</li><li>The voltages today's DAC puts on the Sevcon's throttle input, which this board has to match.</li><li>The Sevcon's CAN isolation is a DC reading with a meter; its voltage rating is not known.</li>
+<li>Bench-tested alone on 3 December 2026 and passing: isolation, the isolated 5 V, the DAC at 0x60 and its three throttle voltages, the throttle falling to 0 V unpowered, FS1, REV and FWD closing only on their own commands (REV and FWD read 25 Ω), and every contact opening with the safe supply off. Not yet tested with M2 or on the car.</li><li>A PhotoMOS usually fails shorted, where a relay usually fails open. A shorted FS1 channel is why FS1 also runs through the e-stop.</li><li><code>+5V_SAFE</code> under load: it sits about 0.3 V under 5 V, and the PhotoMOS LED current depends on it.</li><li>The voltages today's DAC puts on the Sevcon's throttle input, which this board has to match.</li><li>The Sevcon's CAN isolation is a DC reading with a meter; its voltage rating is not known.</li>
 </ul>
 
 <footer class="src"><a href="m2-safety.html">← M2 Safety</a> · <a href="../control.html">All modules</a> · <a href="m4-steering.html">M4 Steering →</a></footer>

@@ -38,3 +38,5 @@ cp fab/$N.drl fab/$N.xln && mv fab/$N.drl fab/$N.txt
 "$KPY" "$G/make_assembly.py" $N.kicad_pcb docs 2>&1 | q
 # the copper side with every track, part and connector pin named, for probing a built board
 "$KPY" "$G/../../tools/make_bottom_labeled.py" $N.kicad_pcb docs/board-bottom-labeled.svg "$G/bottom_labels.json" 2>&1 | q
+# the same from the part side: Teensy pins by the numbers printed on it, each with its net
+"$KPY" "$G/../../tools/make_bottom_labeled.py" $N.kicad_pcb docs/board-top-labeled.svg "$G/bottom_labels.json" --top 2>&1 | q

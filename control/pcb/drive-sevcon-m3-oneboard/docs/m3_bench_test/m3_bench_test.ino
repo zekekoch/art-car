@@ -24,6 +24,8 @@
 
 const uint8_t PIN_SDA = 18, PIN_SCL = 19;
 const uint8_t PIN_HEARTBEAT = 28;      // M1 J10 pin 2, for the test with M2
+const uint8_t PIN_SAFE_OK = 32;        // M1 J10 pin 1: M2's +5V_SAFE, divided down on M1
+const uint8_t PIN_NEUTRAL = 33;        // M1 J10 pin 5: neutral switch in neutral
 const float   DAC_SUPPLY = 5.0;        // U2's output, the DAC's full scale
 
 struct Out { char key; uint8_t pin; const char *name; const char *cmd; const char *contact; };
@@ -37,13 +39,23 @@ const int N_OUT = sizeof(OUTS) / sizeof(OUTS[0]);
 bool state[N_OUT];
 uint8_t dacAddr = 0;                   // 0 = not found yet
 int dacCode = 0;
-bool heartbeatRun = false, hbLevel = false;
+bool heartbeatRun = false;
+volatile bool hbLevel = false;
+// The heartbeat runs from a timer here so that a slow command (the I2C scan, the EEPROM write)
+// can't leave a gap and latch M2 off in the middle of a test. Drive firmware must do the opposite
+// and toggle it from the main loop, so that a hung loop stops it.
+IntervalTimer hbTimer;
+void hbTick() { hbLevel = !hbLevel; digitalWriteFast(PIN_HEARTBEAT, hbLevel); }
+void setHeartbeat(bool on) {
+  heartbeatRun = on;
+  if (on) hbTimer.begin(hbTick, 5000);   // 5 ms per half cycle = 100 Hz; M2 wants rising edges 4 to 30 ms apart
+  else { hbTimer.end(); hbLevel = false; digitalWrite(PIN_HEARTBEAT, LOW); }
+}
 int walk = -1;                         // contact being walked, -1 = off
 int ramp = 0;                          // +1 rising, -1 falling, 0 off
 char numCmd = 0;                       // 't' or 'v' while a number is being typed
 String numBuf;
 elapsedMillis sinceWalk, sinceLed, sinceRamp, sinceKey;
-elapsedMicros sinceBeat;
 
 void setOut(int i, bool on) {
   state[i] = on;
@@ -51,9 +63,8 @@ void setOut(int i, bool on) {
 }
 
 void allOff() {
-  heartbeatRun = false; walk = -1; ramp = 0;
+  setHeartbeat(false); walk = -1; ramp = 0;
   for (int i = 0; i < N_OUT; i++) setOut(i, false);
-  digitalWrite(PIN_HEARTBEAT, LOW);
 }
 
 // ---- MCP4725 ----
@@ -120,8 +131,12 @@ void scanI2C() {
   delay(2);
   bool sda = digitalRead(PIN_SDA), scl = digitalRead(PIN_SCL);
   Serial.printf("I2C idle levels: SDA %d, SCL %d  (%s)\n", sda, scl,
-                (sda && scl) ? "pull-ups OK"
-                             : "LOW: needs M1, or 4.7 k from each line to 3.3 V, and 3.3 V on J60 pin 7");
+                (sda && scl) ? "pull-ups OK" : "a line is LOW");
+  if (!(sda && scl)) {
+    Serial.println("  On M1: that line is shorted to GND or held low. Unplug J60 and scan again;");
+    Serial.println("  if it is still low the fault is on M1 or the cable (meter J11 pins 1 to 2 and 1 to 3).");
+    Serial.println("  Bare Teensy: it needs 4.7 k from SDA and SCL to 3.3 V, and 3.3 V on J60 pin 7.");
+  }
   Wire.begin();
   Wire.setClock(100000);
   dacAddr = 0;
@@ -153,7 +168,8 @@ void status() {
   if (!any) Serial.print(" none");
   if (dacAddr) Serial.printf("   DAC %d (%.2f V)", dacCode, dacCode * DAC_SUPPLY / 4095.0);
   else Serial.print("   DAC not found");
-  if (heartbeatRun) Serial.print("   heartbeat running");
+  Serial.printf("   heartbeat %s", heartbeatRun ? "running" : "off");
+  Serial.printf("   M2: SAFE_OK=%d NEUTRAL=%d", digitalRead(PIN_SAFE_OK), digitalRead(PIN_NEUTRAL));
   Serial.println();
 }
 
@@ -164,6 +180,7 @@ void help() {
   for (int i = 0; i < N_OUT; i++)
     Serial.printf("  %c  toggle %s  (Teensy pin %d, %s)  closes %s\n",
                   OUTS[i].key, OUTS[i].name, OUTS[i].pin, OUTS[i].cmd, OUTS[i].contact);
+  Serial.println("  REV and FWD close to battery ground (J64 pin 2), NOT to the FS1 return (J63 pin 2).");
   Serial.println("  w  walk: FS1, REV, FWD closed for 3 s each, one at a time");
   Serial.println("  a  all three high, for the safe-supply-off test (pull J62 pin 1: all open)");
   Serial.println("Throttle (J64 pin 1 against J64 pin 2):");
@@ -178,6 +195,8 @@ void help() {
   Serial.println("  E  write 0 to the DAC's EEPROM so it powers up at zero throttle");
   Serial.println("With M2:");
   Serial.println("  H  heartbeat: 100 Hz on Teensy pin 28 (M1 J10 pin 2), what M2 expects (toggle)");
+  Serial.println("     Stopping it latches M2 off (red fault LED) until the e-stop or neutral loop is opened and closed.");
+  Serial.println("  s  status: commands, DAC, heartbeat, and SAFE_OK and NEUTRAL as M2 reports them");
   Serial.println("  0  everything off: commands low, DAC 0, heartbeat and ramp stopped");
   Serial.println("  ?  this list");
   Serial.println();
@@ -210,7 +229,8 @@ void command(char c) {
     else if (!dacAddr) Serial.println("No DAC found yet. Send i to scan.");
     else { ramp = 1; Serial.println("ramping; R again to stop where it is, z for 0 V"); }
   }
-  else if (c == 'H') { heartbeatRun = !heartbeatRun; if (!heartbeatRun) digitalWrite(PIN_HEARTBEAT, LOW); }
+  else if (c == 'H') setHeartbeat(!heartbeatRun);
+  else if (c == 's') { }
   else if (c == '0') { allOff(); if (dacAddr && !dacWrite(0)) Serial.println("DAC did not answer."); }
   else if (c == 'a') { walk = -1; for (int i = 0; i < N_OUT; i++) setOut(i, true); }
   else if (c == 'w') {
@@ -236,6 +256,7 @@ void setup() {
   pinMode(LED_BUILTIN, OUTPUT);
   for (int i = 0; i < N_OUT; i++) { pinMode(OUTS[i].pin, OUTPUT); setOut(i, false); }
   pinMode(PIN_HEARTBEAT, OUTPUT); digitalWrite(PIN_HEARTBEAT, LOW);
+  pinMode(PIN_SAFE_OK, INPUT_PULLDOWN); pinMode(PIN_NEUTRAL, INPUT_PULLDOWN);
   Serial.begin(115200);
   while (!Serial && millis() < 3000) {}
   help();
@@ -245,12 +266,6 @@ void setup() {
 
 void loop() {
   if (sinceLed > 500) { sinceLed = 0; digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN)); }   // alive
-
-  if (heartbeatRun && sinceBeat >= 5000) {   // 5 ms per half cycle = 100 Hz
-    sinceBeat = 0;
-    hbLevel = !hbLevel;
-    digitalWrite(PIN_HEARTBEAT, hbLevel);
-  }
 
   if (walk >= 0 && sinceWalk >= 3000) {
     sinceWalk = 0;

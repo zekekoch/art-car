@@ -89,6 +89,7 @@
 <tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-core-m1/fab">fab/</a></td><td>Gerbers and drill file for Bantam / Othermill</td></tr>
 <tr><td><a href="../../control/pcb/drive-core-m1/drive-core-m1.kicad_pro">drive-core-m1.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
 <tr><td><a href="../../control/pcb/drive-core-m1/docs/board-bottom-labeled.svg">board-bottom-labeled.svg</a></td><td>Copper side with every track, part and pin named, for probing</td></tr>
+<tr><td><a href="../../control/pcb/drive-core-m1/docs/board-top-labeled.svg">board-top-labeled.svg</a></td><td>Part side from above: Teensy pins by their printed numbers, each with its signal, and every connector pin named</td></tr>
 <tr><td><a href="../../control/pcb/drive-core-m1/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
 <tr><td><a href="../../control/pcb/drive-core-m1/README.md">README.md</a></td><td>Design notes</td></tr>
 <tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-core-m1">whole folder</a></td><td>Everything, on GitHub</td></tr>
@@ -99,7 +100,7 @@
 <h2>Testing this board alone</h2>
 <p>Needs: the board with the Teensy fitted, a bench supply, a meter, an LED. Load <a href="../../control/pcb/drive-core-m1/docs/m1_bench_test/m1_bench_test.ino">m1_bench_test.ino</a> and open the serial monitor. It prints every input twice a second and takes one-letter commands for the outputs. It runs without U4, D3 and C2 fitted.</p>
 <ol>
-<li><b>Before the Teensy goes in.</b> Check for shorts between VM, +5V, +3V3 and GND. If 3.3 V is shorted, <a href="../../control/pcb/drive-core-m1/docs/find-3v3-short.svg">find-3v3-short.svg</a> shows where to look.</li>
+<li><b>Before the Teensy goes in.</b> Check for shorts between VM, +5V, +3V3 and GND, and from SDA (J11 pin 2) and SCL (J11 pin 3) to GND (J11 pin 1): on 3 December 2026 the solder on wire link L6's lower pad had bridged to SDA, 0.75 mm away. If 3.3 V is shorted, <a href="../../control/pcb/drive-core-m1/docs/find-3v3-short.svg">find-3v3-short.svg</a> shows where to look.</li>
 <li><b>12 V alone on J1 pin 4.</b> +5V reads 5.0 V, +3V3_SENS 3.3 V. The sketch reports about 12 V on the 12 V sense and 0 on the 24 V sense.</li>
 <li><b>24 V alone on J1 pin 3.</b> Same rails; the sense readings swap. Then both together.</li>
 <li><b>USB alone.</b> The Teensy runs; +5V on the connectors stays at 0 (D4 is doing its job).</li>
