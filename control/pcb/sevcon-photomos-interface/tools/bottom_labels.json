@@ -48,7 +48,9 @@
   "D1": "FWD",
   "D2": "REV",
   "D3": "FS1",
-  "D4": "spare"
+  "D4": "spare",
+  "J1": "Logic in",
+  "J2": "To Sevcon"
  },
  "pins": {
   "U1": {

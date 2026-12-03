@@ -11,7 +11,9 @@
   ["I2C and throttle", "#e08a00", ["SDA", "SCL", "ISO_SDA", "ISO_SCL", "DAC_OUT", "THROTTLE"]],
   ["CAN (optional)", "#7d6fc9", ["SEV_CAN*", "CAN_TERM"]]
  ],
- "names": {"D1": "isolated supply up", "JP1": "CAN terminator link", "A1": "MCP4725 breakout"},
+ "names": {"D1": "isolated supply up", "JP1": "CAN terminator link", "A1": "MCP4725 breakout",
+           "J60": "From Core", "J61": "From Core CAN", "J62": "From Safety", "J63": "To Sevcon switches",
+           "J64": "To Sevcon throttle", "J65": "Spare command", "J66": "Spare contact"},
  "pins": {
   "U4": {"1": "FS1 in", "2": "GND", "3": "REV in", "4": "GND", "5": "FWD in", "6": "GND", "7": "SPARE in", "8": "GND",
          "9": "COM, +5V_SAFE", "10": "SPARE LED cathode", "11": "+5V_SAFE", "12": "FWD LED cathode", "13": "+5V_SAFE",

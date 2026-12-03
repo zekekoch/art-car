@@ -82,6 +82,18 @@
    ]
   ]
  ],
+ "names": {
+  "J1": "Power in",
+  "J6": "To Control box",
+  "J8": "To Lights",
+  "J10": "To Safety",
+  "J11": "To Sevcon",
+  "J12": "To Steering",
+  "J13": "To Brake",
+  "J14": "To Sevcon CAN",
+  "J15": "To Brake power",
+  "JP1": "CAN terminator link"
+ },
  "pins": {
   "U1": {
    "1": "GND",
