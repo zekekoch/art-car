@@ -1,6 +1,6 @@
 # Drive controller M3: Sevcon, one board (rev B)
 
-Rev B, 2 December 2026. Schematic and board laid out in KiCad 10.0.8; not milled, not built, not bench-tested.
+Rev B, 2 December 2026. Schematic and board laid out in KiCad 10.0.8. Milled and soldered 3 December 2026, with two hand fixes (the ISO_GND link and the DAC breakout's pin order, both below); not bench-tested yet.
 
 This is the one-board M3. It merges two rev A designs:
 
