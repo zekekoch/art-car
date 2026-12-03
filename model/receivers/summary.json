@@ -1,0 +1,526 @@
+{
+  "deck_top": 23.5,
+  "notes": "inches; estimates inherited from measurements.json",
+  "A": {
+    "title": "A: cross tubes on the cross members",
+    "tubes": [
+      19.25,
+      42.0,
+      74.25,
+      98.0
+    ],
+    "walkway": 24.0,
+    "pod_centres": [
+      23.25,
+      95.25
+    ],
+    "side_pod_x": [
+      [
+        -0.75,
+        47.25
+      ],
+      [
+        71.25,
+        119.25
+      ]
+    ],
+    "end_receivers": [
+      {
+        "y": 19.74,
+        "x0": 0.0,
+        "x1": 18.0
+      },
+      {
+        "y": -19.74,
+        "x0": 0.0,
+        "x1": 18.0
+      },
+      {
+        "y": 19.31,
+        "x0": 99.25,
+        "x1": 119.0
+      },
+      {
+        "y": -19.31,
+        "x0": 99.25,
+        "x1": 119.0
+      }
+    ],
+    "arm_offsets": {
+      "front left": [
+        -4.0,
+        18.75
+      ],
+      "front right": [
+        -4.0,
+        18.75
+      ],
+      "rear left": [
+        -21.0,
+        2.75
+      ],
+      "rear right": [
+        -21.0,
+        2.75
+      ]
+    },
+    "bays": [
+      {
+        "bay": "front",
+        "x0": 1.5,
+        "x1": 18.0,
+        "crossed": [
+          "end receiver along its left edge (2.5 in over)",
+          "end receiver along its right edge (2.5 in over)"
+        ],
+        "walkway": false,
+        "pod_cover": 0.29,
+        "clear": true
+      },
+      {
+        "bay": "battery",
+        "x0": 42.75,
+        "x1": 65.0,
+        "crossed": [],
+        "walkway": true,
+        "pod_cover": 0.04,
+        "clear": true
+      },
+      {
+        "bay": "electronics",
+        "x0": 66.5,
+        "x1": 73.5,
+        "crossed": [],
+        "walkway": true,
+        "pod_cover": 0.02,
+        "clear": true
+      },
+      {
+        "bay": "motor",
+        "x0": 75.0,
+        "x1": 93.0,
+        "crossed": [],
+        "walkway": false,
+        "pod_cover": 0.0,
+        "clear": true
+      },
+      {
+        "bay": "back",
+        "x0": 100.5,
+        "x1": 117.5,
+        "crossed": [
+          "end receiver along its left edge (0.9 in over)",
+          "end receiver along its right edge (0.9 in over)"
+        ],
+        "walkway": false,
+        "pod_cover": 0.21,
+        "clear": true
+      }
+    ],
+    "steering": [
+      "tube at 19.2 over 2.0 in of it"
+    ],
+    "loads": {
+      "front side pods": {
+        "arms_u": [
+          -4.0,
+          18.75
+        ],
+        "worst": [
+          6814,
+          2665
+        ],
+        "cases": {
+          "both riders": [
+            6814,
+            1454
+          ],
+          "one rider, low side": [
+            5847,
+            -939
+          ],
+          "one rider, high side": [
+            2243,
+            2665
+          ]
+        },
+        "ksi": [
+          14.9,
+          5.8
+        ],
+        "ksi_250": [
+          12.0,
+          4.7
+        ]
+      },
+      "rear side pods": {
+        "arms_u": [
+          -21.0,
+          2.75
+        ],
+        "worst": [
+          2337,
+          7452
+        ],
+        "cases": {
+          "both riders": [
+            976,
+            7452
+          ],
+          "one rider, low side": [
+            2337,
+            2671
+          ],
+          "one rider, high side": [
+            -1177,
+            6184
+          ]
+        },
+        "ksi": [
+          5.1,
+          16.3
+        ],
+        "ksi_250": [
+          4.1,
+          13.2
+        ]
+      },
+      "rear end pod": {
+        "arms_u": [
+          -19.31,
+          19.31
+        ],
+        "worst": [
+          6418,
+          6418
+        ],
+        "cases": {
+          "both riders": [
+            6418,
+            6418
+          ],
+          "one rider, low side": [
+            5481,
+            2265
+          ],
+          "one rider, high side": [
+            2265,
+            5481
+          ]
+        },
+        "ksi": [
+          14.1,
+          14.1
+        ],
+        "ksi_250": [
+          11.3,
+          11.3
+        ]
+      },
+      "September design (reference)": {
+        "arms_u": [
+          -14.0,
+          14.0
+        ],
+        "worst": [
+          6220,
+          6220
+        ],
+        "cases": {
+          "both riders": [
+            6220,
+            6220
+          ],
+          "one rider, low side": [
+            5902,
+            1598
+          ],
+          "one rider, high side": [
+            1598,
+            5902
+          ]
+        },
+        "ksi": [
+          13.6,
+          13.6
+        ],
+        "ksi_250": [
+          11.0,
+          11.0
+        ]
+      }
+    }
+  },
+  "B": {
+    "title": "B: tubes centred under each pod",
+    "tubes": [
+      14.75,
+      30.75,
+      88.25,
+      104.25
+    ],
+    "walkway": 25.5,
+    "pod_centres": [
+      22.75,
+      96.25
+    ],
+    "side_pod_x": [
+      [
+        -1.25,
+        46.75
+      ],
+      [
+        72.25,
+        120.25
+      ]
+    ],
+    "end_receivers": [
+      {
+        "y": 19.74,
+        "x0": 0.0,
+        "x1": 13.5
+      },
+      {
+        "y": -19.74,
+        "x0": 0.0,
+        "x1": 13.5
+      },
+      {
+        "y": 19.31,
+        "x0": 105.5,
+        "x1": 119.0
+      },
+      {
+        "y": -19.31,
+        "x0": 105.5,
+        "x1": 119.0
+      }
+    ],
+    "arm_offsets": {
+      "front left": [
+        -8.0,
+        8.0
+      ],
+      "front right": [
+        -8.0,
+        8.0
+      ],
+      "rear left": [
+        -8.0,
+        8.0
+      ],
+      "rear right": [
+        -8.0,
+        8.0
+      ]
+    },
+    "bays": [
+      {
+        "bay": "front",
+        "x0": 1.5,
+        "x1": 18.0,
+        "crossed": [
+          "tube across it at 14.8",
+          "end receiver along its left edge (2.5 in over)",
+          "end receiver along its right edge (2.5 in over)"
+        ],
+        "walkway": false,
+        "pod_cover": 0.29,
+        "clear": false
+      },
+      {
+        "bay": "battery",
+        "x0": 42.75,
+        "x1": 65.0,
+        "crossed": [],
+        "walkway": true,
+        "pod_cover": 0.04,
+        "clear": true
+      },
+      {
+        "bay": "electronics",
+        "x0": 66.5,
+        "x1": 73.5,
+        "crossed": [],
+        "walkway": true,
+        "pod_cover": 0.01,
+        "clear": true
+      },
+      {
+        "bay": "motor",
+        "x0": 75.0,
+        "x1": 93.0,
+        "crossed": [
+          "tube across it at 88.2"
+        ],
+        "walkway": false,
+        "pod_cover": 0.0,
+        "clear": false
+      },
+      {
+        "bay": "back",
+        "x0": 100.5,
+        "x1": 117.5,
+        "crossed": [
+          "tube across it at 104.2",
+          "end receiver along its left edge (0.9 in over)",
+          "end receiver along its right edge (0.9 in over)"
+        ],
+        "walkway": false,
+        "pod_cover": 0.21,
+        "clear": false
+      }
+    ],
+    "steering": [
+      "tube at 14.8 over 2.5 in of it"
+    ],
+    "loads": {
+      "front side pods": {
+        "arms_u": [
+          -8.0,
+          8.0
+        ],
+        "worst": [
+          5015,
+          5015
+        ],
+        "cases": {
+          "both riders": [
+            4133,
+            4133
+          ],
+          "one rider, low side": [
+            5015,
+            -108
+          ],
+          "one rider, high side": [
+            -108,
+            5015
+          ]
+        },
+        "ksi": [
+          11.0,
+          11.0
+        ],
+        "ksi_250": [
+          8.9,
+          8.9
+        ]
+      },
+      "rear side pods": {
+        "arms_u": [
+          -8.0,
+          8.0
+        ],
+        "worst": [
+          5113,
+          5113
+        ],
+        "cases": {
+          "both riders": [
+            4215,
+            4215
+          ],
+          "one rider, low side": [
+            5113,
+            -104
+          ],
+          "one rider, high side": [
+            -104,
+            5113
+          ]
+        },
+        "ksi": [
+          11.2,
+          11.2
+        ],
+        "ksi_250": [
+          9.0,
+          9.0
+        ]
+      },
+      "rear end pod": {
+        "arms_u": [
+          -19.31,
+          19.31
+        ],
+        "worst": [
+          6682,
+          6682
+        ],
+        "cases": {
+          "both riders": [
+            6682,
+            6682
+          ],
+          "one rider, low side": [
+            5708,
+            2366
+          ],
+          "one rider, high side": [
+            2366,
+            5708
+          ]
+        },
+        "ksi": [
+          14.6,
+          14.6
+        ],
+        "ksi_250": [
+          11.8,
+          11.8
+        ]
+      },
+      "September design (reference)": {
+        "arms_u": [
+          -14.0,
+          14.0
+        ],
+        "worst": [
+          6220,
+          6220
+        ],
+        "cases": {
+          "both riders": [
+            6220,
+            6220
+          ],
+          "one rider, low side": [
+            5902,
+            1598
+          ],
+          "one rider, high side": [
+            1598,
+            5902
+          ]
+        },
+        "ksi": [
+          13.6,
+          13.6
+        ],
+        "ksi_250": [
+          11.0,
+          11.0
+        ]
+      }
+    }
+  },
+  "print": {
+    "scale": "1:12",
+    "receiver_outer_mm": [
+      5.29,
+      7.41
+    ],
+    "receiver_wall_mm": 0.9,
+    "tongue_mm": [
+      2.99,
+      5.11
+    ],
+    "clearance_mm": 0.25,
+    "pin_hole_mm": 2.0,
+    "slot_mm": 0.5,
+    "collar_mm": 1.0,
+    "pin_from_mouth_mm": 4.23,
+    "tongue_length_mm": 42.2
+  }
+}

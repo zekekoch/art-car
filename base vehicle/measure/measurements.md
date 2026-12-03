@@ -90,11 +90,23 @@ The battery bay reads about 19 long on the tape against 22.25 measured at the op
 
 Width photos (`IMG_3083` to `IMG_3087`): the tape reads about 46 to 47 to the outside of the separate outer side bar.
 
+## Estimates added for the receiver layouts (3 December 2026)
+
+None of these were measured. They are in measurements.json, marked as estimates, so the model and the receiver layouts in model/receivers/ can be drawn. Replace each with a tape reading.
+
+- **Top rail.** A flat bar, about 1/4 thick, standing about 1.5 tall around the top of the frame with its outer face about 1.25 in from the edge, seen in the tape photos. The model draws it 1 mm thick at 1:12 so it prints, and notches it wherever a receiver crosses.
+- **Cross members.** Drawn as 1.5 tube at 19.25, 42, 65.75, 74.25 and 98 from the front face, at the bay boundaries. The photos suggest roughly 20, 40 to 41, 60, 66.5 and 98 to 100, each give or take 3. Option A in model/receivers/ welds its receiver tubes onto these, so they matter.
+- **Steering keep-out.** A box in the front bay, 8 to 20 from the front face, 3 to 13 right of centre, from the bay floor to 22 off the ground (above the deck). Drawn by eye to stand for the steering column, motor and gearbox.
+- **Front tow pocket.** A 2 square stub with a 1.25 hole at the front left corner, sticking 3 past the front face, about 11 off the ground. By eye.
+
 ## Still to measure
 
 - H, J, K: tire spans front and rear, and tire face against the rail at all four
 - W: tire width, and the size printed on the sidewall
 - U, V: front bumper and anything past the rear face
-- Cross members and inner rails (the table the pod-mount carrier depends on)
+- Cross members and inner rails: where each one sits from the front face, its size, and its top height against the perimeter tube. Option A of the receiver layouts depends on these.
+- Top rail: inset from the outer edge, height and thickness, and whether it runs all the way round
+- Steering: how high the column, motor and gearbox come in the front bay, and how far from the front face and centre line
+- Front tow pocket: size, height and how far it sticks out
 - Existing attachment points on the perimeter
 - Which surface the 25.75 rear height was taken to

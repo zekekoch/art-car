@@ -20,6 +20,14 @@ What is modelled, and how simply:
   - Every bay is a rectangular pocket 13 in deep, inside the 1.5 in perimeter tube.
   - Wheel wells are cut right through; the perimeter tube bridges over each wheel.
   - The frame is level. The tower is gone.
+  - The top rail (a flat bar standing on the perimeter tube, 1 mm thick in the
+    print), the steering keep-out block in the front bay and the old tow pocket
+    under the front-left corner are all estimates; see measurements.json.
+  - Cross members are not drawn separately: the solid between the pockets
+    stands in for them. Their estimated stations are in measurements.json.
+
+build_body(notches=...) is also used by ../receivers/make_receivers.py, which
+cuts the rail where each receiver crosses it.
 """
 import base64
 import json
@@ -27,7 +35,7 @@ from pathlib import Path
 
 import numpy as np
 import trimesh
-from manifold3d import CrossSection, Manifold, OpType
+from manifold3d import CrossSection, JoinType, Manifold, OpType
 
 HERE = Path(__file__).parent
 M = json.loads((HERE / "../../base vehicle/measure/measurements.json").read_text())
@@ -74,9 +82,48 @@ def wheel_centre_y(ax):
     return width_at(ax) / 2 - TUBE - well_w / 2
 
 
-def build_body():
-    outline = CrossSection([[(0, -WF / 2), (L, -WR / 2), (L, WR / 2), (0, WF / 2)]])
-    body = outline.extrude(DECK - Z_BOT).translate([0, 0, Z_BOT])
+RAIL = M["top_rail"]
+RAIL_T = RAIL["model_thickness_mm"] / SCALE     # printable wall, thicker than the real flat bar
+STEER = next(k for k in M["keep_out"] if k["name"] == "steering")
+TOW = M["tow_pocket"]
+
+
+def outline():
+    return CrossSection([[(0, -WF / 2), (L, -WR / 2), (L, WR / 2), (0, WF / 2)]])
+
+
+def build_rail(notches=()):
+    """Flat bar on top of the perimeter tube, outer face RAIL['inset'] in from the edge.
+
+    notches: boxes (x0, x1, y0, y1) in plan where a receiver crosses; the rail is cut there."""
+    o = outline()
+    ring = o.offset(-RAIL["inset"], JoinType.Miter) - o.offset(-RAIL["inset"] - RAIL_T, JoinType.Miter)
+    rail = ring.extrude(RAIL["height"]).translate([0, 0, DECK - 0.01])
+    if notches:
+        rail = rail - Manifold.batch_boolean([box(x0, x1, y0, y1, DECK - 1, DECK + RAIL["height"] + 1)
+                                              for x0, x1, y0, y1 in notches], OpType.Add)
+    return rail
+
+
+def build_steering():
+    k = STEER
+    return box(k["x0"], k["x1"], k["y0"], k["y1"], DECK - BAY_DEPTH, k["z1"])
+
+
+def build_tow_pocket():
+    """Square stub under the front-left corner, mouth forward. Its underside is a
+    45 degree wedge back into the body so it prints without support."""
+    t, h, y, z = TOW, TOW["size"] / 2, TOW["y"], TOW["z"]
+    stub = box(t["x0"], t["x1"], y - h, y + h, z - h, z + h)
+    run = t["x1"] - t["x0"]
+    wedge = (CrossSection([[(0, 0), (run, -run), (run, 0)]]).extrude(2 * h)
+             .rotate([90, 0, 0]).translate([t["x0"], y + h, z - h]))
+    bore = box(t["x0"] - 1, t["x1"] - 0.3, y - t["bore"] / 2, y + t["bore"] / 2, z - t["bore"] / 2, z + t["bore"] / 2)
+    return (stub + wedge) - bore
+
+
+def build_body(notches=()):
+    body = outline().extrude(DECK - Z_BOT).translate([0, 0, Z_BOT])
     cuts = []
     for b in M["bays"]:
         x0, hw = b["x0"], b["width"] / 2
@@ -91,7 +138,8 @@ def build_body():
             # open to the side, under the tube
             cuts.append(box(x0, x1, s * (rail_in - 0.01), s * (WF / 2 + 1), Z_BOT - 1, DECK - TUBE))
         cuts.append(y_cylinder(ax, WHEEL_D / 2, inch(BODY_HOLE_MM), WF + 2))
-    return body - Manifold.batch_boolean(cuts, OpType.Add)
+    body = body - Manifold.batch_boolean(cuts, OpType.Add)
+    return body + build_rail(notches) + build_steering() + build_tow_pocket()
 
 
 def build_wheel():
@@ -172,7 +220,8 @@ def main():
         "units": "in",
         "size": [L, WF, DECK],
         "parts": [
-            {"name": "body", "kind": "frame", "positions": pack(parts[:1])},
+            {"name": "body", "kind": "frame", "positions": pack([parts[0] - build_steering()])},
+            {"name": "steering", "kind": "keepout", "positions": pack([build_steering()])},
             {"name": "wheels", "kind": "wheel", "positions": pack([p for i, p in enumerate(parts[1:]) if i % 3 != 2])},
             {"name": "axles", "kind": "axle", "positions": pack(parts[3::3])},
         ],

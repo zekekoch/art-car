@@ -93,7 +93,11 @@
     "rear overhang V",
     "cross members",
     "attachment points",
-    "bay stations and offsets"
+    "bay stations and offsets",
+    "top rail inset, height, thickness",
+    "cross member positions",
+    "steering gear position and top height",
+    "tow pocket position"
   ],
   "wheel_wells": {
     "front": {
@@ -111,5 +115,49 @@
     "width": 5.7,
     "note": "Diameter roughly 17 (replacement wheels from etrailer; receipt not found). Width is still the video estimate."
   },
-  "bays_note": "Sizes are measured; x0 positions are placed for the model, not measured. Real depths differ (sheet: front 4.5, battery 10, back 13); the model uses 13 throughout."
+  "bays_note": "Sizes are measured; x0 positions are placed for the model, not measured. Real depths differ (sheet: front 4.5, battery 10, back 13); the model uses 13 throughout.",
+  "top_rail": {
+    "inset": 1.25,
+    "thickness": 0.25,
+    "height": 1.5,
+    "model_thickness_mm": 1.0,
+    "quality": "estimate from the call on 2 Dec; not taped",
+    "note": "Welded steel flat bar standing on top of the perimeter tube, all the way round, its outer face about 1 to 1.5 in in from the frame edge and about 1 to 2 in tall (Zeke, 2 Dec, by eye). Printed 1 mm thick at 1:12 so it comes out as solid walls (true scale is 0.5 mm). Notched wherever a receiver crosses it. The upright brackets standing on it are left over from the previous owner and are not modelled."
+  },
+  "cross_members": {
+    "quality": "ESTIMATED: placed by eye at the bay boundaries, not measured",
+    "tube": 1.5,
+    "x": [
+      19.25,
+      42.0,
+      65.75,
+      74.25,
+      98.0
+    ],
+    "note": "Square-tube cross bars between the bays, seen in the walkthrough frames (05-main-pack, 22-transaxle) and the tape photos. x is the centre, from the frame front face, set in the gaps between the modelled bays. The tape photos put them nearer 20, 40-41, 60, 66.5 and 98-100, so expect +/- 3 in. The receiver layouts in model/receivers/ use these."
+  },
+  "keep_out": [
+    {
+      "name": "steering",
+      "what": "steering column, worm gearbox and stepper",
+      "x0": 8.0,
+      "x1": 20.0,
+      "y0": -13.0,
+      "y1": -3.0,
+      "z0": 9.0,
+      "z1": 22.0,
+      "quality": "ESTIMATED by eye from walkthrough frame 02-steering-stepper and the tape photos (0-20 in from the front)",
+      "note": "y < 0 is the vehicle's right, as in the walkthrough plan. Top taken as about 3 in above the frame top, from the walkthrough's box; tape it. Nothing may cross this block."
+    }
+  ],
+  "tow_pocket": {
+    "x0": -3.0,
+    "x1": 2.0,
+    "y": 19.0,
+    "z": 11.0,
+    "size": 2.0,
+    "bore": 1.25,
+    "quality": "ESTIMATED by eye from walkthrough frame 01-front-tower and img/base-vehicle.jpg",
+    "note": "Small square tube stub under the front-left corner, mouth facing forward: the old tow pocket. Kept in the model in case the car is still towed from it."
+  }
 }

@@ -1,13 +1,15 @@
 /* Base vehicle 3D viewer.
 
    Draws window.BASE_MODEL (written by make_base_model.py, real inches) into
-   every <div class="basevehicle3d">. Needs three.min.js loaded first.
+   every <div class="basevehicle3d">, or the model named by the div's
+   data-model attribute (the receiver layouts in model/receivers/ use this). Needs three.min.js loaded first.
    Z is up, X runs front to rear, Y across. Drag to orbit, wheel or pinch to
    zoom, buttons for the four drawing views.
 */
 (function () {
   'use strict';
-  var COLORS = { frame: 0xb9c6d4, wheel: 0x2b3a4f, axle: 0x8a96a5 };
+  var COLORS = { frame: 0xb9c6d4, wheel: 0x2b3a4f, axle: 0x8a96a5, keepout: 0xe07a5f,
+                   receiver: 0x46566b, arm: 0xc98b2b, pod: 0xeadfc8 };
   var EDGE = 0x1b2a41;
 
   function decode(b64) {
@@ -17,7 +19,7 @@
   }
 
   function init(host) {
-    var model = window.BASE_MODEL;
+    var model = window[host.getAttribute('data-model') || 'BASE_MODEL'];
     if (!window.THREE || !model) {
       host.innerHTML = '<p class="err3d">The 3D model did not load.</p>';
       return;
@@ -86,7 +88,7 @@
     }
     function setView(name) {
       var v = VIEWS[name];
-      cam.az = v.az; cam.el = v.el; cam.dist = v.dist * fit;
+      cam.az = v.az; cam.el = v.el; cam.dist = v.dist * fit * (model.zoom || 1);
       place();
       host.querySelectorAll('[data-view]').forEach(function (b) {
         b.setAttribute('aria-pressed', b.getAttribute('data-view') === name ? 'true' : 'false');
@@ -120,12 +122,22 @@
     chk.type = 'checkbox';
     chk.checked = true;
     chk.addEventListener('change', function () {
-      groups.wheels.visible = groups.axles.visible = chk.checked;
+      ['wheels', 'axles'].forEach(function (n) { if (groups[n]) groups[n].visible = chk.checked; });
       place();
     });
     lab.appendChild(chk);
     lab.appendChild(document.createTextNode(' Wheels'));
     bar.appendChild(lab);
+    if (groups.pods) {
+      var lab2 = document.createElement('label');
+      var chk2 = document.createElement('input');
+      chk2.type = 'checkbox';
+      chk2.checked = true;
+      chk2.addEventListener('change', function () { groups.pods.visible = chk2.checked; place(); });
+      lab2.appendChild(chk2);
+      lab2.appendChild(document.createTextNode(' Pods'));
+      bar.appendChild(lab2);
+    }
     host.appendChild(bar);
     var hint = document.createElement('p');
     hint.className = 'hint3d';

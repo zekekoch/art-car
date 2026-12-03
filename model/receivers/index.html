@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pod receivers: two layouts — Art car v2</title>
+<link rel="stylesheet" href="../../site.css">
+<style>
+.basevehicle3d{position:relative;aspect-ratio:3/2;width:100%;border:1px solid var(--line-soft);background:#fff;margin:18px 0 8px}
+.basevehicle3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.basevehicle3d .bar3d{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.basevehicle3d button{font:inherit;padding:4px 10px;border:1px solid var(--line-soft);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+.basevehicle3d button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.basevehicle3d label{margin-left:6px;color:var(--muted)}
+.basevehicle3d .hint3d{position:absolute;left:12px;bottom:8px;margin:0;font-size:12px;color:var(--muted);pointer-events:none}
+.basevehicle3d .err3d{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted);max-width:none}
+@media (max-width:600px){.basevehicle3d{aspect-ratio:1/1}}
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../../index.html">Art car v2</a>
+  <nav>
+    <a href="../../plan/base-vehicle.html">Base Vehicle</a>
+    <a href="../../plan/pods.html">Pods</a>
+    <a href="../../plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a href="../../project.html">Project</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow">Working drawing · pod receivers · 3 December 2026</p>
+<h1>Pod receivers: two layouts</h1>
+<p class="lede">Both layouts weld the receiver tubes on top of the Taylor-Dunn frame and build the deck over them, keep two arms per pod and at least 24&Prime; of walkway between the side pods. <b>Option A is recommended</b>: it is the only one that crosses no bay. Everything here is drawn over the <a href="../../plan/base-vehicle.html#measured">measured frame</a>; cross members, the top rail, the steering and the tow pocket are estimates until they are taped.</p>
+
+<h2>Option A: tubes on the cross members</h2>
+<figure>
+  <a href="plan-A.svg"><img src="plan-A.svg" alt="Plan view of option A: four through tubes at 19.25, 42, 74.25 and 98 inches, side pods with off-centre arms, 24 inch walkways"></a>
+  <figcaption>Through tubes at 19.25, 42, 74.25 and 98 from the front face, on the estimated cross members. Walkway 24&Prime;. Arms sit off-centre on the pods: &minus;4 and +18.75 at the front, &minus;21 and +2.75 at the rear. No bay is crossed.</figcaption>
+</figure>
+<div class="basevehicle3d" data-model="OPTION_A" role="img" aria-label="Interactive 3D model of option A: frame with receiver tubes on top, pod arms and pod floors"></div>
+
+<h2>Option B: tubes centred under each pod</h2>
+<figure>
+  <a href="plan-B.svg"><img src="plan-B.svg" alt="Plan view of option B: four through tubes at 14.75, 30.75, 88.25 and 104.25 inches, arms centred on each pod, 25.5 inch walkways"></a>
+  <figcaption>Arms 16&Prime; apart, centred on every pod, so all four side pods are the same. Walkway 25.5&Prime;. The tubes cross the front bay, the motor opening and the back bay, and the first one runs over the steering.</figcaption>
+</figure>
+<div class="basevehicle3d" data-model="OPTION_B" role="img" aria-label="Interactive 3D model of option B: frame with receiver tubes on top, pod arms and pod floors"></div>
+
+<h2>Comparison</h2>
+<div class="scroll"><table>
+<tr><th></th><th>A</th><th>B</th></tr>
+<tr><td>Walkway each side</td><td class="n">24.0</td><td class="n">25.5</td></tr>
+<tr><td>Bays crossed by a tube</td><td>none</td><td>front, motor, back</td></tr>
+<tr><td>Steering keep-out</td><td>tube clips its back 2&Prime;</td><td>tube over 2.5&Prime; of it</td></tr>
+<tr><td>Tubes welded to</td><td>edges and a cross member</td><td>edges only</td></tr>
+<tr><td>Worst arm moment (static)</td><td class="n">7,452 in&middot;lb</td><td class="n">5,113 in&middot;lb</td></tr>
+<tr><td>Stress at &times;3</td><td>16.3 ksi in 3/16 wall; 13.2 in &frac14;</td><td>11.2 ksi</td></tr>
+<tr><td>Pod arm patterns</td><td>two</td><td>one</td></tr>
+</table></div>
+<p>The full write-up, what still needs a tape, and the printing notes are in <a href="README.md">README.md</a>. The numbers behind every figure are in <a href="summary.json">summary.json</a>.</p>
+
+<h2>Print at 1:12</h2>
+<ul class="models">
+<li><a class="m" href="print-A.3mf">print-A.3mf</a> · <a class="m" href="print-B.3mf">print-B.3mf</a>: body with the top rail notched for that option, eight receivers and 12 tongues on one plate.</li>
+<li>Separate parts: <a class="m" href="body-A.stl">body-A.stl</a> · <a class="m" href="receivers-A.stl">receivers-A.stl</a> · <a class="m" href="body-B.stl">body-B.stl</a> · <a class="m" href="receivers-B.stl">receivers-B.stl</a> · <a class="m" href="tongue.stl">tongue.stl</a> (print 12).</li>
+<li><a class="m" href="assembled-A.stl">assembled-A.stl</a> · <a class="m" href="assembled-B.stl">assembled-B.stl</a>: everything in place, pods included.</li>
+<li>Pins are 1.75 mm filament through 2.0 mm holes, slotted 0.5 mm along the receiver. Each tongue has a stop collar, so the holes line up when it bottoms on the receiver mouth.</li>
+<li><a class="m" href="make_receivers.py">make_receivers.py</a> rebuilds all of these.</li>
+</ul>
+</main>
+<script src="../drivetrain/three.min.js"></script>
+<script src="option-A.js"></script>
+<script src="option-B.js"></script>
+<script src="../base-vehicle/viewer.js"></script>
+</body>
+</html>
