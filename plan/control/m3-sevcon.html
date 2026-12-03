@@ -35,7 +35,7 @@
 
 <h2>What it does</h2>
 <p>The Sevcon's inputs are referenced to the traction pack's negative terminal. Today the hobby relays isolate three of them, but the throttle DAC ties the Arduino's ground to the pack. M3 isolates all of it: light crosses the gap for the contacts, and a digital isolator plus a small isolated DC-DC converter carry the throttle.</p>
-<p><b>Status:</b> rev B is milled and soldered (3 December 2026), with two fixes made by hand, listed under <a href="#asbuilt">As built</a>. Bench testing started 3 December 2026: every test of the board alone (sections 1 to 4 below) passes. The test with M2 is next. It plugs into M1 rev A and M2 rev A as built.</p>
+<p><b>Status:</b> rev B is milled and soldered (3 December 2026), with two fixes made by hand, listed under <a href="#asbuilt">As built</a>. Bench testing started 3 December 2026: every test of the board alone (sections 1 to 4 below) passes, and so does the test with M2 (section 5). Not yet on the car. It plugs into M1 rev A and M2 rev A as built.</p>
 <p>Rev B merges the two rev A designs, a PhotoMOS contact board and a throttle board, which were never built. Their files are linked at the bottom of the <a href="#files">file list</a>.</p>
 
 <h2>The circuit, stage by stage</h2>
@@ -148,7 +148,7 @@
 <h3>5. With M2, then on the car</h3>
 <ol>
 <li>Connect M2's J41 to J62 in place of the bench supply. Contacts close only with the safety loop closed and the heartbeat running. Press and release the e-stop with commands held high: M2 re-enables without a fault.</li>
-<li>Before connecting J64 pin 1 to the car, measure what today's DAC puts on the Sevcon's throttle input (pin 19) at zero and at full throttle. This board must reproduce both.</li>
+<li>Before connecting J64 pin 1 to the car, measure what today's DAC puts on the Sevcon's throttle input (pin 19) at zero and at full throttle. This board must reproduce both. Measured at the DAC's output against B− at the battery pack on 3 December 2026: 0.50 V idle, 1.44 V at full demand (DAC codes 410 and 1179 on a 5.00 V supply).</li>
 </ol>
 
 <h2>Firmware</h2>
@@ -156,7 +156,7 @@
 
 <h2>Not yet verified</h2>
 <ul>
-<li>Bench-tested alone on 3 December 2026 and passing: isolation, the isolated 5 V, the DAC at 0x60 and its three throttle voltages, the throttle falling to 0 V unpowered, FS1, REV and FWD closing only on their own commands (REV and FWD read 25 Ω), and every contact opening with the safe supply off. Not yet tested with M2 or on the car.</li><li>A PhotoMOS usually fails shorted, where a relay usually fails open. A shorted FS1 channel is why FS1 also runs through the e-stop.</li><li><code>+5V_SAFE</code> under load: it sits about 0.3 V under 5 V, and the PhotoMOS LED current depends on it.</li><li>The voltages today's DAC puts on the Sevcon's throttle input, which this board has to match.</li><li>The Sevcon's CAN isolation is a DC reading with a meter; its voltage rating is not known.</li>
+<li>Bench-tested alone on 3 December 2026 and passing: isolation, the isolated 5 V, the DAC at 0x60 and its three throttle voltages, the throttle falling to 0 V unpowered, FS1, REV and FWD closing only on their own commands (REV and FWD read 25 Ω), and every contact opening with the safe supply off. </li><li>Tested with M2 on 3 December 2026 and passing: contacts close only with the loop closed and the heartbeat running; the e-stop, neutral and a stopped heartbeat each open them; after a stopped heartbeat M2 stays latched until the e-stop is cycled. The throttle output holds its voltage when the e-stop opens (the DAC is not on the safe supply); FS1 and the direction contacts are what stop the Sevcon. <code>+5V_SAFE</code> measured 4.74 V with three channels on, and 2.87 V across a 330 Ω resistor: 8.7 mA per PhotoMOS LED against a 5 mA minimum. Not yet on the car.</li><li>A PhotoMOS usually fails shorted, where a relay usually fails open. A shorted FS1 channel is why FS1 also runs through the e-stop.</li><li>The voltages today's DAC puts on the Sevcon's throttle input, which this board has to match.</li><li>The Sevcon's CAN isolation is a DC reading with a meter; its voltage rating is not known.</li>
 </ul>
 
 <footer class="src"><a href="m2-safety.html">← M2 Safety</a> · <a href="../control.html">All modules</a> · <a href="m4-steering.html">M4 Steering →</a></footer>

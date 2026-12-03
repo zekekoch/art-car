@@ -85,7 +85,7 @@ Traction power off throughout; J51 not connected to the car for steps 1 to 4.
 
 - **The supply voltage of today's DAC.** If the Mega feeds it something other than 5.0 V, the firmware's throttle scale needs adjusting. Step 5 of the bench test settles it.
 - **MCP4725 address and header order** on the breakout that is on the car.
-- **Sevcon pin 19 input resistance.** R4 adds 470 Ω in series; against a typical analog input that is a negligible error, but I have not found the figure in the Gen4 manual.
+- **Throttle (Sevcon pin 19) input resistance.** R4 adds 470 Ω in series; against a typical analog input that is a negligible error, but I have not found the figure in the Gen4 manual.
 - **LP2950 heat with CAN fitted.** The ISO1050 can draw 50 to 70 mA from the isolated 5 V. The regulator then dissipates about 0.3 W, which a TO-92 handles but runs warm. Without CAN the load is under 20 mA.
 - **CAN ground: settled 3 December 2026, and this design had it wrong.** It assumed the transceiver's ground, ISO_GND, reaches the Sevcon's CAN port through B1−, and left CAN Ground (Sevcon pin 22) unconnected. The port is isolated from B−, so there is no such path. Do not fit U3; wire the Sevcon's CAN to a logic-side transceiver with CAN Ground (Sevcon pin 22) on logic ground. See `docs/vehicle-facts.md`.
 - **PS1 and A1 footprints** are unassigned here; rev B (`../drive-sevcon-m3-oneboard`) assigns them.

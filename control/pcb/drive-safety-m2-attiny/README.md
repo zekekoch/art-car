@@ -86,14 +86,28 @@ Fuses: lfuse 0x62 (factory default, 1 MHz), hfuse 0xDD, efuse 0xFF.
 | 13 | PA0 | LOOP_C in, through 10 k |
 | 14 | GND | |
 
+## Test log
+
+Newest first. A result without a reading was reported as a pass and not written down at the time.
+
+- **3 December 2026, with M1 and M3 rev B.** Heartbeat from M3's bench sketch on M1's Teensy, wire links on J9 (e-stop) and J7 (neutral switch). Passed, as reported, by LEDs, contact continuity and the sketch's SAFE_OK and NEUTRAL readout: M3's contacts close only with the loop closed and the heartbeat running; pulling the e-stop link opens them with a 3 s brake apply and refitting it re-enables with no fault; neutral opens them with no apply; stopping the heartbeat opens them and latches the fault LED until the e-stop link is cycled. +5V_SAFE read 4.74 V at M3's J62 with three PhotoMOS channels on. Full account: `../drive-sevcon-m3-oneboard/README.md`, Bench test.
+- **2 December 2026, the soldered board.** Milled, soldered and tested against the procedure on `plan/control/m2-safety.html`; passed, as reported.
+- **November 2026, on the breadboard.** All nine bench steps pass.
+
+Worth knowing at the bench: uploading a sketch to the Teensy stops the heartbeat, so M2 comes back latched (steady red). Cycle the e-stop link to clear it. A heartbeat made in the Teensy's main loop was rejected intermittently; make it from a timer.
+
+## Errata
+
+None recorded against the rev A board as built.
+
 ## Unverified
 
-- The firmware has never run on a chip. The desktop test exercises the decisions, not the timer, interrupt or pin setup.
+- ~~The firmware has never run on a chip.~~ It runs on the built board (2 December 2026). The desktop test exercises the decisions, not the timer, interrupt or pin setup.
 - Interrupt priority: a heartbeat edge and a 1 ms tick landing together are handled one after the other; I have not measured the worst-case jitter this adds to the 4 ms and 30 ms limits.
 - The 4 to 30 ms window assumes the Teensy toggles its pin every 5 ms. Change `HB_MIN_MS` and `HB_MAX_MS` if the drive loop runs at a different rate.
 - Everything listed as unverified in the 74HCT123 README about the loop (PhotoMOS LED voltage, switch wetting current, F1 footprint) applies here too.
 
-## Next rev plan
+## Next rev
 
 Agreed with Zeke on 1 December 2026 for the next revision. Plan only: the schematic, board and firmware above are unchanged. The M3 half of section 1 (the 74HCT08 and its resistors) is now drawn in `../drive-sevcon-m3-oneboard`; its J62 expects LOOP_C and an OK output from this board, with an assumed pin order.
 

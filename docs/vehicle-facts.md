@@ -2,7 +2,7 @@
 
 One place for the base vehicle's hard facts: what is fitted, how it is wired, and where each fact comes from. When a doc elsewhere disagrees with this page, check the source listed here and fix the one that is wrong.
 
-Last checked 2 December 2026.
+Last checked 3 December 2026.
 
 ## Motor controller
 
@@ -20,7 +20,7 @@ Last checked 2 December 2026.
 
 Pin 19 is "Pot 1 wiper in". Per the Gen4 DC guide it takes either a 3-wire pot (500 Ω to 10 kΩ, fed from the controller's 5 V on pin 7 or 10 V on pin 6) or a voltage source of 0 to 5 V or 0 to 10 V. It is referenced to the controller's B− terminal, and the guide says the throttle ground must run straight to B−, with no shared path. Leave at least 0.5 V between the top of the valid throttle range and the wire-off fault level.
 
-As commissioned by Byron (still in the controller): voltage input from an MCP4725 DAC, start voltage about 0.7 V, end voltage 1.5 V (`0x2910`, changed from 4.5 V). The DAC idles at about 0.50 V and Triangle sends about 1.45 V, which is near full demand, not 20 %. Pin 6 (pot supply) is cut and unused. M3 keeps the voltage-source approach, isolated and referenced to B−.
+As commissioned by Byron (still in the controller): voltage input from an MCP4725 DAC, start voltage about 0.7 V, end voltage 1.5 V (`0x2910`, changed from 4.5 V). The DAC idles at about 0.50 V and Triangle sends about 1.45 V, which is near full demand, not 20 %. Measured again on 3 December 2026 with a multimeter, red probe on the DAC breakout's OUT pad, black probe on B− at the 48 V battery pack: 0.50 V idle, 1.44 V with Triangle held. A steady reading against B− shows the DAC's ground is tied to B−, the reference the Sevcon uses for this input. The reading is at the DAC end of the throttle wire. From OUT to the throttle input (Sevcon pin 19) the meter read 30 Ω the same day: not a plain wire (the leads alone read 0.3 Ω), and far too low for a divider. Whether it is a series resistor, a connector or the probe contact on the plug is not known; the voltage at pin 19 itself has not been measured. Into an input of 10 kΩ or more, 30 Ω drops under 5 mV at 1.44 V. Pin 19's input resistance is not confirmed. Not being chased: this cable is replaced when the M-boards go in (Zeke, 3 December 2026). Pin 6 (pot supply) is cut and unused. M3 keeps the voltage-source approach, isolated and referenced to B−.
 
 ### Signal connector
 
@@ -81,3 +81,6 @@ With the D9 cable plugged in, CAN High to CAN Low read 40 Ω, so the cable and C
 | Brake | Progressive Automations PA-14P actuator with position feedback on the stock hydraulic brake, 24 V | `plan/base-vehicle.html` |
 | Drive sequence | Direction first, then FS1, then throttle; the Sevcon refuses any other order | walkthrough, commissioning record |
 | Camp power | 58.4 V charger, WZRELB 3000 W pure-sine inverter, stereo | walkthrough |
+| Stance | The deck slopes as the car sits unloaded: the rear rides high because the suspension is set up for more weight in back. Expected to level under load; not measured. | Zeke, 1 December 2026 |
+
+**The 1 December 2026 scans were taken with the rear on a jack.** `base vehicle/measure/Mission District.ply` and the Scaniverse OBJ zip (both kept out of git) show about 27 in from frame to ground at the rear and 18 in at the front, which overstates the natural rake. Frame geometry from those scans is valid; deck heights, ground clearance and wheel-to-frame positions are not the resting stance. Model the frame in its own coordinates with the deck plane as datum, treat rake and ride height as separate parameters, and take them only from tape measurements made with the car off the jack.

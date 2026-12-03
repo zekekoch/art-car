@@ -32,6 +32,7 @@
 <p class="lede">Decisions made, things learned the hard way, the schedule, and the open work, in one place. Edit this file directly: add a row, move an item, strike it when done. Each system page keeps its own detailed open items; this page is the short list across all of them.</p>
 
 <h2 id="open">Open work</h2>
+<p>The state of each drive-controller board and the next step are kept in <a href="docs/status.md"><code>docs/status.md</code></a>, which is updated at the end of every working session. Where a row below disagrees with it, that file is right.</p>
 <h3>Now</h3>
 <div class="scroll"><table>
 <tr><th>#</th><th>Item</th><th>System</th><th>Blocked by</th></tr>
@@ -78,6 +79,12 @@
 <p>Newest first. Older design decisions, September 2026 and before, are in the <a href="history.html#log">History decision log</a>.</p>
 <div class="scroll"><table>
 <tr><th>Date</th><th>Decision</th><th>Why</th><th>Where</th></tr>
+<tr><td>2026-12-03</td><td>Project facts, rules and status live in the repo; Claude's private memory is switched off for this project</td><td>Memory stays on one computer and does not reach the other Mac, cloud sessions or other people</td><td><a href="CLAUDE.md">CLAUDE.md</a>, <a href="docs/status.md">status</a></td></tr>
+<tr><td>2026-12-03</td><td>U3 (ISO1050) is not fitted on M3. The Sevcon's CAN is read by a transceiver at logic potential: CAN High (Sevcon pin 8), CAN Low (Sevcon pin 15), CAN Ground (Sevcon pin 22)</td><td>The Sevcon's CAN port measured isolated from B−, so an isolated transceiver with its bus side on B1− shares no reference with it</td><td><a href="docs/vehicle-facts.md">vehicle facts</a></td></tr>
+<tr><td>2026-12-02</td><td>M3 is one board (rev B), drawn to fit M1 and M2 as built. The M2 redesign around the ATtiny1614 is deferred</td><td>M2 works as built; redesigning both at once would hold up the Sevcon interface</td><td><a href="plan/control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>2026-12-02</td><td>A ULN2003A (DIP) drives M3's PhotoMOS LEDs, not the 74HCT08 first drawn</td><td>The ULN2003A is on hand; the 74HCT08 is not</td><td><a href="plan/control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>2026-12-02</td><td>M3 keeps B1− off J63 and reaches it by a wire link</td><td>No short between neighbouring J63 pins can then look like a direction command</td><td><a href="plan/control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>2026-12-02</td><td>Molex SL headers on every module; WAGO 2601 only where wire gauge needs it. Boards are sized to their parts, with rounded track corners and one tree per net</td><td>SL matches M1 and M2 and keeps cables pluggable; the first M3 layout was 100 mm wide and fits in 65 mm</td><td><a href="control/pcb/CLAUDE.md">board rules</a></td></tr>
 <tr><td>2026-12-01</td><td>Site reorganised around the base vehicle: Base Vehicle, Power, Control. Custom drivetrain moved to History.</td><td>The chassis question is settled</td><td><a href="history.html#custom-drivetrain">History</a></td></tr>
 <tr><td>2026-11-21</td><td>STEER_POT on Teensy pin 27, HEARTBEAT on pin 28</td><td>Both sit above their connectors; two fewer wire jumpers on M1</td><td><a href="control/pcb/drive-board-wiring.md">wiring doc</a></td></tr>
 <tr><td>2026-11-20</td><td>M1 uses Molex SL headers for signals and WAGO 2601 lever blocks only for power</td><td>SL contacts are rated 3 A; brake current stays on the WAGO blocks</td><td><a href="plan/control/m1-core.html">M1</a></td></tr>
@@ -98,6 +105,8 @@
 <tr><td>Reverse was weak because reverse maximum speed was set near 500 rpm</td><td>Raised to 1,000 rpm; reverse then worked</td><td>It is a setting, not a fault</td></tr>
 <tr><td>The Arduino needs its own supply</td><td>Relay chatter stopped when it got one</td><td>M1 has its own regulator and bulk capacitor</td></tr>
 <tr><td>A PhotoMOS fails shorted; a relay fails open</td><td>Datasheet failure modes</td><td>FS1 also runs through the e-stop</td></tr>
+<tr><td>The Sevcon's CAN port is isolated from B−</td><td>Measured 3 December 2026: CAN Ground (Sevcon pin 22) to B− open, CAN High (Sevcon pin 8) to B− 0.003 V</td><td>M3's U3 stays unfitted; CAN goes to a logic-side transceiver</td></tr>
+<tr><td>A soldered wire-link pad can bridge to a track 0.75 mm away, though the board passes DRC at 0.4 mm</td><td>M1's GND link held SDA low, 3 December 2026</td><td>Link pads stay 0.8 mm from other nets and 1 mm from surface-mount pads</td></tr>
 <tr><td>A git pull was pending for a day and the M2–M5 schematics looked lost</td><td>1 December: local master was six commits behind</td><td>Pull before starting a session</td></tr>
 </table></div>
 
