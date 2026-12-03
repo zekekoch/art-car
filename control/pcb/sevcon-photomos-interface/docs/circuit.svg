@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1040" width="1400" height="1040" font-family="Helvetica, Arial, sans-serif">
 <rect width="1400" height="1040" fill="#ffffff"/>
 <text x="40" y="36" font-size="20" fill="#1d1d1f" text-anchor="start" font-weight="bold">M3 Sevcon, contact board (sevcon-photomos-interface rev A): circuit</text>
-<text x="40" y="58" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">Four identical channels, signal flows left to right. Orange numbers match the list at the bottom. "From" notes are the M3 wiring in drive-sevcon-m3/README.md.</text>
+<text x="40" y="58" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">Four identical channels, signal flows left to right. Orange numbers match the list at the bottom. "From" notes are the M3 wiring in drive-sevcon-m3-revA/README.md.</text>
 <rect x="330" y="170" width="140" height="660" fill="#fef9c3" stroke="#1d1d1f" stroke-width="2.5"/>
 <text x="400" y="186" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">9  COM</text>
 <text x="400" y="210" font-size="13" fill="#1d1d1f" text-anchor="middle" font-weight="bold">U1  ULN2003A</text>

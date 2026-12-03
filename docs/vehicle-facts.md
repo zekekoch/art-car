@@ -81,3 +81,6 @@ With the D9 cable plugged in, CAN High to CAN Low read 40 Ω, so the cable and C
 | Brake | Progressive Automations PA-14P actuator with position feedback on the stock hydraulic brake, 24 V | `plan/base-vehicle.html` |
 | Drive sequence | Direction first, then FS1, then throttle; the Sevcon refuses any other order | walkthrough, commissioning record |
 | Camp power | 58.4 V charger, WZRELB 3000 W pure-sine inverter, stereo | walkthrough |
+| Stance | The deck slopes as the car sits unloaded: the rear rides high because the suspension is set up for more weight in back. Expected to level under load; not measured. | Zeke, 1 December 2026 |
+
+**The 1 December 2026 scans were taken with the rear on a jack.** `base vehicle/measure/Mission District.ply` and the Scaniverse OBJ zip (both kept out of git) show about 27 in from frame to ground at the rear and 18 in at the front, which overstates the natural rake. Frame geometry from those scans is valid; deck heights, ground clearance and wheel-to-frame positions are not the resting stance. Model the frame in its own coordinates with the deck plane as datum, treat rake and ride height as separate parameters, and take them only from tape measurements made with the car off the jack.

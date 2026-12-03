@@ -83,7 +83,7 @@ o.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="
 o.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
 text(40, 36, "M3 Sevcon, contact board (sevcon-photomos-interface rev A): circuit", 20, INK, "start", "bold")
 text(40, 58, "Four identical channels, signal flows left to right. Orange numbers match the list at the bottom. "
-             "\"From\" notes are the M3 wiring in drive-sevcon-m3/README.md.", 12, GREY)
+             "\"From\" notes are the M3 wiring in drive-sevcon-m3-revA/README.md.", 12, GREY)
 
 TX = 200                 # J1 terminals
 UL, UR = 330, 470        # U1 ULN2003A

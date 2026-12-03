@@ -40,7 +40,7 @@
 
 <h2>The circuit, stage by stage</h2>
 <figure>
-  <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/circuit.svg"><img src="../../control/pcb/drive-sevcon-m3-oneboard/docs/circuit.svg" alt="M3 one-board rev B circuit diagram"></a>
+  <a href="../../control/pcb/drive-sevcon-m3-revB/docs/circuit.svg"><img src="../../control/pcb/drive-sevcon-m3-revB/docs/circuit.svg" alt="M3 one-board rev B circuit diagram"></a>
   <figcaption>The circuit redrawn for reading. The numbers match the list below.</figcaption>
 </figure>
 <ol>
@@ -56,13 +56,13 @@
 
 <h2>The board and its parts</h2>
 <figure>
-  <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/populate-top.svg"><img src="../../control/pcb/drive-sevcon-m3-oneboard/docs/populate-top.svg" alt="M3 one-board, top side: where each through-hole part and wire link goes"></a>
+  <a href="../../control/pcb/drive-sevcon-m3-revB/docs/populate-top.svg"><img src="../../control/pcb/drive-sevcon-m3-revB/docs/populate-top.svg" alt="M3 one-board, top side: where each through-hole part and wire link goes"></a>
   <figcaption>Top (plain side): the through-hole parts and the wire links. 65 × 80 mm. Red marks pin 1 of each header, the + lead of C3 and the cathode of D1. The LED's short lead, by the flat on its rim, goes in the red pad. Link L1 cannot be fitted as drawn: see <a href="#asbuilt">As built</a>.</figcaption>
 </figure><figure>
-  <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/populate-bottom.svg"><img src="../../control/pcb/drive-sevcon-m3-oneboard/docs/populate-bottom.svg" alt="M3 one-board, copper side: where each surface-mount part goes"></a>
-  <figcaption>Bottom (copper side), drawn as you see it with the copper facing you: the surface-mount parts. Leave U3 off. Print-ready: <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/assembly-bottom.pdf">assembly-bottom.pdf</a>.</figcaption>
+  <a href="../../control/pcb/drive-sevcon-m3-revB/docs/populate-bottom.svg"><img src="../../control/pcb/drive-sevcon-m3-revB/docs/populate-bottom.svg" alt="M3 one-board, copper side: where each surface-mount part goes"></a>
+  <figcaption>Bottom (copper side), drawn as you see it with the copper facing you: the surface-mount parts. Leave U3 off. Print-ready: <a href="../../control/pcb/drive-sevcon-m3-revB/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../control/pcb/drive-sevcon-m3-revB/docs/assembly-bottom.pdf">assembly-bottom.pdf</a>.</figcaption>
 </figure><figure>
-  <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/board-bottom-labeled.svg"><img src="../../control/pcb/drive-sevcon-m3-oneboard/docs/board-bottom-labeled.svg" alt="M3 one-board, copper side with tracks, parts and pins named"></a>
+  <a href="../../control/pcb/drive-sevcon-m3-revB/docs/board-bottom-labeled.svg"><img src="../../control/pcb/drive-sevcon-m3-revB/docs/board-bottom-labeled.svg" alt="M3 one-board, copper side with tracks, parts and pins named"></a>
   <figcaption>The copper side again, for probing: tracks and connector pins named. Click to open it full size.</figcaption>
 </figure>
 <div class="scroll"><table>
@@ -88,29 +88,30 @@
 <tr><td>J65, J66</td><td>2-pin header, Molex SL 2 pin</td><td>Spare command in and spare contact out; optional</td></tr>
 </table></div>
 
+<p>The connector pin orders in this table are copied from the Connectors section of the <a href="https://github.com/zekekoch/art-car/blob/master/control/pcb/drive-sevcon-m3-revB/README.md#connectors">README</a>, which is the source; where the two differ, the README is right.</p>
 <h2 id="asbuilt">As built: two fixes made by hand</h2>
 <ul>
 <li><b>Link L1 is on the copper side.</b> As drawn, L1's upper hole is inside the pad of U6 pin 5, under the lead, so the top-side jumper cannot be soldered. L1 is the only path from the FWD and REV contact returns to B1−. On this board it is a short insulated wire on the copper side, from L1's lower pad to the lead of U6 pin 5, run outboard of U6 and clear of the isolation gap.</li>
 <li><b>The DAC breakout is a SparkFun board, wired with two crossovers.</b> Its header reads OUT, GND, SCL, SDA, VCC, GND; the pads expect VOUT, A0 (ground), SDA, SCL, GND, VDD, counting from the centre of the board toward J64. OUT and the first GND fit. SCL and SDA are crossed with wires, and VCC goes to the VDD pad at the J64 end. Plugged straight in, it would be powered backwards.</li>
 </ul>
-<p>Both are corrected in the next revision, which also drops the CAN parts. Details: <a href="../../control/pcb/drive-sevcon-m3-oneboard/README.md">README</a>.</p>
+<p>Both are corrected in the next revision, which also drops the CAN parts. Details: <a href="../../control/pcb/drive-sevcon-m3-revB/README.md">README</a>.</p>
 
 <h2 id="files">Files</h2>
 <div class="scroll"><table>
 <tr><th>File</th><th>What</th></tr>
-<tr><td><a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
-<tr><td><a href="../../control/pcb/drive-sevcon-m3-oneboard/drive-sevcon-m3-oneboard.kicad_pro">drive-sevcon-m3-oneboard.kicad_pro</a></td><td>Project file: open this one in KiCad 10</td></tr>
-<tr><td><a href="../../control/pcb/drive-sevcon-m3-oneboard/drive-sevcon-m3-oneboard.kicad_sch">drive-sevcon-m3-oneboard.kicad_sch</a></td><td>Schematic</td></tr>
-<tr><td><a href="../../control/pcb/drive-sevcon-m3-oneboard/drive-sevcon-m3-oneboard.kicad_pcb">drive-sevcon-m3-oneboard.kicad_pcb</a></td><td>Board layout</td></tr>
-<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-sevcon-m3-oneboard/fab">fab/</a></td><td>Gerbers and drill file for Bantam / Othermill</td></tr>
-<tr><td><a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/populate-top.svg">populate-top.svg</a> · <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/populate-bottom.svg">populate-bottom.svg</a></td><td>Placement sheets for soldering each side</td></tr>
-<tr><td><a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/board-bottom-labeled.svg">board-bottom-labeled.svg</a></td><td>Copper side with every track, part and pin named, for probing</td></tr>
-<tr><td><a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/bom.csv">bom.csv</a></td><td>Parts list</td></tr>
-<tr><td><a href="../../control/pcb/drive-sevcon-m3-oneboard/README.md">README.md</a></td><td>Design notes, pin tables, known flaws, open items</td></tr>
-<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-sevcon-m3-oneboard">whole folder</a></td><td>Everything, on GitHub</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/drive-sevcon-m3-revB.kicad_pro">drive-sevcon-m3-revB.kicad_pro</a></td><td>Project file: open this one in KiCad 10</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/drive-sevcon-m3-revB.kicad_sch">drive-sevcon-m3-revB.kicad_sch</a></td><td>Schematic</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/drive-sevcon-m3-revB.kicad_pcb">drive-sevcon-m3-revB.kicad_pcb</a></td><td>Board layout</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-sevcon-m3-revB/fab">fab/</a></td><td>Gerbers and drill file for Bantam / Othermill</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/docs/populate-top.svg">populate-top.svg</a> · <a href="../../control/pcb/drive-sevcon-m3-revB/docs/populate-bottom.svg">populate-bottom.svg</a></td><td>Placement sheets for soldering each side</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/docs/board-bottom-labeled.svg">board-bottom-labeled.svg</a></td><td>Copper side with every track, part and pin named, for probing</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/docs/bom.csv">bom.csv</a></td><td>Parts list</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/README.md">README.md</a></td><td>Design notes, pin tables, known flaws, open items</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-sevcon-m3-revB">whole folder</a></td><td>Everything, on GitHub</td></tr>
 <tr><td><b>Rev A, two boards, never built</b></td><td></td></tr>
 <tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/sevcon-photomos-interface">sevcon-photomos-interface</a></td><td>The contact board: schematic, layout and fab files</td></tr>
-<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-sevcon-m3">drive-sevcon-m3</a></td><td>The throttle board: schematic only</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-sevcon-m3-revA">drive-sevcon-m3-revA</a></td><td>The throttle board: schematic only</td></tr>
 </table></div>
 
 <h2>Testing this board alone</h2>
@@ -129,7 +130,7 @@
 </ol>
 <h3>3. Throttle</h3>
 <ol>
-<li>Plug M1's J11 into J60, power M1 from J1 and load <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/m3_bench_test/m3_bench_test.ino">m3_bench_test.ino</a>. It scans I2C on start: the SparkFun breakout on this board answers at 0x60 (Adafruit's would be 0x62). Without M1, a bare Teensy needs 4.7 k pull-ups from SDA and SCL to 3.3 V, and 3.3 V on J60 pin 7.</li>
+<li>Plug M1's J11 into J60, power M1 from J1 and load <a href="../../control/pcb/drive-sevcon-m3-revB/docs/m3_bench_test/m3_bench_test.ino">m3_bench_test.ino</a>. It scans I2C on start: the SparkFun breakout on this board answers at 0x60 (Adafruit's would be 0x62). Without M1, a bare Teensy needs 4.7 k pull-ups from SDA and SCL to 3.3 V, and 3.3 V on J60 pin 7.</li>
 <li>Send <code>E</code> to write 0 to the DAC's EEPROM, cycle the power and send <code>d</code>: output and EEPROM both read 0. This breakout arrived set to 2048, so it powered up at 2.5 V.</li>
 <li>Write 0, 2048 and 4095 (<code>z</code>, <code>m</code>, <code>x</code>). J64 pin 1 (THROTTLE) against J64 pin 2 reads about 0 V, 2.5 V and 5.0 V.</li>
 <li>Remove the 5 V. J64 pin 1 falls to 0 V.</li>
@@ -152,7 +153,7 @@
 </ol>
 
 <h2>Firmware</h2>
-<ul><li>No firmware on the board. The Teensy drives FWD, REV and FS1 on pins 2, 3 and 4 (high = contact closed) and the DAC over I2C on pins 18 and 19.</li><li>Bench test: <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/m3_bench_test/m3_bench_test.ino">m3_bench_test.ino</a>.</li><li>The DAC on this board is at I2C address 0x60 (SparkFun breakout). Scan again if the breakout is changed.</li><li>Write 0 to the MCP4725's EEPROM once, so it powers up at zero throttle.</li></ul>
+<ul><li>No firmware on the board. The Teensy drives FWD, REV and FS1 on pins 2, 3 and 4 (high = contact closed) and the DAC over I2C on pins 18 and 19.</li><li>Bench test: <a href="../../control/pcb/drive-sevcon-m3-revB/docs/m3_bench_test/m3_bench_test.ino">m3_bench_test.ino</a>.</li><li>The DAC on this board is at I2C address 0x60 (SparkFun breakout). Scan again if the breakout is changed.</li><li>Write 0 to the MCP4725's EEPROM once, so it powers up at zero throttle.</li></ul>
 
 <h2>Not yet verified</h2>
 <ul>

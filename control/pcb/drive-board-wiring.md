@@ -69,7 +69,7 @@ Outputs sink current, so step is active-low in firmware. 48 V, motor and encoder
 
 ### J5 Sevcon (M3, isolated side) — 2601-1105 + 2601-1104
 
-This table is the signal list. The M3 schematic splits it across two connectors: FWD, REV, FS1 and their returns are on the existing PhotoMOS board's J2, and THROTTLE, B-, CAN H and CAN L are on J51 of `control/pcb/drive-sevcon-m3`. Sevcon pin 22 (CAN GND) is left unconnected. **The CAN rows below are superseded (3 December 2026):** the Sevcon's CAN port measured isolated from B−, so it must not go through M3's battery-side transceiver. Wire CAN High (Sevcon pin 8), CAN Low (Sevcon pin 15) and CAN Ground (Sevcon pin 22) to a logic-side CAN node instead, with CAN Ground on logic ground and never on B1−. See `docs/vehicle-facts.md`, "CAN port is isolated from B−". The one-board rev B schematic (`control/pcb/drive-sevcon-m3-oneboard`) puts them on J63 (switches) and J64 (throttle and CAN).
+This table is the signal list. The M3 schematic splits it across two connectors: FWD, REV, FS1 and their returns are on the existing PhotoMOS board's J2, and THROTTLE, B-, CAN H and CAN L are on J51 of `control/pcb/drive-sevcon-m3-revA`. Sevcon pin 22 (CAN GND) is left unconnected. **The CAN rows below are superseded (3 December 2026):** the Sevcon's CAN port measured isolated from B−, so it must not go through M3's battery-side transceiver. Wire CAN High (Sevcon pin 8), CAN Low (Sevcon pin 15) and CAN Ground (Sevcon pin 22) to a logic-side CAN node instead, with CAN Ground on logic ground and never on B1−. See `docs/vehicle-facts.md`, "CAN port is isolated from B−". The one-board rev B schematic (`control/pcb/drive-sevcon-m3-revB`) puts them on J63 (switches) and J64 (throttle and CAN).
 
 | Pin | Net | To |
 |---|---|---|
@@ -133,7 +133,7 @@ Brake behaviour:
 
 **Verify:** that fully retracting the PA-14P is mechanically safe for the brake linkage. If not, neutral needs a timed retract instead.
 
-M2 is built from `control/pcb/drive-safety-m2-attiny` (chosen 11 November 2026). `drive-safety-m2` is the 74HCT123 version, kept as a no-code fallback.
+M2 is built from `control/pcb/drive-safety-m2-revA` (chosen 11 November 2026). `drive-safety-m2-hct123` is the 74HCT123 version, kept as a no-code fallback.
 
 ## Teensy 4.1 pin map (proposed)
 

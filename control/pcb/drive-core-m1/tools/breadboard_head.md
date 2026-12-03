@@ -24,4 +24,4 @@ If your board's rails are split at the middle, bridge each one at rows 31-32.
 4. **5 V inputs.** Touch marker 4 to 5 V: pin 32 reads about 3.2 V. Same for marker 5 and pin 33.
 5. **Lights link.** LED and nothing else between markers 11 and 12 (long lead to 11). Drive pin 29 high: it lights.
 6. **CAN idle.** With the terminator link fitted, markers 13 and 14 both read about 2.3 V and 120 ohm between them with power off.
-7. **With the M2 breadboard.** Join markers 1 to 5 to the same numbers on the M2 board and run `drive-safety-m2/docs/heartbeat_test`. M2's heartbeat and safe LEDs light, and pin 32 goes high.
+7. **With the M2 breadboard.** Join markers 1 to 5 to the same numbers on the M2 board and run `drive-safety-m2-hct123/docs/heartbeat_test`. M2's heartbeat and safe LEDs light, and pin 32 goes high.

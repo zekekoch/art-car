@@ -24,6 +24,10 @@ An electric art car on a Taylor-Dunn B 2-48 burden carrier, driven by wire, carr
 | Sevcon Gen4 DC product guide | [`manuals/`](manuals/) |
 | Manuals for vehicles studied but not bought (CPC, MC-480) | [`history/manuals/`](history/manuals/) |
 | Interactive models | [`model/`](model/) |
+| Where things stand and what is next | [`docs/status.md`](docs/status.md) |
+| Facts measured on the car | [`docs/vehicle-facts.md`](docs/vehicle-facts.md) |
+| Tools, parts on hand, preferences | [`docs/bench.md`](docs/bench.md) |
+| Rules for agents and people; skills (`/wrap`, `/record-fact`, `/board-check`) | [`CLAUDE.md`](CLAUDE.md), [`control/pcb/CLAUDE.md`](control/pcb/CLAUDE.md), [`.claude/`](.claude/) |
 | Working notes | [`notebook/art-car-design-notebook.html`](notebook/art-car-design-notebook.html), [`loveseat.md`](loveseat.md) |
 | Sketches and renderings | [`sketches/`](sketches/) (originals) · [`img/`](img/) (web-sized copies) |
 | Parts orders | [`orders/`](orders/) |

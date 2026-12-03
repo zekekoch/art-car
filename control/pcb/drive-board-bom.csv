@@ -20,7 +20,7 @@ Qty,Manufacturer Part Number,Manufacturer,Description,Module,Status,Notes
 1,ISO1050DUBR,Texas Instruments,Isolated CAN transceiver SOP-8,M3,optional,Only for reading the Sevcon over CAN
 2,SN65HVD230DR,Texas Instruments,3.3 V CAN transceiver SOIC-8,M1 + control box,buy,One each end of the control cable
 1,SN74AHCT125DR,Texas Instruments,Quad buffer SOIC-14,M4,buy,Step dir and enable
-1,ATTINY84A-SSU,Microchip,8-bit microcontroller SOIC-14,M2,buy,Watchdog and brake auto-apply timer; firmware in drive-safety-m2-attiny
+1,ATTINY84A-SSU,Microchip,8-bit microcontroller SOIC-14,M2,buy,Watchdog and brake auto-apply timer; firmware in drive-safety-m2-revA
 1,ATTINY84A-PU,Microchip,8-bit microcontroller DIP-14,M2 breadboard,buy,For the breadboard test
 1,USBasp or similar,any,AVR ISP programmer,Tools,buy,Skip if you already have one; a spare Teensy can also act as an ISP
 1,2x3 pin header 2.54 mm,any,AVR ISP header,M2,buy,

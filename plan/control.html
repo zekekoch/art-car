@@ -68,6 +68,7 @@
 
 <h2>Sevcon Gen4</h2>
 <p>The Gen4 needs three switch inputs and one analog voltage. A switch input is “on” when its pin is connected to battery negative (B1−).</p>
+<p>This table is a summary. The full connector table, with the source of each entry and the measurements behind the CAN rows, is in <a href="https://github.com/zekekoch/art-car/blob/master/docs/vehicle-facts.md"><code>docs/vehicle-facts.md</code></a>; where the two differ, that file is right.</p>
 <div class="scroll"><table>
 <tr><th>Signal</th><th>Sevcon pin</th><th>Meaning</th></tr>
 <tr><td>FWD</td><td>18</td><td>Forward selected</td></tr>
@@ -92,8 +93,8 @@
 <div class="scroll"><table>
 <tr><th>What</th><th>Where</th><th>State</th></tr>
 <tr><td>M1 bench test (Teensy 4.1)</td><td><a href="../control/pcb/drive-core-m1/docs/m1_bench_test/m1_bench_test.ino">m1_bench_test.ino</a></td><td>Prints every input, toggles every output by keystroke</td></tr>
-<tr><td>M2 safety firmware (ATtiny84A, C)</td><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-safety-m2-attiny/firmware">drive-safety-m2-attiny/firmware</a></td><td>710 bytes; 17 logic checks pass on the desktop; bench-tested on the breadboard</td></tr>
-<tr><td>Heartbeat test (spare Teensy)</td><td><a href="../control/pcb/drive-safety-m2/docs/heartbeat_test/heartbeat_test.ino">heartbeat_test.ino</a></td><td>Drives M2 on a breadboard</td></tr>
+<tr><td>M2 safety firmware (ATtiny84A, C)</td><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-safety-m2-revA/firmware">drive-safety-m2-revA/firmware</a></td><td>710 bytes; 17 logic checks pass on the desktop; bench-tested on the breadboard</td></tr>
+<tr><td>Heartbeat test (spare Teensy)</td><td><a href="../control/pcb/drive-safety-m2-hct123/docs/heartbeat_test/heartbeat_test.ino">heartbeat_test.ino</a></td><td>Drives M2 on a breadboard</td></tr>
 <tr><td>Teensy 4.1 drive firmware</td><td>—</td><td>Not started. Pin map in <a href="../control/pcb/drive-board-wiring.md">drive-board-wiring.md</a></td></tr>
 <tr><td>Control box firmware and CAN message set</td><td>—</td><td>Not started</td></tr>
 <tr><td>Sevcon CAN sniffer (Python)</td><td><a href="../scripts/sevcon_sniff.py">sevcon_sniff.py</a></td><td></td></tr>

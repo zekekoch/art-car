@@ -94,6 +94,31 @@ J10 to J15 exist only while the modules are separate boards. J12's +3V3 comes fr
 - **D1 and D2 may need a heatsink** at brake stall current.
 - **The layout is machine-routed** from the order, waypoints and keep-outs in `tools/route_*.txt`. It passes DRC, but nobody has looked at it for noise or current sharing, and a hand pass in KiCad could remove some links.
 
+## Test log
+
+Newest first. A result without a reading was reported as a pass and not written down at the time.
+
+- **3 December 2026, as the host for M3's bench test.** The first I2C scan found nothing and SDA read 0.3 Ω to GND at J11 pins 1 and 2 (GND and SDA). Cause: the solder on the lower pad of the 4-pitch GND link (14.2, 52.0) had bridged to the SDA track. Cleared; the scan then found M3's MCP4725 at 0x60. M1 went on to drive FS1, REV, FWD and the heartbeat through M3's and M2's tests (`../drive-sevcon-m3-revB/README.md`, Bench test).
+- **2 December 2026.** Board built and tested; passed, as reported. Wired to M2 on the bench the same day (photo on `plan/control/m2-safety.html`).
+- **1 December 2026.** Bench sketch changed to a 100 Hz heartbeat, the rate M2 expects.
+- **25 November 2026.** The checks made before fitting the Teensy passed, as reported. With the Teensy fitted and powered over USB it did not blink and ran hot: 3.3 V was shorted to GND. Cause: copper the mill had left between a Teensy pin and its neighbour. Cleared. The same bridge was on a second, mostly unpopulated board.
+
+## Errata
+
+The rev A board as built differs from the drawing, or needs care, in these ways:
+
+- **Link pads close to other nets.** One bridged to SDA (above). The other tight ones are listed under Board, Wire links.
+- **The mill leaves copper between Teensy socket pins** unless the isolation cut is widened (25 November 2026). Check 3.3 V to GND before fitting the Teensy.
+- **Substitutions on the built board** (24 November 2026; the designators were not written down): 12 k in place of 18 k in 1206; C2 needs its 50 V rating, so a 25 V part was not fitted in its place.
+- **Schottky diodes D1 and D2** do not seat fully in their holes (24 November 2026).
+- **The first board was milled mirrored** (23 November 2026) and remilled.
+
+## Next rev
+
+- Keep every link pad at least 0.8 mm from any other net's track, and add that check to `tools/make_pcb.py`.
+- Widen the isolation cut between the Teensy socket pads.
+- Check the D1 and D2 hole size against the parts.
+
 ## Regenerating
 
 `KICAD_APP=/Applications/KiCad/KiCad.app tools/build.sh` rewrites the library, footprints, schematic and board, then runs ERC and DRC and exports `fab/` and `docs/`. It overwrites the schematic and the board, so use it only until you start editing in KiCad. `tools/build.sh --sch` stops after the schematic.
