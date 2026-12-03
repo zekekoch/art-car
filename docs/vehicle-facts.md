@@ -30,14 +30,14 @@ As commissioned by Byron (still in the controller): voltage input from an MCP472
 |---|---|---|---|
 | 1 | Key switch in | Pack voltage with key on | not M3 |
 | 3 | Digital input 3, usually FS1 | FS1 (foot switch), switched to B− | FS1 pin 3: matches |
-| 8 | CAN High | CAN H | optional ISO1050 |
+| 8 | CAN High | CAN H | not through M3: port is isolated, see the CAN note below |
 | 11 | Digital input 2, usually REV | Reverse, switched to B− | REV pin 11: matches |
-| 15 | CAN Low | See note below | optional ISO1050 |
+| 15 | CAN Low | See note below | not through M3: port is isolated, see the CAN note below |
 | 16 | Output supply + (battery voltage to the contactor coil's high side) | Line contactor coil | not M3 |
 | 17 | Contactor out 1, low side, usually the line contactor | Line contactor coil | not M3 |
 | 18 | Digital input 1, usually FWD | Forward, switched to B− | FWD pin 18: matches |
 | 19 | Pot 1 wiper in (throttle) | Throttle from DAC | throttle pin 19: matches |
-| 22 | CAN ground (not B−) | CAN ground | optional ISO1050 |
+| 22 | CAN ground (not B−) | CAN ground | to the logic-side CAN node's ground, never B1− |
 | 23 | CAN termination: link to pin 15 to switch in the internal 120 Ω | Jumper to 15 | |
 
 Cut and insulated in the new plug: 2, 4, 5, 6, 7, 9, 10, 12, 13, 14, 20, 21 (`sevcon_new_plug_keep_cut.png`).
@@ -45,6 +45,21 @@ Cut and insulated in the new plug: 2, 4, 5, 6, 7, 9, 10, 12, 13, 14, 20, 21 (`se
 Digital inputs 1 to 3 are type A/B: about 68 to 82 kΩ to B+ and 70 kΩ to B−, so a switch to B− works as the car is wired now, and only about 1 mA flows.
 
 **Pin pictures corrected 2 Dec 2026.** `sevcon_pinout_front.png`, `sevcon_pinout_wireside.png` and `sevcon_new_plug_keep_cut.png` used to label pin 23 "CAN Low" and pin 15 "CAN term", and the M3 docs wired CAN Low to 23. The guide has them the other way round: 15 is CAN Low and 23 is the termination link. With the 15–23 jumper in place it worked either way, but if the jumper is ever removed (for example, if another node becomes the bus end), the CAN Low wire must be on pin 15. The pictures, the M3 README, `drive-board-wiring.md`, the control page and the M3 circuit drawing now say pin 15. The pictures also used to mark pins 16/17 as "which is which unverified"; per the guide, 16 is the battery-voltage supply and 17 the switched low side, and the pinout pictures now say so.
+
+**CAN port is isolated from B−. Measured 3 Dec 2026.** The guide only says CAN ground (pin 22) "should not be connected to B-", which doesn't say whether the port is isolated. Measured at the D9 breakout on the Sevcon's CAN wires, with the D9 cable to the CANable unplugged, against the controller's B− stud:
+
+| Measurement | Reading | If tied to B− it would read |
+|---|---|---|
+| CAN ground (pin 22) to B−, pack disconnected | open | near 0 Ω |
+| CAN High (pin 8) to B−, key on | 0.003 V | about 2.5 V |
+| CAN High (pin 8) to CAN ground (pin 22), key on | 2.96 V | (shows the transceiver was powered) |
+| CAN High (pin 8) to CAN Low (pin 15), key off | 120 Ω | (the internal terminator, via the 15–23 jumper) |
+
+So the Sevcon's CAN transceiver is referenced to CAN ground (pin 22), with no DC path to B−. A CAN node at logic potential can connect to pins 8, 15 and 22 directly; pin 22 goes to that node's ground and stays off B1−. This is a DC measurement with a multimeter: it does not give the isolation's voltage rating.
+
+**What this changes on M3.** M3's optional CAN circuit (U3, ISO1050, on both the rev A board and the one-board rev B) was drawn on the assumption that the Sevcon's CAN was referenced to B−: U3's bus side sits on ISO_GND (B1−) and pin 22 is left unconnected. With the port isolated, U3 and the Sevcon share no reference. **Do not fit U3.** To read the Sevcon over CAN, wire CAN High (pin 8), CAN Low (pin 15) and CAN ground (pin 22) to a transceiver at logic potential, for example M1's U4 on the control-box bus at 500 kbit/s. The next M3 revision drops U3, C7, C8, R6, R7, JP1, J61 and the CAN pins on J64.
+
+With the D9 cable plugged in, CAN High to CAN Low read 40 Ω, so the cable and CANable side has two terminators (60 Ω). The bus should have two in total, the Sevcon's and one at the other end.
 
 ## Earlier mix-ups, settled
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -8 161.0 93.0" width="1449" height="837">
 <rect x="-3" y="-8" width="161.0" height="93.0" fill="#fff"/>
-<text x="0" y="-3" font-family="Helvetica,Arial,sans-serif" font-size="3" font-weight="bold" fill="#111">M1 Core, bottom (copper side): surface-mount parts, drawn as you see it with the copper facing you</text>
+<text x="0" y="-3" font-family="Helvetica,Arial,sans-serif" font-size="3" font-weight="bold" fill="#111">M3 Sevcon, bottom (copper side): surface-mount parts, drawn as you see it with the copper facing you</text>
 <rect x="0" y="0" width="65.00" height="80.00" fill="#fcfcfa" stroke="#333" stroke-width="0.3"/>
 <g stroke="#e3e3e3" stroke-linecap="round" fill="none">
 <line x1="26.00" y1="60.40" x2="22.60" y2="60.40" stroke-width="0.40"/>
@@ -701,24 +701,24 @@
 <g font-size="1.76" stroke-width="0.39"><text x="15.10" y="19.68" font-weight="bold">U5</text><text x="15.10" y="21.67">AQW210EHA</text></g>
 <text x="25.80" y="19.14" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R22</tspan> 330</text>
 <text x="10.00" y="56.43" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R4</tspan> 470</text>
-<text transform="rotate(-90 47.00 48.60)" x="47.00" y="49.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C4</tspan> 100n</text>
-<text x="44.20" y="58.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C1</tspan> 4.7u</text>
+<text transform="rotate(-90 47.00 48.60)" x="47.00" y="49.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C4</tspan> .1uF</text>
+<text x="44.20" y="58.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C1</tspan> 4.7uF</text>
 <text transform="rotate(-90 31.08 63.40)" x="31.08" y="63.83" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R1</tspan> 680</text>
-<text x="33.60" y="58.21" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C2</tspan> 4.7u</text>
-<text x="36.87" y="11.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C10</tspan> 100n</text>
+<text x="33.60" y="58.21" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C2</tspan> 4.7uF</text>
+<text x="36.87" y="11.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C10</tspan> .1uF</text>
 <text x="25.80" y="24.22" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R21</tspan> 330</text>
-<text x="34.00" y="49.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C5</tspan> 100n</text>
-<text transform="rotate(-90 17.40 59.30)" x="17.40" y="59.71" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C8</tspan> 100n</text>
+<text x="34.00" y="49.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C5</tspan> .1uF</text>
+<text transform="rotate(-90 17.40 59.30)" x="17.40" y="59.71" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C8</tspan> .1uF</text>
 <text transform="rotate(-90 29.50 46.00)" x="29.50" y="46.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R3</tspan> 4.7k</text>
 <text x="25.80" y="34.38" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R23</tspan> 330</text>
 <text transform="rotate(-90 48.50 67.37)" x="48.50" y="67.80" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R7</tspan> 10k</text>
-<text x="9.00" y="46.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C6</tspan> 100n</text>
+<text x="9.00" y="46.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C6</tspan> .1uF</text>
 <text x="25.80" y="29.30" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R20</tspan> 330</text>
 <g font-size="1.64" stroke-width="0.36"><text x="40.00" y="43.70" font-weight="bold">U1</text><text x="40.00" y="45.56">ISO1540</text></g>
 <text transform="rotate(-90 16.60 72.83)" x="16.60" y="73.26" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R6</tspan> 120</text>
 <g font-size="1.90" stroke-width="0.42"><text x="40.00" y="69.76" font-weight="bold">U3</text><text x="40.00" y="71.91">ISO1050DUB</text></g>
 <text transform="rotate(-90 25.50 47.60)" x="25.50" y="48.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R2</tspan> 4.7k</text>
-<text x="49.00" y="63.81" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C7</tspan> 100n</text>
+<text x="49.00" y="63.81" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C7</tspan> .1uF</text>
 <text x="9.00" y="48.81" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R5</tspan> 100k</text>
 <g font-size="1.76" stroke-width="0.39"><text x="15.10" y="29.84" font-weight="bold">U6</text><text x="15.10" y="31.83">AQW210EHA</text></g>
 </g>
@@ -726,24 +726,24 @@
 <g font-size="1.76" stroke-width="0.39"><text x="15.10" y="19.68" font-weight="bold">U5</text><text x="15.10" y="21.67">AQW210EHA</text></g>
 <text x="25.80" y="19.14" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R22</tspan> 330</text>
 <text x="10.00" y="56.43" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R4</tspan> 470</text>
-<text transform="rotate(-90 47.00 48.60)" x="47.00" y="49.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C4</tspan> 100n</text>
-<text x="44.20" y="58.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C1</tspan> 4.7u</text>
+<text transform="rotate(-90 47.00 48.60)" x="47.00" y="49.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C4</tspan> .1uF</text>
+<text x="44.20" y="58.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C1</tspan> 4.7uF</text>
 <text transform="rotate(-90 31.08 63.40)" x="31.08" y="63.83" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R1</tspan> 680</text>
-<text x="33.60" y="58.21" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C2</tspan> 4.7u</text>
-<text x="36.87" y="11.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C10</tspan> 100n</text>
+<text x="33.60" y="58.21" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C2</tspan> 4.7uF</text>
+<text x="36.87" y="11.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C10</tspan> .1uF</text>
 <text x="25.80" y="24.22" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R21</tspan> 330</text>
-<text x="34.00" y="49.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C5</tspan> 100n</text>
-<text transform="rotate(-90 17.40 59.30)" x="17.40" y="59.71" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C8</tspan> 100n</text>
+<text x="34.00" y="49.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C5</tspan> .1uF</text>
+<text transform="rotate(-90 17.40 59.30)" x="17.40" y="59.71" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C8</tspan> .1uF</text>
 <text transform="rotate(-90 29.50 46.00)" x="29.50" y="46.41" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R3</tspan> 4.7k</text>
 <text x="25.80" y="34.38" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R23</tspan> 330</text>
 <text transform="rotate(-90 48.50 67.37)" x="48.50" y="67.80" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R7</tspan> 10k</text>
-<text x="9.00" y="46.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C6</tspan> 100n</text>
+<text x="9.00" y="46.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C6</tspan> .1uF</text>
 <text x="25.80" y="29.30" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R20</tspan> 330</text>
 <g font-size="1.64" stroke-width="0.36"><text x="40.00" y="43.70" font-weight="bold">U1</text><text x="40.00" y="45.56">ISO1540</text></g>
 <text transform="rotate(-90 16.60 72.83)" x="16.60" y="73.26" font-size="1.21" stroke-width="0.27"><tspan font-weight="bold">R6</tspan> 120</text>
 <g font-size="1.90" stroke-width="0.42"><text x="40.00" y="69.76" font-weight="bold">U3</text><text x="40.00" y="71.91">ISO1050DUB</text></g>
 <text transform="rotate(-90 25.50 47.60)" x="25.50" y="48.01" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R2</tspan> 4.7k</text>
-<text x="49.00" y="63.81" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C7</tspan> 100n</text>
+<text x="49.00" y="63.81" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C7</tspan> .1uF</text>
 <text x="9.00" y="48.81" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">R5</tspan> 100k</text>
 <g font-size="1.76" stroke-width="0.39"><text x="15.10" y="29.84" font-weight="bold">U6</text><text x="15.10" y="31.83">AQW210EHA</text></g>
 </g>
@@ -756,11 +756,11 @@
 <text x="71.0" y="18.5" font-weight="bold">4.7k</text><text x="105.0" y="18.5">R2 R3</text><text x="125.0" y="18.5" fill="#777" font-size="1.6">R_1206_3216Metric</text>
 <text x="71.0" y="21.8" font-weight="bold">470</text><text x="105.0" y="21.8">R4</text><text x="125.0" y="21.8" fill="#777" font-size="1.6">R_1206_3216Metric</text>
 <text x="71.0" y="25.1" font-weight="bold">680</text><text x="105.0" y="25.1">R1</text><text x="125.0" y="25.1" fill="#777" font-size="1.6">R_1206_3216Metric</text>
-<text x="71.0" y="28.4" font-weight="bold">100n</text><text x="105.0" y="28.4">C4 C5 C6 C7 C8 C10</text><text x="125.0" y="28.4" fill="#777" font-size="1.6">C_1206_3216Metric</text>
-<text x="71.0" y="31.7" font-weight="bold">4.7u</text><text x="105.0" y="31.7">C1 C2</text><text x="125.0" y="31.7" fill="#777" font-size="1.6">C_1206_3216Metric</text>
+<text x="71.0" y="28.4" font-weight="bold">.1uF</text><text x="105.0" y="28.4">C4 C5 C6 C7 C8 C10</text><text x="125.0" y="28.4" fill="#777" font-size="1.6">C_1206_3216Metric</text>
+<text x="71.0" y="31.7" font-weight="bold">4.7uF</text><text x="105.0" y="31.7">C1 C2</text><text x="125.0" y="31.7" fill="#777" font-size="1.6">C_1206_3216Metric</text>
 <text x="71.0" y="35.0" font-weight="bold">AQW210EHA</text><text x="105.0" y="35.0">U5 U6</text><text x="125.0" y="35.0" fill="#777" font-size="1.6">Panasonic_AQW21xEHA_SMD</text>
 <text x="71.0" y="38.3" font-weight="bold">ISO1050DUB</text><text x="105.0" y="38.3">U3</text><text x="125.0" y="38.3" fill="#777" font-size="1.6">SOP-8_6.62x9.15mm_P2.54mm</text>
 <text x="71.0" y="41.6" font-weight="bold">ISO1540</text><text x="105.0" y="41.6">U1</text><text x="125.0" y="41.6" fill="#777" font-size="1.6">SOIC-8_3.9x4.9mm_P1.27mm</text>
-<rect x="71.0" y="45.8" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="75.0" y="47.6">pin 1 of each header; on diodes the cathode (band); on C1 the + lead</text>
+<rect x="71.0" y="45.8" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="75.0" y="47.6">pin 1 of each header; on diodes the cathode (band); on C3 the + lead</text>
 </g>
 </svg>

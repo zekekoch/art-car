@@ -69,7 +69,7 @@ Outputs sink current, so step is active-low in firmware. 48 V, motor and encoder
 
 ### J5 Sevcon (M3, isolated side) — 2601-1105 + 2601-1104
 
-This table is the signal list. The M3 schematic splits it across two connectors: FWD, REV, FS1 and their returns are on the existing PhotoMOS board's J2, and THROTTLE, B-, CAN H and CAN L are on J51 of `control/pcb/drive-sevcon-m3`. Sevcon pin 22 (CAN GND) is left unconnected. The one-board rev B schematic (`control/pcb/drive-sevcon-m3-oneboard`) puts them on J63 (switches) and J64 (throttle and CAN).
+This table is the signal list. The M3 schematic splits it across two connectors: FWD, REV, FS1 and their returns are on the existing PhotoMOS board's J2, and THROTTLE, B-, CAN H and CAN L are on J51 of `control/pcb/drive-sevcon-m3`. Sevcon pin 22 (CAN GND) is left unconnected. **The CAN rows below are superseded (3 December 2026):** the Sevcon's CAN port measured isolated from B−, so it must not go through M3's battery-side transceiver. Wire CAN High (Sevcon pin 8), CAN Low (Sevcon pin 15) and CAN Ground (Sevcon pin 22) to a logic-side CAN node instead, with CAN Ground on logic ground and never on B1−. See `docs/vehicle-facts.md`, "CAN port is isolated from B−". The one-board rev B schematic (`control/pcb/drive-sevcon-m3-oneboard`) puts them on J63 (switches) and J64 (throttle and CAN).
 
 | Pin | Net | To |
 |---|---|---|
@@ -79,9 +79,9 @@ This table is the signal list. The M3 schematic splits it across two connectors:
 | 4 | FS1_RTN | E-stop pole 1 (NC), then B1- |
 | 5 | THROTTLE | Sevcon pin 19 |
 | 6 | SEV_B- | B1- (common for FWD, REV and the DAC) |
-| 7 | SEV_CANH | Sevcon pin 8 (optional) |
-| 8 | SEV_CANL | Sevcon pin 15 (optional) |
-| 9 | SEV_CANGND | Sevcon pin 22 (optional) |
+| 7 | SEV_CANH | Superseded: not through M3 |
+| 8 | SEV_CANL | Superseded: not through M3 |
+| 9 | SEV_CANGND | Superseded: not through M3 |
 
 Sevcon pin numbers are from the Gen4 DC guide, table 17 (see `docs/vehicle-facts.md`); `sevcon_pinout_wireside.png` agrees since 2 Dec 2026. Sevcon pin 23 is not CAN Low: it is the termination link. Jumper 23 to 15 to switch in the Sevcon's internal 120 Ω when it is an end of the bus (Gen4 DC guide, table 17). Everything on J5 is at pack potential; keep 4 mm of bare board between it and the rest.
 

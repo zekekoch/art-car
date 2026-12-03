@@ -20,7 +20,7 @@ With both in place, nothing connects the Teensy's ground to the battery negative
 - **I2C isolator.** U1 (ISO1540) carries SDA and SCL across. Its Teensy side runs from 3.3 V and uses the pull-ups on M1; R2 and R3 are the pull-ups on the isolated side.
 - **DAC.** A1 is an MCP4725 breakout on header pins: the one on the car, or an Adafruit 935. A0 is tied low.
 - **Output.** R4 (470 Ω) and C6 filter the DAC output. R5 (100 k) pulls THROTTLE to 0 V whenever this board has no power.
-- **Optional CAN.** U3 (ISO1050) with its capacitors, R6, R7 and JP1. Leave all of it off unless you want to read Sevcon telemetry on Teensy CAN3 (pins 30 and 31).
+- **CAN: do not fit.** U3 (ISO1050) with its capacitors, R6, R7 and JP1. Measured 3 December 2026: the Sevcon's CAN port is already isolated from B− and referenced to CAN Ground (Sevcon pin 22), so U3, whose bus side is on B1−, would share no reference with it. See `docs/vehicle-facts.md`, "CAN port is isolated from B−".
 
 ## Connectors
 
@@ -87,7 +87,7 @@ Traction power off throughout; J51 not connected to the car for steps 1 to 4.
 - **MCP4725 address and header order** on the breakout that is on the car.
 - **Sevcon pin 19 input resistance.** R4 adds 470 Ω in series; against a typical analog input that is a negligible error, but I have not found the figure in the Gen4 manual.
 - **LP2950 heat with CAN fitted.** The ISO1050 can draw 50 to 70 mA from the isolated 5 V. The regulator then dissipates about 0.3 W, which a TO-92 handles but runs warm. Without CAN the load is under 20 mA.
-- **CAN ground.** The transceiver's ground is ISO_GND, which reaches the Sevcon through B1−. I left Sevcon pin 22 (CAN GND) unconnected to avoid a second ground path.
+- **CAN ground: settled 3 December 2026, and this design had it wrong.** It assumed the transceiver's ground, ISO_GND, reaches the Sevcon's CAN port through B1−, and left CAN Ground (Sevcon pin 22) unconnected. The port is isolated from B−, so there is no such path. Do not fit U3; wire the Sevcon's CAN to a logic-side transceiver with CAN Ground (Sevcon pin 22) on logic ground. See `docs/vehicle-facts.md`.
 - **PS1 and A1 footprints** are unassigned here; rev B (`../drive-sevcon-m3-oneboard`) assigns them.
 - **The J50 table** above doesn't match M1 rev A's J11 order (GND, SDA, SCL, FWD, REV, FS1, +3V3, +5V). Rev B follows M1.
 

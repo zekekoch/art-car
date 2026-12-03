@@ -45,7 +45,7 @@ J11, J12 and J13 are each two shorter headers in line, because 7, 8 and 10 pin h
 | J8 | Lights board | LIGHTS_TX_P, LIGHTS_TX_N |
 | J10 | M2 Safety | SAFE_OK, HEARTBEAT, GND, +5V, NEUTRAL |
 | J11 | M3 Sevcon | GND, SDA, SCL, FWD, REV, FS1, +3V3, +5V |
-| J14 | M3 Sevcon CAN (optional) | SEV_CAN_RX, SEV_CAN_TX |
+| J14 | M3 Sevcon CAN: not used. The Sevcon's CAN port is isolated (measured 3 December 2026), so M3's transceiver is not fitted; see `docs/vehicle-facts.md` | SEV_CAN_RX, SEV_CAN_TX |
 | J12 | M4 Steering | STEP, DIR, ENA, ALARM, INPOS, +5V, GND, +3V3, STEER_POT, +3V3_SENS |
 | J15 | M5 Brake power (WAGO 2601-1102, wires enter from the right edge) | VM, GND |
 | J13 | M5 Brake signals | +5V, BRAKE_CS, BRAKE_POT, BRAKE_PWM, BRAKE_DIR, BRAKE_FAULT, +3V3_SENS |

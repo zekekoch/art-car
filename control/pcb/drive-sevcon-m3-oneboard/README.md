@@ -7,6 +7,8 @@ This is the one-board M3. It merges two rev A designs:
 - `../sevcon-photomos-interface` rev A: the PhotoMOS contacts for FWD, REV and FS1.
 - `../drive-sevcon-m3` rev A: the isolated throttle DAC and the optional isolated CAN transceiver.
 
+**Do not fit U3 (ISO1050) or wire the CAN pins on J64.** Measured 3 December 2026: the Sevcon's CAN port is already isolated from B− and is referenced to CAN Ground (Sevcon pin 22). U3's bus side is on ISO_GND (B1−), so it would share no reference with the Sevcon. To read the Sevcon over CAN, wire CAN High (Sevcon pin 8), CAN Low (Sevcon pin 15) and CAN Ground (Sevcon pin 22) to a logic-side transceiver and logic ground, and never tie CAN Ground to B1−. Readings and reasoning: `docs/vehicle-facts.md`, "CAN port is isolated from B−". The rest of the board is unaffected. The next revision drops U3, C7, C8, R6, R7, JP1, J61 and J64 pins 4 and 5.
+
 It is drawn to work with **M1 rev A and M2 rev A as built**. J60 is pin for pin with M1's J11, and J62 with M2's J41. Both rev A folders are unchanged.
 
 - Schematic: `drive-sevcon-m3-oneboard.kicad_sch`, PDF in `docs/schematic.pdf`. ERC: 0 errors, 0 warnings (`docs/erc-report.txt`)
@@ -42,7 +44,7 @@ The numbers match `docs/circuit.svg`.
 5. **I2C isolator.** U1 (ISO1540). Side 1 uses M1's pull-ups; R2 and R3 are the isolated side's.
 6. **DAC.** A1 is an MCP4725 breakout on a row of six holes, A0 tied low.
 7. **Throttle out.** R4 and C6 filter it. R5 holds THROTTLE at 0 V whenever the isolated side has no power.
-8. **Optional CAN.** U3 (ISO1050) with C7, C8, R6, R7 and JP1. Leave them all off unless you want Sevcon telemetry on Teensy CAN3.
+8. **CAN: do not fit.** U3 (ISO1050) with C7, C8, R6, R7 and JP1. Leave U3 off and JP1 open; see the note at the top. The passives do nothing without U3.
 
 ### PhotoMOS LED current
 
@@ -114,7 +116,7 @@ Molex SL vertical headers, 2.54 mm pitch (70543 series), as on M1 and M2. Nothin
 
 The cable is one to one. M1's J11 is two 4-pin headers in line, so the M1 end takes two 4-pin housings and this end one 8-pin housing.
 
-**J61, from M1 J14** (2 pin, optional CAN, lower left beside U3): 1 SEV_CAN_RX, 2 SEV_CAN_TX.
+**J61, from M1 J14** (2 pin, CAN, not used: see the note at the top; lower left beside U3): 1 SEV_CAN_RX, 2 SEV_CAN_TX.
 
 **J62, from M2 J41** (2 pin, top edge above U4, straight cable): 1 +5V_SAFE, 2 GND.
 
@@ -139,8 +141,8 @@ The cable is one to one. M1's J11 is two 4-pin headers in line, so the M1 end ta
 | 1 | THROTTLE | Sevcon pin 19 |
 | 2 | ISO_GND | B1− |
 | 3 | ISO_GND | B1− (second wire, or spare) |
-| 4 | SEV_CANL | Sevcon pin 15 (optional) |
-| 5 | SEV_CANH | Sevcon pin 8 (optional) |
+| 4 | SEV_CANL | Leave unwired (was Sevcon pin 15; see the note at the top) |
+| 5 | SEV_CANH | Leave unwired (was Sevcon pin 8; see the note at the top) |
 
 Sevcon pin 23 is not CAN Low; it is the termination link. Jumper 23 to 15 to switch in the Sevcon's internal 120 Ω when it is an end of the bus.
 
@@ -183,7 +185,7 @@ Checked against `control/orders/digikey-parts-owned.csv` on 2 December 2026. Tha
 **Not in the DigiKey orders:**
 
 - **MCP4725 breakout (A1).** Adafruit 935, or the one on the car.
-- **ISO1050DUB (U3).** Only for the CAN option.
+- **ISO1050DUB (U3).** Not needed: do not fit (see the note at the top).
 - **6-pin socket strip for A1 and a DIP-16 socket for U4.** Both optional: the breakout's pins and the chip can be soldered straight in.
 
 **Bought, but check the count on the bench:**
@@ -210,7 +212,7 @@ Everything else is in the orders with margin: AQW210EHA (10), ISO1540 (5), LP295
 - **+5V_SAFE under load.** It is about 0.3 V under 5 V by M2's README; measure it with the LEDs on, since the LED current depends on it.
 - **Indicator LEDs** from the PhotoMOS rev A board are dropped. The dashboard is meant to show state instead.
 - **J63 and J64 pin orders are new on this board.** They follow the copper, and nothing is wired to them yet.
-- Everything still listed under "Unverified" in `../drive-sevcon-m3/README.md` (today's DAC supply, the MCP4725 address, Sevcon pin 19's input resistance, LP2950 heat with CAN, CAN ground) applies here too.
+- Everything still listed under "Unverified" in `../drive-sevcon-m3/README.md` (today's DAC supply, the MCP4725 address, Sevcon pin 19's input resistance, LP2950 heat with CAN) applies here too. CAN ground is settled: see the note at the top.
 
 ## Bench test
 

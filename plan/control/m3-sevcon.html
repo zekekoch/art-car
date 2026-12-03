@@ -31,6 +31,8 @@
 <h1>M3 Sevcon</h1>
 <p class="lede">Everything that touches the Sevcon Gen4, with nothing connecting the Teensy's ground to the battery negative. Board A closes the FWD, REV and FS1 inputs with isolated solid-state contacts. Board B makes the 0–5 V throttle on an isolated supply.</p>
 
+<div class="note"><b>Do not fit the CAN transceiver (U3, ISO1050).</b> Measured 3 December 2026: the Sevcon's CAN port is already isolated from the pack negative and is referenced to CAN Ground (Sevcon pin 22). U3's bus side sits on B1−, so it would share no reference with the Sevcon. To read the Sevcon over CAN, wire CAN High (Sevcon pin 8), CAN Low (Sevcon pin 15) and CAN Ground (Sevcon pin 22) to a transceiver at logic potential, and never tie CAN Ground to B1−. The throttle and the contacts are unaffected. Readings: <a href="../../docs/vehicle-facts.md">vehicle-facts.md</a>.</div>
+
 <h2>What it does</h2>
 <p>The Sevcon's inputs are referenced to the traction pack's negative terminal. Today the hobby relays isolate three of them, but the throttle DAC ties the Arduino's ground to the pack. M3 isolates all of it: light crosses the gap for the contacts, and a digital isolator plus a small isolated DC-DC converter carry the throttle.</p><p><b>Status:</b> board A (contacts) is laid out and passes ERC and DRC; not built. Board B (throttle) is schematic only.</p><p><b>Next rev, one board:</b> both boards merged, with a 74HCT08 in place of the ULN2003, is drawn as a schematic (rev B, 2 December 2026) but not laid out. Connector style is still open. See <a href="../../control/pcb/drive-sevcon-m3-oneboard/README.md">its README</a>.</p>
 
@@ -51,14 +53,14 @@
 
 <h2>The board and its parts</h2>
 <figure>
-  <a href="../../control/pcb/sevcon-photomos-interface/docs/board-top.svg"><img src="../../control/pcb/sevcon-photomos-interface/docs/board-top.svg" alt="PhotoMOS board top view"></a>
-  <figcaption>Board A top (plain side): connectors and the four channel LEDs. 80 × 48 mm. Logic on the left of the dashed line, Sevcon side on the right.</figcaption>
+  <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/populate-top.svg"><img src="../../control/pcb/drive-sevcon-m3-oneboard/docs/populate-top.svg" alt="M3 one-board, top side: where each through-hole part and wire link goes"></a>
+  <figcaption>The one-board rev B, top (plain side): the through-hole parts and the four wire links, which go in first. 65 × 80 mm. Red marks pin 1 of each header, the + lead of C3 and the cathode of D1. The LED's short lead, by the flat on its rim, goes in the red pad.</figcaption>
 </figure><figure>
-  <a href="../../control/pcb/sevcon-photomos-interface/docs/board-bottom.svg"><img src="../../control/pcb/sevcon-photomos-interface/docs/board-bottom.svg" alt="PhotoMOS board bottom view"></a>
-  <figcaption>Board A bottom (copper side), mirrored as seen from the copper side: U1, U2, U3 and R1–R8 are surface-mount here. Print-ready: <a href="../../control/pcb/sevcon-photomos-interface/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../control/pcb/sevcon-photomos-interface/docs/assembly-bottom.pdf">assembly-bottom.pdf</a> · <a href="../../control/pcb/sevcon-photomos-interface/docs/bottom-copper-1to1.pdf">bottom-copper-1to1.pdf</a>. Board B has no layout yet.</figcaption>
+  <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/populate-bottom.svg"><img src="../../control/pcb/drive-sevcon-m3-oneboard/docs/populate-bottom.svg" alt="M3 one-board, copper side: where each surface-mount part goes"></a>
+  <figcaption>Bottom (copper side), drawn as you see it with the copper facing you: the surface-mount parts. Leave U3 off; see the note at the top. Print-ready: <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/assembly-bottom.pdf">assembly-bottom.pdf</a>.</figcaption>
 </figure><figure>
-  <a href="../../control/pcb/sevcon-photomos-interface/docs/board-bottom-labeled.svg"><img src="../../control/pcb/sevcon-photomos-interface/docs/board-bottom-labeled.svg" alt="PhotoMOS board, copper side with tracks, parts and pins named"></a>
-  <figcaption>Board A bottom again, for probing: one colour per channel, tracks and connector pins named, chip pins listed. Click to open it full size.</figcaption>
+  <a href="../../control/pcb/drive-sevcon-m3-oneboard/docs/board-bottom-labeled.svg"><img src="../../control/pcb/drive-sevcon-m3-oneboard/docs/board-bottom-labeled.svg" alt="M3 one-board, copper side with tracks, parts and pins named"></a>
+  <figcaption>The copper side again, for probing: tracks and connector pins named. Click to open it full size.</figcaption>
 </figure>
 <div class="scroll"><table>
 <tr><th>Ref</th><th>Part</th><th>What it is</th></tr>
@@ -74,13 +76,13 @@
 <tr><td>U1</td><td>ISO1540</td><td>I2C isolator</td></tr>
 <tr><td>PS1</td><td>Mornsun B0509S-1WR3</td><td>Isolated DC-DC converter, 5 V in, 9 V out, 1 W</td></tr>
 <tr><td>U2</td><td>LP2950-5.0</td><td>5.0 V linear regulator on the isolated side</td></tr>
-<tr><td>U3</td><td>ISO1050DUB</td><td>Isolated CAN transceiver (optional)</td></tr>
+<tr><td>U3</td><td>ISO1050DUB</td><td>Isolated CAN transceiver. Do not fit: see the note at the top</td></tr>
 <tr><td>R1, D1</td><td>680 Ω, green LED</td><td>Minimum load for PS1, and power indicator</td></tr>
 <tr><td>R2, R3</td><td>4.7 k</td><td>I2C pull-ups on the isolated side</td></tr>
 <tr><td>R4, C6</td><td>470 Ω, 100 nF</td><td>Throttle output filter</td></tr>
 <tr><td>R5</td><td>100 k</td><td>Pulls the throttle to 0 V when unpowered</td></tr>
-<tr><td>R6, JP1</td><td>120 Ω, solder jumper</td><td>CAN terminator (optional)</td></tr>
-<tr><td>R7</td><td>10 k</td><td>Pull-up on CAN TX to 3.3 V (optional)</td></tr>
+<tr><td>R6, JP1</td><td>120 Ω, solder jumper</td><td>CAN terminator (not used)</td></tr>
+<tr><td>R7</td><td>10 k</td><td>Pull-up on CAN TX to 3.3 V (not used)</td></tr>
 <tr><td>C1–C5, C7, C8</td><td>4.7 µF, 10 µF, 100 nF</td><td>Converter, regulator and chip decoupling</td></tr>
 <tr><td>J50</td><td>WAGO 2601, 7 poles</td><td>From M1 J11: +5V, GND, +3V3, SDA, SCL, CAN TX, CAN RX</td></tr>
 <tr><td>J51</td><td>WAGO 2601-1104</td><td>To the Sevcon: THROTTLE (pin 19), B1−, CAN H, CAN L</td></tr>

@@ -230,7 +230,7 @@ place("A1", "drive_sevcon:MCP4725_Breakout", "MCP4725 breakout", "", 215.9, 109.
 
 # ---- U3: optional isolated CAN transceiver --------------------------------------------
 place("U3", "Interface_CAN_LIN:ISO1050DUB", "ISO1050DUB", "Package_SO:SOP-8_6.62x9.15mm_P2.54mm", 215.9, 147.32,
-      fields={"MPN": "TI ISO1050DUBR", "Note": "Optional: fit only to read the Sevcon over CAN"},
+      fields={"MPN": "TI ISO1050DUBR", "Note": "Do not fit: the Sevcon's CAN port is already isolated from B- (docs/vehicle-facts.md)"},
       conns={"1": "+3V3", "2": "SEV_CAN_RX", "3": "SEV_CAN_TX", "4": "GND", "5": ISO, "6": "SEV_CANL", "7": "SEV_CANH", "8": "ISO_5V"},
       ref_at=(210.82, 138.43), val_at=(222.25, 138.43))
 
@@ -251,7 +251,7 @@ gap("Throttle output: reads 0 V whenever this board is unpowered")
 R("R4", "470", "DAC_OUT", "THROTTLE")
 C("C6", "100n", "THROTTLE", ISO)
 R("R5", "100k", "THROTTLE", ISO)
-gap("Optional CAN: leave U3, C7, C8, R6, R7 and JP1 off unless you want Sevcon telemetry")
+gap("CAN, do not fit U3: the Sevcon's CAN port is already isolated from B- (measured 3 Dec 2026)")
 C("C7", "100n", "+3V3", "GND")
 C("C8", "100n", "ISO_5V", ISO)
 R("R7", "10k", "+3V3", "SEV_CAN_TX", Note="Keeps the bus recessive while the Teensy resets")
@@ -273,7 +273,8 @@ for i in range(4):
 
 text("M3 Sevcon, throttle part. The FWD / REV / FS1 contacts stay on the existing sevcon-photomos-interface rev A board.\n"
      "Everything named ISO_ or SEV_ is at battery potential: no copper from the Teensy side may come within 4 mm of it.\n"
-     "J51: pin 1 to Sevcon pin 19 (throttle), pin 2 to B1-, pins 3 and 4 to Sevcon pins 8 (CAN H) and 23 (CAN L).",
+     "J51: pin 1 to Sevcon pin 19 (throttle), pin 2 to B1-. Pins 3 (CAN H) and 4 (CAN L): leave unwired. The Sevcon's CAN port is\n"
+     "isolated from B-: wire Sevcon 8 (CAN H), 15 (CAN L) and 22 (CAN ground) to a logic-side CAN node, never to B1-.",
      20.32, 15.24)
 text("A1 pads are named, not numbered: header order\n"
      "differs between makers. A0 low = address 0x62 on\n"
@@ -283,7 +284,7 @@ sch = ["kicad_sch", ["version", "20231120"], ["generator", Q("eeschema")], ["gen
        ["uuid", ROOT], ["paper", Q("A4")],
        ["title_block", ["title", Q("Drive controller: M3 Sevcon throttle and CAN isolation")], ["date", Q("2026-11-11")],
         ["rev", Q("A")], ["company", Q("Loha Dragon base vehicle")],
-        ["comment", 1, Q("Isolated 5 V, I2C isolator, MCP4725 throttle DAC, optional isolated CAN")],
+        ["comment", 1, Q("Isolated 5 V, I2C isolator, MCP4725 throttle DAC, CAN transceiver (do not fit)")],
         ["comment", 2, Q("Module 3 of 5, with sevcon-photomos-interface rev A; single-sided, sized for the Othermill")]],
        ["lib_symbols"] + list(lib_ids.values())]
 sch += items + symbols

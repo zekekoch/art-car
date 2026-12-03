@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -8 161.0 93.0" width="1449" height="837">
-<rect x="-3" y="-8" width="161.0" height="93.0" fill="#fff"/>
-<text x="0" y="-3" font-family="Helvetica,Arial,sans-serif" font-size="3" font-weight="bold" fill="#111">M1 Core, top (plain side): through-hole parts and wire links</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -8 161.0 94.7" width="1449" height="852">
+<rect x="-3" y="-8" width="161.0" height="94.7" fill="#fff"/>
+<text x="0" y="-3" font-family="Helvetica,Arial,sans-serif" font-size="3" font-weight="bold" fill="#111">M3 Sevcon, top (plain side): through-hole parts and wire links</text>
 <rect x="0" y="0" width="65.00" height="80.00" fill="#fcfcfa" stroke="#333" stroke-width="0.3"/>
 <g stroke="#e3e3e3" stroke-linecap="round" fill="none">
 <line x1="39.00" y1="60.40" x2="42.40" y2="60.40" stroke-width="0.40"/>
@@ -896,7 +896,7 @@
 <g transform="rotate(-90 27.81 25.08)" font-size="2.60" stroke-width="0.57"><text x="27.81" y="24.61" font-weight="bold">U4</text><text x="27.81" y="27.55">ULN2003A</text></g>
 <text transform="rotate(-90 45.00 70.10)" x="45.00" y="70.51" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">JP1</tspan> CAN term</text>
 <g font-size="1.30" stroke-width="0.29"><text x="36.46" y="60.64" font-weight="bold">U2</text><text x="36.46" y="62.11">LP2950-5.0</text></g>
-<g font-size="1.30" stroke-width="0.29"><text x="43.41" y="60.27" font-weight="bold">C3</text><text x="43.41" y="61.73">10u 16V</text></g>
+<g font-size="1.30" stroke-width="0.29"><text x="43.41" y="60.27" font-weight="bold">C3</text><text x="43.41" y="61.73">10uF 16V</text></g>
 <text x="53.40" y="33.10" font-size="1.7" font-weight="bold" stroke-width="0.5">L1</text>
 <text x="14.90" y="36.70" font-size="1.7" font-weight="bold" stroke-width="0.5">L2</text>
 <text x="16.10" y="49.70" font-size="1.7" font-weight="bold" stroke-width="0.5">L3</text>
@@ -916,7 +916,7 @@
 <g transform="rotate(-90 27.81 25.08)" font-size="2.60" stroke-width="0.57"><text x="27.81" y="24.61" font-weight="bold">U4</text><text x="27.81" y="27.55">ULN2003A</text></g>
 <text transform="rotate(-90 45.00 70.10)" x="45.00" y="70.51" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">JP1</tspan> CAN term</text>
 <g font-size="1.30" stroke-width="0.29"><text x="36.46" y="60.64" font-weight="bold">U2</text><text x="36.46" y="62.11">LP2950-5.0</text></g>
-<g font-size="1.30" stroke-width="0.29"><text x="43.41" y="60.27" font-weight="bold">C3</text><text x="43.41" y="61.73">10u 16V</text></g>
+<g font-size="1.30" stroke-width="0.29"><text x="43.41" y="60.27" font-weight="bold">C3</text><text x="43.41" y="61.73">10uF 16V</text></g>
 <text x="53.40" y="33.10" font-size="1.7" font-weight="bold" fill="#7b3fc4" stroke-width="0.5">L1</text>
 <text x="14.90" y="36.70" font-size="1.7" font-weight="bold" fill="#7b3fc4" stroke-width="0.5">L2</text>
 <text x="16.10" y="49.70" font-size="1.7" font-weight="bold" fill="#7b3fc4" stroke-width="0.5">L3</text>
@@ -924,7 +924,7 @@
 </g>
 <g font-family="Helvetica,Arial,sans-serif" font-size="2.1" fill="#111">
 <text x="71.0" y="2.0" font-weight="bold" font-size="2.4">Parts on this side</text>
-<text x="71.0" y="5.3" font-weight="bold">10u 16V</text><text x="105.0" y="5.3">C3</text><text x="125.0" y="5.3" fill="#777" font-size="1.6">CP_D5_P2</text>
+<text x="71.0" y="5.3" font-weight="bold">10uF 16V</text><text x="105.0" y="5.3">C3</text><text x="125.0" y="5.3" fill="#777" font-size="1.6">CP_D5_P2</text>
 <text x="71.0" y="8.6" font-weight="bold">green</text><text x="105.0" y="8.6">D1</text><text x="125.0" y="8.6" fill="#777" font-size="1.6">LED_D3</text>
 <text x="71.0" y="11.9" font-weight="bold">LP2950-5.0</text><text x="105.0" y="11.9">U2</text><text x="125.0" y="11.9" fill="#777" font-size="1.6">TO-92_Wide</text>
 <text x="71.0" y="15.2" font-weight="bold">ULN2003A</text><text x="105.0" y="15.2">U4</text><text x="125.0" y="15.2" fill="#777" font-size="1.6">DIP-16</text>
@@ -943,6 +943,8 @@
 <text x="71.0" y="60.8" font-weight="bold" fill="#7b3fc4">L2</text><text x="79.0" y="60.8">GND  5.2 mm</text><text x="111.0" y="60.8" fill="#777" font-size="1.6">kit jumper, 2 x 0.1 in</text>
 <text x="71.0" y="64.1" font-weight="bold" fill="#7b3fc4">L3</text><text x="79.0" y="64.1">+3V3  5.2 mm</text><text x="111.0" y="64.1" fill="#777" font-size="1.6">kit jumper, 2 x 0.1 in</text>
 <text x="71.0" y="67.4" font-weight="bold" fill="#7b3fc4">L4</text><text x="79.0" y="67.4">ISO_5V  7.7 mm</text><text x="111.0" y="67.4" fill="#777" font-size="1.6">kit jumper, 3 x 0.1 in</text>
-<rect x="71.0" y="71.6" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="75.0" y="73.4">pin 1 of each header; on diodes the cathode (band); on C1 the + lead</text>
+<rect x="71.0" y="71.6" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="75.0" y="73.4">pin 1 of each header; on diodes the cathode (band); on C3 the + lead</text>
+<text x="75.0" y="76.7"><tspan font-weight="bold">D1 (LED):</tspan> the short lead, by the flat on the rim, is the cathode.</text>
+<text x="75.0" y="79.7">It goes in the red pad, the long lead in the other.</text>
 </g>
 </svg>

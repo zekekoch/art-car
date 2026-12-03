@@ -8,7 +8,7 @@
 		(date "2026-12-02")
 		(rev "B")
 		(company "Loha Dragon base vehicle")
-		(comment 1 "ULN2003A-driven PhotoMOS switches, isolated throttle DAC, optional isolated CAN")
+		(comment 1 "ULN2003A-driven PhotoMOS switches, isolated throttle DAC, CAN transceiver (do not fit)")
 		(comment 2 "Merges sevcon-photomos-interface rev A and drive-sevcon-m3 rev A; not laid out")
 	)
 	(lib_symbols
@@ -6697,7 +6697,7 @@
 		)
 		(uuid 460604cd-5f61-5d42-9c30-688c743b4c4e)
 	)
-	(text "Optional CAN: leave U3, C7, C8, R6, R7 and JP1 off unless you want Sevcon telemetry"
+	(text "CAN, do not fit U3: the Sevcon's CAN port is already isolated from B- (measured 3 Dec 2026)"
 		(at 294.64 125.73 0)
 		(effects
 			(font
@@ -7203,7 +7203,7 @@
 		)
 		(uuid 24080ba1-e1a6-5a19-95d8-d46be2f1c576)
 	)
-	(text "J63: 1 Sevcon 3 (FS1)  2 e-stop pole 1, then B1-  3 Sevcon 11 (REV)  4 unused  5 Sevcon 18 (FWD)\nJ66: spare contact pair\nJ64: 1 Sevcon 19 (throttle)  2, 3 B1-  4 Sevcon 15 (CAN L)  5 Sevcon 8 (CAN H)\n     Sevcon 23 is the termination link, not CAN L: jumper 23 to 15 to terminate at the Sevcon.\nFWD and REV contacts return to ISO_GND on the board; FS1 returns only through the e-stop."
+	(text "J63: 1 Sevcon 3 (FS1)  2 e-stop pole 1, then B1-  3 Sevcon 11 (REV)  4 unused  5 Sevcon 18 (FWD)\nJ66: spare contact pair\nJ64: 1 Sevcon 19 (throttle)  2, 3 B1-  4 (CAN L), 5 (CAN H): leave unwired\n     The Sevcon's CAN port is isolated from B-. Wire Sevcon 8 (CAN H), 15 (CAN L) and 22 (CAN ground)\n     to a logic-side CAN node, CAN ground to logic GND, never to B1-. Sevcon 23 is the termination link.\nFWD and REV contacts return to ISO_GND on the board; FS1 returns only through the e-stop."
 		(at 297.18 162.56 0)
 		(effects
 			(font
@@ -8654,7 +8654,7 @@
 				hide
 			)
 		)
-		(property "Note" "U3 side 1, optional"
+		(property "Note" "U3 side 1, not used"
 			(at 104.14 88.9 0)
 			(effects
 				(font
@@ -8776,7 +8776,7 @@
 				hide
 			)
 		)
-		(property "Note" "Optional. Keeps the bus recessive while the Teensy resets"
+		(property "Note" "Not used. Keeps the bus recessive while the Teensy resets"
 			(at 66.04 99.06 0)
 			(effects
 				(font
@@ -9416,7 +9416,7 @@
 				hide
 			)
 		)
-		(property "Note" "Optional: fit only to read the Sevcon over CAN"
+		(property "Note" "Do not fit: the Sevcon's CAN port is already isolated from B- (docs/vehicle-facts.md)"
 			(at 203.2 205.74 0)
 			(effects
 				(font
@@ -10309,7 +10309,7 @@
 				hide
 			)
 		)
-		(property "Note" "U3 side 2, optional"
+		(property "Note" "U3 side 2, not used"
 			(at 307.34 139.7 0)
 			(effects
 				(font
@@ -10375,7 +10375,7 @@
 				hide
 			)
 		)
-		(property "Note" "Optional"
+		(property "Note" "Not used"
 			(at 345.44 139.7 0)
 			(effects
 				(font

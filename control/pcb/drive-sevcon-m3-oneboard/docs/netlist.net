@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/zeke/dev/art-car/control/pcb/drive-sevcon-m3-oneboard/drive-sevcon-m3-oneboard.kicad_sch")
-		(date "2026-12-02T13:28:19")
+		(date "2026-12-03T05:27:19")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -16,7 +16,7 @@
 				(source "drive-sevcon-m3-oneboard.kicad_sch")
 				(comment
 					(number "1")
-					(value "ULN2003A-driven PhotoMOS switches, isolated throttle DAC, optional isolated CAN")
+					(value "ULN2003A-driven PhotoMOS switches, isolated throttle DAC, CAN transceiver (do not fit)")
 				)
 				(comment
 					(number "2")
@@ -472,7 +472,7 @@
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
 			(fields
 				(field
-					(name "Note") "U3 side 1, optional")
+					(name "Note") "U3 side 1, not used")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
 				(field
@@ -489,7 +489,7 @@
 			)
 			(property
 				(name "Note")
-				(value "U3 side 1, optional")
+				(value "U3 side 1, not used")
 			)
 			(property
 				(name "Sheetname")
@@ -532,7 +532,7 @@
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
 			(fields
 				(field
-					(name "Note") "U3 side 2, optional")
+					(name "Note") "U3 side 2, not used")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
 				(field
@@ -549,7 +549,7 @@
 			)
 			(property
 				(name "Note")
-				(value "U3 side 2, optional")
+				(value "U3 side 2, not used")
 			)
 			(property
 				(name "Sheetname")
@@ -1768,7 +1768,7 @@
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "Note") "Optional")
+					(name "Note") "Not used")
 				(field
 					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
 				(field
@@ -1785,7 +1785,7 @@
 			)
 			(property
 				(name "Note")
-				(value "Optional")
+				(value "Not used")
 			)
 			(property
 				(name "Sheetname")
@@ -1828,7 +1828,7 @@
 			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "Note") "Optional. Keeps the bus recessive while the Teensy resets")
+					(name "Note") "Not used. Keeps the bus recessive while the Teensy resets")
 				(field
 					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
 				(field
@@ -1845,7 +1845,7 @@
 			)
 			(property
 				(name "Note")
-				(value "Optional. Keeps the bus recessive while the Teensy resets")
+				(value "Not used. Keeps the bus recessive while the Teensy resets")
 			)
 			(property
 				(name "Sheetname")
@@ -2248,7 +2248,7 @@
 				(field
 					(name "MPN") "TI ISO1050DUBR")
 				(field
-					(name "Note") "Optional: fit only to read the Sevcon over CAN")
+					(name "Note") "Do not fit: the Sevcon's CAN port is already isolated from B- (docs/vehicle-facts.md)")
 				(field
 					(name "Footprint") "Package_SO:SOP-8_6.62x9.15mm_P2.54mm")
 				(field
@@ -2268,7 +2268,7 @@
 			)
 			(property
 				(name "Note")
-				(value "Optional: fit only to read the Sevcon over CAN")
+				(value "Do not fit: the Sevcon's CAN port is already isolated from B- (docs/vehicle-facts.md)")
 			)
 			(property
 				(name "Sheetname")

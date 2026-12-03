@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "/Users/zeke/dev/art-car/base vehicle/pcb/drive-sevcon-m3/drive-sevcon-m3.kicad_sch")
-		(date "2026-11-11T15:08:17")
+		(source "/Users/zeke/dev/art-car/control/pcb/drive-sevcon-m3/drive-sevcon-m3.kicad_sch")
+		(date "2026-12-03T05:27:22")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -16,7 +16,7 @@
 				(source "drive-sevcon-m3.kicad_sch")
 				(comment
 					(number "1")
-					(value "Isolated 5 V, I2C isolator, MCP4725 throttle DAC, optional isolated CAN")
+					(value "Isolated 5 V, I2C isolator, MCP4725 throttle DAC, CAN transceiver (do not fit)")
 				)
 				(comment
 					(number "2")
@@ -1616,7 +1616,7 @@
 				(field
 					(name "MPN") "TI ISO1050DUBR")
 				(field
-					(name "Note") "Optional: fit only to read the Sevcon over CAN")
+					(name "Note") "Do not fit: the Sevcon's CAN port is already isolated from B- (docs/vehicle-facts.md)")
 				(field
 					(name "Footprint") "Package_SO:SOP-8_6.62x9.15mm_P2.54mm")
 				(field
@@ -1635,7 +1635,7 @@
 			)
 			(property
 				(name "Note")
-				(value "Optional: fit only to read the Sevcon over CAN")
+				(value "Do not fit: the Sevcon's CAN port is already isolated from B- (docs/vehicle-facts.md)")
 			)
 			(property
 				(name "Sheetname")
@@ -2251,6 +2251,34 @@
 		)
 	)
 	(libraries
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "Interface_CAN_LIN")
+			(uri "${KICAD10_SYMBOL_DIR}/Interface_CAN_LIN.kicad_sym")
+		)
+		(library
+			(logical "Isolator")
+			(uri "${KICAD10_SYMBOL_DIR}/Isolator.kicad_sym")
+		)
+		(library
+			(logical "Jumper")
+			(uri "${KICAD10_SYMBOL_DIR}/Jumper.kicad_sym")
+		)
+		(library
+			(logical "Mechanical")
+			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
+		)
+		(library
+			(logical "Regulator_Linear")
+			(uri "${KICAD10_SYMBOL_DIR}/Regulator_Linear.kicad_sym")
+		)
 		(library
 			(logical "drive_sevcon")
 			(uri "${KIPRJMOD}/drive_sevcon.kicad_sym")

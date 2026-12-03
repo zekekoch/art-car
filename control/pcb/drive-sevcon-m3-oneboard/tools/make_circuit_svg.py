@@ -118,7 +118,7 @@ o.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="
 o.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
 text(40, 36, "M3 Sevcon, one board (drive-sevcon-m3-oneboard): circuit", 20, INK, "start", "bold")
 text(40, 58, "Signal flows left to right. Orange numbers match the list at top right. "
-             "Top: the four PhotoMOS channels. Below: the isolated throttle DAC and optional CAN, as on rev A.", 12, GREY)
+             "Top: the four PhotoMOS channels. Below: the isolated throttle DAC and the CAN parts (do not fit), as on rev A.", 12, GREY)
 
 TX = 170            # left-edge terminals (J50)
 BX = 560            # isolation barrier
@@ -175,8 +175,8 @@ MOFF[0] = 2
 o.append(f'<g transform="translate(0,{DY})">')
 # ---- optional CAN outline (drawn first so everything else sits on top)
 o.append(f'<rect x="20" y="664" width="{W-40}" height="360" fill="none" stroke="{GREY}" stroke-width="1.5" stroke-dasharray="10 6"/>')
-text(34, 686, "optional: isolated CAN, for reading Sevcon telemetry", 13, GREY, "start", "bold")
-text(34, 702, "Leave U3, C7, C8, R6, R7 and JP1 off otherwise.", 12, GREY)
+text(34, 686, "CAN: do not fit U3. The Sevcon's CAN port is isolated from B-.", 13, GREY, "start", "bold")
+text(34, 702, "Wire Sevcon 8, 15 and 22 (CAN ground) to a logic-side CAN node, not here.", 12, GREY)
 
 # ================================================================ 1, 2: isolated supply
 Y = 200
@@ -301,8 +301,8 @@ wire((610, 715), (700, 715)); cap(700, 715, 758, "C8 100n"); ignd(700, 758)
 
 wire((B2, CH), (JX - 6, CH))
 wire((B2, CL), (JX - 6, CL))
-term_r(JX, CH, "J64.4", "SEV_CANH", "to Sevcon pin 8")
-term_r(JX, CL, "J64.5", "SEV_CANL", "to Sevcon pin 15")
+term_r(JX, CH, "J64.5", "SEV_CANH", "leave unwired")
+term_r(JX, CL, "J64.4", "SEV_CANL", "leave unwired")
 dot(860, CH); res(860, CH, 860, 856, "R6 120")
 # JP1: open solder jumper, two pads
 line(860, 856, 860, 864)
@@ -336,7 +336,7 @@ for i, t in enumerate((
     "6. A1 turns the I2C value into 0 to 5 V on DAC_OUT.",
     "7. R4 and C6 filter it. R5 holds THROTTLE at 0 V",
     "    whenever the isolated side has no power.",
-    "8. Optional: U3 joins Teensy CAN3 to the Sevcon bus.",
+    "8. CAN: do not fit U3 (Sevcon CAN is isolated).",
 )):
     text(bx + (17 if t.startswith(" ") else 0), by + i * 18, t.strip(), 13 if i else 14, INK, "start", "bold" if i == 0 else "normal")
 

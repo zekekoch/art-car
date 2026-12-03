@@ -19,6 +19,21 @@ TINT = {"R": "#f3dfc1", "C": "#cfe3f5", "D": "#f5cfd0", "U": "#dcdcdc", "Q": "#d
 NUDGE = {}
 
 
+
+def bin_value(ref, val):
+    """Capacitor values as the parts bins are labelled: 100n -> .1uF, 4.7u -> 4.7uF, 10u 16V -> 10uF 16V."""
+    import re
+    m = re.fullmatch(r"([0-9.]+)([pnu])F?( .*)?", val)
+    if not ref.startswith("C") or not m:
+        return val
+    num, unit = float(m.group(1)), m.group(2)
+    if unit == "n" and num >= 10:
+        num, unit = num / 1000, "u"
+    txt = ("%g" % num)
+    if txt.startswith("0."):
+        txt = txt[1:]
+    return txt + unit + "F" + (m.group(3) or "")
+
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -121,7 +136,7 @@ def main(pcb, outdir):
                                                             and p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD)))
         xs = [x for pl in g for x, _ in pl] + [q["x"] for q in pads] + [q["x"] + q["w"] for q in pads]
         ys = [y for pl in g for _, y in pl] + [q["y"] for q in pads] + [q["y"] + q["h"] for q in pads]
-        parts.append(dict(ref=ref, val=f.GetValue(), fp=str(f.GetFPID().GetLibItemName()), bottom=f.IsFlipped(),
+        parts.append(dict(ref=ref, val=bin_value(ref, f.GetValue()), fp=str(f.GetFPID().GetLibItemName()), bottom=f.IsFlipped(),
                           g=g, pads=pads, box=(min(xs), min(ys), max(xs), max(ys))))
 
     for side in ("top", "bottom"):
@@ -262,12 +277,19 @@ def main(pcb, outdir):
                 A('<text x="%.1f" y="%.1f" font-weight="bold" fill="#7b3fc4">%s</text><text x="%.1f" y="%.1f">%s</text><text x="%.1f" y="%.1f" fill="#777" font-size="1.6">%s</text>'
                   % (LX, ly, a, LX + 8, ly, esc(c), LX + 40, ly, d))
         ly += 6
-        A('<rect x="%.1f" y="%.1f" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="%.1f" y="%.1f">pin 1 of each header; on diodes the cathode (band); on C1 the + lead</text>'
-          % (LX, ly - 1.8, LX + 4, ly))
+        A('<rect x="%.1f" y="%.1f" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="%.1f" y="%.1f">pin 1 of each header; on diodes the cathode (band); on %s the + lead</text>'
+          % (LX, ly - 1.8, LX + 4, ly, " ".join(p["ref"] for p in parts if p["fp"].startswith("CP")) or "electrolytics"))
+        leds = [p["ref"] for p in mine if p["fp"].startswith("LED")]
+        if leds:
+            ly += 3.3
+            A('<text x="%.1f" y="%.1f"><tspan font-weight="bold">%s (LED):</tspan> the short lead, by the flat on the rim, is the cathode.</text>'
+              % (LX + 4, ly, " ".join(leds)))
+            ly += 3.0
+            A('<text x="%.1f" y="%.1f">It goes in the red pad, the long lead in the other.</text>' % (LX + 4, ly))
         A('</g>')
 
-        title = ("M1 Core, top (plain side): through-hole parts and wire links" if not mir else
-                 "M1 Core, bottom (copper side): surface-mount parts, drawn as you see it with the copper facing you")
+        title = ("M3 Sevcon, top (plain side): through-hole parts and wire links" if not mir else
+                 "M3 Sevcon, bottom (copper side): surface-mount parts, drawn as you see it with the copper facing you")
         TW, TH = W + 6 + 84, max(H, ly + 2) + 9
         svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -8 %.1f %.1f" width="%d" height="%d">' % (TW + 6, TH + 4, (TW + 6) * 9, (TH + 4) * 9),
                '<rect x="-3" y="-8" width="%.1f" height="%.1f" fill="#fff"/>' % (TW + 6, TH + 4),

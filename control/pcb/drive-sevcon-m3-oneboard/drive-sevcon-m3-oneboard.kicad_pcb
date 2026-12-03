@@ -8612,7 +8612,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "U3 side 2, optional"
+		(property "Note" "U3 side 2, not used"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -9090,7 +9090,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "Optional. Keeps the bus recessive while the Teensy resets"
+		(property "Note" "Not used. Keeps the bus recessive while the Teensy resets"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -9946,7 +9946,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "Optional"
+		(property "Note" "Not used"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -10127,7 +10127,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "Optional: fit only to read the Sevcon over CAN"
+		(property "Note" "Do not fit: the Sevcon's CAN port is already isolated from B- (docs/vehicle-facts.md)"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -10660,7 +10660,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "U3 side 1, optional"
+		(property "Note" "U3 side 1, not used"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)

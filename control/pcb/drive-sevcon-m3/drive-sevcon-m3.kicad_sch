@@ -9,7 +9,7 @@
 		(date "2026-11-11")
 		(rev "A")
 		(company "Loha Dragon base vehicle")
-		(comment 1 "Isolated 5 V, I2C isolator, MCP4725 throttle DAC, optional isolated CAN")
+		(comment 1 "Isolated 5 V, I2C isolator, MCP4725 throttle DAC, CAN transceiver (do not fit)")
 		(comment 2 "Module 3 of 5, with sevcon-photomos-interface rev A; single-sided, sized for the Othermill")
 	)
 	(lib_symbols
@@ -2863,7 +2863,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Optional CAN: leave U3, C7, C8, R6, R7 and JP1 off unless you want Sevcon telemetry"
+	(text "CAN, do not fit U3: the Sevcon's CAN port is already isolated from B- (measured 3 Dec 2026)"
 		(exclude_from_sim no)
 		(at 81.28 133.35 0)
 		(effects
@@ -2907,7 +2907,7 @@
 		)
 		(uuid "995d4dc5-4df0-538c-9995-d68c2632afea")
 	)
-	(text "M3 Sevcon, throttle part. The FWD / REV / FS1 contacts stay on the existing sevcon-photomos-interface rev A board.\nEverything named ISO_ or SEV_ is at battery potential: no copper from the Teensy side may come within 4 mm of it.\nJ51: pin 1 to Sevcon pin 19 (throttle), pin 2 to B1-, pins 3 and 4 to Sevcon pins 8 (CAN H) and 23 (CAN L)."
+	(text "M3 Sevcon, throttle part. The FWD / REV / FS1 contacts stay on the existing sevcon-photomos-interface rev A board.\nEverything named ISO_ or SEV_ is at battery potential: no copper from the Teensy side may come within 4 mm of it.\nJ51: pin 1 to Sevcon pin 19 (throttle), pin 2 to B1-. Pins 3 (CAN H) and 4 (CAN L): leave unwired. The Sevcon's CAN port is\nisolated from B-: wire Sevcon 8 (CAN H), 15 (CAN L) and 22 (CAN ground) to a logic-side CAN node, never to B1-."
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
 		(effects
@@ -5471,7 +5471,7 @@
 				)
 			)
 		)
-		(property "Note" "Optional: fit only to read the Sevcon over CAN"
+		(property "Note" "Do not fit: the Sevcon's CAN port is already isolated from B- (docs/vehicle-facts.md)"
 			(at 215.9 147.32 0)
 			(hide yes)
 			(show_name no)

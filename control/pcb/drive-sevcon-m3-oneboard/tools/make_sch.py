@@ -249,8 +249,8 @@ L.heading("Bypass on the logic side")
 L.C("C10", "100n", "+5V_SAFE", "GND", Note="+5V_SAFE rail, near R20 to R23")
 L.C("C1", "4.7u", "+5V", "GND", Note="PS1 input")
 L.C("C4", "100n", "+3V3", "GND", Note="U1 side 1")
-L.C("C7", "100n", "+3V3", "GND", Note="U3 side 1, optional")
-L.R("R7", "10k", "+3V3", "SEV_CAN_TX", Note="Optional. Keeps the bus recessive while the Teensy resets")
+L.C("C7", "100n", "+3V3", "GND", Note="U3 side 1, not used")
+L.R("R7", "10k", "+3V3", "SEV_CAN_TX", Note="Not used. Keeps the bus recessive while the Teensy resets")
 
 # ====================================================================== the bridging parts, on the line
 # U5 = REV (unit 1) + FS1 (unit 2); U6 = SPARE (unit 1) + FWD (unit 2). LED anode 1/3, cathode 2/4, contacts 8-7 / 6-5.
@@ -274,7 +274,7 @@ place("PS1", LIB + ":B0509S-1WR3", "NME0509SC", LIB + ":SIP-4_DCDC_Milled",
       DIV, 172.72, fields={"MPN": "Murata NME0509SC", "Note": "Mornsun B0509S-1WR3 fits the same pads"},
       conns={"2": "+5V", "1": "GND", "4": "ISO_9V", "3": ISO}, ref_at=(DIV, 162.56), val_at=(DIV, 182.88))
 place("U3", "Interface_CAN_LIN:ISO1050DUB", "ISO1050DUB", "Package_SO:SOP-8_6.62x9.15mm_P2.54mm", DIV, 205.74,
-      fields={"MPN": "TI ISO1050DUBR", "Note": "Optional: fit only to read the Sevcon over CAN"},
+      fields={"MPN": "TI ISO1050DUBR", "Note": "Do not fit: the Sevcon's CAN port is already isolated from B- (docs/vehicle-facts.md)"},
       conns={"1": "+3V3", "2": "SEV_CAN_RX", "3": "SEV_CAN_TX", "4": "GND", "5": ISO, "6": "SEV_CANL", "7": "SEV_CANH", "8": "ISO_5V"},
       ref_at=(DIV, 195.58), val_at=(DIV, 215.9))
 
@@ -302,9 +302,9 @@ B.heading("Throttle: 0 V whenever the isolated side is unpowered")
 B.R("R4", "470", "DAC_OUT", "THROTTLE")
 B.C("C6", "100n", "THROTTLE", ISO)
 B.R("R5", "100k", "THROTTLE", ISO)
-B.heading("Optional CAN: leave U3, C7, C8, R6, R7 and JP1 off unless you want Sevcon telemetry")
-B.C("C8", "100n", "ISO_5V", ISO, Note="U3 side 2, optional")
-B.R("R6", "120", "SEV_CANH", "CAN_TERM", Note="Optional")
+B.heading("CAN, do not fit U3: the Sevcon's CAN port is already isolated from B- (measured 3 Dec 2026)")
+B.C("C8", "100n", "ISO_5V", ISO, Note="U3 side 2, not used")
+B.R("R6", "120", "SEV_CANH", "CAN_TERM", Note="Not used")
 B.two("JP1", "Jumper:SolderJumper_2_Open", "CAN term", LIB + ":PinHeader_1x02_Milled",
       "CAN_TERM", "SEV_CANL", rot=0, Note="Two holes 2.54 mm apart (a solder-jumper gap is too fine to mill): fit a header and shunt, or a wire, only if this board is at the end of the bus")
 
@@ -327,8 +327,9 @@ text("Only U1, U3, U5, U6 and PS1 cross the line. In layout: a gap well over 4 m
      "nothing routed under the bridging parts, and consider a milled slot under U1 and U3.", DIV + 5.08, 236.22)
 text("J63: 1 Sevcon 3 (FS1)  2 e-stop pole 1, then B1-  3 Sevcon 11 (REV)  4 unused  5 Sevcon 18 (FWD)\n"
      "J66: spare contact pair\n"
-     "J64: 1 Sevcon 19 (throttle)  2, 3 B1-  4 Sevcon 15 (CAN L)  5 Sevcon 8 (CAN H)\n"
-     "     Sevcon 23 is the termination link, not CAN L: jumper 23 to 15 to terminate at the Sevcon.\n"
+     "J64: 1 Sevcon 19 (throttle)  2, 3 B1-  4 (CAN L), 5 (CAN H): leave unwired\n"
+     "     The Sevcon's CAN port is isolated from B-. Wire Sevcon 8 (CAN H), 15 (CAN L) and 22 (CAN ground)\n"
+     "     to a logic-side CAN node, CAN ground to logic GND, never to B1-. Sevcon 23 is the termination link.\n"
      "FWD and REV contacts return to ISO_GND on the board; FS1 returns only through the e-stop.", 297.18, 162.56)
 text("J62 is pin for pin with M2 rev A's J41. +5V_SAFE is the loop-fed rail after the neutral switch, e-stop pole 2\n"
      "and M2's Q2, so the PhotoMOS LED current still flows through both switches, and M2 can cut it.\n"
@@ -339,7 +340,7 @@ sch = ["kicad_sch", ["version", 20230121], ["generator", "eeschema"],
        ["uuid", ROOT], ["paper", Q("A3")],
        ["title_block", ["title", Q("Drive controller: M3 Sevcon, one board")], ["date", Q("2026-12-02")],
         ["rev", Q("B")], ["company", Q("Loha Dragon base vehicle")],
-        ["comment", 1, Q("ULN2003A-driven PhotoMOS switches, isolated throttle DAC, optional isolated CAN")],
+        ["comment", 1, Q("ULN2003A-driven PhotoMOS switches, isolated throttle DAC, CAN transceiver (do not fit)")],
         ["comment", 2, Q("Merges sevcon-photomos-interface rev A and drive-sevcon-m3 rev A; not laid out")]],
        ["lib_symbols"] + list(lib_ids.values())]
 sch += items + symbols
