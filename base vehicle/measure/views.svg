@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 310" width="900" height="1550" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="10" y="8" font-size="4.4" font-weight="700" fill="#111">Base vehicle: four views with measurements</text>
+<text x="10.00" y="16.00" text-anchor="start" font-size="3.6" font-weight="700" fill="#111">TOP</text>
+<text x="10.00" y="19.80" text-anchor="start" font-size="2.4" font-weight="400" fill="#777">front on the left; vehicle's left side at the bottom</text>
+<text x="21.00" y="33.00" text-anchor="end" font-size="3" font-weight="700" fill="#111">FRONT</text>
+<text x="146.00" y="33.00" text-anchor="start" font-size="3" font-weight="700" fill="#111">REAR</text>
+<polygon points="24.00,40.00 143.00,40.50 143.00,85.50 24.00,86.00" fill="none" stroke="#111" stroke-width="0.7"/>
+<polygon points="25.50,41.50 141.50,42.00 141.50,84.00 25.50,84.50" fill="none" stroke="#111" stroke-width="0.25"/>
+<line x1="20.00" y1="63.00" x2="147.00" y2="63.00" stroke="#aaa" stroke-width="0.2" stroke-dasharray="5 1.2 1 1.2"/>
+<text x="143.00" y="38.00" text-anchor="end" font-size="2.4" font-weight="400" fill="#111">perimeter: 1½ tube steel   diagonals 127 / 127</text>
+<line x1="54.75" y1="37.00" x2="54.75" y2="97.00" stroke="#111" stroke-width="0.25" stroke-dasharray="4 1 1 1"/>
+<rect x="44.25" y="41.63" width="21.00" height="9.00" rx="0" fill="#fff" stroke="#111" stroke-width="0.45"/>
+<rect x="46.25" y="43.28" width="17.00" height="5.70" rx="1" fill="none" stroke="#777" stroke-width="0.35" stroke-dasharray="1.6 1"/>
+<rect x="44.25" y="75.37" width="21.00" height="9.00" rx="0" fill="#fff" stroke="#111" stroke-width="0.45"/>
+<rect x="46.25" y="77.02" width="17.00" height="5.70" rx="1" fill="none" stroke="#777" stroke-width="0.35" stroke-dasharray="1.6 1"/>
+<text x="54.75" y="53.83" text-anchor="middle" font-size="2.3" font-weight="400" fill="#111">wheel well 21 × 9</text>
+<line x1="109.25" y1="37.00" x2="109.25" y2="97.00" stroke="#111" stroke-width="0.25" stroke-dasharray="4 1 1 1"/>
+<rect x="99.00" y="41.86" width="20.50" height="9.00" rx="0" fill="#fff" stroke="#111" stroke-width="0.45"/>
+<rect x="100.75" y="43.51" width="17.00" height="5.70" rx="1" fill="none" stroke="#777" stroke-width="0.35" stroke-dasharray="1.6 1"/>
+<rect x="99.00" y="75.14" width="20.50" height="9.00" rx="0" fill="#fff" stroke="#111" stroke-width="0.45"/>
+<rect x="100.75" y="76.79" width="17.00" height="5.70" rx="1" fill="none" stroke="#777" stroke-width="0.35" stroke-dasharray="1.6 1"/>
+<text x="109.25" y="54.06" text-anchor="middle" font-size="2.3" font-weight="400" fill="#111">wheel well 20½ × 9</text>
+<rect x="25.50" y="41.75" width="16.50" height="42.50" rx="0" fill="none" stroke="#111" stroke-width="0.3" stroke-dasharray=".8 .8"/>
+<text x="33.75" y="71.00" text-anchor="middle" font-size="2.5" font-weight="400" fill="#111">front bay</text>
+<text x="33.75" y="74.30" text-anchor="middle" font-size="2.5" font-weight="400" fill="#111">16½ × 42½</text>
+<rect x="66.75" y="44.00" width="22.25" height="38.00" rx="0" fill="none" stroke="#111" stroke-width="0.3" stroke-dasharray=".8 .8"/>
+<text x="77.88" y="71.00" text-anchor="middle" font-size="2.5" font-weight="400" fill="#111">battery bay</text>
+<text x="77.88" y="74.30" text-anchor="middle" font-size="2.5" font-weight="400" fill="#111">22¼ × 38</text>
+<rect x="90.50" y="47.00" width="7.00" height="32.00" rx="0" fill="none" stroke="#111" stroke-width="0.3" stroke-dasharray=".8 .8"/>
+<text x="95.00" y="63.00" text-anchor="middle" font-size="2.4" font-weight="400" fill="#111" transform="rotate(-90 95.00 63.00)">electronics 7 × 32</text>
+<rect x="99.00" y="57.25" width="18.00" height="11.50" rx="0" fill="none" stroke="#111" stroke-width="0.3" stroke-dasharray=".8 .8"/>
+<text x="108.00" y="62.40" text-anchor="middle" font-size="2.4" font-weight="400" fill="#111">motor</text>
+<text x="108.00" y="65.60" text-anchor="middle" font-size="2.4" font-weight="400" fill="#111">18 × 11½</text>
+<rect x="124.50" y="44.00" width="17.00" height="38.00" rx="0" fill="none" stroke="#111" stroke-width="0.3" stroke-dasharray=".8 .8"/>
+<text x="133.00" y="71.00" text-anchor="middle" font-size="2.5" font-weight="400" fill="#111">back bay</text>
+<text x="133.00" y="74.30" text-anchor="middle" font-size="2.5" font-weight="400" fill="#111">17 × 38</text>
+<line x1="24.00" y1="87.00" x2="24.00" y2="105.00" stroke="#aaa" stroke-width="0.2"/>
+<line x1="143.00" y1="87.00" x2="143.00" y2="105.00" stroke="#aaa" stroke-width="0.2"/>
+<line x1="24.00" y1="95.00" x2="54.75" y2="95.00" stroke="#111" stroke-width="0.3"/>
+<line x1="24.00" y1="93.70" x2="24.00" y2="96.30" stroke="#111" stroke-width="0.3"/>
+<line x1="54.75" y1="93.70" x2="54.75" y2="96.30" stroke="#111" stroke-width="0.3"/>
+<text x="39.38" y="93.90" text-anchor="middle" font-size="2.7" font-weight="400" fill="#111">30¾</text>
+<line x1="54.75" y1="95.00" x2="109.25" y2="95.00" stroke="#111" stroke-width="0.3"/>
+<line x1="54.75" y1="93.70" x2="54.75" y2="96.30" stroke="#111" stroke-width="0.3"/>
+<line x1="109.25" y1="93.70" x2="109.25" y2="96.30" stroke="#111" stroke-width="0.3"/>
+<text x="82.00" y="93.90" text-anchor="middle" font-size="2.7" font-weight="400" fill="#111">54½ wheelbase</text>
+<line x1="109.25" y1="95.00" x2="143.00" y2="95.00" stroke="#111" stroke-width="0.3"/>
+<line x1="109.25" y1="93.70" x2="109.25" y2="96.30" stroke="#111" stroke-width="0.3"/>
+<line x1="143.00" y1="93.70" x2="143.00" y2="96.30" stroke="#111" stroke-width="0.3"/>
+<text x="126.12" y="93.90" text-anchor="middle" font-size="2.7" font-weight="400" fill="#111">33¾</text>
+<line x1="24.00" y1="103.00" x2="143.00" y2="103.00" stroke="#111" stroke-width="0.3"/>
+<line x1="24.00" y1="101.70" x2="24.00" y2="104.30" stroke="#111" stroke-width="0.3"/>
+<line x1="143.00" y1="101.70" x2="143.00" y2="104.30" stroke="#111" stroke-width="0.3"/>
+<text x="83.50" y="106.20" text-anchor="middle" font-size="2.7" font-weight="400" fill="#111">119  frame length</text>
+<text x="145.00" y="96.00" text-anchor="start" font-size="2.3" font-weight="400" fill="#777">axles by eye</text>
+<line x1="16.00" y1="40.00" x2="16.00" y2="86.00" stroke="#111" stroke-width="0.3"/>
+<line x1="14.70" y1="40.00" x2="17.30" y2="40.00" stroke="#111" stroke-width="0.3"/>
+<line x1="14.70" y1="86.00" x2="17.30" y2="86.00" stroke="#111" stroke-width="0.3"/>
+<text x="14.80" y="64.00" text-anchor="end" font-size="2.7" font-weight="400" fill="#111">46</text>
+<line x1="151.00" y1="40.50" x2="151.00" y2="85.50" stroke="#111" stroke-width="0.3"/>
+<line x1="149.70" y1="40.50" x2="152.30" y2="40.50" stroke="#111" stroke-width="0.3"/>
+<line x1="149.70" y1="85.50" x2="152.30" y2="85.50" stroke="#111" stroke-width="0.3"/>
+<text x="152.20" y="64.00" text-anchor="start" font-size="2.7" font-weight="400" fill="#111">45</text>
+<text x="10.00" y="118.00" text-anchor="start" font-size="3.6" font-weight="700" fill="#111">LEFT SIDE</text>
+<text x="10.00" y="121.80" text-anchor="start" font-size="2.4" font-weight="400" fill="#777">drawn level, as the model is built</text>
+<text x="21.00" y="140.75" text-anchor="end" font-size="3" font-weight="700" fill="#111">FRONT</text>
+<text x="146.00" y="140.75" text-anchor="start" font-size="3" font-weight="700" fill="#111">REAR</text>
+<line x1="8.00" y1="172.00" x2="159.00" y2="172.00" stroke="#111" stroke-width="0.6"/>
+<rect x="24.00" y="152.75" width="119.00" height="13.75" rx="0" fill="#fff" stroke="#111" stroke-width="0.7"/>
+<line x1="24.00" y1="154.25" x2="143.00" y2="154.25" stroke="#111" stroke-width="0.25"/>
+<rect x="25.50" y="152.75" width="16.50" height="13.00" rx="0" fill="none" stroke="#111" stroke-width="0.3" stroke-dasharray=".8 .8"/>
+<rect x="66.75" y="152.75" width="22.25" height="13.00" rx="0" fill="none" stroke="#111" stroke-width="0.3" stroke-dasharray=".8 .8"/>
+<rect x="90.50" y="152.75" width="7.00" height="13.00" rx="0" fill="none" stroke="#111" stroke-width="0.3" stroke-dasharray=".8 .8"/>
+<rect x="124.50" y="152.75" width="17.00" height="13.00" rx="0" fill="none" stroke="#111" stroke-width="0.3" stroke-dasharray=".8 .8"/>
+<rect x="44.25" y="154.25" width="21.00" height="12.65" rx="0" fill="#fff" stroke="#111" stroke-width="0.45"/>
+<line x1="44.55" y1="166.70" x2="64.95" y2="166.70" stroke="#fff" stroke-width="0.9"/>
+<circle cx="54.75" cy="163.50" r="8.5" fill="#fff" stroke="#111" stroke-width=".45"/>
+<circle cx="54.75" cy="163.50" r="2.6" fill="none" stroke="#111" stroke-width=".3"/>
+<line x1="54.75" y1="154.00" x2="54.75" y2="181.00" stroke="#111" stroke-width="0.25" stroke-dasharray="4 1 1 1"/>
+<line x1="44.25" y1="148.75" x2="65.25" y2="148.75" stroke="#111" stroke-width="0.3"/>
+<line x1="44.25" y1="147.45" x2="44.25" y2="150.05" stroke="#111" stroke-width="0.3"/>
+<line x1="65.25" y1="147.45" x2="65.25" y2="150.05" stroke="#111" stroke-width="0.3"/>
+<text x="54.75" y="147.65" text-anchor="middle" font-size="2.7" font-weight="400" fill="#111">well 21</text>
+<rect x="99.00" y="154.25" width="20.50" height="12.65" rx="0" fill="#fff" stroke="#111" stroke-width="0.45"/>
+<line x1="99.30" y1="166.70" x2="119.20" y2="166.70" stroke="#fff" stroke-width="0.9"/>
+<circle cx="109.25" cy="163.50" r="8.5" fill="#fff" stroke="#111" stroke-width=".45"/>
+<circle cx="109.25" cy="163.50" r="2.6" fill="none" stroke="#111" stroke-width=".3"/>
+<line x1="109.25" y1="154.00" x2="109.25" y2="181.00" stroke="#111" stroke-width="0.25" stroke-dasharray="4 1 1 1"/>
+<line x1="99.00" y1="148.75" x2="119.50" y2="148.75" stroke="#111" stroke-width="0.3"/>
+<line x1="99.00" y1="147.45" x2="99.00" y2="150.05" stroke="#111" stroke-width="0.3"/>
+<line x1="119.50" y1="147.45" x2="119.50" y2="150.05" stroke="#111" stroke-width="0.3"/>
+<text x="109.25" y="147.65" text-anchor="middle" font-size="2.7" font-weight="400" fill="#111">well 20½</text>
+<text x="82.00" y="169.80" text-anchor="middle" font-size="2.4" font-weight="400" fill="#111">wheels about Ø17</text>
+<text x="76.50" y="160.75" text-anchor="middle" font-size="2.4" font-weight="400" fill="#111">all bays 13 deep</text>
+<line x1="18.00" y1="152.75" x2="18.00" y2="165.75" stroke="#111" stroke-width="0.3"/>
+<line x1="16.70" y1="152.75" x2="19.30" y2="152.75" stroke="#111" stroke-width="0.3"/>
+<line x1="16.70" y1="165.75" x2="19.30" y2="165.75" stroke="#111" stroke-width="0.3"/>
+<text x="16.80" y="160.25" text-anchor="end" font-size="2.7" font-weight="400" fill="#111">13</text>
+<line x1="143.00" y1="152.75" x2="154.00" y2="152.75" stroke="#aaa" stroke-width="0.2"/>
+<line x1="152.00" y1="152.75" x2="152.00" y2="172.00" stroke="#111" stroke-width="0.3"/>
+<line x1="150.70" y1="152.75" x2="153.30" y2="152.75" stroke="#111" stroke-width="0.3"/>
+<line x1="150.70" y1="172.00" x2="153.30" y2="172.00" stroke="#111" stroke-width="0.3"/>
+<text x="153.20" y="163.38" text-anchor="start" font-size="2.7" font-weight="400" fill="#111">19¼</text>
+<text x="145.00" y="150.75" text-anchor="start" font-size="2.3" font-weight="400" fill="#111">deck top</text>
+<line x1="146.00" y1="166.50" x2="146.00" y2="172.00" stroke="#111" stroke-width="0.3"/>
+<line x1="144.70" y1="166.50" x2="147.30" y2="166.50" stroke="#111" stroke-width="0.3"/>
+<line x1="144.70" y1="172.00" x2="147.30" y2="172.00" stroke="#111" stroke-width="0.3"/>
+<text x="147.20" y="170.25" text-anchor="start" font-size="2.7" font-weight="400" fill="#111">5½</text>
+<line x1="24.00" y1="167.50" x2="24.00" y2="189.00" stroke="#aaa" stroke-width="0.2"/>
+<line x1="143.00" y1="167.50" x2="143.00" y2="189.00" stroke="#aaa" stroke-width="0.2"/>
+<line x1="24.00" y1="179.00" x2="54.75" y2="179.00" stroke="#111" stroke-width="0.3"/>
+<line x1="24.00" y1="177.70" x2="24.00" y2="180.30" stroke="#111" stroke-width="0.3"/>
+<line x1="54.75" y1="177.70" x2="54.75" y2="180.30" stroke="#111" stroke-width="0.3"/>
+<text x="39.38" y="177.90" text-anchor="middle" font-size="2.7" font-weight="400" fill="#111">30¾</text>
+<line x1="54.75" y1="179.00" x2="109.25" y2="179.00" stroke="#111" stroke-width="0.3"/>
+<line x1="54.75" y1="177.70" x2="54.75" y2="180.30" stroke="#111" stroke-width="0.3"/>
+<line x1="109.25" y1="177.70" x2="109.25" y2="180.30" stroke="#111" stroke-width="0.3"/>
+<text x="82.00" y="177.90" text-anchor="middle" font-size="2.7" font-weight="400" fill="#111">54½</text>
+<line x1="109.25" y1="179.00" x2="143.00" y2="179.00" stroke="#111" stroke-width="0.3"/>
+<line x1="109.25" y1="177.70" x2="109.25" y2="180.30" stroke="#111" stroke-width="0.3"/>
+<line x1="143.00" y1="177.70" x2="143.00" y2="180.30" stroke="#111" stroke-width="0.3"/>
+<text x="126.12" y="177.90" text-anchor="middle" font-size="2.7" font-weight="400" fill="#111">33¾</text>
+<line x1="24.00" y1="187.00" x2="143.00" y2="187.00" stroke="#111" stroke-width="0.3"/>
+<line x1="24.00" y1="185.70" x2="24.00" y2="188.30" stroke="#111" stroke-width="0.3"/>
+<line x1="143.00" y1="185.70" x2="143.00" y2="188.30" stroke="#111" stroke-width="0.3"/>
+<text x="83.50" y="190.20" text-anchor="middle" font-size="2.7" font-weight="400" fill="#111">119</text>
+<text x="15.00" y="208.00" text-anchor="start" font-size="3.6" font-weight="700" fill="#111">FRONT</text>
+<text x="15.00" y="211.80" text-anchor="start" font-size="2.4" font-weight="400" fill="#777">looking at the front</text>
+<line x1="15.00" y1="252.00" x2="85.00" y2="252.00" stroke="#111" stroke-width="0.6"/>
+<rect x="30.28" y="235.00" width="5.70" height="17.00" rx="1.2" fill="#fff" stroke="#111" stroke-width="0.45"/>
+<rect x="64.02" y="235.00" width="5.70" height="17.00" rx="1.2" fill="#fff" stroke="#111" stroke-width="0.45"/>
+<line x1="33.13" y1="243.50" x2="66.87" y2="243.50" stroke="#111" stroke-width="0.3"/>
+<rect x="27.00" y="232.75" width="46.00" height="13.75" rx="0" fill="#fff" stroke="#111" stroke-width="0.7"/>
+<line x1="27.00" y1="234.25" x2="73.00" y2="234.25" stroke="#111" stroke-width="0.25"/>
+<line x1="30.28" y1="259.00" x2="69.72" y2="259.00" stroke="#777" stroke-width="0.3" stroke-dasharray="1.2 .8"/>
+<line x1="30.28" y1="257.70" x2="30.28" y2="260.30" stroke="#777" stroke-width="0.3"/>
+<line x1="69.72" y1="257.70" x2="69.72" y2="260.30" stroke="#777" stroke-width="0.3"/>
+<text x="50.00" y="257.90" text-anchor="middle" font-size="2.7" font-weight="400" fill="#777">39½ over tires, est.</text>
+<line x1="27.00" y1="247.50" x2="27.00" y2="269.00" stroke="#aaa" stroke-width="0.2"/>
+<line x1="73.00" y1="247.50" x2="73.00" y2="269.00" stroke="#aaa" stroke-width="0.2"/>
+<line x1="27.00" y1="267.00" x2="73.00" y2="267.00" stroke="#111" stroke-width="0.3"/>
+<line x1="27.00" y1="265.70" x2="27.00" y2="268.30" stroke="#111" stroke-width="0.3"/>
+<line x1="73.00" y1="265.70" x2="73.00" y2="268.30" stroke="#111" stroke-width="0.3"/>
+<text x="50.00" y="270.20" text-anchor="middle" font-size="2.7" font-weight="400" fill="#111">46 frame</text>
+<text x="17.00" y="227.75" text-anchor="middle" font-size="3" font-weight="700" fill="#777">R</text>
+<text x="83.00" y="227.75" text-anchor="middle" font-size="3" font-weight="700" fill="#777">L</text>
+<rect x="28.75" y="232.75" width="42.50" height="13.00" rx="0" fill="none" stroke="#111" stroke-width="0.3" stroke-dasharray=".8 .8"/>
+<text x="50.00" y="238.75" text-anchor="middle" font-size="2.3" font-weight="400" fill="#111">front bay 42½ wide</text>
+<line x1="22.00" y1="233.00" x2="22.00" y2="252.00" stroke="#111" stroke-width="0.3"/>
+<line x1="20.70" y1="233.00" x2="23.30" y2="233.00" stroke="#111" stroke-width="0.3"/>
+<line x1="20.70" y1="252.00" x2="23.30" y2="252.00" stroke="#111" stroke-width="0.3"/>
+<text x="20.80" y="243.50" text-anchor="end" font-size="2.7" font-weight="400" fill="#111">19</text>
+<line x1="78.00" y1="232.50" x2="78.00" y2="252.00" stroke="#111" stroke-width="0.3"/>
+<line x1="76.70" y1="232.50" x2="79.30" y2="232.50" stroke="#111" stroke-width="0.3"/>
+<line x1="76.70" y1="252.00" x2="79.30" y2="252.00" stroke="#111" stroke-width="0.3"/>
+<text x="79.20" y="243.25" text-anchor="start" font-size="2.7" font-weight="400" fill="#111">19½</text>
+<text x="97.50" y="208.00" text-anchor="start" font-size="3.6" font-weight="700" fill="#111">REAR</text>
+<text x="97.50" y="211.80" text-anchor="start" font-size="2.4" font-weight="400" fill="#777">looking at the rear</text>
+<line x1="97.50" y1="252.00" x2="166.50" y2="252.00" stroke="#111" stroke-width="0.6"/>
+<rect x="112.51" y="235.00" width="5.70" height="17.00" rx="1.2" fill="#fff" stroke="#111" stroke-width="0.45"/>
+<rect x="145.79" y="235.00" width="5.70" height="17.00" rx="1.2" fill="#fff" stroke="#111" stroke-width="0.45"/>
+<line x1="115.36" y1="243.50" x2="148.64" y2="243.50" stroke="#111" stroke-width="0.3"/>
+<rect x="109.50" y="232.75" width="45.00" height="13.75" rx="0" fill="#fff" stroke="#111" stroke-width="0.7"/>
+<line x1="109.50" y1="234.25" x2="154.50" y2="234.25" stroke="#111" stroke-width="0.25"/>
+<line x1="112.51" y1="259.00" x2="151.49" y2="259.00" stroke="#777" stroke-width="0.3" stroke-dasharray="1.2 .8"/>
+<line x1="112.51" y1="257.70" x2="112.51" y2="260.30" stroke="#777" stroke-width="0.3"/>
+<line x1="151.49" y1="257.70" x2="151.49" y2="260.30" stroke="#777" stroke-width="0.3"/>
+<text x="132.00" y="257.90" text-anchor="middle" font-size="2.7" font-weight="400" fill="#777">39 over tires, est.</text>
+<line x1="109.50" y1="247.50" x2="109.50" y2="269.00" stroke="#aaa" stroke-width="0.2"/>
+<line x1="154.50" y1="247.50" x2="154.50" y2="269.00" stroke="#aaa" stroke-width="0.2"/>
+<line x1="109.50" y1="267.00" x2="154.50" y2="267.00" stroke="#111" stroke-width="0.3"/>
+<line x1="109.50" y1="265.70" x2="109.50" y2="268.30" stroke="#111" stroke-width="0.3"/>
+<line x1="154.50" y1="265.70" x2="154.50" y2="268.30" stroke="#111" stroke-width="0.3"/>
+<text x="132.00" y="270.20" text-anchor="middle" font-size="2.7" font-weight="400" fill="#111">45 frame</text>
+<text x="99.50" y="227.75" text-anchor="middle" font-size="3" font-weight="700" fill="#777">L</text>
+<text x="164.50" y="227.75" text-anchor="middle" font-size="3" font-weight="700" fill="#777">R</text>
+<rect x="113.00" y="232.75" width="38.00" height="13.00" rx="0" fill="none" stroke="#111" stroke-width="0.3" stroke-dasharray=".8 .8"/>
+<text x="132.00" y="238.75" text-anchor="middle" font-size="2.3" font-weight="400" fill="#111">back bay 38 wide</text>
+<line x1="159.50" y1="232.75" x2="159.50" y2="252.00" stroke="#111" stroke-width="0.3"/>
+<line x1="158.20" y1="232.75" x2="160.80" y2="232.75" stroke="#111" stroke-width="0.3"/>
+<line x1="158.20" y1="252.00" x2="160.80" y2="252.00" stroke="#111" stroke-width="0.3"/>
+<text x="160.70" y="243.38" text-anchor="start" font-size="2.7" font-weight="400" fill="#111">19¼</text>
+<line x1="10.00" y1="276.00" x2="170.00" y2="276.00" stroke="#aaa" stroke-width="0.2"/>
+<line x1="12.00" y1="281.00" x2="22.00" y2="281.00" stroke="#111" stroke-width="0.6"/>
+<text x="24.00" y="282.00" text-anchor="start" font-size="2.5" font-weight="400" fill="#111">measured 2 Dec 2026</text>
+<line x1="62.00" y1="281.00" x2="72.00" y2="281.00" stroke="#777" stroke-width="0.4" stroke-dasharray="1.6 1"/>
+<text x="74.00" y="282.00" text-anchor="start" font-size="2.5" font-weight="400" fill="#777">estimate</text>
+<line x1="96.00" y1="281.00" x2="106.00" y2="281.00" stroke="#111" stroke-width="0.3" stroke-dasharray=".8 .8"/>
+<text x="108.00" y="282.00" text-anchor="start" font-size="2.5" font-weight="400" fill="#111">bay, below the deck</text>
+<text x="12.00" y="288.00" text-anchor="start" font-size="2.4" font-weight="400" fill="#111">All dimensions in inches. One scale for all four views. This is the geometry the 1:12 printed model uses.</text>
+<text x="12.00" y="292.00" text-anchor="start" font-size="2.4" font-weight="400" fill="#111">Axles were placed by eye: measured 29½ + 54½ + 32½ = 116½, so the missing 2½ is split between the two overhangs.</text>
+<text x="12.00" y="296.00" text-anchor="start" font-size="2.4" font-weight="400" fill="#111">Drawn level. Model underside is 5½ off the floor (13 bays plus a floor). On the car the frame underside is 9 front, 11 rear, lowest point 3.</text>
+<text x="12.00" y="300.00" text-anchor="start" font-size="2.4" font-weight="400" fill="#111">Bay and wheel-well sizes are measured. Their positions along the frame are placed for the model: wells centred on the axles, bays packed between them.</text>
+<text x="12.00" y="304.00" text-anchor="start" font-size="2.4" font-weight="400" fill="#111">Tire width (5.7) and where the tire sits in its well are estimates. Tower removed. Rear deck-top reading of 25¾ still open.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozMDQzNDM0MS1hZWU1LTQxNGUtYTUwZC04YzkwN2QxNTVlZGQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBCA14Q2LbwY8qwq2ez1WewAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjNzJhZjY5OC05NzA5LTQ3NDgtODJkNS03OTRkZThmNWE5OWFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNowuHiGA03/xPKQT5dybsNAwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggK4zaY4+XjUUChbIBYWwqzvtzzb/UaMNj8eOzKy/V5hekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAtFOhr8MEbxuDh40FdgbCMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGap7hT2Sm6CjqsA0wLrokO/QTiGNqDsxIcSrs2Da7jYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVCcZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjMwNDM0MzQxLWFlZTUtNDE0ZS1hNTBkLThjOTA3ZDE1NWVkZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjUwYmJlZDM2LWMyMDUtNDgxZi05NjQzLWE3NGY0NDUwYWI4NnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCArjNpjj5eNRQKFsgFhbCrO+3PNv9Row2Px47MrL9XmF6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggGpxhlDJc/6dQ/BygkstGqEaHSE5D6fPnk/JO0TCZRtOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggsNrzoPKGdKkCaO8NPxZBOvC6MHfp5FwKLLBVXY3BVrF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJP/IOIVqCvcbr9kO4S7/24/6/2sCwl9wjseBcFd5Xb4cvbx7GMhzfIreZOymkJkXcP3Vv5NdXnixulQ44tGEto=</c2pa:manifest></metadata></svg>

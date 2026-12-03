@@ -1,0 +1,115 @@
+{
+  "_about": "Base vehicle (Taylor-Dunn B 2-48) measurements for the 1:12 model. Inches. Hand-measured 2 Dec 2026; see measurements.md for sources and open points. x = distance from the frame FRONT face; sheet 'station' = frame.length - x. make_views.py and model/base-vehicle/make_base_model.py both read this file.",
+  "measured": "2026-12-02",
+  "model_assumptions": {
+    "level": true,
+    "note": "Real frame is raked (underside 9 in at front, 11 in at rear). Model is level; revisit after load testing.",
+    "bays": "All bays are plain rectangular openings 13 in deep, inset inside the 1.5 in perimeter tube (Zeke, 2 Dec).",
+    "tower": "The front tower is being removed and is not modelled.",
+    "pocket_floor": 0.75
+  },
+  "frame": {
+    "length": 119.0,
+    "width_front": 46.0,
+    "width_mid": 45.0,
+    "width_rear": 45.0,
+    "diagonal_lf_rr": 127.0,
+    "diagonal_rf_lr": 127.0,
+    "rail_tube": 1.5,
+    "note": "Top outer frame is 1.5 in tube steel. Front is slightly wider than the rear (original owner's welding)."
+  },
+  "axles": {
+    "quality": "by eye from above, +/- 1 to 2 in",
+    "as_measured": {
+      "front_face_to_front_axle": 29.5,
+      "wheelbase": 54.5,
+      "rear_axle_to_rear_face": 32.5
+    },
+    "model": {
+      "front_axle_x": 30.75,
+      "rear_axle_x": 85.25,
+      "wheelbase": 54.5
+    },
+    "note": "As-measured chain sums to 116.5, 2.5 short of 119. Model holds the wheelbase and splits the 2.5 between the overhangs."
+  },
+  "heights": {
+    "deck_top_front_left": 19.5,
+    "deck_top_front_right": 19.0,
+    "deck_top_rear": 25.75,
+    "underside_front": 9.0,
+    "underside_rear": 11.0,
+    "min_clearance": 3.0,
+    "min_clearance_what": "bracket holding the rear axle",
+    "model_deck_top": 19.25,
+    "note": "OPEN: rear deck-top reading is 6.25 above the front but the underside only rises 2. model_deck_top uses the front reading until that is settled."
+  },
+  "bays": [
+    {
+      "name": "front",
+      "length": 16.5,
+      "width": 42.5,
+      "depth": 13.0,
+      "x0": 1.5,
+      "note": "x0 placed against the front tube"
+    },
+    {
+      "name": "battery",
+      "length": 22.25,
+      "width": 38.0,
+      "depth": 13.0,
+      "x0": 42.75,
+      "note": "length is the opening lip to lip; x0 placed 1.5 behind the front wheel wells (photo reads ~41)"
+    },
+    {
+      "name": "electronics",
+      "length": 7.0,
+      "width": 32.0,
+      "depth": 13.0,
+      "x0": 66.5,
+      "note": "x0 placed one tube width behind the battery bay"
+    },
+    {
+      "name": "motor",
+      "length": 18.0,
+      "width": 11.5,
+      "depth": 13.0,
+      "x0": 75.0,
+      "note": "opening over the motor; x0 placed so it spans the rear axle"
+    },
+    {
+      "name": "back",
+      "length": 17.0,
+      "width": 38.0,
+      "depth": 13.0,
+      "x0": 100.5,
+      "note": "x0 placed against the rear tube"
+    }
+  ],
+  "not_measured": [
+    "tire spans H J",
+    "tire to rail K",
+    "tire width",
+    "bumper U",
+    "rear overhang V",
+    "cross members",
+    "attachment points",
+    "bay stations and offsets"
+  ],
+  "wheel_wells": {
+    "front": {
+      "length": 21.0,
+      "width": 9.0
+    },
+    "rear": {
+      "length": 20.5,
+      "width": 9.0
+    },
+    "note": "Measured from above (Zeke, 2 Dec). Model centres each well on its axle, against the inside of the perimeter tube; the tube bridges over the wheel."
+  },
+  "wheels": {
+    "diameter": 17.0,
+    "width": 5.7,
+    "note": "Diameter roughly 17 (replacement wheels from etrailer; receipt not found). Width is still the video estimate."
+  },
+  "bays_note": "Sizes are measured; x0 positions are placed for the model, not measured. Real depths differ (sheet: front 4.5, battery 10, back 13); the model uses 13 throughout."
+}
