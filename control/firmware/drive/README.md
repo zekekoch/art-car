@@ -24,6 +24,12 @@ The behaviours the Mega build proved on the car (loha-drive v2.4.37 plus the 100
 
 Changed: throttle demand starts at 20 % (about 0.86 V, DAC code 704 on M3 at 5.00 V) where the Mega sent about 93 % (Zeke, 4 December 2026). Drive input is a corded USB gamepad on the Teensy's USB host port (decision of 4 December 2026 in `project.html`). In neutral the firmware releases the brake, as M5 will in hardware.
 
+## Gamepad connection
+
+A corded USB pad with its cable cut and a 4-pin Molex SL housing crimped on, plugged into a 4-pin SL header soldered onto the Teensy 4.1's USB host pads (Zeke, 4 December 2026). The host pads are five: 5V, D−, D+, GND, GND. The header takes the first four; the second GND is left empty. Check the order against the labels on the Teensy before soldering, and the pad's wire colours with a meter before crimping: USB's usual colours are red 5V, white D−, green D+, black GND, but cheap pads don't always follow them. Keep the D+ and D− wires twisted together up to the housing.
+
+`control/pcb/drive-core-m1/docs/usb_pad_test/usb_pad_test.ino` prints what a pad sends, to choose one and map its buttons.
+
 ## Heartbeat
 
 M3's bench sketch says drive firmware should toggle the heartbeat from the main loop; M2's README says a loop-made heartbeat was rejected intermittently. This firmware makes the 100 Hz edges from a timer, and the timer only toggles while the main loop has checked in within the last 20 ms. A hung loop stops the heartbeat; a slow print doesn't.

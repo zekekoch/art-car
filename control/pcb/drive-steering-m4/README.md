@@ -106,7 +106,7 @@ Five, drawn on F.Cu in KiCad and red in `docs/board.svg`, numbered L1 to L5 on `
 Checked against `control/orders/digikey-parts-owned.md` on 3 December 2026.
 
 - In the list: SN74AHCT125DR (10), Molex 70543-0004 5-pin SL (28), 70543-0006 7-pin SL (3, ordered 23 November 2026), Bourns MF-R050 (10), Kingbright WP710A10ID red and WP710A10GD green LEDs, 1206 resistors 10 k, 4.7 k, 1 k and 1 M, 1206 0.1 µF capacitors.
-- **Not in the list:** the Molex 70543-0002 3-pin SL header for To angle pot (J4). `docs/bench.md` says 3-pin SL headers are owned in quantity; they would be from an order not in the DigiKey list.
+- **Not in the list, but on hand:** the Molex 70543-0002 3-pin SL header for To angle pot (J4). Zeke has several (4 December 2026); they are from an order not in the DigiKey list.
 
 ## Bench test
 
