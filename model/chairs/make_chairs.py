@@ -294,6 +294,47 @@ PANEL = (41.0, 21.0)
 POST_OD = 2.0
 
 
+POST_SOCKET = 1.5                    # post sits this deep in its socket
+SOCKET_OD = 3.0
+
+
+def roof_post_spots(o):
+    """Where the eight roof posts stand, and how each is held.
+
+    None stands on a pod or over an interior bay (Zeke, 4 Dec 2026):
+      side   four at the walkway gaps, in sockets on brackets bolted to the outside of the rail
+      front  two on the front face of the frame, between the driver pod's arc and its arms
+      rear   two in sockets on top of the rear rail (the rear pod's floor covers the face)"""
+    walk0, walk1 = o["pod_c"][0] + R.SIDE["hw"], o["pod_c"][1] - R.SIDE["hw"]
+    out = []
+    for x in (walk0 + 2.0, walk1 - 2.0):
+        for s_ in (1, -1):
+            out.append((x, s_ * (R.hw(x) + SOCKET_OD / 2), "side"))
+    out += [(-SOCKET_OD / 2, s_ * 13.0, "front") for s_ in (1, -1)]
+    out += [(R.L - 1.0, s_ * 13.0, "rear") for s_ in (1, -1)]
+    return out
+
+
+def post_foot(kind):
+    """Bottom of a roof post: POST_SOCKET down inside its socket."""
+    top = R.DECK + 3.0 if kind == "rear" else R.DECK
+    return top - POST_SOCKET
+
+
+def post_socket(x, y, kind):
+    """The socket (a short tube on a bracket) a roof post drops into, as a solid block."""
+    h = 3.0
+    if kind == "rear":                  # on top of the rail
+        return Manifold.cylinder(h, SOCKET_OD / 2, SOCKET_OD / 2, 24).translate([x, y, R.DECK])
+    tube = Manifold.cylinder(h, SOCKET_OD / 2, SOCKET_OD / 2, 24).translate([x, y, R.DECK - h])
+    if kind == "side":
+        s_ = 1 if y > 0 else -1
+        plate = box(x - 1.5, x + 1.5, s_ * (R.hw(x) - 0.01), y, R.DECK - h, R.DECK)
+    else:
+        plate = box(x, 0.01, y - 1.5, y + 1.5, R.DECK - h, R.DECK)
+    return tube + plate
+
+
 def leaf_centres(o):
     return [world_xy(p, 0, p["leg"]) for p in o["pods"]]
 
@@ -311,13 +352,10 @@ def build_roof(o):
         for k in (-1, 1):
             panels.append(box(x - PANEL[0] / 2, x + PANEL[0] / 2,
                               y + k * 0.5, y + k * (0.5 + PANEL[1]), ROOF_TOP, ROOF_TOP + 0.15))
-    yr = R.hw(0) - 0.75                                 # on the outer rail
-    walk0, walk1 = o["pod_c"][0] + R.SIDE["hw"], o["pod_c"][1] - R.SIDE["hw"]
-    spots = [(walk0 + 2.0, s * yr) for s in (1, -1)] + [(walk1 - 2.0, s * yr) for s in (1, -1)]
-    spots += [(1.5, s * 13.0) for s in (1, -1)] + [(R.L - 1.5, s * 13.0) for s in (1, -1)]
-    posts = [Manifold.cylinder(z_under - R.DECK, POST_OD / 2, POST_OD / 2, 24).translate([x, y, R.DECK])
-             for x, y in spots]
-    info = dict(leaf_centres=[[round(a, 2) for a in c] for c in cs_], posts=[[round(a, 2) for a in c] for c in spots],
+    spots = roof_post_spots(o)
+    posts = [Manifold.cylinder(z_under - post_foot(k), POST_OD / 2, POST_OD / 2, 24).translate([x, y, post_foot(k)])
+             for x, y, k in spots]
+    info = dict(leaf_centres=[[round(a, 2) for a in c] for c in cs_], posts=[[round(x, 2), round(y, 2), k] for x, y, k in spots],
                 shade_sqft=round(outline.area() / 144, 1), panels=len(panels),
                 underside=z_under, headroom_over_deck=round(z_under - R.DECK_TOP, 1))
     return {"roof": skin + frame, "rim": fascia, "solar": Manifold.batch_boolean(panels, OpType.Add),
@@ -349,7 +387,9 @@ def frame_parts(o):
 def main():
     o = R.layout("A")
     body, recs, arms, wheels, axles = frame_parts(o)
+    sockets = [post_socket(x, y, k) for x, y, k in roof_post_spots(o)]
     base = [("body", "frame", [body]), ("receivers", "receiver", recs), ("arms", "arm", arms),
+            ("roof sockets", "receiver", sockets),
             ("wheels", "wheel", wheels), ("axles", "axle", axles)]
     summary = {"pod_floor": FT, "seat_cushion": FT + SEAT, "rim": FT + RIM,
                "notes": "inches above the ground; option A receivers; massing model"}
