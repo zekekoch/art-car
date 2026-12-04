@@ -30,6 +30,8 @@ A corded USB pad with its cable cut and a 4-pin Molex SL housing crimped on, plu
 
 `control/pcb/drive-core-m1/docs/usb_pad_test/usb_pad_test.ino` prints what a pad sends, to choose one and map its buttons.
 
+**The pad: 8BitDo SN30 Pro USB, wired** (ordered 4 December 2026). 8BitDo lists two modes for it, X-input (Windows) and Switch ([product page](https://8bitdo.com/sn30-pro-usb-gamepad)); neither that page nor the manual says how it picks one. USBHost_t36 (checked against its `joystick.cpp`, 4 December 2026) knows both IDs: `045E:028E`, the Xbox 360 wired ID that X-input pads report, which it files under its SWITCH type but reads with the X-input report layout, and `057E:2009`, the Switch Pro controller, read through the HID parser. The pad test sketch prints which one the pad came up as. Not yet tried on the Teensy.
+
 ## Heartbeat
 
 M3's bench sketch says drive firmware should toggle the heartbeat from the main loop; M2's README says a loop-made heartbeat was rejected intermittently. This firmware makes the 100 Hz edges from a timer, and the timer only toggles while the main loop has checked in within the last 20 ms. A hung loop stops the heartbeat; a slow print doesn't.

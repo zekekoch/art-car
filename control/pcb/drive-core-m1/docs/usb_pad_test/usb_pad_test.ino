@@ -35,7 +35,10 @@ const char *typeName(JoystickController::joytype_t t) {
     case JoystickController::XBOX360: return "Xbox 360";
     case JoystickController::PS3_MOTION: return "PS3 Move";
     case JoystickController::SpaceNav: return "SpaceNavigator";
-    case JoystickController::SWITCH: return "Switch";
+    // USBHost_t36 files wired X-input pads (045E:028E, the Xbox 360 wired ID that 8BitDo's X-input mode
+    // uses) under SWITCH and reads them with the X-input report layout, so SWITCH here can mean either.
+    case JoystickController::SWITCH:
+      return (joy.idVendor() == 0x045E && joy.idProduct() == 0x028E) ? "X-input (Xbox 360 wired), read by the library's SWITCH path" : "Switch";
     default: return "generic HID joystick";
   }
 }
