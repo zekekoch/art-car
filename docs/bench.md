@@ -35,6 +35,7 @@ What is on the bench and the preferences that follow from it. This is the checke
 
 - **What has been bought:** `control/orders/digikey-parts-owned.md` (sortable: `.csv`). It lists orders, not what is left after the boards built so far. Check it before choosing a part, and name what is not in it.
 - **Microcontrollers on hand** (11 November 2026): Teensy 3.0, 3.1, 3.2, 3.5, 3.6 and 4.0, assorted ESP32 and Arduino-compatible boards. M1 carries a Teensy 4.1.
+- **Motor drivers on hand** (4 December 2026): a Cytron MDD20A (dual 20 A, 6 to 30 V), the brake's stand-in until M5's Pololu G2 24v13 arrives.
 - **Connectors:** Molex SL (2.54 mm) for signals; WAGO 2601 lever blocks only where the wire gauge or current needs them. SL headers owned in quantity: 2, 3, 4 and 5 pin; 7, 8 and 10 pin were ordered on 24 November 2026. A 5 mm screw-terminal assortment (2, 3 and 4 pin) is also on hand.
 - **Passives:** 1206 where surface-mount, large enough to hand-solder. Swapping one part to through-hole to gain routing room is fine.
 - **Ordering:** five of anything over $1; 25 or 50 of cheap passives; buy both through-hole and surface-mount where that makes sense.

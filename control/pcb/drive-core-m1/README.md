@@ -118,6 +118,7 @@ The rev A board as built differs from the drawing, or needs care, in these ways:
 - Keep every link pad at least 0.8 mm from any other net's track, and add that check to `tools/make_pcb.py`.
 - Widen the isolation cut between the Teensy socket pads.
 - Check the D1 and D2 hole size against the parts.
+- **Break out every unused Teensy pin to a header array beside the Teensy** (Zeke, 4 December 2026), so a capability can be added during development without a new board. A plain 2.54 mm header with a GND and a +3V3 pin in the row is enough. The final car board can drop it. Unused on rev A: 0, 1, 5, 13, 16 (A2), 21 (A7), 25, 26 and 34 to 41 (from `TEENSY` in `tools/make_sch.py`). 0 and 1 are Serial1; 13 is the on-board LED.
 
 ## Regenerating
 

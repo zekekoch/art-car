@@ -55,6 +55,24 @@ The same limit applies in all three modes, including the hardware apply.
 
 Use 16 AWG for VM, GND and the two motor wires.
 
+## Stand-in until the Pololu driver arrives
+
+Planned 4 December 2026, not yet wired: a Cytron MDD20A (channel 1) driven straight from M1, with no M5 board. Byron's car used the MDD10A, which has the same inputs. The MDD20A reads 1.5 V and up as high, so the Teensy's 3.3 V drives it directly; it runs from 6 to 30 V and needs no logic supply. PWM low brakes the motor (both outputs low), as the Pololu does.
+
+| MDD20A | From M1 |
+|---|---|
+| PWM1 | BRAKE_PWM, M1's Brake connector (J13 pin 4), Teensy pin 11 |
+| DIR1 | BRAKE_DIR, M1's Brake connector (J13 pin 5), Teensy pin 12 |
+| GND (signal) | any M1 GND pin; the Brake connector (J13) has none |
+| VB+ / VB− | VM and GND on M1's Brake power connector (J15), 16 AWG. Check polarity first: Cytron says reversed power destroys the board |
+| M1A / M1B | actuator motor. Opposite to the Pololu: MDD DIR high makes M1B positive. Put the wire meant for M5's J2 pin 1 on M1B, so DIR high still retracts and firmware written now carries over |
+
+The pot goes to M1's Brake connector as it would through M5: +3V3_SENS (J13 pin 7), wiper to BRAKE_POT (J13 pin 3), and its ground to an M1 GND pin.
+
+Fit a 10 k pull-down from PWM1 to GND at the MDD20A header: the datasheet says nothing about pull-downs, and the Teensy's pins float while it boots. Set the PWM to 20 kHz or below (`analogWriteFrequency(11, 20000)`).
+
+What the stand-in lacks against M5: no hardware APPLY or NEUTRAL from M2 (the Teensy alone controls the brake), no current limit below the MDD20A's own (60 A peak), and no fault or current-sense signal (BRAKE_FAULT and BRAKE_CS read nothing).
+
 ## Bench test
 
 1. **Power only.** Connect J30 to M1 with no actuator. Both LEDs off. Measure VREF and compute the limit.
