@@ -2,7 +2,7 @@
 
 Module 4 of 5 for the Loha Dragon drive controller. It sits between the Teensy on M1 Core and the CL86T steering driver: step, direction and enable go out, alarm and in-position come back, and the steering angle pot is filtered on its way to the Teensy.
 
-**Status:** milled, 4 December 2026; one bridge beside R10 cut by hand (Errata). Laid out 3 December 2026: ERC 0 violations, DRC 0 violations, 0 unconnected, 0 schematic parity issues (KiCad 10.0.8).
+**Status:** populated, 4 December 2026; the unpowered checks passed, the powered bench test is still to do (Test log). Milled 4 December 2026; one bridge beside R10 cut by hand (Errata). Laid out 3 December 2026: ERC 0 violations, DRC 0 violations, 0 unconnected, 0 schematic parity issues (KiCad 10.0.8).
 
 M4 and M5 Brake stay separate boards (decision of 3 December 2026 in `project.html`).
 
@@ -111,22 +111,33 @@ Checked against `control/orders/digikey-parts-owned.md` on 3 December 2026.
 
 ## Bench test
 
-0. Before connecting: check the driver's 5V / 24V selector is on 5V, SW6 on Close and SW8 on (see Driver settings).
-1. Power from M1 with the driver unplugged: all three outputs read 5 V through a 1 k test resistor to 5 V, both LEDs off.
-2. Hold the Teensy in reset: outputs unchanged.
-3. Connect the driver: the motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.
-4. **Alarm polarity.** With the driver powered and holding, note the alarm LED (D1) and read ALARM at the Teensy. Then hold the shaft or pull a motor phase until the driver faults (its own red LED blinks a code; 7 blinks is a following error) and read both again. Record which state is healthy in the Test log, then set the firmware polarity and D1's colour to match (below).
+Steps 1 to 4 need neither the driver nor the motor. Steps 5 to 7 are at the car.
+
+1. **Unpowered, with a meter.** No short between +5V, +3V3, +3V3_SENS and GND (From Core, J20 pins 6, 8, 10 and 7). +3V3_SENS (J20 pin 10) is open to both POT_WIPER (To angle pot, J4 pin 2) and STEER_POT (J20 pin 9): this checks the cut beside R10 (Errata). Each wire link, L1 to L5, reads continuous end to end.
+2. **Power from M1 with the driver unplugged.** +5V_DRV (To CL86T, J3 pin 1) reads 5 V, which proves F1. STEP_N, DIR_N and ENA_N (J3 pins 2 to 4) each read 5 V through a 1 k test resistor to 5 V. Both LEDs are off.
+3. **Hold the Teensy in reset:** outputs unchanged.
+4. **Stand in for the driver and the pot.**
+   - Outputs: with the Teensy pins floating or set as inputs, ground STEP, DIR and ENA in turn (J20 pins 1 to 3, to GND on J20 pin 7). The matching output (J3 pins 2 to 4) drops to near 0 V.
+   - Alarm: short ALARM_IN (J3 pin 5) to GND (J3 pin 7). The alarm LED (D1) lights and ALARM (J20 pin 4) falls from 3.3 V to near 0 V.
+   - In-position: short INPOS_IN (J3 pin 6) to GND (J3 pin 7). The in-position LED (D2) lights and INPOS (J20 pin 5) falls the same way.
+   - Angle pot: put any pot on To angle pot (J4). STEER_POT (J20 pin 9) follows the wiper, and reads 0 V with the pot unplugged.
+   - Optional, with a scope: have the Teensy toggle STEP and look for clean pulses on STEP_N (J3 pin 2), the 1 k to 5 V still fitted.
+5. Before connecting the driver: check its 5V / 24V selector is on 5V, SW6 on Close and SW8 on (see Driver settings).
+6. Connect the driver: the motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.
+7. **Alarm polarity.** With the driver powered and holding, note the alarm LED (D1) and read ALARM at the Teensy. Then hold the shaft or pull a motor phase until the driver faults (its own red LED blinks a code; 7 blinks is a following error) and read both again. Record which state is healthy in the Test log, then set the firmware polarity and D1's colour to match (below).
 
 ## Not yet known
 
-- **Which state the alarm output rests in.** Two sources disagree. This design was drawn assuming the output conducts (ALARM low) only on a fault. Byron's handover notes (`base vehicle/byron-handover/Programming Architecture/Development_Priorities.md`, P0-A) say it conducts in normal running and goes open on a fault, so ALARM reads high on a fault; that is the fail-safe way round, because a broken alarm wire then also reads as a fault. The board works either way; only the firmware polarity and the meaning of D1 change. D1 lights while ALARM is low: if Byron is right it lights while the driver is healthy, so fit a green LED there instead of red. D1 is a 3 mm LED, so the swap needs no layout change. Bench test step 4 settles it.
+- **Which state the alarm output rests in.** Two sources disagree. This design was drawn assuming the output conducts (ALARM low) only on a fault. Byron's handover notes (`base vehicle/byron-handover/Programming Architecture/Development_Priorities.md`, P0-A) say it conducts in normal running and goes open on a fault, so ALARM reads high on a fault; that is the fail-safe way round, because a broken alarm wire then also reads as a fault. The board works either way; only the firmware polarity and the meaning of D1 change. D1 lights while ALARM is low: if Byron is right it lights while the driver is healthy, so fit a green LED there instead of red. D1 is a 3 mm LED, so the swap needs no layout change. Bench test step 7 settles it.
 - **Whether in-position pulls low when in position or when moving.** The in-position LED (D2) will show it on the bench.
 
 ## Test log
 
 Newest first. A result reported without a reading is recorded as "passed, as reported".
 
-Nothing yet: the board has not been milled.
+| Date | Test | Result |
+|---|---|---|
+| 4 December 2026 | Bench test step 1, unpowered: no short between the supplies and GND, the cut beside R10 open, wire links L1 to L5 continuous | Passed, as reported (Zeke). Board populated the same day. Steps 2 to 7 not yet done. |
 
 ## Errata
 
