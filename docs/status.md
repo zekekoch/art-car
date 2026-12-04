@@ -2,7 +2,7 @@
 
 Where each piece of the car stands and what comes next. Read this at the start of a session; update it at the end (`/wrap` does both). One row per thing, one line per row: detail belongs in the board's README.
 
-Last updated 3 December 2026.
+Last updated 4 December 2026.
 
 ## Next step
 
@@ -14,7 +14,7 @@ Stages, in order: **drawn** (schematic passes ERC) → **laid out** (board passe
 
 | Board | Rev | Folder | Stage | Notes |
 |---|---|---|---|---|
-| M1 Core | A | `control/pcb/drive-core-m1` | bench-tested, 2 Dec 2026 | Teensy 4.1. A link pad bridged to SDA on 3 Dec; other tight link pads are listed in its README. |
+| M1 Core | A | `control/pcb/drive-core-m1` | bench-tested, 2 Dec 2026, except CAN | Teensy 4.1. U4 (CAN transceiver) fitted 4 Dec 2026, not yet tested: README, Bench test: CAN, sketch `docs/m1_can_test`. A link pad bridged to SDA on 3 Dec; other tight link pads are listed in its README. |
 | M2 Safety (ATtiny84A) | A | `control/pcb/drive-safety-m2-revA` | bench-tested, 2 Dec 2026; system-tested with M1 and M3, 3 Dec 2026 | The board in use. A redesign around the ATtiny1614 is planned and deferred. |
 | M2 Safety (74HCT123) | A | `control/pcb/drive-safety-m2-hct123` | drawn | No-code fallback. Not planned to be built. |
 | M3 Sevcon, one board | B | `control/pcb/drive-sevcon-m3-revB` | system-tested with M1 and M2, 3 Dec 2026 | Two hand fixes on the built board (ISO_GND link, SparkFun DAC pin order). U3 (ISO1050) is not fitted and must stay that way. |
