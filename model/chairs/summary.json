@@ -1,0 +1,109 @@
+{
+  "pod_floor": 23.5,
+  "seat_cushion": 40.5,
+  "rim": 48.5,
+  "notes": "inches above the ground; option A receivers; massing model",
+  "devo": {
+    "canopies": {
+      "front left": {
+        "canopy_underside": 104.0,
+        "canopy_top": 117.4,
+        "canopy_centre": [
+          23.25,
+          27.0
+        ],
+        "canopy_diameter": 60.0,
+        "solar_area_sqft": 3.98
+      },
+      "front right": {
+        "canopy_underside": 96.0,
+        "canopy_top": 109.4,
+        "canopy_centre": [
+          23.25,
+          -27.0
+        ],
+        "canopy_diameter": 60.0,
+        "solar_area_sqft": 3.98
+      },
+      "rear left": {
+        "canopy_underside": 96.0,
+        "canopy_top": 109.4,
+        "canopy_centre": [
+          95.25,
+          27.0
+        ],
+        "canopy_diameter": 60.0,
+        "solar_area_sqft": 3.98
+      },
+      "rear right": {
+        "canopy_underside": 104.0,
+        "canopy_top": 117.4,
+        "canopy_centre": [
+          95.25,
+          -27.0
+        ],
+        "canopy_diameter": 60.0,
+        "solar_area_sqft": 3.98
+      },
+      "driver": {
+        "canopy_underside": 90.0,
+        "canopy_top": 103.4,
+        "canopy_centre": [
+          -26.5,
+          0.0
+        ],
+        "canopy_diameter": 48.0,
+        "solar_area_sqft": 2.54
+      },
+      "rear end": {
+        "canopy_underside": 86.0,
+        "canopy_top": 99.4,
+        "canopy_centre": [
+          131.75,
+          0.0
+        ],
+        "canopy_diameter": 48.0,
+        "solar_area_sqft": 2.54
+      }
+    },
+    "neighbours": [
+      {
+        "a": "front left",
+        "b": "front right",
+        "plan_gap": -6.0,
+        "height_step": 8.0
+      },
+      {
+        "a": "front left",
+        "b": "driver",
+        "plan_gap": 2.6,
+        "height_step": 14.0
+      },
+      {
+        "a": "front right",
+        "b": "driver",
+        "plan_gap": 2.6,
+        "height_step": 6.0
+      },
+      {
+        "a": "rear left",
+        "b": "rear right",
+        "plan_gap": -6.0,
+        "height_step": 8.0
+      },
+      {
+        "a": "rear left",
+        "b": "rear end",
+        "plan_gap": -8.6,
+        "height_step": 10.0
+      },
+      {
+        "a": "rear right",
+        "b": "rear end",
+        "plan_gap": -8.6,
+        "height_step": 18.0
+      }
+    ],
+    "overall_height": 117.4
+  }
+}

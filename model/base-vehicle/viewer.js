@@ -2,7 +2,9 @@
 
    Draws window.BASE_MODEL (written by make_base_model.py, real inches) into
    every <div class="basevehicle3d">, or the model named by the div's
-   data-model attribute (the receiver layouts in model/receivers/ use this). Needs three.min.js loaded first.
+   data-model attribute (the receiver layouts in model/receivers/ use this).
+   A part may carry its own color, and a layer name: every part in the "pods"
+   layer is switched by the Pods checkbox (model/chairs/ uses both). Needs three.min.js loaded first.
    Z is up, X runs front to rear, Y across. Drag to orbit, wheel or pinch to
    zoom, buttons for the four drawing views.
 */
@@ -44,13 +46,13 @@
 
     var L = model.size[0], W = model.size[1], H = model.size[2];
     var target = new T.Vector3(L / 2, 0, H / 2);
-    var groups = {};
+    var groups = {}, layers = {};
     model.parts.forEach(function (p) {
       var g = new T.BufferGeometry();
       g.setAttribute('position', new T.BufferAttribute(decode(p.positions), 3));
       g.computeVertexNormals();
       var mesh = new T.Mesh(g, new T.MeshLambertMaterial({
-        color: COLORS[p.kind] || COLORS.frame, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1
+        color: p.color != null ? p.color : (COLORS[p.kind] || COLORS.frame), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1
       }));
       var edges = new T.LineSegments(new T.EdgesGeometry(g, 30), new T.LineBasicMaterial({ color: EDGE }));
       var grp = new T.Group();
@@ -58,6 +60,7 @@
       grp.add(edges);
       scene.add(grp);
       groups[p.name] = grp;
+      if (p.layer) (layers[p.layer] = layers[p.layer] || []).push(grp);
     });
 
     // ground: a faint sheet with a one-foot grid
@@ -128,12 +131,13 @@
     lab.appendChild(chk);
     lab.appendChild(document.createTextNode(' Wheels'));
     bar.appendChild(lab);
-    if (groups.pods) {
+    var podGroups = (layers.pods || []).concat(groups.pods ? [groups.pods] : []);
+    if (podGroups.length) {
       var lab2 = document.createElement('label');
       var chk2 = document.createElement('input');
       chk2.type = 'checkbox';
       chk2.checked = true;
-      chk2.addEventListener('change', function () { groups.pods.visible = chk2.checked; place(); });
+      chk2.addEventListener('change', function () { podGroups.forEach(function (g) { g.visible = chk2.checked; }); place(); });
       lab2.appendChild(chk2);
       lab2.appendChild(document.createTextNode(' Pods'));
       bar.appendChild(lab2);

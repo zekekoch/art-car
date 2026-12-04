@@ -4,7 +4,7 @@ Drawn 3 December 2026. Both layouts weld the 2½ × 3½ × 0.188 receiver tubes 
 
 Open `index.html` in this folder for both plans and both 3D models side by side.
 
-**Recommendation: option A.** It is the only one that crosses no bay: battery, electronics and motor stay open from the top, and the front and back bays only lose a strip along each edge to the end-pod receivers. What it costs is off-centre arms and a dependence on where the cross members really are, which is one afternoon with a tape.
+**Decided 4 December 2026: option A.** Two chair designs on it are in `../chairs/`. It is the only one that crosses no bay: battery, electronics and motor stay open from the top, and the front and back bays only lose a strip along each edge to the end-pod receivers. What it costs is off-centre arms and a dependence on where the cross members really are, which is one afternoon with a tape.
 
 ## The two layouts
 
