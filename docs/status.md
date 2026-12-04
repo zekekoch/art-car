@@ -33,7 +33,7 @@ The commit a board was milled from is tagged `<board>-rev<letter>-milled`. M1 re
 | M2 Safety firmware | `control/pcb/drive-safety-m2-revA/firmware` | Flashed and running on the built board. |
 | M3 bench sketch | `control/pcb/drive-sevcon-m3-revB/docs/m3_bench_test` | Runs on M1's Teensy. |
 | M4 bench sketch | `control/pcb/drive-steering-m4/docs/m4_bench_test` | Written 4 Dec 2026; checked for syntax on a laptop compiler only, not yet built with Teensyduino or run. |
-| Teensy drive firmware | none | Plan drafted 4 Dec 2026, not started. |
+| Teensy drive firmware | `control/firmware/drive` | Stage 0: drive logic and host tests pass (4 Dec 2026); not yet built for or run on the Teensy. |
 
 ## Base vehicle
 
@@ -44,4 +44,4 @@ The commit a board was milled from is tagged `<board>-rev<letter>-milled`. M1 re
 
 - Move the generator code shared by the boards (`sexpr.py` and the SVG writers) into `control/pcb/tools/`.
 - Generate each site page's connector rows from its board README, so the pin orders are written once. Today the site pages copy them by hand.
-- Commit and push `loha-drive`; decide whether it moves into this repo.
+- Commit and push `loha-drive`. It stays a separate repo as the Mega's archive (decision of 4 December 2026).
