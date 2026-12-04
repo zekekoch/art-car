@@ -50,6 +50,18 @@ Core's J12 pin 8 is its net `+3V3_B`, the Teensy's second 3V3 pin; here it is `+
 
 To CL86T (J3) at the driver: pin 1 to PUL+, DIR+ and ENA+ joined; pins 2 to 4 to PUL-, DIR-, ENA-; pin 5 to ALM+; pin 6 to PEND+; pin 7 to ALM- and PEND-. Set driver switch 8 on for the in-position output.
 
+### Driver settings
+
+Read off the driver on the car (Zeke's photo, 3 December 2026). On the car today only PUL+, PUL-, DIR+ and DIR- are wired; ENA, BRK/PEND and ALM are empty, and the encoder block (EB+, EB-, EA+, EA-, VCC, EGND) is fully wired, so the motor has an encoder.
+
+| Setting | Position | Why |
+|---|---|---|
+| Control signal level (5V / 24V selector on the label) | 5V | M4 drives PUL+, DIR+ and ENA+ from +5V_DRV |
+| SW6, control mode | Close | Closed loop; the alarm and in-position outputs depend on the encoder |
+| SW8, BRK/PEND | on (Pend) | The BRK/PEND terminals become the in-position output |
+
+ALM and BRK/PEND each have their own minus terminal (ALM-, BRK/PEND-); both go to To CL86T (J3) pin 7.
+
 ## Board
 
 70 x 58 mm, single-sided FR-1, copper on the bottom, M3 holes in the corners. Through-hole parts (the three connectors, F1, D1, D2) go in from the plain side; the 1206 parts and U1 (SOIC-14) sit on the copper side. Drills: 0.9 mm (LEDs, polyfuse, wire links), 1.1 mm (SL headers), 3.2 mm (mounting holes).
@@ -98,14 +110,15 @@ Checked against `control/orders/digikey-parts-owned.md` on 3 December 2026.
 
 ## Bench test
 
+0. Before connecting: check the driver's 5V / 24V selector is on 5V, SW6 on Close and SW8 on (see Driver settings).
 1. Power from M1 with the driver unplugged: all three outputs read 5 V through a 1 k test resistor to 5 V, both LEDs off.
 2. Hold the Teensy in reset: outputs unchanged.
 3. Connect the driver: the motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.
-4. Hold the shaft until the driver faults: alarm LED (D1) on, ALARM reads low at the Teensy.
+4. **Alarm polarity.** With the driver powered and holding, note the alarm LED (D1) and read ALARM at the Teensy. Then hold the shaft or pull a motor phase until the driver faults (its own red LED blinks a code; 7 blinks is a following error) and read both again. Record which state is healthy in the Test log, then set the firmware polarity and D1's colour to match (below).
 
 ## Not yet known
 
-- **Which state the alarm output rests in.** This design assumes it pulls low on a fault. If so, a broken alarm wire reads as "no fault". Check whether the driver's tuning software can invert it so that a broken wire reads as a fault.
+- **Which state the alarm output rests in.** Two sources disagree. This design was drawn assuming the output conducts (ALARM low) only on a fault. Byron's handover notes (`base vehicle/byron-handover/Programming Architecture/Development_Priorities.md`, P0-A) say it conducts in normal running and goes open on a fault, so ALARM reads high on a fault; that is the fail-safe way round, because a broken alarm wire then also reads as a fault. The board works either way; only the firmware polarity and the meaning of D1 change. D1 lights while ALARM is low: if Byron is right it lights while the driver is healthy, so fit a green LED there instead of red. D1 is a 3 mm LED, so the swap needs no layout change. Bench test step 4 settles it.
 - **Whether in-position pulls low when in position or when moving.** The in-position LED (D2) will show it on the bench.
 
 ## Test log
