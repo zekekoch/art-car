@@ -78,6 +78,7 @@ With the D9 cable plugged in, CAN High to CAN Low read 40 Ω, so the cable and C
 | House battery | 4S LiFePO4, 12.8 V, own BMS, 250 A fuse and bus | `plan/base-vehicle.html` |
 | DC buses | 48 V, 24 V and 12 V; Victron Orion-Tr isolated converters, so pack negative is not the 12 V or 24 V ground | `plan/power.html` |
 | Steering | Stepper on a worm gearbox; StepperOnline CL86T V3.0 closed-loop driver on 48 V | walkthrough |
+| Steering driver wiring | Encoder block (EB+, EB-, EA+, EA-, VCC, EGND) fully wired, so the motor has an encoder and runs closed loop. Only PUL+, PUL-, DIR+ and DIR- are wired; ENA, BRK/PEND and ALM are empty. The label shows a 5V / 24V control-signal selector (setting not read). Byron's inventory (`LohaDragon_Animatronic_Inventory.md`, item 3.2) lists steering as a 17HS24-2104S "open loop"; that does not match this driver's wiring. Motor label not read. | Zeke's photo of the driver on the car, 3 December 2026 |
 | Brake | Progressive Automations PA-14P actuator with position feedback on the stock hydraulic brake, 24 V | `plan/base-vehicle.html` |
 | Drive sequence | Direction first, then FS1, then throttle; the Sevcon refuses any other order | walkthrough, commissioning record |
 | Camp power | 58.4 V charger, WZRELB 3000 W pure-sine inverter, stereo | walkthrough |
