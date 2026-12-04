@@ -2,7 +2,7 @@
 
 Module 4 of 5 for the Loha Dragon drive controller. It sits between the Teensy on M1 Core and the CL86T steering driver: step, direction and enable go out, alarm and in-position come back, and the steering angle pot is filtered on its way to the Teensy.
 
-**Status:** laid out, 3 December 2026. ERC 0 violations, DRC 0 violations, 0 unconnected, 0 schematic parity issues (KiCad 10.0.8). Not milled.
+**Status:** milled, 4 December 2026; one bridge beside R10 cut by hand (Errata). Laid out 3 December 2026: ERC 0 violations, DRC 0 violations, 0 unconnected, 0 schematic parity issues (KiCad 10.0.8).
 
 M4 and M5 Brake stay separate boards (decision of 3 December 2026 in `project.html`).
 
@@ -20,6 +20,7 @@ M4 and M5 Brake stay separate boards (decision of 3 December 2026 in `project.ht
 | `docs/populate-top.svg`, `docs/populate-bottom.svg` | Placement sheets for soldering each side, with the wire links listed |
 | `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | Print at 100 % to lay parts on; the bottom one is mirrored, as the copper is seen |
 | `docs/board-bottom-labeled.svg`, `docs/board-top-labeled.svg` | Each side with every track, part and connector pin named, for probing. Names and colours from `tools/bottom_labels.json` |
+| `docs/connector-labels.pdf` | Stick-on pin and name labels for the three headers, one strip of 1/2 in DYMO tape (`scripts/make_connector_labels.py --board m4`). From Core (J20) gets one piece for each 5-pin half |
 | `docs/schematic.pdf`, `docs/circuit.svg` | Schematic, and the circuit redrawn for reading |
 | `docs/netlist.net`, `docs/bom.csv` | Netlist and parts list |
 | `docs/erc-report.txt`, `docs/drc-report.txt`, `docs/net-check.txt` | Check results |
@@ -129,11 +130,27 @@ Nothing yet: the board has not been milled.
 
 ## Errata
 
-None yet: the board has not been milled.
+- **Hairline bridge beside R10, cut by hand (Zeke, 4 December 2026).** The mill left a sliver of copper between an R10 pad and the +3V3_SENS track that passes it. Zeke cut it with a knife. Bantam's preview shows it before cutting: a small wing on the pad and a bump on the track, pointing at each other. The gap there runs from 0.93 mm at R10's POT_WIPER pad to 1.02 mm at its STEER_POT pad, so it crosses 1.00 mm, twice Bantam's 0.50 mm trace clearance, and the end mill cuts a little narrower than Bantam assumes (`docs/bench.md`). That this is the cause is a guess from this one bridge: M1, M2 and M3 rev B have 33 to 75 gaps of this width each and no other is known to have bridged.
+- **Looking for the cause.** A first guess was the width of the gap, about twice Bantam's 0.50 mm trace clearance; the board has 32 gaps between two nets of 0.90 to 1.20 mm, far too many for that to be it.
+
+  Zeke looked at the five pad-to-track gaps of 0.95 to 1.05 mm other than R10's on 4 December 2026 (U1 pin 8 to ENA, J20 pin 6 to GND, F1 pin 2 to STEP, J20 pin 1 to DIR, U1 pin 4 to DIR): all clean, as reported. At U1 pin 4 he could see the mill had used the 1/64" end mill. His guess is that at R10 Bantam used the 1/32" end mill instead. The board file fits that: four of the five clean places have a gap too narrow for the 1/32" end mill (under 0.794 mm) within 0.7 mm of them, so the 1/64" end mill cuts there anyway; R10 has none within 13 mm. F1 pin 2 is the exception, 6.2 mm from the nearest such gap and clean. Confirmed in Bantam's preview the same day: with "Use detail tool everywhere" ticked, the wing and bump beside R10 are gone. The cause is the 1/32" end mill, not the 1.00 mm gap as first guessed above.
 
 ## Next rev
 
 - **Try an octal buffer with inputs on one side and outputs on the other** in place of U1, such as the SN74AHCT245DW already on hand (`control/orders/digikey-parts-owned.md`). STEP, DIR and ENA could then run straight through, which would remove the DIR link (L1). Check its output current against the CL86T's optocoupler inputs first.
+
+- **Give four pad-to-track gaps more room** (`control/pcb/CLAUDE.md`, Layout; `docs/gap-check.txt`). These are the gaps the 1/32" end mill cuts alone; move each track to 1.3 mm or more from the pad. There is open board beside all four. R10's two are the pair that bridged (Errata); the other two were not bridged on the milled board.
+
+  | Gap, mm | Pad | Track | At (x, y) |
+  |---|---|---|---|
+  | 0.81 | +3V3 (R2 pin 1) | ENA | 13, 15 |
+  | 0.93 | POT_WIPER (R10 pin 1) | +3V3_SENS | 33, 46 |
+  | 1.00 | +5V_DRV (F1 pin 2) | STEP | 35, 5 |
+  | 1.02 | STEER_POT (R10 pin 2) | +3V3_SENS | 31, 46 |
+
+- **No gap band to route around.** The first idea, keeping every gap between two nets out of 0.9 to 1.2 mm, is dropped: the bridge came from the 1/32" end mill in one kind of place, not from that width of gap. A trial on 4 December 2026 gave a scratch copy of the router a forbidden band (no other net's copper 0.85 to 1.25 mm from a track or pad) and routed rev A's placement. With rev A's hand-placed waypoints, which were set for the old spacing, 40 connections failed. With no waypoints at all, the old rule left 9 connections unrouted and 37 gaps in the band; the band rule left 13 unrouted and 1 gap in the band. So the rule can be routed to, at the cost of redoing the waypoints, and it makes the router's job somewhat harder. The router change is not in this folder.
+
+- **Pull the outline in and the parts together.** Rev A is 70 x 58 mm with its parts on 9 % of it, and on 13 % of the area the parts themselves span (`../tools/board_fill.py`, 4 December 2026; M1 is 19 % and 25 %). The bottom 9.6 mm is empty, and R10 and C4 sit 7.4 mm from any other part. From Core (J20) is 27.4 mm long, and To CL86T (J3) with To angle pot (J4) below it come to about the same, so roughly 42 x 36 mm is an estimate of where it could land. That figure has not been laid out. Start there and grow it if it will not route with rev A's five links (`control/pcb/CLAUDE.md`, Sizing). The alarm LED (D1) and in-position LED (D2) each sit about 1 mm from their resistor (R6, R9) on a different net; open those to 1.5 mm.
 
 ## Regenerating
 

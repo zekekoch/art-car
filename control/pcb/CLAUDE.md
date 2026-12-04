@@ -15,11 +15,30 @@ Read `docs/status.md` for which folder is the current revision of each module be
 Boards are milled on an Othermill from single-sided FR-1 (`docs/bench.md`).
 
 - 0.4 mm clearance and 0.4 mm minimum track, so a 1/64" end mill fits every gap.
-- Size the outline to the parts before routing. Connectors sit next to the parts they serve.
+- Size the outline to the parts before routing (see Sizing, below). Connectors sit next to the parts they serve.
+- Where a track passes another net's pad in open board, keep it 1.3 mm or more from the pad. Bantam cuts with the 1/32" end mill wherever it fits, and in a gap of about 0.8 to 1.1 mm with nothing narrower nearby it cuts alone and can leave a hairline bridge that is slow to find (M4 rev A beside R10, 4 December 2026; `docs/bench.md`). The fix is space in the layout, not Bantam's "Use detail tool everywhere", which costs milling time and 1/64" end mills (Zeke, 4 December 2026). `tools/check_gaps.py` lists the places: pad-to-track gaps of 0.79 to 1.10 mm more than 3 mm from any gap the 1/32" cannot enter. A new board's build runs it with `--strict` and fails until the list is empty; the boards already built list 4 to 6 each and are left as they are. The 1.3 mm and the 3 mm are first figures from one bridge: check a re-routed place in Bantam's preview, and record every bridge found in the board's Errata with its gap. Tracks close to each other, and gaps beside narrower ones, need no extra space.
 - Rounded corners on tracks, no 90° angles.
 - Each net is one tree: a branch joins the copper its net already has. No two tracks of one net side by side.
 - The isolation gap between logic and battery zones is a 4 mm margin. It may bend around parts as long as the width holds.
 - Wire-link holes: a whole number of 0.1 in apart; 1.3 mm where two wires share a hole; at least 1 mm from any surface-mount pad; at least 0.8 mm from another net's track. The last two were learned on built boards (M3's ISO_GND link, M1's SDA bridge).
+
+## Sizing
+
+Work out the outline before placing anything, and write the sum in the board's README (Zeke, 4 December 2026: M4 rev A was 70 x 58 mm with its parts on 9 % of it, because the outline was typed in by feel).
+
+1. **Edges.** Add up the connector lengths on each edge. That sets the shortest each side can be.
+2. **Area.** Add up the parts' pad areas and divide by 0.25. M1 (19 %) and M3 rev B (17 %) were built without trouble at less than that.
+3. **Overheads.** Mounting holes, the 4 mm isolation gap where the board has one, and room for the wire links the schematic is expected to need.
+4. **Start at that outline and grow only if needed.** Place and route at the size from steps 1 to 3. If it will not route there without an extra wire link or a cramped joint, add a few millimetres to the side that is short and try again. Do not start large and trim.
+5. **Spacing.** A part sits beside the part it connects to. The gap between two parts is as wide as the tracks that pass between them need and no wider. Pads of two parts on different nets are at least 1.5 mm apart, copper edge to copper edge, so they can be soldered by hand (Zeke, 4 December 2026); pads on the same net may be closer.
+6. **Check.** Run `tools/board_fill.py` on the routed board (KiCad's Python). It warns when:
+   - the parts' share of the board is under 15 % (empty margins; it prints each side's);
+   - the parts' share inside their own extent is under 20 % (parts spread out; M1 is 25 %, M3 rev B 23 %, M4 rev A 13 %);
+   - two parts' pads on different nets are closer than 1.5 mm.
+
+   Pull in a side that is empty and close up a gap that carries no tracks.
+
+This is "do not waste board", not "make it as small as it will go". Never add a wire link, move to a smaller part, crowd a hand-soldered joint or hide a label to save space. A warning is fine if the board's README says why. The boards built before this rule (M1, M2, M3 rev B) have pairs under 1.5 mm and are not to be changed for it.
 
 ## Generated files
 

@@ -11,7 +11,7 @@ gets two pieces:
            upright (its left end up) and stick it beside the header.
     name   the connector's name (what it goes to) and its reference.
 
-    uv run --with reportlab scripts/make_connector_labels.py            # M3 one-board
+    uv run --with reportlab scripts/make_connector_labels.py            # M3 one-board; --board m4 for M4
     uv run --with reportlab --with pymupdf --with pillow \
         scripts/make_connector_labels.py --review                      # + review PNG
 
@@ -52,6 +52,20 @@ BOARDS = {
             ("J61", "M1 CAN", ["CTX", "CRX"], "optional"),
             ("J65", "Spare In", ["SPIN", "GND"], "optional"),
             ("J66", "Spare Out", ["SPB", "SPA"], "optional"),
+        ],
+    },
+    "m4": {
+        "title": "M4 Steering rev A",
+        "out": "control/pcb/drive-steering-m4/docs",
+        "connectors": [
+            # J20 is two 5-pin headers in line with a 5.3 mm step between them, so each half gets its own piece.
+            # Pin 1 (STEP) is at the top.
+            ("J20 1-5", "Core 1-5", ["STEP", "DIR", "ENA", "ALARM", "INPOS"], "upper half"),
+            ("J20 6-10", "Core 6-10", ["5V", "GND", "3V3", "POT", "3V3S"], "lower half"),
+            # J3: pin 1 (+5V_DRV) at the top
+            ("J3", "CL86T", ["5VD", "PUL-", "DIR-", "ENA-", "ALM", "PEND", "GND"], ""),
+            # J4: pin 1 (+3V3_SENS) at the bottom, so pin 3 is the top row
+            ("J4", "Angle Pot", ["GND", "WIPER", "3V3S"], ""),
         ],
     },
 }

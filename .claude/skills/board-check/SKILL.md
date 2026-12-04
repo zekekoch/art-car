@@ -39,7 +39,9 @@ Open `docs/erc-report.txt`, `docs/drc-report.txt` and `docs/net-check.txt` (wher
 - **Isolation.** No net crosses between logic and battery zones except through the parts meant to bridge them.
 - **Wire links.** No link hole within 1 mm of a surface-mount pad or 0.8 mm of another net's track.
 - **Parts on hand.** Every part in `docs/bom.csv` against `control/orders/digikey-parts-owned.md`. List what is missing.
-- **Rules in `control/pcb/CLAUDE.md`:** connector family, rounded corners, one tree per net, outline sized to the parts.
+- **Rules in `control/pcb/CLAUDE.md`:** connector family, rounded corners, one tree per net.
+- **Mill gaps.** `python3 ../tools/check_gaps.py $N.kicad_pcb docs/gap-check.txt` lists pad-to-track gaps the 1/32" end mill is likely to cut alone, where it can leave a hairline bridge. On a board not yet milled these stand in the way: each track moves to 1.3 mm or more from the pad (`control/pcb/CLAUDE.md`, Layout). On a milled board, report them as places to look at under a loupe.
+- **Size and spacing.** `/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 ../tools/board_fill.py $N.kicad_pcb`. Report the parts' share, the share inside the parts' own extent, the empty margins and any pair of parts closer than 1.5 mm. Its warnings are not blockers: say which side could come in and which parts could move closer, or quote the README's reason. Never suggest adding a link or crowding parts to shrink a board (`control/pcb/CLAUDE.md`, Sizing).
 
 ## 4. Docs
 
