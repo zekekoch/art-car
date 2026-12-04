@@ -2,7 +2,7 @@
 
 Where each piece of the car stands and what comes next. Read this at the start of a session; update it at the end (`/wrap` does both). One row per thing, one line per row: detail belongs in the board's README.
 
-Last updated 3 December 2026.
+Last updated 4 December 2026.
 
 ## Next step
 
@@ -20,7 +20,7 @@ Stages, in order: **drawn** (schematic passes ERC) → **laid out** (board passe
 | M3 Sevcon, one board | B | `control/pcb/drive-sevcon-m3-revB` | system-tested with M1 and M2, 3 Dec 2026 | Two hand fixes on the built board (ISO_GND link, SparkFun DAC pin order). U3 (ISO1050) is not fitted and must stay that way. |
 | M3 throttle and CAN | A | `control/pcb/drive-sevcon-m3-revA` | drawn; superseded by rev B | Not built. |
 | Sevcon PhotoMOS interface | A | `control/pcb/sevcon-photomos-interface` | laid out; superseded by M3 rev B | Not built. |
-| M4 Steering | A | `control/pcb/drive-steering-m4` | laid out, 3 Dec 2026 | 70 x 58 mm, five wire links. Kept a separate board from M5 (decision of 3 Dec 2026). Alarm polarity open: D1's colour waits on it. The angle pot's 3-pin SL (70543-0002) is not in the DigiKey owned list; `docs/bench.md` says 3-pin SL is owned. |
+| M4 Steering | A | `control/pcb/drive-steering-m4` | populated, reported 4 Dec 2026; not tested | 70 x 58 mm, five wire links. Bench sketch `docs/m4_bench_test`. Kept a separate board from M5 (decision of 3 Dec 2026). Alarm polarity open: D1's colour waits on it. The angle pot's 3-pin SL (70543-0002) is not in the DigiKey owned list; `docs/bench.md` says 3-pin SL is owned. |
 | M5 Brake | A | `control/pcb/drive-brake-m5` | drawn | Needs the PA-14P stall current at 24 V and 12 V before layout. |
 
 The commit a board was milled from is tagged `<board>-rev<letter>-milled`. M1 rev A has no tag: it was milled between 23 and 25 November 2026 and the files were first committed on 30 November, so no commit is known to match the copper.
@@ -32,7 +32,8 @@ The commit a board was milled from is tagged `<board>-rev<letter>-milled`. M1 re
 | Mega sketch running on the car | separate repo, `github.com/zekekoch/loha-drive` | On the MacBook Air, branch `button-drive-dpad-steer` has no upstream and the release-debounce change flashed to the car on 10 November 2026 is uncommitted (checked 3 Dec 2026). The iMac has no clone of it (checked 3 Dec 2026). |
 | M2 Safety firmware | `control/pcb/drive-safety-m2-revA/firmware` | Flashed and running on the built board. |
 | M3 bench sketch | `control/pcb/drive-sevcon-m3-revB/docs/m3_bench_test` | Runs on M1's Teensy. |
-| Teensy drive firmware | none | Not started. |
+| M4 bench sketch | `control/pcb/drive-steering-m4/docs/m4_bench_test` | Written 4 Dec 2026; checked for syntax on a laptop compiler only, not yet built with Teensyduino or run. |
+| Teensy drive firmware | none | Plan drafted 4 Dec 2026, not started. |
 
 ## Base vehicle
 

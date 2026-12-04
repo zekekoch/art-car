@@ -2,7 +2,7 @@
 
 Module 4 of 5 for the Loha Dragon drive controller. It sits between the Teensy on M1 Core and the CL86T steering driver: step, direction and enable go out, alarm and in-position come back, and the steering angle pot is filtered on its way to the Teensy.
 
-**Status:** laid out, 3 December 2026. ERC 0 violations, DRC 0 violations, 0 unconnected, 0 schematic parity issues (KiCad 10.0.8). Not milled.
+**Status:** milled and populated, reported 4 December 2026; not yet tested. Laid out 3 December 2026: ERC 0 violations, DRC 0 violations, 0 unconnected, 0 schematic parity issues (KiCad 10.0.8). Bench sketch: `docs/m4_bench_test/m4_bench_test.ino`.
 
 M4 and M5 Brake stay separate boards (decision of 3 December 2026 in `project.html`).
 
@@ -110,9 +110,11 @@ Checked against `control/orders/digikey-parts-owned.md` on 3 December 2026.
 
 ## Bench test
 
+`docs/m4_bench_test/m4_bench_test.ino` runs on M1's Teensy with M1's Steering connector (J12) plugged into From Core (J20) and M1 powered from its Power in (J1); USB alone leaves +5V off. Open the Serial Monitor and type `?`. It sets STEP, DIR and ENA to static levels for the meter checks (`1`, `2`, `3`), sends single slow pulses (`p`), makes ramped moves that never pass a soft limit (one gearbox output turn each side of zero by default), and prints every change of ALARM and INPOS as it happens, stopping the steps if ALARM changes.
+
 0. Before connecting: check the driver's 5V / 24V selector is on 5V, SW6 on Close and SW8 on (see Driver settings).
 1. Power from M1 with the driver unplugged: all three outputs read 5 V through a 1 k test resistor to 5 V, both LEDs off.
-2. Hold the Teensy in reset: outputs unchanged.
+2. Hold the Teensy in reset: outputs unchanged. A Teensy 4 has no reset button; pressing its program button puts it in the bootloader, which leaves the pins floating the same way.
 3. Connect the driver: the motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.
 4. **Alarm polarity.** With the driver powered and holding, note the alarm LED (D1) and read ALARM at the Teensy. Then hold the shaft or pull a motor phase until the driver faults (its own red LED blinks a code; 7 blinks is a following error) and read both again. Record which state is healthy in the Test log, then set the firmware polarity and D1's colour to match (below).
 
@@ -125,11 +127,11 @@ Checked against `control/orders/digikey-parts-owned.md` on 3 December 2026.
 
 Newest first. A result reported without a reading is recorded as "passed, as reported".
 
-Nothing yet: the board has not been milled.
+Nothing yet: milled and populated (reported 4 December 2026), not yet tested.
 
 ## Errata
 
-None yet: the board has not been milled.
+None found yet.
 
 ## Next rev
 
