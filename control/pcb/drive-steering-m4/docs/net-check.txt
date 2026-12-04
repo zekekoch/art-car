@@ -1,0 +1,24 @@
+M4 Steering netlist checks (tools/check_nets.py)
+26 parts, 20 nets
+
+1. Footprints
+
+2. Connections
+
+3. Power inputs driven (flags on: +3V3, +3V3_SENS, +5V, GND)
+
+4. Output conflicts
+
+5. From Core (J20) mates Core's Steering connector (J12) pin for pin
+  pin  1  STEP
+  pin  2  DIR
+  pin  3  ENA
+  pin  4  ALARM
+  pin  5  INPOS
+  pin  6  +5V
+  pin  7  GND
+  pin  8  +3V3
+  pin  9  STEER_POT
+  pin 10  +3V3_SENS
+
+Result: PASS, 0 problems

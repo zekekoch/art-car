@@ -1,0 +1,36 @@
+# Routing order for make_pcb.py; see the comment there. "*" is every net not named, shortest first.
+# A line is a net, or "net: REF.PIN REF.PIN ... | x,y x,y" to route those pads now through the points (mm).
+# --- top half: STEP along the top, between F1's pads and down the right of U1 to pin 2
+/STEP: J20.1 U1.2 R1.2 | 10.0,12.0 10.0,7.3 40.0,7.3 40.0,17.46
+/+5V_DRV: F1.2 J3.1 | 35.0,3.0 57.5,3.0 57.5,16.0
+/STEP_N: U1.3 J3.2 | 41.5,18.73 43.0,14.6 55.0,14.6 56.5,18.54
+/DIR_N: U1.6 J3.3 | 39.5,23.5 48.0,23.5 51.0,21.08
+/ENA: J20.3 R3.2 U1.9 | 26.0,17.08 29.2,20.3 29.2,22.54
+/ENA_N: U1.8 J3.4 | 31.0,25.0 50.0,25.0 52.5,23.62
+# ground spine down the middle of U1, between its two pin rows, out of the top end to C1
+GND@0.4: U1.1 U1.4 U1.7 U1.12 U1.10 C1.2 | 34.0,16.19 34.0,23.4
+/+5V: F1.1 C1.1 U1.14 U1.13 | 35.0,11.2 28.54,11.2
+/DIR: J20.2 R2.2 | 9.5,14.54 11.0,12.5
+/+3V3: R1.1 R3.1 R2.1 | 25.0,15.2 18.0,15.2
+# --- bottom half: ALARM and INPOS run right to left; the LEDs and their resistors sit between them
+/ALARM: J20.4 C2.1 R5.2 | 22.0,19.62 27.5,26.0
+/ALARM_IN: R5.1 R4.2 D1.1 J3.5 | 58.0,27.0
+/INPOS: J20.5 C3.1 R8.2 | 21.0,22.16 26.5,32.0
+/INPOS_IN: R8.1 R7.2 D2.1 J3.6 | 44.0,40.5 58.5,40.5 58.5,28.7
+/ALARM_LED
+/INPOS_LED
+/+3V3: R4.1 R7.1 R6.1 R9.1 | 46.5,33.5 50.2,33.5
+/+5V: J20.6 | 11.5,27.46
+/+3V3: J20.8 | 11.5,33.0
+# GND comes up between R8's pads to C2
+GND: J20.7 C3.2 C2.2 J4.3 J3.7 | 14.0,30.0 22.0,34.5 36.0,34.5 36.0,31.0
+GND: J4.3 R11.2 C4.2
+/STEER_POT
+/POT_WIPER
+/+3V3_SENS
+# --- the joins below need wire links
+/+5V
+GND
+/DIR: R2.2 U1.5
+/+3V3
+*

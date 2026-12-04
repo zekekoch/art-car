@@ -1,0 +1,19 @@
+{
+ "title": "M4 Steering",
+ "groups": [
+  ["GND", "#4a4a4a", ["GND"]],
+  ["+5V, fused +5V_DRV", "#e8452c", ["+5V", "+5V_DRV"]],
+  ["+3V3, sensor +3V3_SENS", "#b0308a", ["+3V3", "+3V3_SENS"]],
+  ["Commands from Core", "#3f78c4", ["STEP", "DIR", "ENA"]],
+  ["To the CL86T", "#2e9a48", ["STEP_N", "DIR_N", "ENA_N"]],
+  ["Alarm and in-position", "#e08a00", ["ALARM*", "INPOS*"]],
+  ["Angle pot", "#7d6fc9", ["STEER_POT", "POT_WIPER"]]
+ ],
+ "names": {"J20": "From Core", "J3": "To CL86T", "J4": "To angle pot", "D1": "alarm LED", "D2": "in-position LED",
+           "F1": "driver 5 V fuse"},
+ "pins": {
+  "U1": {"1": "1OE, GND", "2": "1A, STEP in", "3": "1Y, STEP_N out", "4": "2OE, GND", "5": "2A, DIR in", "6": "2Y, DIR_N out",
+         "7": "GND", "8": "3Y, ENA_N out", "9": "3A, ENA in", "10": "3OE, GND", "11": "4Y, not used", "12": "4A, GND",
+         "13": "4OE, +5V (gate off)", "14": "VCC, +5V"}
+ }
+}

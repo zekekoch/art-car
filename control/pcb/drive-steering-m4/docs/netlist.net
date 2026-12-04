@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "/Users/zeke/dev/art-car/base vehicle/pcb/drive-steering-m4/drive-steering-m4.kicad_sch")
-		(date "2026-11-11T12:12:38")
+		(source "/Users/zeke/dev/art-car/control/pcb/drive-steering-m4/drive-steering-m4.kicad_sch")
+		(date "2026-12-03T17:10:00")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -12,7 +12,7 @@
 				(title "Drive controller: M4 Steering interface")
 				(company "Loha Dragon base vehicle")
 				(rev "A")
-				(date "2026-11-11")
+				(date "2026-12-03")
 				(source "drive-steering-m4.kicad_sch")
 				(comment
 					(number "1")
@@ -273,13 +273,15 @@
 		(comp
 			(ref "D1")
 			(value "red")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "m4_steering:LED_D3_Milled")
 			(description "Light emitting diode")
 			(fields
 				(field
+					(name "MPN") "Kingbright WP710A10ID")
+				(field
 					(name "Note") "Lit while the alarm output is low")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "m4_steering:LED_D3_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -290,6 +292,10 @@
 				(lib "Device")
 				(part "LED")
 				(description "Light emitting diode")
+			)
+			(property
+				(name "MPN")
+				(value "Kingbright WP710A10ID")
 			)
 			(property
 				(name "Note")
@@ -333,13 +339,15 @@
 		(comp
 			(ref "D2")
 			(value "green")
-			(footprint "LED_THT:LED_D3.0mm")
+			(footprint "m4_steering:LED_D3_Milled")
 			(description "Light emitting diode")
 			(fields
 				(field
+					(name "MPN") "Kingbright WP710A10GD")
+				(field
 					(name "Note") "Lit while the in-position output is low")
 				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
+					(name "Footprint") "m4_steering:LED_D3_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -350,6 +358,10 @@
 				(lib "Device")
 				(part "LED")
 				(description "Light emitting diode")
+			)
+			(property
+				(name "MPN")
+				(value "Kingbright WP710A10GD")
 			)
 			(property
 				(name "Note")
@@ -393,13 +405,15 @@
 		(comp
 			(ref "F1")
 			(value "500mA")
-			(footprint "Fuse:Fuse_Bourns_MF-RG500")
+			(footprint "m4_steering:Polyfuse_P5_Milled")
 			(description "Resettable fuse, polymeric positive temperature coefficient")
 			(fields
 				(field
+					(name "MPN") "Bourns MF-R050")
+				(field
 					(name "Note") "Protects the 5 V feed to the driver")
 				(field
-					(name "Footprint") "Fuse:Fuse_Bourns_MF-RG500")
+					(name "Footprint") "m4_steering:Polyfuse_P5_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -410,6 +424,10 @@
 				(lib "Device")
 				(part "Polyfuse")
 				(description "Resettable fuse, polymeric positive temperature coefficient")
+			)
+			(property
+				(name "MPN")
+				(value "Bourns MF-R050")
 			)
 			(property
 				(name "Note")
@@ -652,14 +670,14 @@
 		)
 		(comp
 			(ref "J3")
-			(value "CL86T driver")
+			(value "To CL86T driver")
+			(footprint "m4_steering:SL_1x07_Milled")
 			(description "Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(fields
 				(field
-					(name "MPN") "WAGO 2601-1104 + WAGO 2601-1103")
+					(name "MPN") "Molex 70543-0006")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "m4_steering:SL_1x07_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -673,7 +691,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "WAGO 2601-1104 + WAGO 2601-1103")
+				(value "Molex 70543-0006")
 			)
 			(property
 				(name "Sheetname")
@@ -727,14 +745,14 @@
 		)
 		(comp
 			(ref "J4")
-			(value "Angle pot")
-			(footprint "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1103_1x03_P3.50mm_Horizontal")
+			(value "To angle pot")
+			(footprint "m4_steering:SL_1x03_Milled")
 			(description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(fields
 				(field
-					(name "MPN") "WAGO 2601-1103")
+					(name "MPN") "Molex 70543-0002")
 				(field
-					(name "Footprint") "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1103_1x03_P3.50mm_Horizontal")
+					(name "Footprint") "m4_steering:SL_1x03_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -748,7 +766,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "WAGO 2601-1103")
+				(value "Molex 70543-0002")
 			)
 			(property
 				(name "Sheetname")
@@ -790,14 +808,14 @@
 		)
 		(comp
 			(ref "J20")
-			(value "From M1 J12")
+			(value "From Core")
+			(footprint "m4_steering:SL_1x10_Split_5_5_Milled")
 			(description "Generic connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(fields
 				(field
-					(name "MPN") "WAGO 2601-1105 + WAGO 2601-1105")
+					(name "MPN") "Molex 70543-0004 + Molex 70543-0004")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "m4_steering:SL_1x10_Split_5_5_Milled")
 				(field
 					(name "Datasheet")
 				)
@@ -811,7 +829,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "WAGO 2601-1105 + WAGO 2601-1105")
+				(value "Molex 70543-0004 + Molex 70543-0004")
 			)
 			(property
 				(name "Sheetname")
@@ -2023,7 +2041,24 @@
 			)
 		)
 	)
-	(libraries)
+	(libraries
+		(library
+			(logical "74xx")
+			(uri "${KICAD10_SYMBOL_DIR}/74xx.kicad_sym")
+		)
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "Mechanical")
+			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
+		)
+	)
 	(nets
 		(net
 			(code "1")
@@ -2031,8 +2066,8 @@
 			(class "Default")
 			(node
 				(ref "J20")
-				(pin "3")
-				(pinfunction "Pin_3_3")
+				(pin "8")
+				(pinfunction "Pin_8_8")
 				(pintype "passive")
 			)
 			(node
@@ -2077,8 +2112,8 @@
 			(class "Default")
 			(node
 				(ref "J20")
-				(pin "4")
-				(pinfunction "Pin_4_4")
+				(pin "10")
+				(pinfunction "Pin_10_10")
 				(pintype "passive")
 			)
 			(node
@@ -2104,8 +2139,8 @@
 			)
 			(node
 				(ref "J20")
-				(pin "1")
-				(pinfunction "Pin_1_1")
+				(pin "6")
+				(pinfunction "Pin_6_6")
 				(pintype "passive")
 			)
 			(node
@@ -2147,8 +2182,8 @@
 			)
 			(node
 				(ref "J20")
-				(pin "8")
-				(pinfunction "Pin_8_8")
+				(pin "4")
+				(pinfunction "Pin_4_4")
 				(pintype "passive")
 			)
 			(node
@@ -2206,8 +2241,8 @@
 			(class "Default")
 			(node
 				(ref "J20")
-				(pin "6")
-				(pinfunction "Pin_6_6")
+				(pin "2")
+				(pinfunction "Pin_2_2")
 				(pintype "passive")
 			)
 			(node
@@ -2243,8 +2278,8 @@
 			(class "Default")
 			(node
 				(ref "J20")
-				(pin "7")
-				(pinfunction "Pin_7_7")
+				(pin "3")
+				(pinfunction "Pin_3_3")
 				(pintype "passive")
 			)
 			(node
@@ -2285,8 +2320,8 @@
 			)
 			(node
 				(ref "J20")
-				(pin "9")
-				(pinfunction "Pin_9_9")
+				(pin "5")
+				(pinfunction "Pin_5_5")
 				(pintype "passive")
 			)
 			(node
@@ -2370,8 +2405,8 @@
 			)
 			(node
 				(ref "J20")
-				(pin "10")
-				(pinfunction "Pin_10_10")
+				(pin "9")
+				(pinfunction "Pin_9_9")
 				(pintype "passive")
 			)
 			(node
@@ -2386,8 +2421,8 @@
 			(class "Default")
 			(node
 				(ref "J20")
-				(pin "5")
-				(pinfunction "Pin_5_5")
+				(pin "1")
+				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
 			(node
@@ -2443,8 +2478,8 @@
 			)
 			(node
 				(ref "J20")
-				(pin "2")
-				(pinfunction "Pin_2_2")
+				(pin "7")
+				(pinfunction "Pin_7_7")
 				(pintype "passive")
 			)
 			(node

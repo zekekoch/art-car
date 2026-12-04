@@ -20,7 +20,7 @@ Stages, in order: **drawn** (schematic passes ERC) → **laid out** (board passe
 | M3 Sevcon, one board | B | `control/pcb/drive-sevcon-m3-revB` | system-tested with M1 and M2, 3 Dec 2026 | Two hand fixes on the built board (ISO_GND link, SparkFun DAC pin order). U3 (ISO1050) is not fitted and must stay that way. |
 | M3 throttle and CAN | A | `control/pcb/drive-sevcon-m3-revA` | drawn; superseded by rev B | Not built. |
 | Sevcon PhotoMOS interface | A | `control/pcb/sevcon-photomos-interface` | laid out; superseded by M3 rev B | Not built. |
-| M4 Steering | A | `control/pcb/drive-steering-m4` | drawn | |
+| M4 Steering | A | `control/pcb/drive-steering-m4` | laid out, 3 Dec 2026 | 70 x 58 mm, five wire links. Kept a separate board from M5 (decision of 3 Dec 2026). |
 | M5 Brake | A | `control/pcb/drive-brake-m5` | drawn | Needs the PA-14P stall current at 24 V and 12 V before layout. |
 
 The commit a board was milled from is tagged `<board>-rev<letter>-milled`. M1 rev A has no tag: it was milled between 23 and 25 November 2026 and the files were first committed on 30 November, so no commit is known to match the copper.

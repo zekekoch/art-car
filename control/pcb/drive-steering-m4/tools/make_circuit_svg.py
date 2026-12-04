@@ -136,7 +136,7 @@ CX1, CX2, CY1, CY2 = 660, 900, 170, 470   # U1
 
 # ---- +5V rail, fuse, +5V_DRV
 RAIL = 120
-term(LX, RAIL, "L", "J20.1", "+5V", "M1 J12.1")
+term(LX, RAIL, "L", "J20.6", "+5V", "Core J12.6")
 wire((LX, RAIL), (1000, RAIL))
 netlabel(350, RAIL - 8, "+5V")
 o.append(f'<rect x="1000" y="{RAIL-9}" width="60" height="18" fill="#fff" stroke="{INK}" stroke-width="2"/>')
@@ -146,7 +146,7 @@ wire((1060, RAIL), (RX, RAIL))
 term(RX, RAIL, "R", "J3.1", "+5V_DRV", "CL86T PUL+, DIR+, ENA+", note="join the three plus inputs at the driver")
 marker(940, 96, 3)
 dot(580, RAIL)
-cap(580, RAIL, 170, "C1 100n"); gnd(580, 170)
+cap(580, RAIL, 170, "C1 0.1µF"); gnd(580, 170)
 
 # ---- U1
 box(CX1, CY1, CX2, CY2)
@@ -170,10 +170,10 @@ line(780, BUS, 780, BUS + 12); gnd(780, BUS + 12)
 text(780, BUS + 42, "enable pins low: gates 1-3 always on", 11, GREY, "middle")
 
 # ---- three outputs
-for y, net, pi, po, g, r, jp, far in ((210, "STEP", 2, 3, 1, "R1", 5, "PUL-"),
-                                      (300, "DIR", 5, 6, 2, "R2", 6, "DIR-"),
-                                      (390, "ENA", 9, 8, 3, "R3", 7, "ENA-")):
-    term(LX, y, "L", f"J20.{jp}", net, f"M1 J12.{jp}")
+for y, net, pi, po, g, r, jp, far in ((210, "STEP", 2, 3, 1, "R1", 1, "PUL-"),
+                                      (300, "DIR", 5, 6, 2, "R2", 2, "DIR-"),
+                                      (390, "ENA", 9, 8, 3, "R3", 3, "ENA-")):
+    term(LX, y, "L", f"J20.{jp}", net, f"Core J12.{jp}")
     wire((LX, y), (CX1, y))
     netlabel(360, y - 8, net)
     dot(480, y)
@@ -183,7 +183,7 @@ for y, net, pi, po, g, r, jp, far in ((210, "STEP", 2, 3, 1, "R1", 5, "PUL-"),
     text(CX2 - 8, y + 4, f"{g}Y  {po}", 12, INK, "end")
     wire((CX2, y), (RX, y))
     netlabel(1040, y - 8, net + "_N")
-    term(RX, y, "R", f"J3.{jp - 3}", net + "_N", "CL86T " + far)
+    term(RX, y, "R", f"J3.{jp + 1}", net + "_N", "CL86T " + far)
 marker(300, 172, 1)
 
 wire((RX, 470), (1140, 470), (1140, 480)); gnd(1140, 480)
@@ -191,10 +191,10 @@ term(RX, 470, "R", "J3.7", "GND", "CL86T ALM- and PEND-")
 
 # ---- supplies in from M1
 wire((LX, 550), (300, 550)); pwr(300, 550, "+3V3")
-term(LX, 550, "L", "J20.3", "+3V3", "M1 J12.3")
+term(LX, 550, "L", "J20.8", "+3V3", "Core J12.8")
 text(322, 554, "feeds every +3V3 flag", 11, GREY)
 wire((LX, 605), (300, 605), (300, 615)); gnd(300, 615)
-term(LX, 605, "L", "J20.2", "GND", "M1 J12.2")
+term(LX, 605, "L", "J20.7", "GND", "Core J12.7")
 text(322, 609, "every ground symbol", 11, GREY)
 
 # ---- alarm and in-position, right to left
@@ -203,7 +203,7 @@ def sense(y, net, jp, j3, far, rpu, rled, d, colour, rser, c):
     wire((RX, y), (870, y))
     res(760, y, 870, y, f"{rser} 1k")
     wire((760, y), (LX, y))
-    term(LX, y, "L", f"J20.{jp}", net, f"M1 J12.{jp}", LARR)
+    term(LX, y, "L", f"J20.{jp}", net, f"Core J12.{jp}", LARR)
     netlabel(450, y - 8, net)
     netlabel(1040, y + 21, net + "_IN")
     dot(1130, y)
@@ -214,15 +214,15 @@ def sense(y, net, jp, j3, far, rpu, rled, d, colour, rser, c):
     res(950, y - 120, 950, y - 55, f"{rled} 1k")
     line(940, y - 120, 960, y - 120); text(950, y - 126, "+3V3", 12, INK, "middle")
     dot(660, y)
-    cap(660, y, y + 50, f"{c} 100n"); gnd(660, y + 50)
+    cap(660, y, y + 50, f"{c} 0.1µF"); gnd(660, y + 50)
 
-sense(690, "ALARM", 8, 5, "ALM+", "R4", "R6", "D1", ("#ef4444", "red"), "R5", "C2")
-sense(870, "INPOS", 9, 6, "PEND+", "R7", "R9", "D2", ("#22c55e", "green"), "R8", "C3")
+sense(690, "ALARM", 4, 5, "ALM+", "R4", "R6", "D1", ("#ef4444", "red"), "R5", "C2")
+sense(870, "INPOS", 5, 6, "PEND+", "R7", "R9", "D2", ("#22c55e", "green"), "R8", "C3")
 marker(850, 630, 4)
 
 # ---- angle pot
 Y = 990
-term(LX, Y, "L", "J20.4", "+3V3_SENS", "M1 J12.4")
+term(LX, Y, "L", "J20.10", "+3V3_SENS", "Core J12.10")
 wire((LX, Y), (RX, Y))
 netlabel(450, Y - 8, "+3V3_SENS")
 term(RX, Y, "R", "J4.1", "+3V3_SENS", "pot, top end")
@@ -232,13 +232,13 @@ term(RX, Y, "R", "J4.2", "POT_WIPER", "pot wiper", LARR)
 wire((RX, Y), (870, Y))
 res(760, Y, 870, Y, "R10 1k")
 wire((760, Y), (LX, Y))
-term(LX, Y, "L", "J20.10", "STEER_POT", "M1 J12.10", LARR)
+term(LX, Y, "L", "J20.9", "STEER_POT", "Core J12.9", LARR)
 netlabel(450, Y - 8, "STEER_POT")
 netlabel(955, Y + 21, "POT_WIPER")
 dot(1040, Y)
 res(1040, Y, 1040, Y + 70, "R11 1M"); gnd(1040, Y + 70)
 dot(660, Y)
-cap(660, Y, Y + 50, "C4 100n"); gnd(660, Y + 50)
+cap(660, Y, Y + 50, "C4 0.1µF"); gnd(660, Y + 50)
 wire((RX, 1120), (1140, 1120), (1140, 1130)); gnd(1140, 1130)
 term(RX, 1120, "R", "J4.3", "GND", "pot, bottom end")
 

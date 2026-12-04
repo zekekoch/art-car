@@ -1,0 +1,13 @@
+Qty,Refs,Value,Footprint,MPN,Note
+4,C1 C2 C3 C4,100n,Capacitor_SMD:C_1206_3216Metric,,
+1,D1,red,m4_steering:LED_D3_Milled,Kingbright WP710A10ID,Lit while the alarm output is low
+1,D2,green,m4_steering:LED_D3_Milled,Kingbright WP710A10GD,Lit while the in-position output is low
+1,F1,500mA,m4_steering:Polyfuse_P5_Milled,Bourns MF-R050,Protects the 5 V feed to the driver
+1,J3,To CL86T driver,m4_steering:SL_1x07_Milled,Molex 70543-0006,
+1,J4,To angle pot,m4_steering:SL_1x03_Milled,Molex 70543-0002,
+1,J20,From Core,m4_steering:SL_1x10_Split_5_5_Milled,Molex 70543-0004 + Molex 70543-0004,
+3,R1 R2 R3,10k,Resistor_SMD:R_1206_3216Metric,,
+2,R4 R7,4.7k,Resistor_SMD:R_1206_3216Metric,,
+5,R5 R6 R8 R9 R10,1k,Resistor_SMD:R_1206_3216Metric,,
+1,R11,1M,Resistor_SMD:R_1206_3216Metric,,
+1,U1,74AHCT125,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,TI SN74AHCT125DR,

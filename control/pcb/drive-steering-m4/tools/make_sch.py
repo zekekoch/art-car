@@ -27,7 +27,7 @@ def libsyms(path):
 
 def load_symbol(lib_id):
     nick, name = lib_id.split(":")
-    path = PROJ + "/drive_core.kicad_sym" if nick == "drive_core" else "%s/%s.kicad_sym" % (SYMDIR, nick)
+    path = "%s/%s.kicad_sym" % (SYMDIR, nick)
     syms = libsyms(path)
     s = copy.deepcopy(syms[name])
     ext = find(s, "extends")
@@ -167,10 +167,19 @@ def text(s, x, y, size=1.27):
 # ====================================================================== M4 Steering design
 FP_R = "Resistor_SMD:R_1206_3216Metric"
 FP_C = "Capacitor_SMD:C_1206_3216Metric"
-FP_LED = "LED_THT:LED_D3.0mm"
+LIB = "m4_steering"                # milled-board footprints, written by tools/make_fp.py
+FP_LED = LIB + ":LED_D3_Milled"
 FP_MH = "MountingHole:MountingHole_3.2mm_M3"
-def FP_WAGO(n):
-    return "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-11%02d_1x%02d_P3.50mm_Horizontal" % (n, n)
+# Signal connectors are Molex SL vertical headers (2.54 mm). From Core (J20) is two 5-pin headers in line, the
+# same split as Core's Steering connector (J12) in drive-core-m1/tools/make_sch.py, so one cable with two 5-pin
+# housings at each end runs 1:1. ref -> (pins, pins).
+SPLIT = {"J20": (5, 5)}
+def FP_SL(n, ref=None):
+    if ref in SPLIT:
+        return LIB + ":SL_1x%02d_Split_%d_%d_Milled" % ((n,) + SPLIT[ref])
+    return LIB + ":SL_1x%02d_Milled" % n
+def MPN_SL(n, ref=None):
+    return " + ".join("Molex 70543-%04d" % (k - 1) for k in (SPLIT.get(ref) or (n,)))
 
 def flag(net, x, y):
     """PWR_FLAG on a net that is fed through passive parts."""
@@ -205,10 +214,11 @@ def C(ref, val, a, b):   two(ref, "Device:C", val, FP_C, a, b)
 COLS[:] = [106.68, 157.48]
 ROWS = 16
 
-# ---- J20: from M1 (same pin order as M1 J12, so the jumpers run 1:1) ------------------
-M1_NETS = ["+5V", "GND", "+3V3", "+3V3_SENS", "STEP", "DIR", "ENA", "ALARM", "INPOS", "STEER_POT"]
-place("J20", "Connector_Generic:Conn_01x10", "From M1 J12", "", 25.4, 88.9, mirror=True,
-      fields={"MPN": "WAGO 2601-1105 + WAGO 2601-1105"},
+# ---- J20: from Core (same pin order as Core's Steering connector J12, so the cable runs 1:1) ------
+# Core's J12 pin 8 is its net +3V3_B, the Teensy's second 3V3 pin; here it is +3V3.
+M1_NETS = ["STEP", "DIR", "ENA", "ALARM", "INPOS", "+5V", "GND", "+3V3", "STEER_POT", "+3V3_SENS"]
+place("J20", "Connector_Generic:Conn_01x10", "From Core", FP_SL(10, "J20"), 25.4, 88.9, mirror=True,
+      fields={"MPN": MPN_SL(10, "J20")},
       conns={str(i + 1): n for i, n in enumerate(M1_NETS)},
       ref_at=(25.4, 71.12), val_at=(25.4, 106.68))
 
@@ -234,35 +244,36 @@ R("R1", "10k", "+3V3", "STEP")
 R("R2", "10k", "+3V3", "DIR")
 R("R3", "10k", "+3V3", "ENA")
 C("C1", "100n", "+5V", "GND")
-two("F1", "Device:Polyfuse", "500mA", "Fuse:Fuse_Bourns_MF-RG500", "+5V", "+5V_DRV", Note="Protects the 5 V feed to the driver")
+two("F1", "Device:Polyfuse", "500mA", LIB + ":Polyfuse_P5_Milled", "+5V", "+5V_DRV", MPN="Bourns MF-R050",
+    Note="Protects the 5 V feed to the driver")
 gap("Alarm input (driver output pulls low)")
 R("R4", "4.7k", "+3V3", "ALARM_IN")
 R("R5", "1k", "ALARM_IN", "ALARM")
 C("C2", "100n", "ALARM", "GND")
 R("R6", "1k", "+3V3", "ALARM_LED")
-two("D1", "Device:LED", "red", FP_LED, "ALARM_IN", "ALARM_LED", rot=0, Note="Lit while the alarm output is low")
+two("D1", "Device:LED", "red", FP_LED, "ALARM_IN", "ALARM_LED", rot=0, MPN="Kingbright WP710A10ID", Note="Lit while the alarm output is low")
 gap("In-position input (driver output pulls low)")
 R("R7", "4.7k", "+3V3", "INPOS_IN")
 R("R8", "1k", "INPOS_IN", "INPOS")
 C("C3", "100n", "INPOS", "GND")
 R("R9", "1k", "+3V3", "INPOS_LED")
-two("D2", "Device:LED", "green", FP_LED, "INPOS_IN", "INPOS_LED", rot=0, Note="Lit while the in-position output is low")
+two("D2", "Device:LED", "green", FP_LED, "INPOS_IN", "INPOS_LED", rot=0, MPN="Kingbright WP710A10GD", Note="Lit while the in-position output is low")
 gap("Steering angle pot")
 R("R10", "1k", "POT_WIPER", "STEER_POT")
 C("C4", "100n", "STEER_POT", "GND")
 R("R11", "1M", "POT_WIPER", "GND")
 
 # ---- right column: field connectors ---------------------------------------------------
-def conn(ref, value, nets, Y, parts):
+def conn(ref, value, nets, Y):
     n = len(nets)
     X = 276.86
-    place(ref, "Connector_Generic:Conn_01x%02d" % n, value, FP_WAGO(n) if len(parts) == 1 else "", X, Y,
-          fields={"MPN": " + ".join("WAGO 2601-11%02d" % p for p in parts)},
+    place(ref, "Connector_Generic:Conn_01x%02d" % n, value, FP_SL(n, ref), X, Y,
+          fields={"MPN": MPN_SL(n, ref)},
           conns={str(i + 1): net for i, net in enumerate(nets)},
           ref_at=(X, Y - n * 1.27 - 5.08), val_at=(X + 2.54, Y + n * 1.27 + 3.81))
 
-conn("J3", "CL86T driver", ["+5V_DRV", "STEP_N", "DIR_N", "ENA_N", "ALARM_IN", "INPOS_IN", "GND"], 50.8, [4, 3])
-conn("J4", "Angle pot", ["+3V3_SENS", "POT_WIPER", "GND"], 96.52, [3])
+conn("J3", "To CL86T driver", ["+5V_DRV", "STEP_N", "DIR_N", "ENA_N", "ALARM_IN", "INPOS_IN", "GND"], 50.8)
+conn("J4", "To angle pot", ["+3V3_SENS", "POT_WIPER", "GND"], 96.52)
 
 # ---- power flags and mounting holes ---------------------------------------------------
 for i, net in enumerate(["GND", "+5V", "+3V3", "+3V3_SENS"]):
@@ -283,7 +294,7 @@ text("With the Teensy in reset, R1-R3 hold all three outputs off:\n"
 # ------------------------------------------------------------------ write
 sch = ["kicad_sch", ["version", "20231120"], ["generator", Q("eeschema")], ["generator_version", Q("8.0")],
        ["uuid", ROOT], ["paper", Q("A4")],
-       ["title_block", ["title", Q("Drive controller: M4 Steering interface")], ["date", Q("2026-11-11")],
+       ["title_block", ["title", Q("Drive controller: M4 Steering interface")], ["date", Q("2026-12-03")],
         ["rev", Q("A")], ["company", Q("Loha Dragon base vehicle")],
         ["comment", 1, Q("Step / direction / enable to the CL86T, alarm and in-position back, angle pot")],
         ["comment", 2, Q("Module 4 of 5; single-sided, sized for the Othermill")]],
