@@ -68,9 +68,10 @@ POST_D = 2.5                        # curved post (2.5 in OD tube)
 CANOPY_TIERS = [(30.0, 1.5), (30.0, 3.0), (25.0, 3.0), (20.0, 3.0), (14.5, 2.5)]
 SOLAR_R, SOLAR_T = 13.5, 0.4
 # canopy underside above the ground, per pod, staggered like the sketch so neighbours can overlap
-# (left and right side canopies overlap by 6 in, so they alternate 8 in apart)
-CANOPY_Z = {"front left": 104.0, "front right": 96.0, "rear left": 96.0, "rear right": 104.0,
-            "driver": 90.0, "rear end": 86.0}
+# (the side pods sit on the outer rail only, so side canopies clear each other by 7 in; the
+#  rear pod's canopy overlaps its neighbours by 4.5 in and sits 8 in under them)
+CANOPY_Z = {"front left": 100.0, "front right": 100.0, "rear left": 100.0, "rear right": 100.0,
+            "driver": 96.0, "rear end": 92.0}
 CANOPY_SCALE = {"driver": 0.8, "rear end": 0.8}   # end pods get a 48 in canopy, sides 60 in
 
 COL = {"seat": 0x3a3d46, "cushion": 0x4a4e5a, "fabric": 0x2f3340, "module": 0xf2e6c9,

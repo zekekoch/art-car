@@ -78,7 +78,9 @@ P_TAIL_IN = 6.0                             # tongue beyond the collar, to glue 
 SIDE = dict(hw=24.0, leg=12.0)              # 48 x 36 U
 DRIVER = dict(hw=26.0, leg=16.0)            # 52 x 42, legs forward
 END = dict(hw=24.0, leg=12.0)
-OPEN_Y = 15.0                               # side pods' open end, off the centreline
+RAIL_LAP = 1.5                              # side pods sit on the outer rail only (Zeke, 4 Dec 2026)
+OPEN_Y = round(hw(0) - RAIL_LAP, 2)         # side pods' open end off the centreline (21.5): the
+                                            # bays under the walkway stay open from the top
 WALK_MIN = 24.0
 ARM_EDGE = 21.0                             # an arm stays this far in from the pod edge
 RIM = 25.0                                  # wall height above the pod floor

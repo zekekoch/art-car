@@ -10,8 +10,8 @@ Both chairs keep the same six pods, the same U footprint (48 × 36, driver 52 ×
 ## Devo hat canopies
 
 - 60 in across on the four side pods, 48 in on the driver and rear pods. Solar discs ~4 sq ft each on the sides, ~2.5 on the ends, ~21 sq ft in all.
-- Left and right side canopies overlap 6 in over the centre line, so their heights alternate 8 in apart (104 and 96 in to the underside). Driver 90, rear pod 86, under their neighbours. Highest point 117 in.
-- Lowest headroom: rear pod, 62 in over its pod floor (about 9 in over a seated head).
+- Side pods sit on the outer 1½ in rail only, so left and right canopies clear by 7 in; all four at 100 in to the underside. Driver 96. Rear pod overlaps its neighbours by 4½ in and sits under them at 92. Highest point 113 in.
+- Lowest headroom: rear pod, 68½ in over its pod floor (about 15 in over a seated head).
 - Open: post section and base joint, canopy weight and wind load, how the canopy and post come off for the trailer.
 
 ## Files

@@ -74,7 +74,7 @@
           "end receiver along its right edge (2.5 in over)"
         ],
         "walkway": false,
-        "pod_cover": 0.29,
+        "pod_cover": 0.0,
         "clear": true
       },
       {
@@ -83,7 +83,7 @@
         "x1": 65.0,
         "crossed": [],
         "walkway": true,
-        "pod_cover": 0.04,
+        "pod_cover": 0.0,
         "clear": true
       },
       {
@@ -92,7 +92,7 @@
         "x1": 73.5,
         "crossed": [],
         "walkway": true,
-        "pod_cover": 0.02,
+        "pod_cover": 0.0,
         "clear": true
       },
       {
@@ -113,7 +113,7 @@
           "end receiver along its right edge (0.9 in over)"
         ],
         "walkway": false,
-        "pod_cover": 0.21,
+        "pod_cover": 0.0,
         "clear": true
       }
     ],
@@ -127,30 +127,30 @@
           18.75
         ],
         "worst": [
-          6814,
-          2665
+          9643,
+          3737
         ],
         "cases": {
           "both riders": [
-            6814,
-            1454
+            9643,
+            2057
           ],
           "one rider, low side": [
-            5847,
-            -939
+            8301,
+            -1261
           ],
           "one rider, high side": [
-            2243,
-            2665
+            3303,
+            3737
           ]
         },
         "ksi": [
-          14.9,
-          5.8
+          21.1,
+          8.2
         ],
         "ksi_250": [
-          12.0,
-          4.7
+          17.0,
+          6.6
         ]
       },
       "rear side pods": {
@@ -159,30 +159,30 @@
           2.75
         ],
         "worst": [
-          2337,
-          7452
+          3251,
+          10486
         ],
         "cases": {
           "both riders": [
-            976,
-            7452
+            1373,
+            10486
           ],
           "one rider, low side": [
-            2337,
-            2671
+            3251,
+            3888
           ],
           "one rider, high side": [
-            -1177,
-            6184
+            -1598,
+            8737
           ]
         },
         "ksi": [
-          5.1,
-          16.3
+          7.1,
+          23.0
         ],
         "ksi_250": [
-          4.1,
-          13.2
+          5.7,
+          18.5
         ]
       },
       "rear end pod": {
@@ -325,7 +325,7 @@
           "end receiver along its right edge (2.5 in over)"
         ],
         "walkway": false,
-        "pod_cover": 0.29,
+        "pod_cover": 0.0,
         "clear": false
       },
       {
@@ -334,7 +334,7 @@
         "x1": 65.0,
         "crossed": [],
         "walkway": true,
-        "pod_cover": 0.04,
+        "pod_cover": 0.0,
         "clear": true
       },
       {
@@ -343,7 +343,7 @@
         "x1": 73.5,
         "crossed": [],
         "walkway": true,
-        "pod_cover": 0.01,
+        "pod_cover": 0.0,
         "clear": true
       },
       {
@@ -367,7 +367,7 @@
           "end receiver along its right edge (0.9 in over)"
         ],
         "walkway": false,
-        "pod_cover": 0.21,
+        "pod_cover": 0.0,
         "clear": false
       }
     ],
@@ -381,30 +381,30 @@
           8.0
         ],
         "worst": [
-          5015,
-          5015
+          7072,
+          7072
         ],
         "cases": {
           "both riders": [
-            4133,
-            4133
+            5849,
+            5849
           ],
           "one rider, low side": [
-            5015,
-            -108
+            7072,
+            -33
           ],
           "one rider, high side": [
-            -108,
-            5015
+            -33,
+            7072
           ]
         },
         "ksi": [
-          11.0,
-          11.0
+          15.5,
+          15.5
         ],
         "ksi_250": [
-          8.9,
-          8.9
+          12.5,
+          12.5
         ]
       },
       "rear side pods": {
@@ -413,30 +413,30 @@
           8.0
         ],
         "worst": [
-          5113,
-          5113
+          7170,
+          7170
         ],
         "cases": {
           "both riders": [
-            4215,
-            4215
+            5931,
+            5931
           ],
           "one rider, low side": [
-            5113,
-            -104
+            7170,
+            -29
           ],
           "one rider, high side": [
-            -104,
-            5113
+            -29,
+            7170
           ]
         },
         "ksi": [
-          11.2,
-          11.2
+          15.7,
+          15.7
         ],
         "ksi_250": [
-          9.0,
-          9.0
+          12.7,
+          12.7
         ]
       },
       "rear end pod": {

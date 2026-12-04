@@ -1,6 +1,6 @@
 # Pod receivers on the Taylor-Dunn frame: two layouts
 
-Drawn 3 December 2026. Both layouts weld the 2½ × 3½ × 0.188 receiver tubes on top of the frame, on edge, and build the deck over them. Every pod keeps two 2 × 3 × 0.188 arms (no side wiggle), 13 in engaged, hitch pin 2 in from the mouth. Inches throughout unless marked mm.
+Drawn 3 December 2026; side pods moved out to sit on the outer rail only on 4 December (moments below are for that). Both layouts weld the 2½ × 3½ × 0.188 receiver tubes on top of the frame, on edge, and build the deck over them. Every pod keeps two 2 × 3 × 0.188 arms (no side wiggle), 13 in engaged, hitch pin 2 in from the mouth. Inches throughout unless marked mm.
 
 Open `index.html` in this folder for both plans and both 3D models side by side.
 
@@ -18,15 +18,15 @@ Open `index.html` in this folder for both plans and both 3D models side by side.
 | Arms from pod centre, rear pods | −21 and +2.75 | −8 and +8 |
 | Bays crossed by a tube | none | front, motor opening, back |
 | Steering keep-out | tube at 19.25 over its back 2 in | tube at 14.75 over 2.5 in of it |
-| Worst arm moment, static (in-lb) | 7,452 (rear pods) | 5,113 (rear pods) |
-| Stress at ×3 in 2×3×3/16 | 16.3 ksi; 13.2 in ¼ wall | 11.2 ksi |
+| Worst arm moment, static (in-lb) | 10,486 (rear pods) | 7,170 (rear pods) |
+| Stress at ×3 in 2×3×3/16 | 23.0 ksi; 18.5 in ¼ wall | 15.7 ksi |
 | Pod patterns | two (front and rear arms differ) | one (all four side pods identical) |
 
 The September design for scale: 6,220 in-lb, 13.6 ksi.
 
 ### Bay access
 
-- **Battery and electronics** sit under the walkway in both options, so the walkway deck is where their hatches go. Pods only overhang the first 4 in or so of the battery bay.
+- **Battery and electronics** sit under the walkway in both options, so the walkway deck is where their hatches go. The side pods sit on the outer 1½ in rail only (their open end 21.5 in off the centreline, moved out from 15 on 4 December 2026), so they cover none of the interior bays.
 - **Motor opening**: open in A. In B the 88.25 tube runs straight across it.
 - **Front and back bays**: the end-pod receivers run lengthwise just inside the top rail on both sides (y ±19.7 front, ±19.3 rear), which puts each one about 2½ in over the front bay's edge and 1 in over the back bay's. The middle of both bays stays open in A. In B a through tube also crosses each of them.
 - **"Pods act as lids over the bays"** only holds for the outer strips of the front and back bays (about 29 % and 21 % of their area). The bays that matter are under the walkway, so they need deck hatches, not a lifted pod.
@@ -40,7 +40,7 @@ The receivers stand 3½ in on top of the frame, so the deck goes on 2×4 joists 
 
 Both layouts use tubes that run the full width, so a pod's moment is balanced through the tube from one side of the car to the other and the frame only carries the vertical load. The receivers sit on the perimeter tube at each edge, through the notch in the top rail, and on a cross member under them where there is one.
 
-- **A** puts every tube on a cross member, so each one is welded at both edges and in the middle. The price is off-centre arms: the far arm takes most of the load (the rear pods' inner arm carries 7,452 in-lb against 2,337 on the other), so that arm should be 2 × 3 × ¼ wall, and the front and rear pods need different arm spacings.
+- **A** puts every tube on a cross member, so each one is welded at both edges and in the middle. The price is off-centre arms: the far arm takes most of the load (the rear pods' inner arm carries 10,486 in-lb against 3,251 on the other, and the front pods' far arm 9,643), so those arms should be 2 × 3 × ¼ wall at least; at 18.5 ksi (40 % of yield) a 2 × 4 arm is worth pricing, and the front and rear pods need different arm spacings.
 - **B** centres the arms on every pod (16 in apart), which splits the load evenly and makes all four side pods the same. But its tubes land between cross members, so they only touch the frame at the two edges, and three of them cross bays. To get into the motor opening or the front and back bays you would have to make the middle of those tubes removable, which turns them into bolted or pinned moment joints; loveseat.md explains why we moved away from those.
 - **End pods**, both options: two lengthwise receivers each, just inside the rail, 18 in long at the front and about 20 in at the rear in A (13½ in in B, because the first and last through tubes are closer to the ends). The rear end pod's arms are 38.6 in apart. The driver pod uses the same pair; its load is not computed here and should be checked once the driver pod is drawn on this frame.
 - **Full-size stop collar.** Weld a collar on each real arm where it should bottom on the receiver mouth, so the pin holes line up without anyone measuring. The 1:12 tongues have the same collar.

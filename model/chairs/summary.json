@@ -6,48 +6,48 @@
   "devo": {
     "canopies": {
       "front left": {
-        "canopy_underside": 104.0,
-        "canopy_top": 117.4,
+        "canopy_underside": 100.0,
+        "canopy_top": 113.4,
         "canopy_centre": [
           23.25,
-          27.0
+          33.5
         ],
         "canopy_diameter": 60.0,
         "solar_area_sqft": 3.98
       },
       "front right": {
-        "canopy_underside": 96.0,
-        "canopy_top": 109.4,
+        "canopy_underside": 100.0,
+        "canopy_top": 113.4,
         "canopy_centre": [
           23.25,
-          -27.0
+          -33.5
         ],
         "canopy_diameter": 60.0,
         "solar_area_sqft": 3.98
       },
       "rear left": {
-        "canopy_underside": 96.0,
-        "canopy_top": 109.4,
+        "canopy_underside": 100.0,
+        "canopy_top": 113.4,
         "canopy_centre": [
           95.25,
-          27.0
+          33.5
         ],
         "canopy_diameter": 60.0,
         "solar_area_sqft": 3.98
       },
       "rear right": {
-        "canopy_underside": 104.0,
-        "canopy_top": 117.4,
+        "canopy_underside": 100.0,
+        "canopy_top": 113.4,
         "canopy_centre": [
           95.25,
-          -27.0
+          -33.5
         ],
         "canopy_diameter": 60.0,
         "solar_area_sqft": 3.98
       },
       "driver": {
-        "canopy_underside": 90.0,
-        "canopy_top": 103.4,
+        "canopy_underside": 96.0,
+        "canopy_top": 109.4,
         "canopy_centre": [
           -26.5,
           0.0
@@ -56,8 +56,8 @@
         "solar_area_sqft": 2.54
       },
       "rear end": {
-        "canopy_underside": 86.0,
-        "canopy_top": 99.4,
+        "canopy_underside": 92.0,
+        "canopy_top": 105.4,
         "canopy_centre": [
           131.75,
           0.0
@@ -70,40 +70,40 @@
       {
         "a": "front left",
         "b": "front right",
-        "plan_gap": -6.0,
-        "height_step": 8.0
+        "plan_gap": 7.0,
+        "height_step": 0.0
       },
       {
         "a": "front left",
         "b": "driver",
-        "plan_gap": 2.6,
-        "height_step": 14.0
+        "plan_gap": 6.0,
+        "height_step": 4.0
       },
       {
         "a": "front right",
         "b": "driver",
-        "plan_gap": 2.6,
-        "height_step": 6.0
+        "plan_gap": 6.0,
+        "height_step": 4.0
       },
       {
         "a": "rear left",
         "b": "rear right",
-        "plan_gap": -6.0,
-        "height_step": 8.0
+        "plan_gap": 7.0,
+        "height_step": 0.0
       },
       {
         "a": "rear left",
         "b": "rear end",
-        "plan_gap": -8.6,
-        "height_step": 10.0
+        "plan_gap": -4.5,
+        "height_step": 8.0
       },
       {
         "a": "rear right",
         "b": "rear end",
-        "plan_gap": -8.6,
-        "height_step": 18.0
+        "plan_gap": -4.5,
+        "height_step": 8.0
       }
     ],
-    "overall_height": 117.4
+    "overall_height": 113.4
   }
 }
