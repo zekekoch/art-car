@@ -94,9 +94,13 @@ def ring(cs_outer, t):
     return cs_outer - cs_outer.offset(-t, MITER)
 
 
-def open_end_cut(p, z0, z1):
-    """Removes the straight edge along the open end (v = 0) so the wall is a U, not a loop."""
-    return box(-p["hw"] - 8, p["hw"] + 8, -5, 0.6, z0, z1)
+def open_end_cut(p, z0, z1, grow=0.0, t=WALL_T):
+    """Removes the straight run of a ring along the open end (v = 0), so the wall is a U.
+
+    `grow` and `t` are the ring's: the cut spans between the inner faces of its two legs
+    and reaches past the ring's thickness, so nothing crosses the riders' way in."""
+    half = p["hw"] + grow - t + 0.01
+    return box(-half, half, -20, t + 1.0, z0, z1)
 
 
 def place(p, m):
@@ -172,9 +176,9 @@ def build_por(p):
     floor = outer.extrude(R.DECK_PLY).translate([0, 0, -R.DECK_PLY])
     wall = (ring(outer, WALL_T).extrude(RIM - 2.0) - open_end_cut(p, -1, RIM))
     band = (ring(outer.offset(0.25, MITER), WALL_T + 0.75).extrude(2.0).translate([0, 0, RIM - 2.0])
-            - open_end_cut(p, RIM - 3, RIM + 1))
+            - open_end_cut(p, RIM - 3, RIM + 1, 0.25, WALL_T + 0.75))
     skirt = (ring(outer.offset(0.25, MITER), 0.25).extrude(4.0).translate([0, 0, -R.DECK_PLY - 4.0])
-             - open_end_cut(p, -10, 1))
+             - open_end_cut(p, -10, 1, 0.25, 0.25))
     pan, cushions, consoles = build_seat(p, WALL_T)
     return {
         "floor": place(p, floor), "module": place(p, wall), "fabric": place(p, band + cushions),
@@ -193,15 +197,15 @@ def build_devo(p):
         cs = u_outline(p, grow=grow)
         z0 = i * band_h - (R.DECK_PLY if i == 0 else 0)
         h = band_h - GAP + (R.DECK_PLY if i == 0 else 0)
-        reds.append(ring(cs, WALL_T).extrude(h).translate([0, 0, z0]) - open_end_cut(p, -5, RIM + 5))
+        reds.append(ring(cs, WALL_T).extrude(h).translate([0, 0, z0]) - open_end_cut(p, -5, RIM + 5, grow))
         g = ring(u_outline(p, grow=grow - 0.15), WALL_T - 0.3).extrude(GAP).translate([0, 0, z0 + h])
-        glows.append(g - open_end_cut(p, -5, RIM + 5))
+        glows.append(g - open_end_cut(p, -5, RIM + 5, grow - 0.15, WALL_T - 0.3))
     base_grow = -(BANDS - 1) * BAND_STEP - 1.0
     chrome = (ring(u_outline(p, grow=base_grow), WALL_T).extrude(CHROME_H)
-              .translate([0, 0, -R.DECK_PLY - CHROME_H]) - open_end_cut(p, -20, 1))
+              .translate([0, 0, -R.DECK_PLY - CHROME_H]) - open_end_cut(p, -20, 1, base_grow))
     roll_cs = ring(u_outline(p, grow=0.5), ROLL_W)
     roll = roll_cs.offset(-0.4, ROUND).offset(0.4, ROUND).extrude(ROLL_H).translate([0, 0, RIM - ROLL_H])
-    roll = roll - open_end_cut(p, RIM - 5, RIM + 5)
+    roll = roll - open_end_cut(p, RIM - 5, RIM + 5, 0.5, ROLL_W)
     pan, cushions, consoles = build_seat(p, WALL_T + 0.5)
 
     # canopy, round, centred on the arc centre
