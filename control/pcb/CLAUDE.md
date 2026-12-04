@@ -8,6 +8,7 @@ Read `docs/status.md` for which folder is the current revision of each module be
 - Molex SL (2.54 mm) for signal connectors. WAGO 2601 lever blocks only where wire gauge or current needs them.
 - 1206 for surface-mount passives. DIP or through-hole where Zeke has the part or routing needs the room.
 - Write values as his bins have them: 0.1 µF, not 100 nF.
+- A module's connector to Core runs the same way as its partner on Core, so the boards can sit the same way up with a flat cable that neither crosses nor twists. Core's module connectors sit on M1's bottom edge with pin 1 at the left as M1 reads; put the mating header on the module's top edge, pin 1 at the left, in the same pin order. M4 rev A put From Core (J20) down its left edge with pin 1 at the top, so on the bench the two 5-pin halves cross and each ribbon flips over (Zeke, 4 December 2026). Before laying out a module, write down where it sits relative to M1 and check the cable path, as well as the pin order.
 - Describe a board from its current README and files. M1 is mostly surface-mount with some through-hole; do not call the boards all through-hole.
 
 ## Layout
