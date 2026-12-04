@@ -1,0 +1,14 @@
+base-body.3mf (246 x 246 mm): base body, turned 45 degrees (246 x 246 mm)
+base-receivers.3mf (238 x 30 mm): receiver 1, receiver 2, receiver 3, receiver 4, receiver 5, receiver 6, receiver 7, receiver 8, post bracket 3 (side), post bracket 4 (side), post bracket 5 (front), post bracket 6 (front), post bracket 1 (side), post bracket 2 (side)
+disc-pods-1.3mf (228 x 217 mm): disc pod driver, disc pod rear end, disc pod rear left, disc pod rear right
+disc-pods-2.3mf (209 x 101 mm): disc pod front left, disc pod front right
+disc-canopies-1.3mf (250 x 250 mm): disc canopy front left, disc canopy front right, disc canopy driver, disc canopy rear end
+disc-canopies-2.3mf (250 x 250 mm): disc canopy rear left, disc canopy rear right
+devo-pods-1.3mf (228 x 219 mm): devo pod driver, devo pod rear end, devo pod rear left, devo pod rear right
+devo-pods-2.3mf (211 x 102 mm): devo pod front left, devo pod front right
+devo-canopies-1.3mf (250 x 250 mm): devo canopy front left, devo canopy front right, devo canopy driver, devo canopy rear end
+devo-canopies-2.3mf (250 x 250 mm): devo canopy rear left, devo canopy rear right
+roof-1.3mf (236 x 139 mm): roof quarter 1
+roof-2.3mf (236 x 139 mm): roof quarter 2
+roof-3.3mf (236 x 139 mm): roof quarter 3
+roof-4.3mf (236 x 205 mm): roof quarter 4, roof post 1, roof post 2, roof post 3, roof post 4, roof post 5, roof post 6, roof post 7, roof post 8
