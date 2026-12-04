@@ -165,7 +165,7 @@ Newest first. A result reported without a reading is recorded as "passed, as rep
 
 - **Pull the outline in and the parts together.** Rev A is 70 x 58 mm with its parts on 9 % of it, and on 13 % of the area the parts themselves span (`../tools/board_fill.py`, 4 December 2026; M1 is 19 % and 25 %). The bottom 9.6 mm is empty, and R10 and C4 sit 7.4 mm from any other part. From Core (J20) is 27.4 mm long, and To CL86T (J3) with To angle pot (J4) below it come to about the same, so roughly 42 x 36 mm is an estimate of where it could land. That figure has not been laid out. Start there and grow it if it will not route with rev A's five links (`control/pcb/CLAUDE.md`, Sizing). The alarm LED (D1) and in-position LED (D2) each sit about 1 mm from their resistor (R6, R9) on a different net; open those to 1.5 mm.
 
-- **Turn From Core (J20) to match Core's Steering connector (J12).** Put it on M4's top edge, pin 1 at the left as M4 reads, in J12's pin order, so M4 sits below or beside M1 the same way up and takes a straight 1:1 cable with no cross or flip (`control/pcb/CLAUDE.md`, Parts and connectors). Where M4 goes in the enclosure is not decided yet; settle that first and check the cable path before routing.
+- **Turn From Core (J20) to match Core's Steering connector (J12).** Run it up M4's left edge with pin 1 at the bottom, as M3 rev B's M1 connector (J60) does, keeping J12's pin order. Turned a quarter-turn clockwise, M4 then sits below M1 the same way as M3 and takes a straight 1:1 cable with no cross or flip (`control/pcb/CLAUDE.md`, Parts and connectors). Where M4 goes in the enclosure is not decided yet; check the cable path against it before routing.
 
 ## Regenerating
 
