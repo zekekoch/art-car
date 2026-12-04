@@ -19,6 +19,7 @@ An electric art car on a Taylor-Dunn B 2-48 burden carrier, driven by wire, carr
 | History: body concepts, the custom drivetrain that was set aside, donor studies | [`history.html`](history.html), [`history/`](history/) |
 | KiCad projects, circuit drawings, bench tests, M2 firmware | [`control/pcb/`](control/pcb/), one folder per board, each with a README |
 | Drive board wiring, pin map and parts | [`control/pcb/drive-board-wiring.md`](control/pcb/drive-board-wiring.md) |
+| Teensy drive firmware (M1) | [`control/firmware/drive/`](control/firmware/drive/) |
 | Walkthrough of the car as received | [`base vehicle/walkthrough/`](base%20vehicle/walkthrough/index.html) |
 | Byron's handover: manuals, datasheets, Mega sketches, commissioning record | [`base vehicle/byron-handover/`](base%20vehicle/byron-handover/) |
 | Sevcon Gen4 DC product guide | [`manuals/`](manuals/) |

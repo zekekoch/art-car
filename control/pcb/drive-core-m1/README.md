@@ -19,6 +19,7 @@ Module 1 of 5 for the Loha Dragon drive controller: the Teensy 4.1, its power, t
 | `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | Assembly drawings. The bottom one is mirrored, as seen from the copper side. |
 | `docs/schematic.pdf`, `docs/netlist.net` | Schematic (A3) and netlist |
 | `docs/circuit.svg`, `docs/breadboard.svg`, `docs/breadboard.md` | Hand-drawn circuit and the breadboard layout |
+| `docs/usb_pad_test/usb_pad_test.ino` | Reads a corded USB gamepad on the Teensy's USB host port and prints its IDs, every button bit and every axis, to choose a pad and map its buttons |
 | `tools/` | Scripts that generated the project |
 
 Nets in the schematic are joined by name: every pin has a short stub and a label, so there are few drawn wires.

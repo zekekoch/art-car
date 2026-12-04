@@ -32,7 +32,7 @@
 <p class="lede">The interface between the Teensy and the CL86T stepper driver that turns the steering. Step, direction and enable go out; alarm and in-position come back; the wheel-angle pot is filtered on its way to the Teensy.</p>
 
 <h2>What it does</h2>
-<p>The CL86T's inputs are optocouplers that want 5 V and several milliamps; a Teensy pin is 3.3 V. M4's buffer chip does the conversion, and its pull-ups make sure a Teensy that is resetting sends no steps while the driver keeps holding the wheels. The driver's two status outputs and the angle pot are cleaned up and fed back.</p><p><b>Status:</b> laid out, 3 December 2026. ERC and DRC clean, no unconnected pads, schematic and board agree. 70 × 58 mm with five wire links. Not milled.</p>
+<p>The CL86T's inputs are optocouplers that want 5 V and several milliamps; a Teensy pin is 3.3 V. M4's buffer chip does the conversion, and its pull-ups make sure a Teensy that is resetting sends no steps while the driver keeps holding the wheels. The driver's two status outputs and the angle pot are cleaned up and fed back.</p><p><b>Status:</b> milled and populated, reported 4 December 2026; not yet tested. 70 × 58 mm with five wire links. Bench test: <a href="../../control/pcb/drive-steering-m4/docs/m4_bench_test/m4_bench_test.ino">m4_bench_test.ino</a>.</p>
 
 <h2>The circuit, stage by stage</h2>
 <figure>
