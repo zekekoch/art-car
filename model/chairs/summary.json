@@ -3,6 +3,175 @@
   "seat_cushion": 40.5,
   "rim": 48.5,
   "notes": "inches above the ground; option A receivers; massing model",
+  "por_roof": {
+    "leaf_centres": [
+      [
+        23.25,
+        33.5
+      ],
+      [
+        23.25,
+        -33.5
+      ],
+      [
+        95.25,
+        33.5
+      ],
+      [
+        95.25,
+        -33.5
+      ],
+      [
+        -26.5,
+        0.0
+      ],
+      [
+        131.75,
+        0.0
+      ]
+    ],
+    "posts": [
+      [
+        49.25,
+        22.25
+      ],
+      [
+        49.25,
+        -22.25
+      ],
+      [
+        69.25,
+        22.25
+      ],
+      [
+        69.25,
+        -22.25
+      ],
+      [
+        1.5,
+        13.0
+      ],
+      [
+        1.5,
+        -13.0
+      ],
+      [
+        117.5,
+        13.0
+      ],
+      [
+        117.5,
+        -13.0
+      ]
+    ],
+    "shade_sqft": 139.7,
+    "panels": 12,
+    "underside": 99.0,
+    "headroom_over_deck": 75.5
+  },
+  "disc": {
+    "canopies": {
+      "front left": {
+        "canopy_underside": 100.0,
+        "canopy_top": 103.0,
+        "canopy_centre": [
+          23.25,
+          33.5
+        ],
+        "canopy_diameter": 60.0,
+        "panels": 2
+      },
+      "front right": {
+        "canopy_underside": 100.0,
+        "canopy_top": 103.0,
+        "canopy_centre": [
+          23.25,
+          -33.5
+        ],
+        "canopy_diameter": 60.0,
+        "panels": 2
+      },
+      "rear left": {
+        "canopy_underside": 100.0,
+        "canopy_top": 103.0,
+        "canopy_centre": [
+          95.25,
+          33.5
+        ],
+        "canopy_diameter": 60.0,
+        "panels": 2
+      },
+      "rear right": {
+        "canopy_underside": 100.0,
+        "canopy_top": 103.0,
+        "canopy_centre": [
+          95.25,
+          -33.5
+        ],
+        "canopy_diameter": 60.0,
+        "panels": 2
+      },
+      "driver": {
+        "canopy_underside": 96.0,
+        "canopy_top": 99.0,
+        "canopy_centre": [
+          -26.5,
+          0.0
+        ],
+        "canopy_diameter": 48.0,
+        "panels": 1
+      },
+      "rear end": {
+        "canopy_underside": 92.0,
+        "canopy_top": 95.0,
+        "canopy_centre": [
+          131.75,
+          0.0
+        ],
+        "canopy_diameter": 48.0,
+        "panels": 1
+      }
+    },
+    "neighbours": [
+      {
+        "a": "front left",
+        "b": "front right",
+        "plan_gap": 7.0,
+        "height_step": 0.0
+      },
+      {
+        "a": "front left",
+        "b": "driver",
+        "plan_gap": 6.0,
+        "height_step": 4.0
+      },
+      {
+        "a": "front right",
+        "b": "driver",
+        "plan_gap": 6.0,
+        "height_step": 4.0
+      },
+      {
+        "a": "rear left",
+        "b": "rear right",
+        "plan_gap": 7.0,
+        "height_step": 0.0
+      },
+      {
+        "a": "rear left",
+        "b": "rear end",
+        "plan_gap": -4.5,
+        "height_step": 8.0
+      },
+      {
+        "a": "rear right",
+        "b": "rear end",
+        "plan_gap": -4.5,
+        "height_step": 8.0
+      }
+    ],
+    "overall_height": 103.0
+  },
   "devo": {
     "canopies": {
       "front left": {

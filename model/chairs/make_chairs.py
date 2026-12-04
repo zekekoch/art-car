@@ -11,6 +11,8 @@ Takes the frame, receivers, arms and pod positions from ../receivers/make_receiv
          light modules, padded fabric band at rim height (25 in over the pod floor),
          seat 17 in to the cushion and 20 in deep against the back, consoles at
          both ends of the arc, mirror skirt under the floor.
+  disc   Chair 1 with chair 2's per-pod canopies, each one flat aluminium disc with a
+         lit edge and flex panels on top instead of the stepped pyramid.
   devo   Selina's "devo hat" sketch (sketches/devo-hat.png): the same U footprint
          and seat, but the tub is stepped bands that widen toward the top with a lit
          gap between each, a chrome band at the foot, a dark padded rim, and a curved
@@ -18,8 +20,8 @@ Takes the frame, receivers, arms and pod positions from ../receivers/make_receiv
          disc on top.
 
 Writes, in real inches:
-    por.js, devo.js         data for the 3D viewer in index.html (../base-vehicle/viewer.js)
-    assembled-por.stl, assembled-devo.stl
+    por.js, disc.js, devo.js  data for the 3D viewer in index.html (../base-vehicle/viewer.js)
+    assembled-por.stl, assembled-disc.stl, assembled-devo.stl
     summary.json            heights, canopy sizes and clearances quoted in README.md
 
 Everything below is a first massing model: the seat, wall and canopy numbers are
@@ -75,7 +77,7 @@ CANOPY_Z = {"front left": 100.0, "front right": 100.0, "rear left": 100.0, "rear
 CANOPY_SCALE = {"driver": 0.8, "rear end": 0.8}   # end pods get a 48 in canopy, sides 60 in
 
 COL = {"seat": 0x3a3d46, "cushion": 0x4a4e5a, "fabric": 0x2f3340, "module": 0xf2e6c9,
-       "console": 0xd9c7a3, "floor": 0x8a7a63, "mirror": 0xc9d2dc, "red": 0xd8321e, "glow": 0xffa040,
+       "console": 0xd9c7a3, "floor": 0x8a7a63, "aluminium": 0xc3cad2, "rim": 0xffb860, "mirror": 0xc9d2dc, "red": 0xd8321e, "glow": 0xffa040,
        "chrome": 0xd7dde4, "post": 0x22262e, "canopy_under": 0x2a2e36, "solar": 0x1d2c55}
 
 
@@ -240,6 +242,88 @@ def build_devo(p):
         "solar_area_sqft": round(math.pi * (SOLAR_R * k) ** 2 / 144, 2)}
 
 
+# ============================================= plan of record with disc canopies
+# Zeke, 4 Dec 2026: chair 1 with chair 2's per-pod canopy, but one flat disc instead of
+# the stepped pyramid. Same post, heights and sizes as the devo hat; the disc is aluminium
+# with a lit edge like the cloverleaf's fascia, and carries rectangular flex panels
+# (two 41 x 21 on a 60 in disc, one on a 48 in disc).
+DISC_T = 3.0
+
+
+def build_por_disc(p):
+    parts = build_por(p)
+    cz = CANOPY_Z[p["name"]] - FT
+    k = CANOPY_SCALE.get(p["name"], 1.0)
+    r = CANOPY_TIERS[0][0] * k
+    c = (0.0, p["leg"])
+    body = Manifold.cylinder(DISC_T - 0.4, r - 0.15, r - 0.15, 96).translate([c[0], c[1], cz + 0.2])
+    skin = (Manifold.cylinder(0.2, r, r, 96).translate([c[0], c[1], cz])
+            + Manifold.cylinder(0.2, r, r, 96).translate([c[0], c[1], cz + DISC_T - 0.2]))
+    edge = (Manifold.cylinder(DISC_T - 0.4, r, r, 96) - Manifold.cylinder(DISC_T, r - 0.15, r - 0.15, 96)
+            .translate([0, 0, -0.2])).translate([c[0], c[1], cz + 0.2])
+    n = 2 if k == 1.0 else 1
+    panels = []
+    for i in range(n):
+        y0 = c[1] - n * PANEL[1] / 2 - (n - 1) * 0.25 + i * (PANEL[1] + 0.5)
+        panels.append(box(-PANEL[0] / 2, PANEL[0] / 2, y0, y0 + PANEL[1], cz + DISC_T, cz + DISC_T + 0.15))
+    rb = p["hw"] - WALL_T / 2
+    side = math.radians(35.0)
+    bx, by = rb * math.sin(side), p["leg"] + rb * math.cos(side)
+    ex, ey = 0.45 * bx, p["leg"] + 0.45 * (by - p["leg"])
+    post = tube_path(bezier((bx, by, RIM - 6), (bx * 1.35, by + 0.35 * (by - p["leg"]), RIM + 30),
+                            (ex * 1.6, ey + 0.4 * (by - p["leg"]), cz - 8), (ex, ey, cz + 0.5)), POST_D)
+    parts.update({"aluminium": place(p, body), "canopy_under": place(p, skin), "rim": place(p, edge),
+                  "solar": place(p, Manifold.batch_boolean(panels, OpType.Add)), "post": place(p, post)})
+    return parts, {"canopy_underside": CANOPY_Z[p["name"]], "canopy_top": round(cz + DISC_T + FT, 2),
+                   "canopy_centre": [round(v, 2) for v in world_xy(p, 0, p["leg"])],
+                   "canopy_diameter": round(2 * r, 1), "panels": n}
+
+
+
+# ===================================================== cloverleaf roof (chair 1)
+# plan/roof.html (rev 13 Sep 2026): six leaves of r 32 over the pods, rim top 102 in,
+# 3 in lit fascia, twelve 41 x 21 flex panels (two per leaf), eight posts, aluminium.
+# Refitted here to the option A pods: leaves centred on each pod's arc centre, the middle
+# filled between them so it stays one mass, and posts on the outer rail in the walkway
+# gaps plus four just inside the front and rear rails, so nothing stands on a pod or over
+# an interior bay.
+LEAF_R = 32.0
+ROOF_TOP, ROOF_RIM = 102.0, 3.0
+ROOF_SKIN = 1.0
+PANEL = (41.0, 21.0)
+POST_OD = 2.0
+
+
+def leaf_centres(o):
+    return [world_xy(p, 0, p["leg"]) for p in o["pods"]]
+
+
+def build_roof(o):
+    cs_ = leaf_centres(o)
+    leaves = [CrossSection.circle(LEAF_R, 96).translate([x, y]) for x, y in cs_]
+    outline = CrossSection.batch_boolean(leaves, OpType.Add) + CrossSection.hull_points([list(c) for c in cs_])
+    z_under = ROOF_TOP - ROOF_RIM
+    skin = outline.extrude(ROOF_SKIN).translate([0, 0, ROOF_TOP - ROOF_SKIN])
+    frame = ring(outline, 1.0).extrude(ROOF_RIM - ROOF_SKIN).translate([0, 0, z_under])
+    fascia = (outline.offset(0.15, ROUND) - outline).extrude(ROOF_RIM - 0.4).translate([0, 0, z_under + 0.2])
+    panels = []
+    for x, y in cs_:
+        for k in (-1, 1):
+            panels.append(box(x - PANEL[0] / 2, x + PANEL[0] / 2,
+                              y + k * 0.5, y + k * (0.5 + PANEL[1]), ROOF_TOP, ROOF_TOP + 0.15))
+    yr = R.hw(0) - 0.75                                 # on the outer rail
+    walk0, walk1 = o["pod_c"][0] + R.SIDE["hw"], o["pod_c"][1] - R.SIDE["hw"]
+    spots = [(walk0 + 2.0, s * yr) for s in (1, -1)] + [(walk1 - 2.0, s * yr) for s in (1, -1)]
+    spots += [(1.5, s * 13.0) for s in (1, -1)] + [(R.L - 1.5, s * 13.0) for s in (1, -1)]
+    posts = [Manifold.cylinder(z_under - R.DECK, POST_OD / 2, POST_OD / 2, 24).translate([x, y, R.DECK])
+             for x, y in spots]
+    info = dict(leaf_centres=[[round(a, 2) for a in c] for c in cs_], posts=[[round(a, 2) for a in c] for c in spots],
+                shade_sqft=round(outline.area() / 144, 1), panels=len(panels),
+                underside=z_under, headroom_over_deck=round(z_under - R.DECK_TOP, 1))
+    return {"roof": skin + frame, "rim": fascia, "solar": Manifold.batch_boolean(panels, OpType.Add),
+            "post": Manifold.batch_boolean(posts, OpType.Add)}, info
+
+
 # =========================================================================== main
 def to_mesh(m):
     """Like BM.to_mesh at 1:1, without the watertight check (the viewer and the STL only look)."""
@@ -269,7 +353,8 @@ def main():
             ("wheels", "wheel", wheels), ("axles", "axle", axles)]
     summary = {"pod_floor": FT, "seat_cushion": FT + SEAT, "rim": FT + RIM,
                "notes": "inches above the ground; option A receivers; massing model"}
-    for name, build, height in (("por", build_por, 50.0), ("devo", build_devo, 110.0)):
+    for name, build, height in (("por", build_por, 100.0), ("disc", build_por_disc, 100.0),
+                                ("devo", build_devo, 110.0)):
         groups, canopies = {}, {}
         for p in o["pods"]:
             res = build(p)
@@ -278,12 +363,17 @@ def main():
                 canopies[p["name"]] = info
             for k, m in parts.items():
                 groups.setdefault(k, []).append(m)
-        data = {"units": "in", "size": [R.L, BM.WF, height], "zoom": 1.75 if name == "devo" else 1.5, "parts": []}
+        if name == "por":
+            roof_parts, roof_info = build_roof(o)
+            for k, m in roof_parts.items():
+                groups.setdefault("roof-" + k, []).append(m)
+            summary["por_roof"] = roof_info
+        data = {"units": "in", "size": [R.L, BM.WF, height], "zoom": 1.75, "parts": []}
         for n, kind, ms in base:
             data["parts"].append({"name": n, "kind": kind, "positions": pack(ms)})
         for k, ms in groups.items():
             data["parts"].append({"name": "pod-" + k, "kind": "pod", "layer": "pods",
-                                  "color": COL.get(k, 0xeadfc8), "positions": pack(ms)})
+                                  "color": COL.get(k.replace("roof-", "") if k != "roof-roof" else "aluminium", 0xeadfc8), "positions": pack(ms)})
         var = "CHAIRS_" + name.upper()
         (HERE / f"{name}.js").write_text(f"window.{var} = " + json.dumps(data) + ";\n")
         allm = [m for _, _, ms in base for m in ms] + [m for ms in groups.values() for m in ms]
@@ -300,7 +390,7 @@ def main():
                     if d < 12:
                         clear.append(dict(a=a, b=b, plan_gap=round(d, 1),
                                           height_step=abs(ia["canopy_underside"] - ib["canopy_underside"])))
-            summary["devo"] = dict(canopies=canopies,
+            summary[name] = dict(canopies=canopies,
                                    neighbours=clear, overall_height=max(c["canopy_top"] for c in canopies.values()))
         print(name, "ok")
     (HERE / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
