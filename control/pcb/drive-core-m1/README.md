@@ -2,7 +2,7 @@
 
 Module 1 of 5 for the Loha Dragon drive controller: the Teensy 4.1, its power, the CAN link to the control box and the one-way serial link to the lights board. The other modules plug into it through J10 to J15.
 
-**Status:** schematic and board laid out in KiCad 10.0.8; the board is milled, soldered and tested. ERC: 0 errors, 1 warning (the 2N3904 symbol differs from the copy in the installed library). DRC with schematic parity: 0 violations, 0 unconnected, 0 parity issues. The reports are in `docs/`.
+**Status:** schematic and board laid out in KiCad 10.0.8; the board is milled, soldered and tested. U4, the CAN transceiver, was fitted on 4 December 2026 and is not yet tested (Bench test: CAN, below). ERC: 0 errors, 1 warning (the 2N3904 symbol differs from the copy in the installed library). DRC with schematic parity: 0 violations, 0 unconnected, 0 parity issues. The reports are in `docs/`.
 
 ## Files
 
@@ -16,6 +16,7 @@ Module 1 of 5 for the Loha Dragon drive controller: the Teensy 4.1, its power, t
 | `docs/populate-top.svg`, `docs/populate-bottom.svg` | Placement diagrams for soldering: reference and value on each part, copper faint. The bottom is drawn as seen from the copper side |
 | `docs/board-bottom-labeled.svg` | The copper side seen from below, with every track, part and connector pin named and a table of the Teensy pins, for probing. Made by `../tools/make_bottom_labeled.py` from the board and `tools/bottom_labels.json` |
 | `docs/board-top-labeled.svg` | The part side seen from above, for probing with the board the right way up: each Teensy pin carries the number printed on the Teensy and its net, connector pins are named, the copper is drawn faint and the wire links solid. Same tool with `--top` |
+| `docs/m1_can_test/` | CAN bench test: `m1_can_test.ino` for the Teensy and `m1_can_peer.py`, the second node on the Mac through the CANable. Steps under Bench test: CAN |
 | `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | Assembly drawings. The bottom one is mirrored, as seen from the copper side. |
 | `docs/schematic.pdf`, `docs/netlist.net` | Schematic (A3) and netlist |
 | `docs/circuit.svg`, `docs/breadboard.svg`, `docs/breadboard.md` | Hand-drawn circuit and the breadboard layout |
@@ -93,6 +94,33 @@ J10 to J15 exist only while the modules are separate boards. J12's +3V3 comes fr
 - **F1 is a Bourns MF-R050** (500 mA hold). The earlier schematic named MF-RG500, a 5 A part.
 - **D1 and D2 may need a heatsink** at brake stall current.
 - **The layout is machine-routed** from the order, waypoints and keep-outs in `tools/route_*.txt`. It passes DRC, but nobody has looked at it for noise or current sharing, and a hand pass in KiCad could remove some links.
+
+## Bench test: CAN (U4)
+
+U4 (SN65HVD230) sits on the copper side and joins Teensy CAN1 (pin 22 TX, pin 23 RX) to To Control box (J6): +5V_CTRL (J6 pin 1), GND (J6 pin 2), CTRL_CANH (J6 pin 3), CTRL_CANL (J6 pin 4). The CAN terminator link (JP1) puts R12 (120 Ω) across the pair. R11 (10 k) holds U4's RS pin (U4 pin 8) low for slope control; if RS is high, U4 is in standby and does not transmit. U4 runs from the Teensy's 3.3 V, so USB alone powers it.
+
+Needs: a meter and USB. For step 5, the CANable on the Mac (`docs/bench.md`, CAN on the bench) and `pip install python-can pyserial`. The car is not needed; nothing here connects to the Sevcon.
+
+`docs/m1_can_test/m1_can_test.ino` starts in pin mode, with pins 22 and 23 as plain GPIO so U4 can be checked one level at a time, then `c` switches it to CAN at 500 kbit/s, the Sevcon's rate (`docs/vehicle-facts.md`). It needs FlexCAN_T4, which comes with Teensyduino. Results go in the Test log below.
+
+1. **Before power** (Teensy unplugged from USB, J1 unpowered). Look at U4's pins under a magnifier for bridges, then meter:
+   - +3V3 (U4 pin 3) to GND (U4 pin 2): not a short. Pins 2 and 3 are next to each other.
+   - CTRL_CANH (J6 pin 3) and CTRL_CANL (J6 pin 4) each to GND (J6 pin 2) and to +5V_CTRL (J6 pin 1): open or many kΩ, never near 0.
+   - CTRL_CANH to CTRL_CANL (J6 pins 3 and 4), CAN terminator link (JP1) open: tens of kΩ or more (U4's own input resistance). JP1 closed: 120 Ω. Near 0 means U4 pins 6 and 7 are bridged.
+   - CAN_RX (Teensy pin 23) to GND: not a short. The lower pad of the CAN_RX wire link (L5, at 17.6, 33.2) is one of the pads close to a GND track (Board, Wire links).
+   - RS (U4 pin 8) to GND: 10 k (R11).
+2. **Power.** USB on the Teensy, load `m1_can_test.ino`, open the Serial Monitor. It reports `TX high` and `RX reads 1` once a second. Meter against GND:
+   - U4 pin 3 (VCC): 3.3 V. U4 pin 5 (Vref): about 1.65 V, half of VCC. U4 pin 8 (RS): near 0 V, well under 2 V.
+   - Recessive bus, JP1 closed: CTRL_CANH (J6 pin 3) and CTRL_CANL (J6 pin 4) each about 2.3 V to GND, and within a few mV of each other (CANH to CANL about 0 V).
+   - With 12 V or 24 V on Power in (J1): +5V_CTRL (J6 pin 1) 5 V, through F1.
+3. **Dominant.** Send `d` (TX low). The sketch must report `RX reads 0`. CTRL_CANH rises to about 3 V, CTRL_CANL falls to about 1 V; CANH to CANL reads 1.5 V or more with JP1 closed. Send `r`: back to step 2's readings and `RX reads 1`. This proves both directions through U4 before any CAN timing is involved.
+4. **CAN alone.** JP1 closed, nothing on J6. Send `c`; the LED blinks fast. With no other node to acknowledge, the once-a-second report must show TX errors climbing to about 128 and stopping there, state `passive`, flag `ACK` and nothing else; `refused` climbs once the transmit queue is full. That is a good result. `BIT0` or `BIT1`, or `BUS OFF`, means what U4 drives does not come back on RX: go back to step 3.
+5. **With a second node.** Reset the Teensy to clear the counters and send `c` again.
+   - First meter CAN High to CAN Low on the CANable cable's free end. On 3 December 2026 the cable and adapter side carried two terminators (`docs/bench.md`). If it reads 60 Ω, leave JP1 open; if 120 Ω, close JP1. The bus should read 60 Ω once joined.
+   - Join the CANable's CAN High to CTRL_CANH (J6 pin 3), CAN Low to CTRL_CANL (J6 pin 4) and its ground to GND (J6 pin 2). On a D9 in the usual CiA order that is D9 pin 7, D9 pin 2 and D9 pin 3; check against the breakout's labels.
+   - On the Mac run `python3 control/pcb/drive-core-m1/docs/m1_can_test/m1_can_peer.py`. If it picks the Teensy's port, pass the CANable's with `--channel`. It must print `from M1 0x101` twice a second and `echo OK` once a second, and the sketch must print `RX 0x200` with TX errors back at 0, state `active`, flags `none`.
+
+Later, on the car, the same transceiver is how the Teensy will read the Sevcon. That wiring and its rules are in `docs/vehicle-facts.md` (CAN port is isolated from B−); it is not part of this test.
 
 ## Test log
 

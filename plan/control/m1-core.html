@@ -32,7 +32,7 @@
 <p class="lede">The Teensy 4.1 and everything it needs to stay alive: power from either battery, a 5 V rail, a protected 3.3 V supply for sensors, the CAN link to the driver's control box and a one-way link to the lights. Modules M2 to M5 plug into it.</p>
 
 <h2>What it does</h2>
-<p>M1 is the computer. It reads the driver's commands from the control box over CAN, and it owns every signal that goes to the other four modules: direction and throttle to M3, step pulses to M4, brake PWM to M5, a heartbeat to M2. It runs from 24 V or 12 V, whichever is present, and passes that same supply on to the brake driver.</p><p><b>Status:</b> schematic and board finished in KiCad; ERC and DRC clean. The board is milled, soldered and tested.</p>
+<p>M1 is the computer. It reads the driver's commands from the control box over CAN, and it owns every signal that goes to the other four modules: direction and throttle to M3, step pulses to M4, brake PWM to M5, a heartbeat to M2. It runs from 24 V or 12 V, whichever is present, and passes that same supply on to the brake driver.</p><p><b>Status:</b> schematic and board finished in KiCad; ERC and DRC clean. The board is milled, soldered and tested. U4, the CAN transceiver, was fitted on 4 December 2026 and is not yet tested: see <a href="#can">Testing CAN</a>.</p>
 
 <h2>The circuit, stage by stage</h2>
 <figure>
@@ -114,15 +114,25 @@
 <li><b>Outputs.</b> Send <code>f r 1 s d e p b h</code> in turn and meter the pin each one names (for example <code>f</code> = FWD on To Sevcon (J11 pin 4)). Send <code>l</code> with an LED across To Lights (J8).</li>
 <li><b>5 V inputs.</b> On To Safety (J10), touch SAFE_OK (pin 1) and NEUTRAL (pin 5) to +5V (pin 4); each reads 1.</li>
 <li><b>3.3 V inputs.</b> Touch ALARM and INPOS on To Steering (J12 pins 4 and 5) and BRAKE_FAULT on To Brake (J13 pin 6) to +3V3 on To Sevcon (J11 pin 7) only. They go straight to the Teensy; 5 V would damage it.</li>
-<li><b>CAN.</b> With U4 fitted, connect a second CAN node and exchange a frame with the CAN terminator link (JP1) closed.</li>
+<li><b>CAN.</b> Its own test, below.</li>
+</ol>
+
+<h2 id="can">Testing CAN (U4)</h2>
+<p>Needs: a meter and USB; for the last step, the CANable on the Mac and <code>pip install python-can pyserial</code>. Not the car. Load <a href="../../control/pcb/drive-core-m1/docs/m1_can_test/m1_can_test.ino">m1_can_test.ino</a> (FlexCAN_T4 comes with Teensyduino). It starts in pin mode, with Teensy pins 22 (TX) and 23 (RX) as plain pins so U4 can be checked with a meter; <code>c</code> switches it to CAN at 500 kbit/s. U4 runs from the Teensy's 3.3 V, so USB alone powers it. The pins of To Control box (J6) are in the <a href="../../control/pcb/drive-core-m1/README.md">README</a> connector table; the full steps, with every reading, are under “Bench test: CAN” there.</p>
+<ol>
+<li><b>Before power.</b> Look at U4's pins under a magnifier. +3V3 (U4 pin 3) is not shorted to GND (U4 pin 2). CTRL_CANH and CTRL_CANL on To Control box (J6 pins 3 and 4) are open to GND (J6 pin 2). Between them: tens of kΩ or more with the CAN terminator link (JP1) open, 120 Ω with it closed. CAN_RX (Teensy pin 23) is not shorted to GND: the CAN_RX wire link (L5) has a pad close to a GND track.</li>
+<li><b>Power, recessive.</b> USB on, sketch running: it reports <code>RX reads 1</code>. U4 pin 3 reads 3.3 V, pin 5 (Vref) about 1.65 V, pin 8 (RS) near 0 V; high there means standby. JP1 closed: CTRL_CANH (J6 pin 3) and CTRL_CANL (J6 pin 4) each about 2.3 V, and the same as each other. With 12 V or 24 V on Power in (J1), +5V_CTRL (J6 pin 1) reads 5 V.</li>
+<li><b>Dominant.</b> Send <code>d</code>: the sketch reports <code>RX reads 0</code>, CTRL_CANH rises to about 3 V and CTRL_CANL falls to about 1 V, 1.5 V or more between them. <code>r</code> puts it back.</li>
+<li><b>CAN alone.</b> JP1 closed, nothing on J6, send <code>c</code>. With nobody to acknowledge, TX errors climb to about 128 and stop, state <code>passive</code>, flag <code>ACK</code> only. That is a pass. <code>BIT0</code>, <code>BIT1</code> or <code>BUS OFF</code> means U4's output is not coming back on RX.</li>
+<li><b>With the CANable.</b> Reset the Teensy and send <code>c</code>. Meter the CANable cable's free end: 60 Ω means it already has both terminators, so leave JP1 open; 120 Ω, close JP1. Join its CAN High, CAN Low and ground to CTRL_CANH (J6 pin 3), CTRL_CANL (J6 pin 4) and GND (J6 pin 2), and run <a href="../../control/pcb/drive-core-m1/docs/m1_can_test/m1_can_peer.py">m1_can_peer.py</a> on the Mac. It shows M1's 0x101 twice a second and <code>echo OK</code> once a second; the sketch shows TX errors at 0, state <code>active</code>.</li>
 </ol>
 
 <h2>Firmware</h2>
-<ul><li>Bench test: <a href="../../control/pcb/drive-core-m1/docs/m1_bench_test/m1_bench_test.ino">m1_bench_test.ino</a>.</li><li>Drive firmware: not started. Pin map in <a href="../../control/pcb/drive-board-wiring.md">drive-board-wiring.md</a> under “Teensy 4.1 pin map”.</li></ul>
+<ul><li>Bench test: <a href="../../control/pcb/drive-core-m1/docs/m1_bench_test/m1_bench_test.ino">m1_bench_test.ino</a>.</li><li>CAN bench test: <a href="../../control/pcb/drive-core-m1/docs/m1_can_test/m1_can_test.ino">m1_can_test.ino</a>, with <a href="../../control/pcb/drive-core-m1/docs/m1_can_test/m1_can_peer.py">m1_can_peer.py</a> for the Mac.</li><li>Drive firmware: not started. Pin map in <a href="../../control/pcb/drive-board-wiring.md">drive-board-wiring.md</a> under “Teensy 4.1 pin map”.</li></ul>
 
 <h2>Not yet verified</h2>
 <ul>
-<li>D1 and D2 may need a heatsink at brake stall current.</li><li>The layout is machine-routed and passes DRC; nobody has reviewed it for noise or current sharing.</li>
+<li>CAN: U4 fitted 4 December 2026, not yet tested.</li><li>D1 and D2 may need a heatsink at brake stall current.</li><li>The layout is machine-routed and passes DRC; nobody has reviewed it for noise or current sharing.</li>
 </ul>
 
 <footer class="src"> · <a href="../control.html">All modules</a> · <a href="m2-safety.html">M2 Safety →</a></footer>
