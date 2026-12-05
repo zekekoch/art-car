@@ -8,6 +8,23 @@ Module 5 of 5 in `control/pcb/drive-board-wiring.md`. It drives the PA-14P brake
 - Netlist: `docs/netlist.net` (26 nets)
 - Rules check: `docs/erc-report.txt` — 0 errors; all 80 warnings are "library not in the current configuration", because KiCad ran from the disk image with no user profile
 
+## Until this board is built: a Cytron MDD20A straight from M1
+
+Decision of 5 December 2026 (`project.html`). Not wired or tested yet. The MDD20A's figures are in `docs/bench.md`, Parts.
+
+| M1 | To |
+|---|---|
+| BRAKE_PWM on To Brake (J13 pin 4) | MDD20A PWM input of the channel used, with 10 k from that input to ground |
+| BRAKE_DIR on To Brake (J13 pin 5) | MDD20A DIR input of the same channel |
+| VM and GND on To Brake power (J15 pins 1 and 2), 16 AWG | MDD20A VB+ and VB−. Reversed polarity destroys the driver: meter it first |
+| GND on To Brake power (J15 pin 2) | MDD20A signal GND and the actuator pot's low end. To Brake (J13) has no ground pin |
+| +3V3_SENS on To Brake (J13 pin 7) | Actuator pot, high end. Never 5 V: the wiper goes to a Teensy pin |
+| BRAKE_POT on To Brake (J13 pin 3) | Actuator pot, wiper |
+
+- BRAKE_CS (J13 pin 2) and BRAKE_FAULT (J13 pin 6) stay empty, and M2's To Brake (J42) stays unconnected.
+- Missing against this board: the hardware apply and release from M2, a current limit the linkage can rely on (the MDD20A limits at about 60 A), fault and current sense. Keep the inline fuse.
+- Polarity: keep "DIR low applies the brake". On the MDD20A, DIR low makes MxA positive, so the channel's MxA test button must extend the actuator; swap the motor wires if it retracts.
+
 ## Who drives the H-bridge
 
 A 74HCT157 mux (U1) sits between the Teensy and the Pololu driver.

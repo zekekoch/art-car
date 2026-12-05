@@ -41,6 +41,13 @@ What is on the bench and the preferences that follow from it. This is the checke
 - **Connectors:** Molex SL (2.54 mm) for signals; WAGO 2601 lever blocks only where the wire gauge or current needs them. SL headers owned in quantity: 2, 3, 4 and 5 pin; 7, 8 and 10 pin were ordered on 24 November 2026. A 5 mm screw-terminal assortment (2, 3 and 4 pin) is also on hand.
 - **Gamepad:** 8BitDo SN30 Pro USB (wired), its USB-A plug replaced by a Molex SL housing for the Teensy 4.1 USB host pads (5 December 2026). Wire colours and the map of its controls: `control/firmware/gamepad_map/README.md`.
 - **Building Teensy sketches from the command line** (iMac, 5 December 2026): `arduino-cli` is inside the Arduino IDE, at `/Applications/Arduino IDE.app/Contents/Resources/app/lib/backend/resources/arduino-cli`, not on the `PATH`. Board `teensy:avr:teensy41`; upload with `-p usb:<n> --protocol teensy`, the port as `arduino-cli board list` shows it.
+- **Cytron MDD20A** (two channels; Zeke also has an MDD10A). The interim brake driver until M5 is built. From Cytron's datasheet rev 1.0, July 2020, read on 5 December 2026 from Zeke's Google Doc copy; the text only, its figures were not read:
+  - Supply 6 to 30 V. Reversed supply polarity destroys it at once.
+  - Inputs per channel: PWM, DIR and a signal GND. Low is 0.8 V or less, high is 1.5 V to 15 V, so the Teensy's 3.3 V drives it directly. PWM up to 20 kHz.
+  - PWM low: both outputs low, the motor is braked, whatever DIR is. PWM high with DIR low: MxA high. PWM high with DIR high: MxB high.
+  - 20 A continuous per channel. It limits current by itself, but only at about 60 A at room temperature, so it does not protect the brake linkage: keep the inline fuse.
+  - It shuts down on low supply voltage (ERR LED). Test buttons run each channel at full speed in either direction.
+  - Not stated in the text: whether PWM and DIR are pulled low on the board.
 - **Passives:** 1206 where surface-mount, large enough to hand-solder. Swapping one part to through-hole to gain routing room is fine.
 - **Ordering:** five of anything over $1; 25 or 50 of cheap passives; buy both through-hole and surface-mount where that makes sense.
 - **Write capacitor values the way the bins are labelled:** 0.1 µF, not 100 nF, on populate drawings, BOMs and labels.
