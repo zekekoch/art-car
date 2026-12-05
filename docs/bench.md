@@ -39,6 +39,8 @@ What is on the bench and the preferences that follow from it. This is the checke
 - **What has been bought:** `control/orders/digikey-parts-owned.md` (sortable: `.csv`). It lists orders, not what is left after the boards built so far. Check it before choosing a part, and name what is not in it.
 - **Microcontrollers on hand** (11 November 2026): Teensy 3.0, 3.1, 3.2, 3.5, 3.6 and 4.0, assorted ESP32 and Arduino-compatible boards. M1 carries a Teensy 4.1.
 - **Connectors:** Molex SL (2.54 mm) for signals; WAGO 2601 lever blocks only where the wire gauge or current needs them. SL headers owned in quantity: 2, 3, 4 and 5 pin; 7, 8 and 10 pin were ordered on 24 November 2026. A 5 mm screw-terminal assortment (2, 3 and 4 pin) is also on hand.
+- **Gamepad:** 8BitDo SN30 Pro USB (wired), its USB-A plug replaced by a Molex SL housing for the Teensy 4.1 USB host pads (5 December 2026). Wire colours and the map of its controls: `control/firmware/gamepad_map/README.md`.
+- **Building Teensy sketches from the command line** (iMac, 5 December 2026): `arduino-cli` is inside the Arduino IDE, at `/Applications/Arduino IDE.app/Contents/Resources/app/lib/backend/resources/arduino-cli`, not on the `PATH`. Board `teensy:avr:teensy41`; upload with `-p usb:<n> --protocol teensy`, the port as `arduino-cli board list` shows it.
 - **Passives:** 1206 where surface-mount, large enough to hand-solder. Swapping one part to through-hole to gain routing room is fine.
 - **Ordering:** five of anything over $1; 25 or 50 of cheap passives; buy both through-hole and surface-mount where that makes sense.
 - **Write capacitor values the way the bins are labelled:** 0.1 µF, not 100 nF, on populate drawings, BOMs and labels.
