@@ -6,7 +6,16 @@ Last updated 5 December 2026.
 
 ## Next step
 
-**M3 rev B on the car:** match today's throttle voltages (0.50 V idle, 1.44 V full, measured at Byron's DAC output against B− on 3 December 2026) at the Sevcon (throttle, Sevcon pin 19) with traction power on. Everything before that has passed on the bench. While at the car, power the steering driver and read whether ALM+ to ALM- conducts while it is healthy (M4 README, Not yet known), and note its 5V / 24V selector and SW6 and SW8.
+**Wire the four built boards to the car.** M1 to M4 are cabled to each other on the bench (Zeke, 5 December 2026); Byron's Mega, relay module and wiring come out as the boards go in. Every wire that leaves the boards:
+
+- Power: 24 V and 12 V, each through an inline 10 A fuse, to M1's Power in (J1).
+- Sevcon: FS1, REV and FWD from M3's To Sevcon switches (J63 pins 1, 3, 5) to Sevcon pins 3, 11 and 18; THROTTLE from M3's To Sevcon throttle (J64 pin 1) to Sevcon pin 19; B− (J64 pin 2) to the Sevcon's B− terminal. Key switch (Sevcon pin 1) and the contactor coil (Sevcon pins 16, 17) stay on the car's wiring.
+- CAN: Sevcon pins 8, 15 and 22 go to the D9 breakout for the CANable and to no board; CAN termination (Sevcon pin 23) is spliced to CAN Low (Sevcon pin 15) near the plug. The cable and adapter side still carries one terminator too many (40 Ω read on 3 December).
+- E-stop and neutral: stood in by three latching single-pole buttons for now (Zeke, 5 December 2026): one between FS1 return (M3 J63 pin 2) and B1−, one across M2's To E-stop (J9 pins 1 and 2), one across LOOP_A and LOOP_B on M2's To Neutral (J7 pins 1 and 2). An on/off button there opens the contacts with no brake apply, but NEUTRAL (J7 pin 3) stays low, so the Teensy never reads neutral. A real e-stop with two NC blocks is needed before anyone drives.
+- Steering: M4's To CL86T (J3) to the driver, after M4's powered bench test (README steps 2 to 4). Read the alarm polarity, the 5V / 24V selector, SW6 and SW8 while there.
+- Brake: a Cytron MDD20A straight from M1 until M5 exists (`control/pcb/drive-brake-m5/README.md`).
+
+Then, with traction power on and the wheels off the ground, match the throttle voltages (0.50 V idle, 1.44 V full, measured at Byron's DAC output against B− on 3 December 2026) at the throttle input (Sevcon pin 19). There is no drive firmware yet: the M3 bench sketch is what exercises the Sevcon.
 
 ## Drive controller boards
 
@@ -21,7 +30,7 @@ Stages, in order: **drawn** (schematic passes ERC) → **laid out** (board passe
 | M3 throttle and CAN | A | `control/pcb/drive-sevcon-m3-revA` | drawn; superseded by rev B | Not built. |
 | Sevcon PhotoMOS interface | A | `control/pcb/sevcon-photomos-interface` | laid out; superseded by M3 rev B | Not built. |
 | M4 Steering | A | `control/pcb/drive-steering-m4` | populated, 4 Dec 2026 | Unpowered checks passed 4 Dec 2026; powered bench test (README steps 2 to 4) still to do, no driver needed. 70 x 58 mm, five wire links. One hairline bridge beside R10 cut by hand; cause: Bantam's 1/32" end mill (README Errata, `docs/bench.md`). Next rev moves four tracks away from pads for it. Kept a separate board from M5 (decision of 3 Dec 2026). Alarm polarity open: D1's colour waits on it. The angle pot's 3-pin SL (70543-0002) is not in the DigiKey owned list; `docs/bench.md` says 3-pin SL is owned. |
-| M5 Brake | A | `control/pcb/drive-brake-m5` | drawn | Needs the PA-14P stall current at 24 V and 12 V before layout. |
+| M5 Brake | A | `control/pcb/drive-brake-m5` | drawn | Needs the PA-14P stall current at 24 V and 12 V before layout. Until it is built the Teensy drives a Cytron MDD20A directly from M1 (decision of 5 Dec 2026 in `project.html`); M2's To Brake (J42) stays unconnected, so nothing applies the brake in hardware. |
 
 The commit a board was milled from is tagged `<board>-rev<letter>-milled`. M1 rev A has no tag: it was milled between 23 and 25 November 2026 and the files were first committed on 30 November, so no commit is known to match the copper.
 
@@ -38,6 +47,7 @@ The commit a board was milled from is tagged `<board>-rev<letter>-milled`. M1 re
 ## Base vehicle
 
 - Frame measured and drawn, 2 December 2026 (`base vehicle/measure/`).
+- The steering stepper is not attached to the steering column (Zeke, 5 December 2026), so the car cannot be driven yet; steering tests turn the motor only.
 - Still unread on the car: load plate and serial, motor nameplate, Sevcon label (400 A or 500 A), cell capacity, main fuse. See `docs/vehicle-facts.md`.
 
 ## Repo housekeeping still open
