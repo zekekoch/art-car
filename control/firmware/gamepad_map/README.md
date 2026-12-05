@@ -54,8 +54,8 @@ Taken with map mode, Zeke pressing each control in turn. The gamepad's printed A
 | A | `buttons` bit 13, 0x2000 (XInput B) | set while held |
 | Y | `buttons` bit 14, 0x4000 (XInput X) | set while held |
 | X | `buttons` bit 15, 0x8000 (XInput Y) | set while held |
-| L2, left trigger | `lt` | 0 released, 255 pressed |
-| R2, right trigger | `rt` | 0 released, 255 pressed |
+| L2, left trigger | `lt` | 0 released, 255 pressed, nothing between |
+| R2, right trigger | `rt` | 0 released, 255 pressed, nothing between |
 | Left stick, left to right | `lx` | −32768 to 32767, 0 at rest |
 | Left stick, down to up | `ly` | −32768 to 32767, 0 at rest |
 | Right stick, left to right | `rx` | −32768 to 32767, 0 at rest |
@@ -64,9 +64,12 @@ Taken with map mode, Zeke pressing each control in turn. The gamepad's printed A
 
 Button bit 11 was never set. The gamepad reports only when something changes: 46,392 reports over the session, nearly all from stick movement.
 
+### 5 December 2026: triggers in live mode
+
+After the map, Zeke pressed L2 twice and R2 once in live mode, which prints a trigger whenever it moves by 8 or more. Each press printed 255 and each release 0, with nothing between. So L2 and R2 are on/off on this gamepad, on the evidence of three presses; whether they were squeezed slowly was not noted.
+
 ## Not yet known
 
-- Whether L2 and R2 report values between 0 and 255. Map mode recorded only the rest and the furthest value. Live mode (`l`) shows it: squeeze a trigger slowly.
 - How far the sticks sit from 0 when released. Every rest reading in this run was exactly 0, which suggests the gamepad applies its own dead zone; not tested on purpose.
 - What Star does. It sends nothing to the host; on 8BitDo gamepads it usually sets turbo inside the gamepad.
 - Whether the gamepad comes up in X-input mode every time it is powered, without a button held.
