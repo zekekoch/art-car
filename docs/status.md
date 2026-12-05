@@ -31,8 +31,8 @@ The commit a board was milled from is tagged `<board>-rev<letter>-milled`. M1 re
 |---|---|---|
 | Mega sketch running on the car | separate repo, `github.com/zekekoch/loha-drive` | On the MacBook Air, branch `button-drive-dpad-steer` has no upstream and the release-debounce change flashed to the car on 10 November 2026 is uncommitted (checked 3 Dec 2026). The iMac has no clone of it (checked 3 Dec 2026). |
 | M2 Safety firmware | `control/pcb/drive-safety-m2-revA/firmware` | Flashed and running on the built board. |
-| M3 bench sketch | `control/pcb/drive-sevcon-m3-revB/docs/m3_bench_test` | Runs on M1's Teensy. |
-| Gamepad mapping test | `control/firmware/gamepad_map` | Runs on a Teensy 4.1. Every control of the 8BitDo SN30 Pro USB mapped on 5 Dec 2026 (its README, Test log). `xinput_pad.h` is the USB host driver the drive firmware will use. It is the sketch now loaded on the Teensy 4.1 at the iMac; reflash the M3 bench sketch before the next M3 test. |
+| M3 bench sketch | `control/pcb/drive-sevcon-m3-revB/docs/m3_bench_test` | Runs on M1's Teensy. Reflashed onto the Teensy 4.1 at the iMac on 5 Dec 2026, after the gamepad test. |
+| Gamepad mapping test | `control/firmware/gamepad_map` | Runs on a Teensy 4.1. Every control of the 8BitDo SN30 Pro USB mapped on 5 Dec 2026 (its README, Test log). `xinput_pad.h` is the USB host driver the drive firmware will use. |
 | Teensy drive firmware | none | Not started. |
 
 ## Base vehicle
