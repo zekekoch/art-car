@@ -6,6 +6,7 @@ Read `docs/status.md` for which folder is the current revision of each module be
 
 - Check `control/orders/digikey-parts-owned.md` before choosing a part. Say which parts are not in it.
 - Molex SL (2.54 mm) for signal connectors. WAGO 2601 lever blocks only where wire gauge or current needs them.
+- A connector has exactly as many pins as wires that leave it: no unconnected position, no duplicate of a net as a spare. The boards are built by hand and every connector is crimped by hand, so a cable should be one multi-conductor wire that fills its housing, with no skipped position or loose strand. Where there is a choice, take the one that is simpler to build and to cable (Zeke, 5 December 2026; M3 rev B's J63 pin 4 and J64 pin 3 are the examples).
 - 1206 for surface-mount passives. DIP or through-hole where Zeke has the part or routing needs the room.
 - Write values as his bins have them: 0.1 µF, not 100 nF.
 - Describe a board from its current README and files. M1 is mostly surface-mount with some through-hole; do not call the boards all through-hole.

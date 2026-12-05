@@ -263,6 +263,9 @@ The rev B board as built differs from the drawing in these ways. Each is describ
 ## Next rev
 
 - Drop the CAN circuit: U3, C7, C8, R6, R7, JP1, J61, the CAN pins on J64, and the +3V3 and ISO_5V links that serve it.
+- Drop the second B− pin on the Sevcon throttle connector (J64 pin 3). It is the same net as J64 pin 2 and nothing needs a second wire. With the CAN pins gone too, J64 becomes a 2-pin connector: THROTTLE and B− (Zeke, 5 December 2026).
+- Drop the unconnected pin on the Sevcon switches connector (J63 pin 4). J63 becomes a 4-pin connector: FS1_A, FS1_RTN, REV_A, FWD_A, so a 4-conductor cable fills it with no empty position. B1− still stays off J63. REV and FWD become neighbours; accepted for a cable that is simpler to make (Zeke, 5 December 2026).
+- Consider taking the Sevcon cable on one 23-way header on the board, in place of the Sevcon switches connector (J63) and Sevcon throttle connector (J64): a straight cable, plug to plug, from the Sevcon (Zeke, 5 December 2026; a generic 23-pin plug-and-header kit). The board would route FS1, REV, FWD and throttle in the battery zone and pass CAN High, CAN Low and CAN Ground (Sevcon pins 8, 15, 22) to a connector at logic potential for the CANable and M1. Open: the header's footprint and whether it mills single-sided (measure the part); pack voltage arrives on key switch (Sevcon pin 1) and the contactor pins (Sevcon pins 16 and 17) and has to leave the board again; B− and the FS1 return still need their own wires.
 - Give the U5 pin 8 and U6 pin 5 island its own 2 mm link pad clear of U6.
 - Add a check to `tools/make_pcb.py` that fails the build when a link hole is within 1 mm of a surface-mount pad or a link pad within 0.8 mm of another net's track.
 - Pick one MCP4725 breakout and draw A1's pads in its order.

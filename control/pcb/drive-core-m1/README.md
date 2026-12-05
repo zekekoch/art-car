@@ -118,6 +118,7 @@ The rev A board as built differs from the drawing, or needs care, in these ways:
 - Keep every link pad at least 0.8 mm from any other net's track, and add that check to `tools/make_pcb.py`.
 - Widen the isolation cut between the Teensy socket pads.
 - Check the D1 and D2 hole size against the parts.
+- Give the Teensy a way to read the Sevcon's CAN bus: CAN High, CAN Low and CAN Ground (Sevcon pins 8, 15, 22) to a transceiver at logic potential, with a separate tap left for the CANable. For now the CANable on the D9 breakout is the only CAN connection and no board is on the bus (Zeke, 5 December 2026).
 
 ## Regenerating
 
