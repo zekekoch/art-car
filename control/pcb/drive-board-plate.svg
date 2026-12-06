@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="230mm" height="254mm" viewBox="0 0 230 254">
+<title>Drive board mounting plate, 230 x 254 mm</title>
+<g id="cut" fill="none" stroke="#FF0000" stroke-width="0.1">
+<rect x="0" y="0" width="230" height="254" rx="4.0" ry="4.0"/>
+<circle cx="96" cy="12" r="1.6"/>
+<circle cx="39" cy="12" r="1.6"/>
+<circle cx="96" cy="84" r="1.6"/>
+<circle cx="39" cy="84" r="1.6"/>
+<circle cx="96" cy="102" r="1.6"/>
+<circle cx="34" cy="102" r="1.6"/>
+<circle cx="96" cy="152" r="1.6"/>
+<circle cx="34" cy="152" r="1.6"/>
+<circle cx="96" cy="170" r="1.6"/>
+<circle cx="12" cy="242" r="1.6"/>
+<circle cx="12" cy="170" r="1.6"/>
+<circle cx="96" cy="242" r="1.6"/>
+<circle cx="218" cy="169" r="1.6"/>
+<circle cx="116" cy="169" r="1.6"/>
+<circle cx="218" cy="85" r="1.6"/>
+<circle cx="116" cy="85" r="1.6"/>
+<circle cx="4.5" cy="4.5" r="2.15"/>
+<circle cx="225.5" cy="4.5" r="2.15"/>
+<circle cx="4.5" cy="249.5" r="2.15"/>
+<circle cx="225.5" cy="249.5" r="2.15"/>
+</g>
+<g id="score" fill="none" stroke="#0000FF" stroke-width="0.1">
+<rect x="35" y="8" width="65" height="80"/>
+<rect x="30" y="98" width="70" height="58"/>
+<rect x="8" y="166" width="92" height="80"/>
+<rect x="112" y="81" width="110" height="92"/>
+</g>
+<g id="labels" fill="#0000FF" stroke="none" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+<text x="67.5" y="48" font-size="6">M3 Sevcon</text>
+<text x="67.5" y="54" font-size="3.5">65 x 80 mm</text>
+<text x="65" y="127" font-size="6">M4 Steering</text>
+<text x="65" y="133" font-size="3.5">70 x 58 mm</text>
+<text x="54" y="206" font-size="6">M2 Safety</text>
+<text x="54" y="212" font-size="3.5">92 x 80 mm</text>
+<text x="167" y="127" font-size="6">M1 Core</text>
+<text x="167" y="133" font-size="3.5">110 x 92 mm</text>
+</g>
+</svg>
