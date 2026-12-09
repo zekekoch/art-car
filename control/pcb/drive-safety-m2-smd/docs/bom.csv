@@ -1,0 +1,22 @@
+Qty,Refs,Value,Footprint,MPN,Note
+1,C3,0.1uF,Capacitor_SMD:C_1206_3216Metric,,
+1,D1,green,m2_safety:LED_D3_Milled,,Lit while the neutral switch and e-stop are both closed
+1,D2,green,m2_safety:LED_D3_Milled,,Lit while the heartbeat is inside its window
+1,D3,green,m2_safety:LED_D3_Milled,,Lit while +5V_SAFE is up
+1,D4,yellow,m2_safety:LED_D3_Milled,,Lit during the auto-apply pulse
+1,D5,red,m2_safety:LED_D3_Milled,,On: latched fault. Blinking: self-test failed
+1,F1,100mA,m2_safety:Polyfuse_P5_Milled,Bourns MF-R010,A shorted loop wire trips this
+1,J7,Neutral switch,m2_safety:SL_1x03_Milled,Molex 70543-0002,
+1,J9,E-stop pole 2,m2_safety:SL_1x02_Milled,Molex 70543-0001,
+1,J40,From M1 J10,m2_safety:SL_1x05_Milled,Molex 70543-0004,
+1,J41,To M3 Sevcon,m2_safety:SL_1x02_Milled,Molex 70543-0001,
+1,J42,To M5 J31,m2_safety:SL_1x03_Milled,Molex 70543-0002,
+1,J43,AVR ISP,m2_safety:PinHeader_2x03_Milled,,
+1,Q1,2N3904,m2_safety:TO-92_Wide_Milled,,
+1,Q2,2N3906,m2_safety:TO-92_Wide_Milled,,
+7,R1 R2 R4 R5 R6 R10 R14,10k,Resistor_SMD:R_1206_3216Metric,,
+7,R3 R9 R12 R13 R15 R17 R18,1k,Resistor_SMD:R_1206_3216Metric,,
+2,R7 R11,4.7k,Resistor_SMD:R_1206_3216Metric,,
+1,R8,100k,Resistor_SMD:R_1206_3216Metric,,
+1,R16,2.2k,Resistor_SMD:R_1206_3216Metric,,
+1,U1,ATtiny84A-SSU,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,"Microchip ATTINY84A-SSU (or -SSF), SOIC-14",

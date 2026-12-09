@@ -1,0 +1,18 @@
+M2 Safety (surface-mount) netlist checks (tools/check_nets.py)
+38 parts, 27 nets
+
+1. Footprints
+
+2. Connections
+
+3. Same circuit as rev A (../drive-safety-m2-revA)
+  91 pins, all on rev A's nets
+
+4. From Core (J40) mates Core's Safety connector (J10) pin for pin
+  pin  1  SAFE_OK
+  pin  2  HEARTBEAT
+  pin  3  GND
+  pin  4  +5V
+  pin  5  NEUTRAL
+
+Result: PASS, 0 problems

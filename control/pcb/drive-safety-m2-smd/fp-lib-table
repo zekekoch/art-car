@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "m2_safety")(type "KiCad")(uri "${KIPRJMOD}/m2_safety.pretty")(options "")(descr "Milled-board footprints, from tools/make_fp.py"))
+)

@@ -25,6 +25,7 @@ Stages, in order: **drawn** (schematic passes ERC) → **laid out** (board passe
 |---|---|---|---|---|
 | M1 Core | A | `control/pcb/drive-core-m1` | bench-tested, 2 Dec 2026 | Teensy 4.1. A link pad bridged to SDA on 3 Dec; other tight link pads are listed in its README. |
 | M2 Safety (ATtiny84A) | A | `control/pcb/drive-safety-m2-revA` | bench-tested, 2 Dec 2026; system-tested with M1 and M3, 3 Dec 2026 | The board in use. A redesign around the ATtiny1614 is planned and deferred. |
+| M2 Safety, surface-mount layout | A | `control/pcb/drive-safety-m2-smd` | routed, 5 Dec 2026; not ready to mill | Rev A's circuit on 58 x 47 mm (rev A is 92 x 80 mm): SOIC ATtiny84A and 1206 parts on the copper side, 4 wire links. DRC clean; 15 mill-gap places still to clear (README, Still to do). Size estimate for M1 to M4 together: `control/pcb/four-boards-size-estimate.md` (two blanks). |
 | M2 Safety (74HCT123) | A | `control/pcb/drive-safety-m2-hct123` | drawn | No-code fallback. Not planned to be built. |
 | M3 Sevcon, one board | B | `control/pcb/drive-sevcon-m3-revB` | system-tested with M1 and M2, 3 Dec 2026 | Two hand fixes on the built board (ISO_GND link, SparkFun DAC pin order). U3 (ISO1050) is not fitted and must stay that way. |
 | M3 throttle and CAN | A | `control/pcb/drive-sevcon-m3-revA` | drawn; superseded by rev B | Not built. |
