@@ -126,6 +126,7 @@ Pads of different parts closer than 1.5 mm (`docs/board-fill.txt`): D1â€“D2, D4â
 | `fab/drive-brake-m5-B_Cu.gbr`, `fab/drive-brake-m5-Edge_Cuts.gbr` | Copper and outline for the mill |
 | `fab/drive-brake-m5.xln`, `fab/drive-brake-m5.txt` | Drill file (Excellon, mm), the same data under both names |
 | `docs/connector-labels.pdf` | Stick-on pin and name labels for the connectors, one strip of 1/2 in DYMO tape (`scripts/make_connector_labels.py --board m5`). From Core (J30) gets one piece for each half; the two WAGO pieces are at 3.5 mm pitch |
+| `docs/board-bottom-labeled.svg`, `docs/board-top-labeled.svg` | Each side with every track, part and connector pin named, for probing. Names and colours from `tools/bottom_labels.json` |
 | `docs/populate-top.svg`, `docs/populate-bottom.svg` | What goes where, each side |
 | `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | 1:1 prints |
 | `docs/board.svg` | Copper and parts |
@@ -150,7 +151,7 @@ Not checked, because KiCad 10 is not available in a cloud session:
 
 - **ERC** and **schematic-parity DRC.** The schematic file is written in KiCad 10 format and KiCad 7 cannot open it. The board is built from the netlist `tools/make_sch.py` writes itself, so the two come from one description, but KiCad has not compared them.
 - **`check_gaps.py --strict`** (hairline bridges from the 1/32" end mill). A stand-in using the same thresholds listed seven places; the tracks were moved and it now lists none. It is not the real tool: read `docs/gap-check.txt` after a Mac build, or look at Bantam's preview.
-- `docs/schematic.pdf`, `docs/erc-report.txt` and the labeled board drawings are not written by a KiCad 7 build. The November copies were deleted because they showed the old connectors.
+- `docs/schematic.pdf` and `docs/erc-report.txt` are not written by a KiCad 7 build. (The labeled board drawings were missing for the same reason until 11 December 2026; `control/pcb/tools/make_bottom_labeled.py` now runs on KiCad 7.) The November copies were deleted because they showed the old connectors.
 - The hand-drawn `docs/circuit.svg` and its script were deleted for the same reason and not redrawn.
 
 `tools/build.sh` on the Mac runs all of it and rewrites the board from the same scripts.

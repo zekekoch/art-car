@@ -49,6 +49,15 @@ Each board's `tools/build.sh` rewrites its schematic, board, reports and drawing
 
 `/board-check <folder>` runs the build checks and the doc lint.
 
+## A board is not finished until it has these
+
+Zeke asked where M5's `board-bottom-labeled.svg` was and why its site page had no pictures (11 December 2026): the cloud build had skipped the drawings and the page was never given figures. Before a board is called laid out, and before its mill files are handed over:
+
+- In `docs/`, all written by `tools/build.sh`: `populate-top.svg`, `populate-bottom.svg`, `board-bottom-labeled.svg`, `board-top-labeled.svg`, `board.svg`, `assembly-top.pdf`, `assembly-bottom.pdf`, `bom.csv`, `drc-report.txt`, `net-check.txt`, and `connector-labels.pdf` (add the board to `scripts/make_connector_labels.py`).
+- `tools/bottom_labels.json` with the connector and LED names, so the labeled drawings and replies use them.
+- Its site page in `plan/control/` shows, as figures that link to the files, the circuit drawing (`docs/circuit.svg`) where the board has one, then `populate-top.svg`, `populate-bottom.svg` and `board-bottom-labeled.svg`, each with a caption, and lists the drawings in its Files table. `plan/control/m4-steering.html` is the model.
+- If a tool will not run in the session (a cloud session has KiCad 7 only), fix the tool or say in the reply which drawing is missing. Do not skip it silently.
+
 ## Every board README has these sections
 
 - **Status line** at the top, matching the board's row in `docs/status.md`.
