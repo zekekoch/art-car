@@ -440,16 +440,224 @@
 <circle cx="56.00" cy="59.00" r="1.6" fill="#fff" stroke="#999" stroke-width="0.2"/>
 <circle cx="56.00" cy="4.00" r="1.6" fill="#fff" stroke="#999" stroke-width="0.2"/>
 <circle cx="4.00" cy="4.00" r="1.6" fill="#fff" stroke="#999" stroke-width="0.2"/>
-<rect x="17.20" y="21.20" width="7.40" height="2.60" rx="0.3" fill="#cfe3f5" stroke="#333" stroke-width="0.15"/>
-<rect x="5.10" y="21.10" width="2.80" height="19.80" rx="0.3" fill="#d5ecd0" stroke="#333" stroke-width="0.15"/>
-<rect x="21.90" y="31.10" width="2.20" height="17.44" rx="0.3" fill="#f5cfd0" stroke="#333" stroke-width="0.15"/>
-<rect x="7.00" y="9.20" width="7.80" height="6.10" rx="0.3" fill="#d5ecd0" stroke="#333" stroke-width="0.15"/>
-<rect x="38.00" y="7.20" width="6.10" height="7.80" rx="0.3" fill="#d5ecd0" stroke="#333" stroke-width="0.15"/>
-<rect x="29.62" y="21.20" width="19.78" height="30.54" rx="0.3" fill="#dcdcdc" stroke="#333" stroke-width="0.15"/>
-<rect x="5.10" y="44.60" width="2.80" height="6.88" rx="0.3" fill="#d5ecd0" stroke="#333" stroke-width="0.15"/>
-<rect x="18.90" y="31.10" width="2.20" height="19.98" rx="0.3" fill="#f5cfd0" stroke="#333" stroke-width="0.15"/>
-<rect x="51.20" y="46.56" width="2.40" height="4.34" rx="0.3" fill="#f5cfd0" stroke="#333" stroke-width="0.15"/>
-<rect x="53.60" y="27.60" width="2.80" height="6.88" rx="0.3" fill="#d5ecd0" stroke="#333" stroke-width="0.15"/>
+<rect x="15.42" y="17.38" width="10.60" height="10.24" fill="#cfe3f5" fill-opacity="0.55"/>
+<polyline points="25.90,22.50 25.86,23.15 25.73,23.79 25.52,24.41 25.23,25.00 24.87,25.54 24.44,26.04 23.94,26.47 23.40,26.83 22.81,27.12 22.19,27.33 21.55,27.46 20.90,27.50 20.25,27.46 19.61,27.33 18.99,27.12 18.40,26.83 17.86,26.47 17.36,26.04 16.93,25.54 16.57,25.00 16.28,24.41 16.07,23.79 15.94,23.15 15.90,22.50 15.94,21.85 16.07,21.21 16.28,20.59 16.57,20.00 16.93,19.46 17.36,18.96 17.86,18.53 18.40,18.17 18.99,17.88 19.61,17.67 20.25,17.54 20.90,17.50 21.55,17.54 22.19,17.67 22.81,17.88 23.40,18.17 23.94,18.53 24.44,18.96 24.87,19.46 25.23,20.00 25.52,20.59 25.73,21.21 25.86,21.85 25.90,22.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="26.02,22.50 25.98,23.17 25.85,23.83 25.63,24.46 25.33,25.06 24.96,25.62 24.52,26.12 24.02,26.56 23.46,26.93 22.86,27.23 22.23,27.45 21.57,27.58 20.90,27.62 20.23,27.58 19.57,27.45 18.94,27.23 18.34,26.93 17.78,26.56 17.28,26.12 16.84,25.62 16.47,25.06 16.17,24.46 15.95,23.83 15.82,23.17 15.78,22.50 15.82,21.83 15.95,21.17 16.17,20.54 16.47,19.94 16.84,19.38 17.28,18.88 17.78,18.44 18.34,18.07 18.94,17.77 19.57,17.55 20.23,17.42 20.90,17.38 21.57,17.42 22.23,17.55 22.86,17.77 23.46,18.07 24.02,18.44 24.52,18.88 24.96,19.38 25.33,19.94 25.63,20.54 25.85,21.17 25.98,21.83 26.02,22.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="17.20" y="21.20" width="2.40" height="2.60" rx="0.4" fill="#d0342c"/>
+<circle cx="18.40" cy="22.50" r="0.50" fill="#fff"/>
+<rect x="2.34" y="19.09" width="7.12" height="23.52" fill="#d5ecd0" fill-opacity="0.55"/>
+<polyline points="9.46,19.09 9.46,21.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="7.05,19.09 9.46,19.09" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.16,19.39 6.63,19.39" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.63,19.39 6.63,19.52" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.82,19.39 3.84,19.39" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.84,19.39 3.84,21.89" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.05,19.50 6.74,19.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.74,19.50 6.74,19.63" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.71,19.50 3.95,19.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.95,19.50 3.95,32.12" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.63,19.52 4.82,19.52" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.82,19.52 4.82,19.39" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.74,19.63 4.71,19.63" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.71,19.63 4.71,19.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.84,21.89 2.34,21.89" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="2.34,21.89 2.34,29.73" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="8.34,22.00 9.05,21.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.95,22.00 2.45,22.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="2.45,22.00 2.45,29.62" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.05,22.50 8.34,22.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="2.45,29.62 3.95,29.62" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.84,29.73 3.84,32.23" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="2.34,29.73 3.84,29.73" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.74,31.99 6.74,32.12" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.71,31.99 6.74,31.99" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.46,32.01 9.46,34.42" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="7.05,32.01 9.46,32.01" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.63,32.10 6.63,32.23" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.82,32.10 6.63,32.10" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.05,32.12 9.05,19.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.74,32.12 9.05,32.12" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.71,32.12 4.71,31.99" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.95,32.12 4.71,32.12" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.16,32.23 9.16,19.39" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.63,32.23 9.16,32.23" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.82,32.23 4.82,32.10" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.84,32.23 4.82,32.23" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.16,32.31 6.63,32.31" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.63,32.31 6.63,32.44" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.82,32.31 3.84,32.31" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.84,32.31 3.84,33.54" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.05,32.42 6.74,32.42" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.74,32.42 6.74,32.55" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.71,32.42 3.95,32.42" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.95,32.42 3.95,42.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.63,32.44 4.82,32.44" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.82,32.44 4.82,32.31" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.74,32.55 4.71,32.55" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.71,32.55 4.71,32.42" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.84,33.54 2.34,33.54" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="2.34,33.54 2.34,41.38" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.95,33.65 2.45,33.65" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="2.45,33.65 2.45,41.27" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="8.34,34.92 9.05,34.42" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.05,35.42 8.34,34.92" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="2.45,41.27 3.95,41.27" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.84,41.38 3.84,42.61" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="2.34,41.38 3.84,41.38" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.74,42.37 6.74,42.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.71,42.37 6.74,42.37" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.63,42.48 6.63,42.61" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.82,42.48 6.63,42.48" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.05,42.50 9.05,32.42" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.74,42.50 9.05,42.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.71,42.50 4.71,42.37" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.95,42.50 4.71,42.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.16,42.61 9.16,32.31" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.63,42.61 9.16,42.61" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.82,42.61 4.82,42.48" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.84,42.61 4.82,42.61" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="5.10" y="21.10" width="2.80" height="1.80" rx="0.4" fill="#d0342c"/>
+<circle cx="6.50" cy="22.00" r="0.55" fill="#fff"/>
+<rect x="5.10" y="34.02" width="2.80" height="1.80" rx="0.4" fill="#d0342c"/>
+<circle cx="6.50" cy="34.92" r="0.55" fill="#fff"/>
+<rect x="21.90" y="31.10" width="2.20" height="17.44" fill="#f5cfd0" fill-opacity="0.55"/>
+<polyline points="23.00,32.20 23.00,37.82" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="24.00,37.82 24.00,41.82" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="22.00,37.82 24.00,37.82" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="24.00,38.42 22.00,38.42" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="24.00,41.82 22.00,41.82" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="23.00,41.82 23.00,47.44" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="22.00,41.82 22.00,37.82" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="21.90" y="31.10" width="2.20" height="2.20" rx="0.4" fill="#d0342c"/>
+<circle cx="23.00" cy="32.20" r="0.45" fill="#fff"/>
+<rect x="4.13" y="7.82" width="14.74" height="8.74" fill="#d5ecd0" fill-opacity="0.55"/>
+<polyline points="4.13,16.56 4.13,7.82" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="18.87,16.56 4.13,16.56" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.25,16.44 4.25,7.94" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="16.75,16.44 4.25,16.44" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="18.75,14.44 16.75,16.44" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="18.87,14.30 18.87,16.56" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.25,7.94 18.75,7.94" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="18.75,7.94 18.75,14.44" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.13,7.82 18.87,7.82" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="18.87,7.82 18.87,13.70" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="7.00" y="12.70" width="2.80" height="2.60" rx="0.4" fill="#d0342c"/>
+<circle cx="8.40" cy="14.00" r="0.60" fill="#fff"/>
+<rect x="12.00" y="12.70" width="2.80" height="2.60" rx="0.4" fill="#d0342c"/>
+<circle cx="13.40" cy="14.00" r="0.60" fill="#fff"/>
+<rect x="36.62" y="3.13" width="8.74" height="14.74" fill="#d5ecd0" fill-opacity="0.55"/>
+<polyline points="45.36,17.87 36.62,17.87" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="45.36,3.13 45.36,17.87" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="45.24,17.75 36.74,17.75" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="45.24,5.25 45.24,17.75" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="43.24,3.25 45.24,5.25" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="43.10,3.13 45.36,3.13" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="36.74,17.75 36.74,3.25" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="36.74,3.25 43.24,3.25" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="36.62,17.87 36.62,3.13" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="36.62,3.13 42.50,3.13" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="41.50" y="12.20" width="2.60" height="2.80" rx="0.4" fill="#d0342c"/>
+<circle cx="42.80" cy="13.60" r="0.60" fill="#fff"/>
+<rect x="41.50" y="7.20" width="2.60" height="2.80" rx="0.4" fill="#d0342c"/>
+<circle cx="42.80" cy="8.60" r="0.60" fill="#fff"/>
+<rect x="29.45" y="18.69" width="20.32" height="33.05" fill="#dcdcdc" fill-opacity="0.55"/>
+<polyline points="49.77,51.71 29.45,51.71" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="49.77,18.69 49.77,51.71" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="29.45,51.71 29.45,18.69" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="29.45,18.69 49.77,18.69" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="3.54" y="42.89" width="7.12" height="10.60" fill="#d5ecd0" fill-opacity="0.55"/>
+<polyline points="3.54,53.49 3.54,51.08" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="5.95,53.49 3.54,53.49" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.84,53.19 6.37,53.19" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.37,53.19 6.37,53.06" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="8.18,53.19 9.16,53.19" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.16,53.19 9.16,51.96" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.95,53.08 6.26,53.08" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.26,53.08 6.26,52.95" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="8.29,53.08 9.05,53.08" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.05,53.08 9.05,43.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.37,53.06 8.18,53.06" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="8.18,53.06 8.18,53.19" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.26,52.95 8.29,52.95" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="8.29,52.95 8.29,53.08" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.16,51.96 10.66,51.96" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="10.66,51.96 10.66,44.12" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.05,51.85 10.55,51.85" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="10.55,51.85 10.55,44.23" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="4.66,50.58 3.95,51.08" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.95,50.08 4.66,50.58" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="10.55,44.23 9.05,44.23" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.16,44.12 9.16,42.89" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="10.66,44.12 9.16,44.12" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.26,43.13 6.26,43.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="8.29,43.13 6.26,43.13" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.37,43.02 6.37,42.89" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="8.18,43.02 6.37,43.02" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.95,43.00 3.95,53.08" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.26,43.00 3.95,43.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="8.29,43.00 8.29,43.13" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.05,43.00 8.29,43.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="3.84,42.89 3.84,53.19" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="6.37,42.89 3.84,42.89" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="8.18,42.89 8.18,43.02" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="9.16,42.89 8.18,42.89" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="5.10" y="49.68" width="2.80" height="1.80" rx="0.4" fill="#d0342c"/>
+<circle cx="6.50" cy="50.58" r="0.55" fill="#fff"/>
+<rect x="18.90" y="31.10" width="2.20" height="19.98" fill="#f5cfd0" fill-opacity="0.55"/>
+<polyline points="20.00,32.20 20.00,39.09" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="21.00,39.09 21.00,43.09" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="19.00,39.09 21.00,39.09" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="21.00,39.69 19.00,39.69" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="21.00,43.09 19.00,43.09" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="20.00,43.09 20.00,49.98" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="19.00,43.09 19.00,39.09" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="18.90" y="31.10" width="2.20" height="2.20" rx="0.4" fill="#d0342c"/>
+<circle cx="20.00" cy="32.20" r="0.45" fill="#fff"/>
+<rect x="50.90" y="46.56" width="3.00" height="4.34" fill="#f5cfd0" fill-opacity="0.55"/>
+<polyline points="51.16,50.29 51.32,50.29" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="53.48,50.29 53.64,50.29" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="51.23,50.23 53.57,50.23" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="53.90,48.73 53.89,48.93 53.85,49.12 53.79,49.30 53.70,49.48 53.59,49.64 53.46,49.79 53.31,49.92 53.15,50.03 52.97,50.12 52.79,50.18 52.60,50.22 52.40,50.23 52.20,50.22 52.01,50.18 51.83,50.12 51.65,50.03 51.49,49.92 51.34,49.79 51.21,49.64 51.10,49.48 51.01,49.30 50.95,49.12 50.91,48.93 50.90,48.73 50.91,48.53 50.95,48.34 51.01,48.16 51.10,47.98 51.21,47.82 51.34,47.67 51.49,47.54 51.65,47.43 51.83,47.34 52.01,47.28 52.20,47.24 52.40,47.23 52.60,47.24 52.79,47.28 52.97,47.34 53.15,47.43 53.31,47.54 53.46,47.67 53.59,47.82 53.70,47.98 53.79,48.16 53.85,48.34 53.89,48.53 53.90,48.73" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="51.20" y="49.10" width="2.40" height="1.80" rx="0.4" fill="#d0342c"/>
+<circle cx="52.40" cy="50.00" r="0.45" fill="#fff"/>
+<rect x="50.84" y="25.59" width="7.12" height="10.60" fill="#d5ecd0" fill-opacity="0.55"/>
+<polyline points="57.96,25.59 57.96,28.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="55.55,25.59 57.96,25.59" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="57.66,25.89 55.13,25.89" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="55.13,25.89 55.13,26.02" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="53.32,25.89 52.34,25.89" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="52.34,25.89 52.34,27.12" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="57.55,26.00 55.24,26.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="55.24,26.00 55.24,26.13" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="53.21,26.00 52.45,26.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="52.45,26.00 52.45,36.08" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="55.13,26.02 53.32,26.02" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="53.32,26.02 53.32,25.89" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="55.24,26.13 53.21,26.13" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="53.21,26.13 53.21,26.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="52.34,27.12 50.84,27.12" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="50.84,27.12 50.84,34.96" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="52.45,27.23 50.95,27.23" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="50.95,27.23 50.95,34.85" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="56.84,28.50 57.55,28.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="57.55,29.00 56.84,28.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="50.95,34.85 52.45,34.85" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="52.34,34.96 52.34,36.19" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="50.84,34.96 52.34,34.96" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="55.24,35.95 55.24,36.08" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="53.21,35.95 55.24,35.95" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="55.13,36.06 55.13,36.19" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="53.32,36.06 55.13,36.06" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="57.55,36.08 57.55,26.00" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="55.24,36.08 57.55,36.08" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="53.21,36.08 53.21,35.95" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="52.45,36.08 53.21,36.08" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="57.66,36.19 57.66,25.89" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="55.13,36.19 57.66,36.19" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="53.32,36.19 53.32,36.06" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<polyline points="52.34,36.19 53.32,36.19" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
+<rect x="53.60" y="27.60" width="2.80" height="1.80" rx="0.4" fill="#d0342c"/>
+<circle cx="55.00" cy="28.50" r="0.55" fill="#fff"/>
 <polyline points="25.40,38.20 42.60,33.80" fill="none" stroke="#7b3fc4" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="25.40" cy="38.20" r="0.7" fill="#7b3fc4"/>
 <circle cx="42.60" cy="33.80" r="0.7" fill="#7b3fc4"/>
@@ -460,31 +668,31 @@
 <circle cx="22.40" cy="51.80" r="0.7" fill="#7b3fc4"/>
 <circle cx="31.00" cy="42.40" r="0.7" fill="#7b3fc4"/>
 <g font-family="Helvetica,Arial,sans-serif" text-anchor="middle" fill="#fff" stroke="#fff" stroke-linejoin="round">
-<text x="20.90" y="22.91" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C2</tspan> 470uF 50V</text>
-<text transform="rotate(-90 6.50 31.00)" x="6.50" y="31.79" font-size="2.20" stroke-width="0.48"><tspan font-weight="bold">J30</tspan> From Core</text>
+<g font-size="1.96" stroke-width="0.43"><text x="20.72" y="22.15" font-weight="bold">C2</text><text x="20.72" y="24.36">470uF 50V</text></g>
+<g transform="rotate(-90 5.90 30.85)" font-size="2.60" stroke-width="0.57"><text x="5.90" y="30.38" font-weight="bold">J30</text><text x="5.90" y="33.32">From Core</text></g>
 <text transform="rotate(-90 23.00 39.82)" x="23.00" y="40.45" font-size="1.76" stroke-width="0.39"><tspan font-weight="bold">D2</tspan> 1N4148</text>
-<g font-size="1.30" stroke-width="0.29"><text x="10.90" y="12.02" font-weight="bold">J32</text><text x="10.90" y="13.49">From Core power</text></g>
-<g font-size="1.30" stroke-width="0.29"><text x="41.05" y="10.87" font-weight="bold">J33</text><text x="41.05" y="12.34">To actuator motor</text></g>
-<g transform="rotate(-90 39.51 36.47)" font-size="2.60" stroke-width="0.57"><text x="39.51" y="36.00" font-weight="bold">U2</text><text x="39.51" y="38.94">Pololu G2 24v13</text></g>
-<text transform="rotate(-90 6.50 48.04)" x="6.50" y="48.45" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">J31</tspan> From Safety</text>
+<g font-size="1.64" stroke-width="0.36"><text x="11.50" y="11.90" font-weight="bold">J32</text><text x="11.50" y="13.75">From Core power</text></g>
+<g transform="rotate(-90 40.99 10.50)" font-size="1.45" stroke-width="0.32"><text x="40.99" y="10.24" font-weight="bold">J33</text><text x="40.99" y="11.87">To actuator motor</text></g>
+<g transform="rotate(-90 39.61 35.22)" font-size="2.60" stroke-width="0.57"><text x="39.61" y="34.75" font-weight="bold">U2</text><text x="39.61" y="37.69">Pololu G2 24v13</text></g>
+<g transform="rotate(-90 7.10 48.19)" font-size="1.61" stroke-width="0.35"><text x="7.10" y="47.90" font-weight="bold">J31</text><text x="7.10" y="49.72">From Safety</text></g>
 <text transform="rotate(-90 20.00 41.09)" x="20.00" y="41.72" font-size="1.76" stroke-width="0.39"><tspan font-weight="bold">D1</tspan> 1N4148</text>
 <text transform="rotate(-90 52.40 48.73)" x="52.40" y="49.19" font-size="1.29" stroke-width="0.28"><tspan font-weight="bold">D4</tspan> red</text>
-<text transform="rotate(-90 55.00 31.04)" x="55.00" y="31.45" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">J34</tspan> To actuator pot</text>
+<g transform="rotate(-90 54.40 30.89)" font-size="1.30" stroke-width="0.29"><text x="54.40" y="30.66" font-weight="bold">J34</text><text x="54.40" y="32.12">To actuator pot</text></g>
 <text x="34.00" y="36.60" font-size="1.7" font-weight="bold" stroke-width="0.5">L1</text>
 <text x="26.70" y="40.90" font-size="1.7" font-weight="bold" stroke-width="0.5">L2</text>
 <text x="26.70" y="47.70" font-size="1.7" font-weight="bold" stroke-width="0.5">L3</text>
 </g>
 <g font-family="Helvetica,Arial,sans-serif" text-anchor="middle" fill="#111" stroke="none">
-<text x="20.90" y="22.91" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">C2</tspan> 470uF 50V</text>
-<text transform="rotate(-90 6.50 31.00)" x="6.50" y="31.79" font-size="2.20" stroke-width="0.48"><tspan font-weight="bold">J30</tspan> From Core</text>
+<g font-size="1.96" stroke-width="0.43"><text x="20.72" y="22.15" font-weight="bold">C2</text><text x="20.72" y="24.36">470uF 50V</text></g>
+<g transform="rotate(-90 5.90 30.85)" font-size="2.60" stroke-width="0.57"><text x="5.90" y="30.38" font-weight="bold">J30</text><text x="5.90" y="33.32">From Core</text></g>
 <text transform="rotate(-90 23.00 39.82)" x="23.00" y="40.45" font-size="1.76" stroke-width="0.39"><tspan font-weight="bold">D2</tspan> 1N4148</text>
-<g font-size="1.30" stroke-width="0.29"><text x="10.90" y="12.02" font-weight="bold">J32</text><text x="10.90" y="13.49">From Core power</text></g>
-<g font-size="1.30" stroke-width="0.29"><text x="41.05" y="10.87" font-weight="bold">J33</text><text x="41.05" y="12.34">To actuator motor</text></g>
-<g transform="rotate(-90 39.51 36.47)" font-size="2.60" stroke-width="0.57"><text x="39.51" y="36.00" font-weight="bold">U2</text><text x="39.51" y="38.94">Pololu G2 24v13</text></g>
-<text transform="rotate(-90 6.50 48.04)" x="6.50" y="48.45" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">J31</tspan> From Safety</text>
+<g font-size="1.64" stroke-width="0.36"><text x="11.50" y="11.90" font-weight="bold">J32</text><text x="11.50" y="13.75">From Core power</text></g>
+<g transform="rotate(-90 40.99 10.50)" font-size="1.45" stroke-width="0.32"><text x="40.99" y="10.24" font-weight="bold">J33</text><text x="40.99" y="11.87">To actuator motor</text></g>
+<g transform="rotate(-90 39.61 35.22)" font-size="2.60" stroke-width="0.57"><text x="39.61" y="34.75" font-weight="bold">U2</text><text x="39.61" y="37.69">Pololu G2 24v13</text></g>
+<g transform="rotate(-90 7.10 48.19)" font-size="1.61" stroke-width="0.35"><text x="7.10" y="47.90" font-weight="bold">J31</text><text x="7.10" y="49.72">From Safety</text></g>
 <text transform="rotate(-90 20.00 41.09)" x="20.00" y="41.72" font-size="1.76" stroke-width="0.39"><tspan font-weight="bold">D1</tspan> 1N4148</text>
 <text transform="rotate(-90 52.40 48.73)" x="52.40" y="49.19" font-size="1.29" stroke-width="0.28"><tspan font-weight="bold">D4</tspan> red</text>
-<text transform="rotate(-90 55.00 31.04)" x="55.00" y="31.45" font-size="1.15" stroke-width="0.25"><tspan font-weight="bold">J34</tspan> To actuator pot</text>
+<g transform="rotate(-90 54.40 30.89)" font-size="1.30" stroke-width="0.29"><text x="54.40" y="30.66" font-weight="bold">J34</text><text x="54.40" y="32.12">To actuator pot</text></g>
 <text x="34.00" y="36.60" font-size="1.7" font-weight="bold" fill="#7b3fc4" stroke-width="0.5">L1</text>
 <text x="26.70" y="40.90" font-size="1.7" font-weight="bold" fill="#7b3fc4" stroke-width="0.5">L2</text>
 <text x="26.70" y="47.70" font-size="1.7" font-weight="bold" fill="#7b3fc4" stroke-width="0.5">L3</text>

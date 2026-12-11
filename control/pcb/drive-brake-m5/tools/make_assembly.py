@@ -38,6 +38,9 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+SHAPE_TYPES = {getattr(pcbnew, n) for n in ("PCB_SHAPE_T", "PCB_FP_SHAPE_T") if hasattr(pcbnew, n)}
+
+
 def prefix(ref):
     return ref.rstrip("0123456789")
 
@@ -123,7 +126,8 @@ def main(pcb, outdir):
         ref = f.GetReference()
         g = []
         for it in f.GraphicalItems():
-            if it.GetLayer() in fab and hasattr(it, "GetShape") and it.Type() == pcbnew.PCB_SHAPE_T:
+            # KiCad 7 calls a footprint graphic PCB_FP_SHAPE_T; from KiCad 8 it is PCB_SHAPE_T
+            if it.GetLayer() in fab and hasattr(it, "GetShape") and it.Type() in SHAPE_TYPES:
                 g += [[(x - X0, y - Y0) for x, y in pl] for pl in shape_paths(it)]
         pads = []
         for p in f.Pads():

@@ -184,7 +184,6 @@ None recorded: not milled.
 - Move C1 next to U1's supply pin.
 - Take up the empty 6 to 7 mm at the top and bottom edges.
 - Redraw `docs/circuit.svg`.
-- `tools/make_assembly.py` draws the WAGO blocks and C2 smaller than they are.
 
 ## Regenerating
 
