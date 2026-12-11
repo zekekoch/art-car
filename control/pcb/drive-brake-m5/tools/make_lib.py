@@ -1,7 +1,7 @@
 """Write the project-local symbol library: Pololu G2 high-power motor driver 24v13 (#2992).
 
-Pin "numbers" are the names printed on the board, because the physical order of the
-logic header has not been checked against the part. Assign pad order at layout.
+Pin "numbers" are the names printed on the driver; the footprint (tools/make_fp.py) names its pads the same
+way. GNDL is the ground hole beside VREF on the logic side, where Pololu says the current-limit resistor goes.
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
@@ -22,6 +22,7 @@ def pin(name, typ, x, y, ang, num=None):
 pins = [
     pin("VIN", "power_in", 0, 17.78, 270),
     pin("GND", "power_in", 0, -17.78, 90),
+    pin("GNDL", "passive", -15.24, -5.08, 0),
     pin("PWM", "input", -15.24, 10.16, 0),
     pin("DIR", "input", -15.24, 7.62, 0),
     pin("SLP", "input", -15.24, 2.54, 0),

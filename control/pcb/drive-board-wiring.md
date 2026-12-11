@@ -37,6 +37,8 @@ The two supplies are diode-ORed into VM, which feeds the buck and the brake H-br
 
 ### J2 Brake actuator (M5) — 2601-1102 + 2601-1103
 
+On the M5 rev A board this is two connectors, To actuator motor (J33) and To actuator pot (J34); their pins are in `control/pcb/drive-brake-m5/README.md`, Connectors.
+
 | Pin | Net | Wire | To |
 |---|---|---|---|
 | 1 | BRAKE_M+ | 16 AWG | PA-14P motor; positive here must retract (brake off) |

@@ -32,46 +32,41 @@
 <p class="lede">Drives the brake actuator, and lets the safety module take the brake away from the Teensy in hardware. Normally the Teensy positions the brake; on a fault M2 applies it; in neutral it is released.</p>
 
 <h2>What it does</h2>
-<p>The brake is a linear actuator pushing the stock hydraulic master cylinder. A Pololu H-bridge module runs its motor in either direction from 24 V. A selector chip sits between the Teensy and the H-bridge: two signals from M2, APPLY and NEUTRAL, switch the H-bridge's inputs from the Teensy to fixed levels.</p><p><b>Status:</b> schematic only; ERC clean. No layout, nothing built.</p>
+<p>The brake is a linear actuator pushing the stock hydraulic master cylinder. A Pololu H-bridge module runs its motor in either direction from 24 V. A selector chip sits between the Teensy and the H-bridge: two signals from M2, APPLY and NEUTRAL, switch the H-bridge's inputs from the Teensy to fixed levels.</p><p><b>Status:</b> rev A laid out, 11 December 2026; not milled, not built. What has and has not been checked is in the <a href="../../control/pcb/drive-brake-m5/README.md">README</a>.</p>
 
 <h2>The circuit, stage by stage</h2>
-<figure>
-  <a href="../../control/pcb/drive-brake-m5/docs/circuit.svg"><img src="../../control/pcb/drive-brake-m5/docs/circuit.svg" alt="M5 Brake circuit diagram"></a>
-  <figcaption>M5 redrawn for reading.</figcaption>
-</figure>
 <ol>
-<li><b>Selector.</b> U1 (74HCT157) passes the Teensy's PWM and DIR to the H-bridge while APPLY and NEUTRAL are both low. Each has a 10 k pull-down, so with M2 unplugged the Teensy has control.</li><li><b>Override.</b> APPLY high: PWM held on, DIR low, so the actuator extends at the current limit (brake on). NEUTRAL high: PWM on, DIR high, so it retracts to its internal limit switch (brake off). A yellow LED lights during either.</li><li><b>H-bridge.</b> U2 (Pololu G2 24v13) switches VM onto the motor. PWM and DIR have pull-downs, so a resetting Teensy commands no drive.</li><li><b>Current limit.</b> R7 from VREF to ground lowers the limit from 30 A. 22 k is a placeholder estimated at about 5 A.</li><li><b>Feedback.</b> Fault (open-drain, pulled up to 3.3 V, red LED), current sense (40 mV per amp, filtered through R10) and the actuator's position pot all return to the Teensy.</li>
+<li><b>Selector.</b> U1 (74HCT157) passes the Teensy's PWM and DIR to the H-bridge while APPLY and NEUTRAL are both low. Each has a 10 k pull-down, so with M2 unplugged the Teensy has control.</li><li><b>Override.</b> APPLY high: PWM held on, DIR low, so the actuator extends at the current limit (brake on). NEUTRAL high: PWM on, DIR high, so it retracts to its internal limit switch (brake off). Rev A has no override LED.</li><li><b>H-bridge.</b> U2 (Pololu G2 24v13) switches VM onto the motor. PWM and DIR have pull-downs, so a resetting Teensy commands no drive.</li><li><b>Current limit.</b> R7 from VREF to ground lowers the limit from 30 A. 22 k is a placeholder estimated at about 5 A.</li><li><b>Feedback.</b> Fault (open-drain, pulled up to 3.3 V, red LED), current sense (40 mV per amp, filtered through R10) and the actuator's position pot all return to the Teensy.</li>
 </ol>
 
 <h2>The board and its parts</h2>
-<p>No board layout yet, so no top and bottom views. Parts from the netlist:</p>
+<p>60 x 63 mm, single-sided. The Pololu driver stands on header pins over the surface-mount parts; three wire links. Drawings: <a href="../../control/pcb/drive-brake-m5/docs/populate-top.svg">top</a>, <a href="../../control/pcb/drive-brake-m5/docs/populate-bottom.svg">copper side</a>. Parts from the netlist:</p>
 <div class="scroll"><table>
 <tr><th>Ref</th><th>Part</th><th>What it is</th></tr>
 <tr><td>U1</td><td>74HCT157</td><td>Four 2-way selectors (multiplexer); picks Teensy or override</td></tr>
 <tr><td>U2</td><td>Pololu G2 24v13</td><td>H-bridge motor driver module, 6.5–40 V, 13 A continuous</td></tr>
 <tr><td>D1, D2</td><td>1N4148</td><td>Signal diodes combining APPLY and NEUTRAL</td></tr>
-<tr><td>D3, D4</td><td>Yellow, red LED</td><td>Override active; driver fault</td></tr>
+<tr><td>D4</td><td>Red LED</td><td>Driver fault</td></tr>
 <tr><td>R1, R2</td><td>10 k</td><td>Pull-downs on BRAKE_PWM and BRAKE_DIR</td></tr>
 <tr><td>R3, R4, R5</td><td>10 k</td><td>Pull-downs on APPLY, NEUTRAL and the combined override line</td></tr>
 <tr><td>R7</td><td>22 k (placeholder)</td><td>Sets the current limit</td></tr>
 <tr><td>R8</td><td>10 k</td><td>Pull-up on the fault output</td></tr>
 <tr><td>R10</td><td>10 k</td><td>Isolates the current-sense pin from its filter capacitor</td></tr>
-<tr><td>R6, R9</td><td>1 k</td><td>LED resistors: override, fault</td></tr>
+<tr><td>R9</td><td>1 k</td><td>Fault LED resistor</td></tr>
+<tr><td>R13</td><td>1 k</td><td>Pulls the driver's SLP pin high so it stays awake</td></tr>
 <tr><td>R11</td><td>1 k</td><td>Series filter on the pot wiper</td></tr>
 <tr><td>R12</td><td>1 M</td><td>Pulls an open pot wiper to 0 V</td></tr>
 <tr><td>C2</td><td>470 µF 50 V</td><td>Bulk capacitor on VM</td></tr>
-<tr><td>C1</td><td>100 nF</td><td>Decoupling for U1</td></tr>
-<tr><td>C3, C4</td><td>100 nF</td><td>Filter capacitors: current sense, position</td></tr>
-<tr><td>J30</td><td>WAGO 2601, 9 poles</td><td>From M1: VM and GND (J15), signals (J13)</td></tr>
-<tr><td>J31</td><td>WAGO 2601-1103</td><td>From M2: APPLY, NEUTRAL, GND</td></tr>
-<tr><td>J2</td><td>WAGO 2601, 5 poles</td><td>Actuator: motor +, motor −, pot 3.3 V, wiper, GND</td></tr>
+<tr><td>C1</td><td>0.1 µF</td><td>Decoupling for U1</td></tr>
+<tr><td>C3, C4</td><td>0.1 µF</td><td>Filter capacitors: current sense, position</td></tr>
+<tr><td>Connectors</td><td>Molex SL and WAGO 2601</td><td>Five; names, parts and pins are in the <a href="../../control/pcb/drive-brake-m5/README.md#connectors">README's connector table</a></td></tr>
 </table></div>
 
 <h2>Files</h2>
 <div class="scroll"><table>
 <tr><th>File</th><th>What</th></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/drive-brake-m5.kicad_sch">drive-brake-m5.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
-<tr><td><a href="../../control/pcb/drive-brake-m5/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
+<tr><td><a href="../../control/pcb/drive-brake-m5/fab">fab/</a></td><td>Mill files: copper, outline, drill</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/drive-brake-m5.kicad_pro">drive-brake-m5.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/README.md">README.md</a></td><td>Design notes</td></tr>
@@ -80,13 +75,7 @@
 
 <h2>Testing this board alone</h2>
 <p>Needs: M1 or a 12–24 V supply plus 5 V, the PA-14P actuator, a clamp meter, a jumper wire. Use 16 AWG for VM, GND and the motor.</p>
-<ol>
-<li><b>Power only.</b> Connect J30 with no actuator. Both LEDs off. Measure VREF; limit in amps = (VREF − 0.05) / 0.04.</li>
-<li><b>Polarity.</b> Connect the actuator. Jumper J31 pin 2 (NEUTRAL) to +5V. Yellow LED on; the actuator must retract and stop at its limit switch. If it extends, swap the two motor wires at J2.</li>
-<li><b>Hardware apply.</b> Move the jumper to J31 pin 1 (APPLY). The actuator extends. Stall it against the linkage and confirm with the clamp meter that current holds near the limit. Remove the jumper within a few seconds.</li>
-<li><b>Teensy control.</b> J31 open. Ramp PWM in each direction: BRAKE_POT tracks position and BRAKE_CS reads about 40 mV per amp.</li>
-<li><b>Open wiper.</b> Pull the wiper wire from J2 pin 4: BRAKE_POT reads near 0.</li>
-</ol>
+<p>The steps are in the <a href="../../control/pcb/drive-brake-m5/README.md#bench-test">README's bench test</a>.</p>
 
 <h2>Firmware</h2>
 <ul><li>None on the board. The Teensy uses pins 11 and 12 (PWM, DIR), 14 and 15 (current sense, position) and 24 (fault). DIR low applies the brake.</li><li>Sample current sense during the PWM on-time; it reads zero while PWM is low.</li><li>Byron's brake calibration (START+L1 / START+R1 set the travel limits) is in his Mega sketch: <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/byron-handover/Superceeded/DriveSketch_KX_Transfer_24OCT26">DriveSketch_KX_Transfer_24OCT26</a>.</li></ul>
