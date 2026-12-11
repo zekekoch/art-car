@@ -53,9 +53,10 @@ Each board's `tools/build.sh` rewrites its schematic, board, reports and drawing
 
 Zeke asked where M5's `board-bottom-labeled.svg` was and why its site page had no pictures (11 December 2026): the cloud build had skipped the drawings and the page was never given figures. Before a board is called laid out, and before its mill files are handed over:
 
-- In `docs/`, all written by `tools/build.sh`: `populate-top.svg`, `populate-bottom.svg`, `board-bottom-labeled.svg`, `board-top-labeled.svg`, `board.svg`, `assembly-top.pdf`, `assembly-bottom.pdf`, `bom.csv`, `drc-report.txt`, `net-check.txt`, and `connector-labels.pdf` (add the board to `scripts/make_connector_labels.py`).
+- In `docs/`, all written by `tools/build.sh`: `populate-top.svg`, `populate-bottom.svg`, `board-bottom-labeled.svg`, `board-top-labeled.svg`, `board.svg`, `circuit.svg`, `assembly-top.pdf`, `assembly-bottom.pdf`, `bom.csv`, `drc-report.txt`, `net-check.txt`, and `connector-labels.pdf` (add the board to `scripts/make_connector_labels.py`).
 - `tools/bottom_labels.json` with the connector and LED names, so the labeled drawings and replies use them.
-- Its site page in `plan/control/` shows, as figures that link to the files, the circuit drawing (`docs/circuit.svg`) where the board has one, then `populate-top.svg`, `populate-bottom.svg` and `board-bottom-labeled.svg`, each with a caption, and lists the drawings in its Files table. `plan/control/m4-steering.html` is the model.
+- Its site page in `plan/control/` shows, as figures that link to the files, the circuit drawing (`docs/circuit.svg`, from the board's `tools/make_circuit_svg.py`), then `populate-top.svg`, `populate-bottom.svg` and `board-bottom-labeled.svg`, each with a caption, and lists the drawings in its Files table. `plan/control/m4-steering.html` is the model.
+- Its site page has a **Bring-up** section (`id="bring-up"`): numbered stages from "before power" and the shorts check through power only to each function, with a table of where to measure and what to expect at each stage. The steps live on the page, where they are formatted, and the README's Bench test section links to them (Zeke, 11 December 2026). `plan/control/m5-brake.html` is the model. Connectors and pins are named as everywhere else, and results go in the README's Test log.
 - If a tool will not run in the session (a cloud session has KiCad 7 only), fix the tool or say in the reply which drawing is missing. Do not skip it silently.
 
 ## Every board README has these sections

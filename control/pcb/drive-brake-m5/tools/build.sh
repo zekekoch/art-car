@@ -64,6 +64,7 @@ cp fab/$N.drl fab/$N.xln && mv fab/$N.drl fab/$N.txt
 "$CLI" pcb export pdf -l B.Fab,B.Cu,Edge.Cuts --mirror $MS -o docs/assembly-bottom.pdf $N.kicad_pcb >/dev/null
 "$CLI" pcb export svg -l B.Cu,F.Cu,F.Fab,B.Fab,Edge.Cuts $MS --page-size-mode 2 --exclude-drawing-sheet -o docs/board.svg $N.kicad_pcb >/dev/null
 "$KPY" "$G/make_assembly.py" $N.kicad_pcb docs 2>&1 | q
+python3 "$G/make_circuit_svg.py" | q
 "$KPY" "$G/../../tools/make_bottom_labeled.py" $N.kicad_pcb docs/board-bottom-labeled.svg "$G/bottom_labels.json" 2>&1 | q
 "$KPY" "$G/../../tools/make_bottom_labeled.py" $N.kicad_pcb docs/board-top-labeled.svg "$G/bottom_labels.json" --top 2>&1 | q
 # copper and parts against the outline (control/pcb/CLAUDE.md, Sizing)

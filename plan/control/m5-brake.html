@@ -35,6 +35,10 @@
 <p>The brake is a linear actuator pushing the stock hydraulic master cylinder. A Pololu H-bridge module runs its motor in either direction from 24 V. A selector chip sits between the Teensy and the H-bridge: two signals from M2, APPLY and NEUTRAL, switch the H-bridge's inputs from the Teensy to fixed levels.</p><p><b>Status:</b> rev A milled and populated, 11 December 2026; bench test not yet run. What has and has not been checked is in the <a href="../../control/pcb/drive-brake-m5/README.md">README</a>.</p>
 
 <h2>The circuit, stage by stage</h2>
+<figure>
+  <a href="../../control/pcb/drive-brake-m5/docs/circuit.svg"><img src="../../control/pcb/drive-brake-m5/docs/circuit.svg" alt="M5 Brake circuit diagram"></a>
+  <figcaption>M5 redrawn for reading. M1 and M2 are at the left, the actuator at the right.</figcaption>
+</figure>
 <ol>
 <li><b>Selector.</b> U1 (74HCT157) passes the Teensy's PWM and DIR to the H-bridge while APPLY and NEUTRAL are both low. Each has a 10 k pull-down, so with M2 unplugged the Teensy has control.</li><li><b>Override.</b> APPLY high: PWM held on, DIR low, so the actuator extends at the current limit (brake on). NEUTRAL high: PWM on, DIR high, so it retracts to its internal limit switch (brake off). Rev A has no override LED.</li><li><b>H-bridge.</b> U2 (Pololu G2 24v13) switches VM onto the motor. PWM and DIR have pull-downs, so a resetting Teensy commands no drive.</li><li><b>Current limit.</b> R7 from VREF to ground lowers the limit from 30 A. 22 k is a placeholder estimated at about 5 A.</li><li><b>Feedback.</b> Fault (open-drain, pulled up to 3.3 V, red LED), current sense (40 mV per amp, filtered through R10) and the actuator's position pot all return to the Teensy.</li>
 </ol>
@@ -77,6 +81,7 @@
 <tr><th>File</th><th>What</th></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/drive-brake-m5.kicad_sch">drive-brake-m5.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/fab">fab/</a></td><td>Mill files: copper, outline, drill</td></tr>
+<tr><td><a href="../../control/pcb/drive-brake-m5/docs/circuit.svg">circuit.svg</a></td><td>The circuit redrawn for reading</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/docs/board.svg">board.svg</a></td><td>Copper and parts</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/docs/populate-top.svg">populate-top.svg</a> · <a href="../../control/pcb/drive-brake-m5/docs/populate-bottom.svg">populate-bottom.svg</a></td><td>Placement sheets for soldering each side</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/docs/board-bottom-labeled.svg">board-bottom-labeled.svg</a> · <a href="../../control/pcb/drive-brake-m5/docs/board-top-labeled.svg">board-top-labeled.svg</a></td><td>Each side with every track, part and pin named, for probing</td></tr>
@@ -87,16 +92,77 @@
 <tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-brake-m5">whole folder</a></td><td>Everything, on GitHub</td></tr>
 </table></div>
 
-<h2>Testing this board alone</h2>
-<p>Needs: M1 or a 12–24 V supply plus 5 V, the PA-14P actuator, a clamp meter, a jumper wire. Use 16 AWG for VM, GND and the motor.</p>
-<p>The steps are in the <a href="../../control/pcb/drive-brake-m5/README.md#bench-test">README's bench test</a>.</p>
+<h2 id="bring-up">Bring-up</h2>
+<p>Do the steps in order and stop at the first reading that is off. Needs: M1 with its supply, the PA-14P actuator, a meter, a clamp meter, a jumper wire, 16 AWG for VM, PGND and the motor. Where to put the probes: <a href="../../control/pcb/drive-brake-m5/docs/board-bottom-labeled.svg">board-bottom-labeled.svg</a>. Write each reading in the <a href="../../control/pcb/drive-brake-m5/README.md#test-log">README's Test log</a>.</p>
+
+<h3>0. Before power</h3>
+<ol>
+<li>Stick on the connector labels (<a href="../../control/pcb/drive-brake-m5/docs/connector-labels.pdf">connector-labels.pdf</a>, 1/2 in DYMO tape).</li>
+<li>Check that wire links L1, L2 and L3 are in and that L3 does not touch the driver's VREF pin beside it.</li>
+<li>Look over the copper side for bridges, most of all beside the stepped corners (README, Errata).</li>
+</ol>
+
+<h3>1. Shorts, nothing connected</h3>
+<div class="scroll"><table>
+<tr><th>Meter between</th><th>Expect</th></tr>
+<tr><td>BRAKE_M+ (J33 pin 1) and BRAKE_M− (J33 pin 2) on To actuator motor</td><td>No short</td></tr>
+<tr><td>VM (J32 pin 1) and PGND (J32 pin 2) on From Core power</td><td>No short. It may beep while C2 charges, then the reading climbs</td></tr>
+<tr><td>+5V (J30 pin 1) on From Core and GND (J31 pin 3) on From Safety</td><td>No short</td></tr>
+<tr><td>+3V3_SENS (J30 pin 7) on From Core and GND (J31 pin 3) on From Safety</td><td>No short</td></tr>
+<tr><td>Link L3 and the driver's VREF pin</td><td>No short</td></tr>
+</table></div>
+
+<h3>2. Power only, no actuator</h3>
+<ol>
+<li>Meter the power cable first. On From Core power (J32) the <b>lower</b> pole is VM (J32 pin 1) and the upper is PGND (J32 pin 2). Check the cable against M1's To Brake power (J15) before it goes in.</li>
+<li>Plug From Core power (J32) into M1's To Brake power (J15) and From Core (J30) into M1's To Brake (J13). Leave From Safety (J31), To actuator motor (J33) and To actuator pot (J34) empty.</li>
+<li>Power M1 and read, black probe on GND (J31 pin 3) on From Safety:</li>
+</ol>
+<div class="scroll"><table>
+<tr><th>Point</th><th>Expect</th></tr>
+<tr><td>Fault LED (D4)</td><td>Off</td></tr>
+<tr><td>VM (J32 pin 1) on From Core power</td><td>The motor supply, 24 V or about 11.5 V on the house battery alone</td></tr>
+<tr><td>+5V (J30 pin 1) on From Core</td><td>5 V</td></tr>
+<tr><td>+3V3_SENS (J30 pin 7) on From Core</td><td>3.3 V</td></tr>
+<tr><td>The driver's SLP pin (R13)</td><td>About 3.3 V</td></tr>
+<tr><td>The driver's VREF pin (R7)</td><td>Write it down. Limit in amps = (VREF − 0.05 V) / 0.04; about 5 A expected with R7 at 22 k</td></tr>
+<tr><td>BRAKE_M+ (J33 pin 1) to BRAKE_M− (J33 pin 2) on To actuator motor</td><td>0 V</td></tr>
+</table></div>
+<p>Nothing gets warm.</p>
+
+<h3>3. Polarity, with the hardware release</h3>
+<ol>
+<li>Power off. Connect the actuator's motor to To actuator motor (J33) and its pot to To actuator pot (J34): +3V3_SENS (J34 pin 1) to the high end, POT_WIPER (J34 pin 2) to the wiper, GND (J34 pin 3) to the low end.</li>
+<li>Power on. Jumper NEUTRAL (J31 pin 2) on From Safety to +5V, for example at C1.</li>
+<li>The actuator must <b>retract</b> and stop at its own limit switch. If it extends, swap the two motor wires at To actuator motor (J33) and repeat.</li>
+</ol>
+
+<h3>4. Hardware apply</h3>
+<ol>
+<li>Move the jumper to APPLY (J31 pin 1) on From Safety. The actuator extends.</li>
+<li>Stall it by hand or against the linkage, with the clamp meter on a motor wire. The current holds near the limit from step 2.</li>
+<li>Take the jumper off within a few seconds. M2 times this in the car.</li>
+</ol>
+
+<h3>5. Teensy control</h3>
+<ol>
+<li>Leave From Safety (J31) empty. Run a sketch that ramps PWM (Teensy pin 11) in each direction (DIR, Teensy pin 12; low applies).</li>
+<li>BRAKE_POT (Teensy pin 15) follows the actuator's position smoothly.</li>
+<li>BRAKE_CS (Teensy pin 14), sampled while PWM is high, reads about 40 mV per amp plus 50 mV.</li>
+<li>BRAKE_FAULT (Teensy pin 24) stays high and the fault LED (D4) stays off.</li>
+</ol>
+
+<h3>6. Open wiper</h3>
+<ol>
+<li>Pull the wiper wire from POT_WIPER (J34 pin 2) on To actuator pot. BRAKE_POT must fall to near 0.</li>
+</ol>
 
 <h2>Firmware</h2>
 <ul><li>None on the board. The Teensy uses pins 11 and 12 (PWM, DIR), 14 and 15 (current sense, position) and 24 (fault). DIR low applies the brake.</li><li>Sample current sense during the PWM on-time; it reads zero while PWM is low.</li><li>Byron's brake calibration (START+L1 / START+R1 set the travel limits) is in his Mega sketch: <a href="https://github.com/zekekoch/art-car/tree/master/base%20vehicle/byron-handover/Superceeded/DriveSketch_KX_Transfer_24OCT26">DriveSketch_KX_Transfer_24OCT26</a>.</li></ul>
 
 <h2>Not yet verified</h2>
 <ul>
-<li>R7's value. Measure the PA-14P stall current at 24 V and 12 V, then choose a limit above running current and below what the linkage tolerates.</li><li>The pin order of the Pololu G2's eight-pin logic header. Read it off the module before layout.</li><li>Whether retracting fully in neutral is safe for the brake linkage. If not, M2 must time NEUTRAL the way it times APPLY.</li><li>Actuator force and speed on 12 V alone (VM is about 11.5 V on the house battery).</li><li>No board layout.</li>
+<li>R7's value. Measure the PA-14P stall current at 24 V and 12 V, then choose a limit above running current and below what the linkage tolerates.</li><li>The Pololu hole positions against the md31c part (the pin names are confirmed).</li><li>Whether retracting fully in neutral is safe for the brake linkage. If not, M2 must time NEUTRAL the way it times APPLY.</li><li>Actuator force and speed on 12 V alone (VM is about 11.5 V on the house battery).</li>
 </ul>
 
 <footer class="src"><a href="m4-steering.html">← M4 Steering</a> · <a href="../control.html">All modules</a> · </footer>
