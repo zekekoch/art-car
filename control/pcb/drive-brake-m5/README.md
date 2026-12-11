@@ -1,12 +1,8 @@
 # Drive controller M5: Brake drive
 
-Rev A schematic, 11 November 2026. Not laid out, not built, not bench-tested.
+**Status:** rev A laid out, 11 December 2026; not milled, not built. Built in a cloud session on KiCad 7.0.11: net check passes, DRC shows 0 clearance violations and 0 unconnected pads. ERC, the schematic-parity DRC and `check_gaps.py --strict` have not run: they need KiCad 8 or later (see What has and has not been checked). Run `tools/build.sh` on the Mac before milling if there is time, and try the driver's header pins in the drilled holes before soldering it (the pin names are confirmed against photos of the part; the hole positions are from Pololu's md31a drill guide and the part is marked md31c).
 
-Module 5 of 5 in `control/pcb/drive-board-wiring.md`. It drives the PA-14P brake actuator from a Pololu G2 24v13 H-bridge and lets the safety module (M2) take the H-bridge away from the Teensy in hardware.
-
-- Schematic: `drive-brake-m5.kicad_sch`, PDF in `docs/schematic.pdf`
-- Netlist: `docs/netlist.net` (26 nets)
-- Rules check: `docs/erc-report.txt` — 0 errors; all 80 warnings are "library not in the current configuration", because KiCad ran from the disk image with no user profile
+Module 5 of 5 in `control/pcb/drive-board-wiring.md`. It drives the PA-14P brake actuator from a Pololu G2 High-Power Motor Driver 24v13 (item 2992, board md31a) and lets M2 Safety take the driver away from the Teensy in hardware.
 
 ## Until this board is built: a Cytron MDD20A straight from M1
 
@@ -14,20 +10,20 @@ Decision of 5 December 2026 (`project.html`). Not wired or tested yet. The MDD20
 
 | M1 | To |
 |---|---|
-| BRAKE_PWM on To Brake (J13 pin 4) | MDD20A PWM input of the channel used, with 10 k from that input to ground |
-| BRAKE_DIR on To Brake (J13 pin 5) | MDD20A DIR input of the same channel |
-| VM and GND on To Brake power (J15 pins 1 and 2), 16 AWG | MDD20A VB+ and VB−. Reversed polarity destroys the driver: meter it first |
-| GND on To Brake power (J15 pin 2) | MDD20A signal GND and the actuator pot's low end. To Brake (J13) has no ground pin |
-| +3V3_SENS on To Brake (J13 pin 7) | Actuator pot, high end. Never 5 V: the wiper goes to a Teensy pin |
-| BRAKE_POT on To Brake (J13 pin 3) | Actuator pot, wiper |
+| BRAKE_PWM on M1's To Brake (J13 pin 4) | MDD20A PWM input of the channel used, with 10 k from that input to ground |
+| BRAKE_DIR on M1's To Brake (J13 pin 5) | MDD20A DIR input of the same channel |
+| VM and GND on M1's To Brake power (J15 pins 1 and 2), 16 AWG | MDD20A VB+ and VB−. Reversed polarity destroys the driver: meter it first |
+| GND on M1's To Brake power (J15 pin 2) | MDD20A signal GND and the actuator pot's low end. To Brake (J13) has no ground pin |
+| +3V3_SENS on M1's To Brake (J13 pin 7) | Actuator pot, high end. Never 5 V: the wiper goes to a Teensy pin |
+| BRAKE_POT on M1's To Brake (J13 pin 3) | Actuator pot, wiper |
 
 - BRAKE_CS (J13 pin 2) and BRAKE_FAULT (J13 pin 6) stay empty, and M2's To Brake (J42) stays unconnected.
 - Missing against this board: the hardware apply and release from M2, a current limit the linkage can rely on (the MDD20A limits at about 60 A), fault and current sense. Keep the inline fuse.
 - Polarity: keep "DIR low applies the brake". On the MDD20A, DIR low makes MxA positive, so the channel's MxA test button must extend the actuator; swap the motor wires if it retracts.
 
-## Who drives the H-bridge
+## Who drives the driver
 
-A 74HCT157 mux (U1) sits between the Teensy and the Pololu driver.
+A 74HCT157 mux (U1, SOIC-16) sits between the Teensy and the Pololu driver (U2).
 
 | APPLY | NEUTRAL | Driver PWM | Driver DIR | Result |
 |---|---|---|---|---|
@@ -35,20 +31,30 @@ A 74HCT157 mux (U1) sits between the Teensy and the Pololu driver.
 | high | low | held on | low | Extend at the current limit (brake on) |
 | any | high | held on | high | Retract to the actuator's internal limit switch (brake off) |
 
-- APPLY and NEUTRAL arrive from M2 on J31 as 5 V signals. Each has a 10 k pull-down, so with J31 unwired the Teensy always has control. That is how M5 gets tested before M2 exists.
-- A yellow LED lights while either override is active.
-- BRAKE_PWM and BRAKE_DIR have 10 k pull-downs, so a resetting Teensy commands no drive. The Pololu driver brakes the motor (both outputs low) whenever PWM is low.
+- APPLY and NEUTRAL arrive from M2 on From Safety (J31) as 5 V signals. D1 and D2 OR them into OVERRIDE, the mux's select. Each has a 10 k pull-down (R3, R4; R5 on OVERRIDE), so with From Safety (J31) unwired the Teensy always has control. That is how M5 gets tested before M2 is connected.
+- BRAKE_PWM and BRAKE_DIR have 10 k pull-downs (R1, R2), so a resetting Teensy commands no drive. The Pololu driver brakes the motor (both outputs low) whenever PWM is low.
 - The mux runs from 5 V and reads the Teensy's 3.3 V as a valid high. The Pololu inputs accept up to 5.5 V.
+
+Mux channels, chosen so the board routes on one copper side (11 December 2026). Select (pin 1) is OVERRIDE.
+
+| Channel | Select low (Teensy) | Select high (override) | Output |
+|---|---|---|---|
+| 2 | BRAKE_PWM (U1 pin 5) | OVERRIDE (U1 pin 6) | PWM_DRV (U1 pin 7) to the driver's PWM |
+| 4 | BRAKE_DIR (U1 pin 14) | NEUTRAL (U1 pin 13) | DIR_DRV (U1 pin 12) to the driver's DIR |
+| 1 | inputs on OVERRIDE (U1 pins 2, 3) | | unused (U1 pin 4 open) |
+| 3 | inputs on GND (U1 pins 11, 10) | | unused (U1 pin 9 open) |
+
+**No override LED on rev A.** The November schematic had a yellow LED (D3, with R6) that lit while either override was active. It is left off this board: there was no place for it outside the driver's outline with a ground nearby that did not cost another wire link. M2's apply LED (D4 on M2) shows the apply pulse, and OVERRIDE can be metered at D1's or D2's cathode. Next rev puts it back.
 
 ## Actuator polarity is fixed by the hardware override
 
-DIR high makes OUTA, and so J2 pin 1, positive. NEUTRAL drives DIR high, so **J2 pin 1 positive must retract the actuator (brake off)**. If the first bench test extends it instead, swap the two motor wires at J2. Firmware then follows the same convention: DIR low applies.
+DIR high makes the driver's OUTA positive, and OUTA is BRAKE_M+ on To actuator motor (J33 pin 1). NEUTRAL drives DIR high, so **BRAKE_M+ on To actuator motor (J33 pin 1) positive must retract the actuator (brake off)**. If the first bench test extends it instead, swap the two motor wires at To actuator motor (J33). Firmware follows the same convention: DIR low applies.
 
 ## Current limit (R7)
 
-A resistor from VREF to ground lowers the driver's limit from its 30 A default. Pololu gives one point: 100 k is about 16 A, and says the threshold is imprecise at low settings.
+A resistor from the driver's VREF to ground lowers its limit from the 30 A default. Pololu gives one point: 100 k is about 16 A, and says the threshold is imprecise at low settings.
 
-R7 is drawn as 22 k, which I estimate at about 5 A by extrapolating from those two points. Treat it as a placeholder:
+R7 is 22 k, estimated at about 5 A by extrapolating. It is a placeholder:
 
 1. Measure the PA-14P stall current at 24 V and at 12 V (open item in the wiring doc).
 2. Pick a limit above normal running current and below what the linkage tolerates.
@@ -56,41 +62,133 @@ R7 is drawn as 22 k, which I estimate at about 5 A by extrapolating from those t
 
 The same limit applies in all three modes, including the hardware apply.
 
-## Fault and current sense
+## Sleep, fault and current sense
 
-- **Fault:** the driver's FLT output is open-drain. R8 pulls it up to +3V3_SENS, so BRAKE_FAULT is low on a fault. A red LED lights at the same time. Faults are not latched in the driver.
-- **Current sense:** 40 mV/A plus about 50 mV offset, so 5 A reads 0.25 V. The reading is zero while PWM is low and while the driver is current-limiting, so firmware must sample during the on-time. Pololu says not to put a capacitor directly on CS; R10 (10 k) sits between the pin and the 100 n filter cap.
-- **Position pot:** same input as the steering pot on M4. R12 pulls a broken wiper wire to 0 V.
+- **SLP:** R13 (1 k) pulls the driver's SLP pin up to +3V3_SENS. Pololu's dimension drawing for md31a shows SLP pulled low on the board, so left open the driver would stay asleep; the November schematic left it open.
+- **Fault:** the driver's FLT output is open-drain. R8 pulls it up to +3V3_SENS, so BRAKE_FAULT is low on a fault. The fault LED (D4, red, with R9) lights at the same time. Faults are not latched in the driver.
+- **Current sense:** 40 mV/A plus about 50 mV offset, so 5 A reads 0.25 V. The reading is zero while PWM is low and while the driver is current-limiting, so firmware must sample during the on-time. Pololu says not to put a capacitor directly on CS; R10 (10 k) sits between the pin and C3 (0.1 µF).
+- **Position pot:** same input as the steering pot on M4: R11 (1 k) and C4 (0.1 µF). R12 (1 M) pulls a broken wiper wire to 0 V.
 
 ## Connectors
 
-| Ref | Poles | Wago parts | Nets |
-|---|---|---|---|
-| J30 | 9 | 2601-1105 + 2601-1104 | VM, GND, +5V, +3V3_SENS, BRAKE_PWM, BRAKE_DIR, BRAKE_FAULT, BRAKE_CS, BRAKE_POT (M1's rev A board splits this: VM and GND on J15, the rest on J13 in M1's own pin order; see M1's README) |
-| J31 | 3 | 2601-1103 | APPLY, NEUTRAL, GND (from M2) |
-| J2 | 5 | 2601-1102 + 2601-1103 | BRAKE_M+, BRAKE_M-, +3V3_SENS, POT_WIPER, GND |
+Pin 1 is the square pad. Pin numbers of the split header run straight through both halves, as on M1.
 
-Use 16 AWG for VM, GND and the two motor wires.
+| Connector | Part | Pins, in order | Goes to |
+|---|---|---|---|
+| From Core power (J32) | WAGO 2601-1102 | 1 VM, 2 PGND | M1's To Brake power (J15), same order, 16 AWG |
+| From Core (J30) | Molex SL 4 + 3 (70543-0003 and 70543-0002) | 1 +5V, 2 BRAKE_CS, 3 BRAKE_POT, 4 BRAKE_PWM, 5 BRAKE_DIR, 6 BRAKE_FAULT, 7 +3V3_SENS | M1's To Brake (J13), same order and the same 4 + 3 split |
+| From Safety (J31) | Molex SL 3 (70543-0002) | 1 APPLY, 2 NEUTRAL, 3 GND | M2's To Brake (J42), same order |
+| To actuator motor (J33) | WAGO 2601-1102 | 1 BRAKE_M+, 2 BRAKE_M− | PA-14P motor, 16 AWG |
+| To actuator pot (J34) | Molex SL 3 (70543-0002) | 1 +3V3_SENS, 2 POT_WIPER, 3 GND | PA-14P pot: high end, wiper, low end |
+
+`tools/check_nets.py` checks the first three against M1's and M2's netlists pin by pin (`docs/net-check.txt`).
+
+**Where it sits.** M5 goes to the right of M1. From Core power (J32) and From Core (J30) are on M5's left edge, J32 above J30, as M1's To Brake power (J15) is above To Brake (J13) on M1's right edge; both run pin 1 at the top, so the cables neither cross nor twist. From Safety (J31) is below them on the left edge with pin 1 (APPLY) at the bottom; check that cable's lie against M2 on the bench before cutting it. The motor wires leave from the top edge and the pot cable from the right edge.
+
+**Two grounds, joined in the driver.** The motor return (PGND) runs from From Core power (J32 pin 2) to C2 and the driver's two GND pins at its power end. Logic ground (GND) starts at the driver's two GND holes beside VREF and feeds everything else. They meet only inside the driver, so motor current does not flow in the logic ground tracks. From Core (J30) has no ground pin, as on M1; the logic return to M1 is through the driver and the 16 AWG ground wire.
+
+## The Pololu driver on the board
+
+- The driver stands on header pins, component side up, power end towards the top edge. It needs 18 pins: the 8-pin logic row, the 8-pin power row, one of the two GND holes beside VREF (both may be fitted) and VREF. The driver's own 3V3 and VM logic pins land on pads that connect to nothing.
+- **Pin order source.** Hole positions come from Pololu's drill guide `md31a-drill.dxf`; pin names from the bottom-silkscreen view in Pololu's dimension diagram of 3 March 2016, mirrored to the top view (`tools/pololu_g2.py`). Zeke supplied both on 10 December 2026. Zeke's photos of his driver (11 December 2026, item 2992, underside marked md31c) show the same names in the same order: VM, 3V3, CS, FLT, SLP, PWM, DIR, GND down the logic edge with VREF beside GND, and VIN, OUTA, OUTB, GND down the power edge, VM and VIN at the same end. The hole positions are still the md31a drill guide's, not measured on the md31c part: **before soldering, push the two header strips into the driver and try them in the drilled board.** Logic row from the board's right: VM, 3V3, CS, FLT, SLP, PWM, DIR, GND. Power row from the right: VIN, VIN, OUTA, OUTA, OUTB, OUTB, GND, GND.
+- The surface-mount parts are on the copper side. Two wire links end under the driver, so **fit the three wire links before the driver**.
+- By the footprint outlines the body of To actuator motor (J33) ends 0.7 mm above the driver's edge and To actuator pot (J34) 0.9 mm right of it. Lay the parts on `docs/assembly-top.pdf` printed at 100 % before soldering.
+
+## Sizing
+
+Left edge: From Core power (J32) 15 mm, From Core (J30) 24 mm and From Safety (J31) 11 mm make 50 mm, plus 7.3 mm at each end for the M3 screw heads: 64 mm, built as 63. Width: 7 mm of headers on the left, a 20 mm column for the pull-downs, the diodes and the mux, the driver's 20.3 mm, 7 mm for To actuator pot (J34) and edge margins: 60 mm. `docs/board-fill.txt`: parts cover 28 % of 60 x 63 mm.
+
+The first outline was 52 mm wide. It grew to 60 mm for the three link holes and the two diodes' long leads, which no placement inside 52 mm left room for.
+
+Pads of different parts closer than 1.5 mm (`docs/board-fill.txt`): D1–D2, D4–R9, J31–R3, J30–R1, J30–R8, R2–R8, R7–U2, R13–U2. All are in the column beside From Core (J30) or at the driver's pins, where the tracks leave the header 2.54 mm apart; none is under 0.9 mm. Solder the 1206 parts first, then the headers.
+
+## Board
+
+- Single-sided FR-1, 60 x 63 mm, copper on the bottom. 0.4 mm clearance and 0.4 mm signal tracks; the brake current path (VM, PGND, BRAKE_M+, BRAKE_M−) is 1.4 mm.
+- **Three wire links** (purple in `docs/populate-top.svg`; positions in mm from the top-left corner, seen from the top):
+
+| Link | Net | From | To | Length |
+|---|---|---|---|---|
+| L1 | GND | 25.4, 38.2 | 42.6, 33.8 (under the driver) | 7 x 0.1 in |
+| L2 | GND | 25.4, 38.2 | 28.0, 42.4 | 2 x 0.1 in |
+| L3 | NEUTRAL | 22.4, 51.8 | 31.0, 42.4 (under the driver) | 5 x 0.1 in |
+
+  The hole at 25.4, 38.2 takes two wires (1.3 mm drill). L3 passes 0.4 mm from the driver's VREF pad: use insulated wire for it.
+- **Diodes as bridges.** D1 and D2 carry OVERRIDE over +5V, GND, BRAKE_DIR, BRAKE_FAULT and +3V3_SENS (D1 over NEUTRAL as well). Form D1's leads 0.7 in (17.78 mm) apart and D2's 0.6 in (15.24 mm). Band (cathode) towards the top edge, in the square pad.
+- **Resistors as bridges.** One 0.4 mm track passes between the pads of each of these: +5V between R1's and R5's, NEUTRAL between R3's, BRAKE_POT between R10's and C3's, BRAKE_FAULT between R13's.
+- C1 (0.1 µF) is about 6 mm from U1's supply pin, further than usual; the mux switches two slow signals.
+- BRAKE_DIR passes between the two holes of link L2, under its wire, 1.0 mm from each hole's pad.
+
+## Files
+
+| File | What |
+|---|---|
+| `fab/drive-brake-m5-B_Cu.gbr`, `fab/drive-brake-m5-Edge_Cuts.gbr` | Copper and outline for the mill |
+| `fab/drive-brake-m5.xln`, `fab/drive-brake-m5.txt` | Drill file (Excellon, mm), the same data under both names |
+| `docs/populate-top.svg`, `docs/populate-bottom.svg` | What goes where, each side |
+| `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | 1:1 prints |
+| `docs/board.svg` | Copper and parts |
+| `docs/bom.csv`, `docs/netlist.net` | Parts and nets |
+| `docs/drc-report.txt`, `docs/net-check.txt`, `docs/board-fill.txt` | Check outputs |
+| `tools/placement.py`, `tools/route_order.txt` | Where the parts go and how the tracks run: change these, not the board |
+
+Holes: 0.9 mm (links, diodes, LED, SL headers), 1.0 mm (driver pins), 1.1 mm (C2), 1.2 mm (WAGO), 1.3 mm (the two-wire link hole), 3.2 mm (mounting).
+
+**Parts not in `control/orders/digikey-parts-owned.md`:** the Pololu driver (Zeke has it, 10 December 2026) and the 3-pin SL header 70543-0002 (three used here; `docs/bench.md` says 3-pin SL is owned).
+
+## What has and has not been checked
+
+Checked in the cloud session of 11 December 2026 (KiCad 7.0.11):
+
+- `tools/check_nets.py`: PASS. 30 parts, 26 nets, every pin on its intended net, cables to M1 and M2 pin for pin.
+- DRC by pcbnew's `WriteDRCReport` with the 0.4 mm rules: 0 clearance violations, 0 unconnected pads. The 44 entries left are 30 "library not configured", 10 silkscreen over copper, 1 silkscreen overlap and 3 courtyard overlaps (From Core power (J32) with mounting hole H1, From Safety (J31) with From Core (J30), R12 with R11).
+- One tree per net (no loops) and the link-hole spacing, both inside `tools/make_pcb.py`.
+
+Not checked, because KiCad 10 is not available in a cloud session:
+
+- **ERC** and **schematic-parity DRC.** The schematic file is written in KiCad 10 format and KiCad 7 cannot open it. The board is built from the netlist `tools/make_sch.py` writes itself, so the two come from one description, but KiCad has not compared them.
+- **`check_gaps.py --strict`** (hairline bridges from the 1/32" end mill). A stand-in using the same thresholds listed seven places; the tracks were moved and it now lists none. It is not the real tool: read `docs/gap-check.txt` after a Mac build, or look at Bantam's preview.
+- `docs/schematic.pdf`, `docs/erc-report.txt` and the labeled board drawings are not written by a KiCad 7 build. The November copies were deleted because they showed the old connectors.
+- The hand-drawn `docs/circuit.svg` and its script were deleted for the same reason and not redrawn.
+
+`tools/build.sh` on the Mac runs all of it and rewrites the board from the same scripts.
 
 ## Bench test
 
-1. **Power only.** Connect J30 to M1 with no actuator. Both LEDs off. Measure VREF and compute the limit.
-2. **Polarity.** Connect the actuator. Jumper J31 pin 2 (NEUTRAL) to +5V. Yellow LED on; the actuator must retract and stop at its limit switch. Swap the motor wires if it extends.
-3. **Hardware apply.** Move the jumper to J31 pin 1 (APPLY). The actuator extends. Stall it by hand or against the linkage and confirm with a clamp meter that current holds near the limit. Remove the jumper within a few seconds; M2 will time this in the real system.
-4. **Teensy control.** With J31 open, run a sketch that ramps PWM in each direction. Check that BRAKE_POT tracks position and BRAKE_CS reads about 40 mV/A.
-5. **Open wiper.** Pull the wiper wire from J2 pin 4. BRAKE_POT must read near 0.
+1. **Before the driver goes on.** With the links, the mux and the passives fitted, meter To actuator motor (J33 pin 1) to (J33 pin 2), VM to PGND and +5V to GND for shorts.
+2. **Power only.** Connect From Core power (J32) and From Core (J30) to M1, no actuator. The fault LED (D4) is off. SLP at R13 reads about 3.3 V. Measure VREF at R7 and compute the limit.
+3. **Polarity.** Connect the actuator. Jumper NEUTRAL on From Safety (J31 pin 2) to +5V. The actuator must retract and stop at its limit switch. Swap the motor wires if it extends.
+4. **Hardware apply.** Move the jumper to APPLY on From Safety (J31 pin 1). The actuator extends. Stall it by hand or against the linkage and confirm with a clamp meter that current holds near the limit. Remove the jumper within a few seconds; M2 times this in the real system.
+5. **Teensy control.** With From Safety (J31) open, run a sketch that ramps PWM in each direction. Check that BRAKE_POT tracks position and BRAKE_CS reads about 40 mV/A.
+6. **Open wiper.** Pull the wiper wire from To actuator pot (J34 pin 2). BRAKE_POT must read near 0.
 
 ## Unverified
 
-- **Pololu header order.** The G2 symbol's pads are named (PWM, DIR, FLT …), not numbered. I could not confirm the physical order of the eight-pin logic header from the product page; read it off the board before layout.
+- **Pololu hole positions against the md31c part**, as above. The pin names are confirmed.
 - **R7 value**, as above.
 - **Full retraction in neutral.** Whether running the actuator to its internal retract limit is safe for the brake linkage. If it is not, M2 must time the NEUTRAL signal the way it times APPLY.
 - **12 V operation.** On the house battery alone VM is about 11.5 V. The driver works down to 6.5 V, but actuator force and speed at 12 V are unmeasured.
-- **SLP** is left unconnected; the board pulls it high, so the driver is always awake.
+- **1.4 mm tracks at stall current.** M1's README gives about 30 °C rise at a continuous 5 A. Tin them or solder a wire along them if the measured stall current is higher.
+
+## Test log
+
+Nothing yet: not milled.
+
+## Errata
+
+None recorded: not milled.
+
+## Next rev
+
+- Put the override LED (D3, R6) back.
+- Move C1 next to U1's supply pin.
+- Take up the empty 6 to 7 mm at the top and bottom edges.
+- Redraw `docs/circuit.svg`.
+- `tools/make_assembly.py` draws the WAGO blocks and C2 smaller than they are.
 
 ## Regenerating
 
-`tools/build.sh` rewrites the schematic from `tools/make_sch.py` and `tools/make_lib.py`, then runs the rules check and exports the PDF and netlist. It overwrites any edits made in KiCad.
+`tools/build.sh` rewrites the schematic, the board and every output from the scripts in `tools/`. It overwrites any edits made in KiCad.
 
 ```bash
 KICAD_APP=/Applications/KiCad/KiCad.app tools/build.sh

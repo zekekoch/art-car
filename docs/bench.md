@@ -11,6 +11,7 @@ What is on the bench and the preferences that follow from it. This is the checke
   - Python with `pcbnew`: `/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3`
   - Stock footprints: `.../Contents/SharedSupport/footprints`
 - **Cloud sessions had KiCad 7**, which cannot run ERC (2 December 2026). A board check that matters runs on a Mac.
+  - Still KiCad 7.0.11 on 11 December 2026. It cannot open the KiCad 10 schematics, and has no `kicad-cli pcb drc`. M5 rev A was laid out there anyway: its `tools/build.sh` detects the version, takes the netlist straight from `make_sch.py --netlist`, and runs DRC through `pcbnew.WriteDRCReport` (`tools/drc7.py`). `check_gaps.py` and `make_bottom_labeled.py` do not run on it. pololu.com is blocked from cloud sessions: upload Pololu drawings.
 - Zeke often has a project open in KiCad while the scripts regenerate it. Check `pgrep -lf eeschema` and `pgrep -lf pcbnew` first, and tell him to reopen without saving.
 - Zeke's earlier boards were drawn in Eagle; spell out KiCad steps.
 

@@ -1,0 +1,258 @@
+(footprint "WAGO_2601_1x02_Horizontal_Milled"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "WAGO 2601-1102 lever terminal block, 2 pole, 3.5 mm pitch, wire entry parallel to the board. Each pole is one copper island under both of its pins, for an unplated milled board.")
+	(tags "THT Terminal Block WAGO 2601-1102 pitch 3.5mm size 8.5x14.5mm drill 1.2mm pad 2.3mm")
+	(property "Reference" "REF**"
+		(at 1.81 -10.27 0)
+		(layer "F.SilkS")
+		(uuid "ab540c04-a5e1-4f46-91ab-87ea11b8cc8f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WAGO_2601_1x02_Horizontal_Milled"
+		(at 1.81 6.47 0)
+		(layer "F.Fab")
+		(uuid "e10ef3c6-17d9-4ad5-b467-8518b4dfdae6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2e25182f-ce7e-48e7-90ce-6286385446c6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0cace1d1-9f7b-417f-bcf6-0d7132ca972b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "KiLib_Generator" "terminal_block/WAGO"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "69f2e2b1-6f8f-458b-a1f6-87860d22fdfd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -2.94 -9.65)
+		(end 6.56 5.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "c4944126-68dc-48ee-b726-6c2f9621933a")
+	)
+	(fp_line
+		(start -2.56 -9.27)
+		(end 6.18 -9.27)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "30965ec8-c718-4f8b-b168-645c1097afff")
+	)
+	(fp_line
+		(start -2.56 5.47)
+		(end -2.56 -9.27)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1aeef4d8-e23b-4255-b172-c545de064520")
+	)
+	(fp_line
+		(start -2.44 -9.15)
+		(end 6.06 -9.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2b9f4b6d-b95a-40b2-83d2-4b78a7c5edf4")
+	)
+	(fp_line
+		(start -2.44 3.35)
+		(end -2.44 -9.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8916de1f-eaed-494f-af7a-b526429341b6")
+	)
+	(fp_line
+		(start -0.44 5.35)
+		(end -2.44 3.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "85746b45-7b08-4941-92fc-e57f80a2db7e")
+	)
+	(fp_line
+		(start -0.3 5.47)
+		(end -2.56 5.47)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7c53df1e-b698-436c-9a76-194222021e25")
+	)
+	(fp_line
+		(start 6.06 -9.15)
+		(end 6.06 5.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4e8f825d-db22-414a-8367-474f91ccc17b")
+	)
+	(fp_line
+		(start 6.06 5.35)
+		(end -0.44 5.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ca2739c4-f611-4e86-83ba-b65d2b7c0a83")
+	)
+	(fp_line
+		(start 6.18 -9.27)
+		(end 6.18 5.47)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "603857da-b741-4ef6-9ef2-528158479172")
+	)
+	(fp_line
+		(start 6.18 5.47)
+		(end 0.3 5.47)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "fd34a7d1-fe00-42e8-b9d7-fb626acc0157")
+	)
+	(fp_poly
+		(pts
+			(xy 0 5.47) (xy 0.44 6.08) (xy -0.44 6.08)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "5b2cf24a-6f39-446c-a2d8-45e0bf2ed360")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 1.81 -1.9 0)
+		(layer "F.Fab")
+		(uuid "a4f8f079-b4bc-49a8-ac2b-6ca547e6d5b3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 -5)
+		(size 2.6 2.8)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "dff69d58-4fb5-4c65-96b6-b7ee3d6d071a")
+	)
+	(pad "1" smd rect
+		(at 0 -2.5)
+		(size 2.6 5)
+		(layers "B.Cu")
+		(thermal_bridge_angle 45)
+		(uuid "6cddc1ab-d3e3-476e-bd79-6c8a1d6f0d55")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2.6 2.8)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "eaebbea3-7eea-402e-95df-07e713b5c81f")
+	)
+	(pad "2" thru_hole oval
+		(at 3.5 -5)
+		(size 2.6 2.8)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "72b6073b-6589-4649-915c-16025dbdaec9")
+	)
+	(pad "2" smd rect
+		(at 3.5 -2.5)
+		(size 2.6 5)
+		(layers "B.Cu")
+		(thermal_bridge_angle 45)
+		(uuid "a7a50402-0b8a-4f98-a68f-6eda379afa32")
+	)
+	(pad "2" thru_hole oval
+		(at 3.5 0)
+		(size 2.6 2.8)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6d79173d-2c0b-44e6-b877-32fb2a8e76c6")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/TerminalBlock_WAGO.3dshapes/TerminalBlock_WAGO_2601-1102_1x02_P3.50mm_Horizontal.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

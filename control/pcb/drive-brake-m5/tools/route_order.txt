@@ -1,0 +1,47 @@
+# Routing order for make_pcb.py; see the comment there. "*" is every net not named, shortest first.
+# A line is a net, or "net: REF.PIN REF.PIN ... | x,y x,y" to route those pads now through the points (mm).
+# LKn.1 and LKn.2 are the two ends of the nth hand-placed wire link in placement.py. GND and NEUTRAL have no
+# line of their own at the end: their pieces are joined by those links, not by copper.
+# --- the brake current path, 1.4 mm
+# the motor pair first, straight up to To actuator motor (J33): VM then has to pass below the power row
+/BRAKE_M+
+/BRAKE_M-
+/VM: J32.1 C2.1
+/VM: C2.1 U2.VIN | 18.4,25.2 47.2,25.2
+/PGND: J32.2 U2.GND | 31.8,10.5
+/PGND: U2.GND C2.2
+# --- mux outputs
+/DIR_DRV
+# --- under the chip: OVERRIDE along the top of the channel, GND along the bottom
+/OVERRIDE: U1.1 U1.2 U1.3 U1.6 | 28.2,33.6 34.4,33.6
+GND: U1.15 U1.11 U1.10 U1.8 | 29.4,34.8 37.0,34.8
+/PWM_DRV: U1.7 U2.PWM | 35.8,29.8 38.2,29.8 38.2,44.0 35.8,44.0
+# --- From Core (J30) to the chip, top to bottom as the tracks lie
+/BRAKE_CS: J30.2 R10.2 C3.1 | 15.0,24.6 17.2,26.8 39.0,26.8
+/BRAKE_POT: J30.3 C4.1 R11.2 | 12.0,27.0 13.4,28.4 45.8,28.4
+/BRAKE_PWM: J30.4 R1.1 U1.5 | 33.2,29.8
+/OVERRIDE: U1.1 D2.1 D1.1 R5.1
+/+5V: J30.1 C1.1 U1.16 | 4.4,22.0 3.6,23.0 3.6,30.4 4.6,31.4 13.6,31.4 15.0,32.8 16.4,34.2 19.6,34.2 21.4,36.0
+GND: J31.3 R1.2 R2.2 | 4.4,45.4 3.6,44.4 3.6,34.0 4.6,33.0
+GND: R2.2 R5.2 | 14.4,34.2 14.6,34.8 16.0,35.8
+GND: R5.2 C1.2 | 18.4,35.8 21.2,38.8
+GND: C1.2 LK2.1 LK3.1 U1.15
+GND: J31.3 R4.2 R3.2
+/BRAKE_DIR: J30.5 R2.1 U1.14 | 13.4,35.8 18.6,41.0 26.0,41.0 27.4,39.6 30.6,39.6
+/BRAKE_FAULT: J30.6 R8.2 D4.1 U2.FLT | 11.6,38.0 14.0,38.0 18.0,42.0 25.6,42.0 25.6,43.2 26.0,43.6 26.0,55.0 50.2,55.0 50.2,50.0
+/+3V3_SENS: J30.7 R8.1 R13.1 | 14.6,40.2 17.4,43.0 24.6,43.0 24.6,44.6 25.0,45.0 25.0,56.6
+/+3V3_SENS: R13.1 R9.1 | 51.4,56.6 51.4,53.4 58.0,53.4 58.0,47.4
+/+3V3_SENS: R9.1 J34.1 | 58.0,47.0 58.0,28.4
+# --- From Safety (J31)
+/NEUTRAL: J31.2 R4.1 D2.2 | 15.0,47.2 21.0,47.2
+/NEUTRAL: D2.2 LK1.1 | 23.2,50.2
+/NEUTRAL: LK1.2 U1.13 | 32.0,41.4
+/APPLY
+# --- the driver's logic ground and what hangs on it
+GND: LK2.2 R7.2 U2.GNDL | 27.0,42.4 27.0,48.0
+/VREF
+/SLP
+/CS_RAW: R10.1 U2.CS | 40.0,44.0 43.4,47.4
+GND: LK3.2 C3.2 C4.2
+GND: C4.2 R12.2 J34.3 | 47.4,34.0 48.4,35.8
+*
