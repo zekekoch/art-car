@@ -3,9 +3,10 @@
 # LKn.1 and LKn.2 are the two ends of the nth hand-placed wire link in placement.py. GND and NEUTRAL have no
 # line of their own at the end: their pieces are joined by those links, not by copper.
 # --- the brake current path, 1.4 mm
-# the motor pair first, straight up to To actuator motor (J33): VM then has to pass below the power row
-/BRAKE_M+
-/BRAKE_M-
+# the motor pair first, up to To actuator motor (J33): VM then has to pass below the power row
+/BRAKE_M-: U2.OUTB J33.2 | 37.0,16.8 47.0,16.8
+# BRAKE_M+ goes round the right-hand end of the terminal to its upper pole
+/BRAKE_M+: U2.OUTA J33.1 | 42.2,19.2 58.2,19.2 58.2,10.6
 /VM: J32.1 C2.1
 /VM: C2.1 U2.VIN | 18.4,25.2 47.2,25.2
 /PGND: J32.2 U2.GND | 31.8,10.5
@@ -18,7 +19,7 @@ GND: U1.15 U1.11 U1.10 U1.8 | 29.4,34.8 37.0,34.8
 /PWM_DRV: U1.7 U2.PWM | 35.8,29.8 38.2,29.8 38.2,44.0 35.8,44.0
 # --- From Core (J30) to the chip, top to bottom as the tracks lie
 /BRAKE_CS: J30.2 R10.2 C3.1 | 15.0,24.6 17.2,26.8 39.0,26.8
-/BRAKE_POT: J30.3 C4.1 R11.2 | 12.0,27.0 13.4,28.4 45.8,28.4
+/BRAKE_POT: J30.3 C4.1 R11.2 | 12.0,27.0 13.6,28.6 45.6,28.6
 /BRAKE_PWM: J30.4 R1.1 U1.5 | 33.2,29.8
 /OVERRIDE: U1.1 D2.1 D1.1 R5.1
 /+5V: J30.1 C1.1 U1.16 | 4.4,22.0 3.6,23.0 3.6,30.4 4.6,31.4 13.6,31.4 15.0,32.8 16.4,34.2 19.6,34.2 21.4,36.0

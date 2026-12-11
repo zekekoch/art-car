@@ -62,6 +62,7 @@ What is on the bench and the preferences that follow from it. This is the checke
 
 - Zeke opens the generated SVGs in Adobe Illustrator. Illustrator ignores `paint-order`, so a text halo drawn that way hides the label (reported twice: 23 and 30 November 2026). Draw a halo as two `<text>` elements, the stroked copy first. Avoid CSS filters, `mix-blend-mode` and `<foreignObject>`.
 - Populate drawings show the value in each position ("0.1 µF", "4.7 k"), with traces faint.
+- Populate drawings show each part's real outline and pads, with pin 1 in red, as M1's do; a module on header pins gets its corner pin marked too (Zeke, 11 December 2026, on M5's first drawings, which had neither).
 
 ## Scanning and measuring
 
