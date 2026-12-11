@@ -23,7 +23,7 @@ Boards are milled on an Othermill from single-sided FR-1 (`docs/bench.md`).
 - Rounded corners on tracks, no 90° angles. M5 draws them as chains of short straight tracks, not arcs, because Bantam crashed on its arcs (`docs/bench.md`, Mill); do the same on a new board.
 - Each net is one tree: a branch joins the copper its net already has. No two tracks of one net side by side.
 - The isolation gap between logic and battery zones is a 4 mm margin. It may bend around parts as long as the width holds.
-- Wire-link holes: a whole number of 0.1 in apart; 1.3 mm where two wires share a hole; at least 1 mm from any surface-mount pad; at least 0.8 mm from another net's track. The last two were learned on built boards (M3's ISO_GND link, M1's SDA bridge).
+- Wire-link holes: a whole number of 0.1 in apart; one wire per hole, with two links of one net ending in adjacent holes joined by copper (Zeke, 11 December 2026: M5's shared 1.3 mm hole takes both wires, but separate holes are much easier); 1.3 mm only on the older boards where two wires share a hole; at least 1 mm from any surface-mount pad; at least 0.8 mm from another net's track. The last two were learned on built boards (M3's ISO_GND link, M1's SDA bridge).
 
 ## Sizing
 

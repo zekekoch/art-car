@@ -188,6 +188,7 @@ Nothing yet: not milled.
 - Move C1 next to U1's supply pin.
 - Take up the empty 6 to 7 mm at the top and bottom edges.
 - Have the build fail when a power net has a narrow segment longer than a pad.
+- Give links L1 and L2 a hole each, side by side, instead of the shared hole at 25.4, 38.2. Both wires fit in it (Zeke, 11 December 2026), but separate holes are much easier to solder.
 - No wire-link end under the driver (U2) or any other part; the driver should not need headers for clearance.
 - Straighten the short jogs in tracks before rounding corners, so every bend is one smooth corner.
 - Redraw `docs/circuit.svg`.
