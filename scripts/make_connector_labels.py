@@ -11,7 +11,7 @@ gets two pieces:
            upright (its left end up) and stick it beside the header.
     name   the connector's name (what it goes to) and its reference.
 
-    uv run --with reportlab scripts/make_connector_labels.py            # M3 one-board; --board m4 for M4
+    uv run --with reportlab scripts/make_connector_labels.py            # M3 one-board; --board m4 or m5
     uv run --with reportlab --with pymupdf --with pillow \
         scripts/make_connector_labels.py --review                      # + review PNG
 
@@ -68,7 +68,32 @@ BOARDS = {
             ("J4", "Angle Pot", ["GND", "WIPER", "3V3S"], ""),
         ],
     },
+    "m5": {
+        "title": "M5 Brake rev A",
+        "out": "control/pcb/drive-brake-m5/docs",
+        "connectors": [
+            # J32: WAGO, poles 3.5 mm apart; pole 2 (PGND) is the upper one, VM the lower
+            ("J32", "Core Power", ["PGND", "VM"], "WAGO, 3.5 mm pitch"),
+            # J30 is a 4-pin and a 3-pin header in line with a 5.3 mm step between them, so each half gets its
+            # own piece. Pin 1 (+5V) is at the top.
+            ("J30 1-4", "Core 1-4", ["5V", "CS", "POT", "PWM"], "upper half"),
+            ("J30 5-7", "Core 5-7", ["DIR", "FAULT", "3V3S"], "lower half"),
+            # J31: pin 1 (APPLY) at the bottom, so pin 3 is the top row
+            ("J31", "M2 Safety", ["GND", "NEUT", "APPLY"], ""),
+            # J33: WAGO; pole 1 (BRAKE_M+) is the upper one
+            ("J33", "Actuator Motor", ["M+", "M-"], "WAGO, 3.5 mm pitch"),
+            # J34: pin 1 (+3V3_SENS) at the top
+            ("J34", "Actuator Pot", ["3V3S", "WIPER", "GND"], ""),
+        ],
+    },
 }
+
+# Pin pitch of a connector that is not a Molex SL header, by reference.
+PITCH_OF = {"J32": 3.5 * mm, "J33": 3.5 * mm}
+
+
+def pitch(ref):
+    return PITCH_OF.get(ref.split()[0], PITCH)
 
 
 def name_size(name):
@@ -80,8 +105,8 @@ def name_len(name, ref):
                P.width(ref, P.BOLD, REF_PT)) + 2 * P.TAPE_LEAD
 
 
-def pins_len(pins):
-    return len(pins) * PITCH + 2 * P.TAPE_LEAD
+def pins_len(pins, ref=""):
+    return len(pins) * pitch(ref) + 2 * P.TAPE_LEAD
 
 
 def strip(c, conns, h):
@@ -92,14 +117,14 @@ def strip(c, conns, h):
         # pin piece: names read across the tape, first row at the left end,
         # so with that end turned to the top they read upright
         for i, pin in enumerate(pins):
-            xc = x + P.TAPE_LEAD + (i + 0.5) * PITCH
+            xc = x + P.TAPE_LEAD + (i + 0.5) * pitch(ref)
             size = P.fit(pin, P.BOLD, PRINT_H, PIN_PT, 4)
             c.saveState()
             c.translate(xc + size * 0.36, (h - PRINT_H) / 2)
             c.rotate(90)
             P.draw(c, 0, 0, pin, P.BOLD, size)
             c.restoreState()
-        x += pins_len(pins)
+        x += pins_len(pins, ref)
         P.tape_ticks(c, x, h)
         # name piece, along the tape
         size = name_size(name)
@@ -114,7 +139,7 @@ def strip(c, conns, h):
 def render(board, path):
     b = BOARDS[board]
     conns = b["connectors"]
-    w = sum(pins_len(p) + name_len(n, r) for r, n, p, _ in conns)
+    w = sum(pins_len(p, r) + name_len(n, r) for r, n, p, _ in conns)
     c = canvas.Canvas(path)
     c.setTitle("Connector labels: " + b["title"])
     P.page(c, w, P.TAPE_H)

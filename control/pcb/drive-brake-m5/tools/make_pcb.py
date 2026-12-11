@@ -660,11 +660,26 @@ for name, a, b, w, layer in tracks:
     t.SetStart(P(*a)); t.SetEnd(P(*b))
     t.SetWidth(FromMM(w)); t.SetLayer(pcbnew.F_Cu if layer else pcbnew.B_Cu); t.SetNet(netitem(name))
     board.Add(t)
-for name, p1, pm, p2, w in arcs:
-    t = pcbnew.PCB_ARC(board)
-    t.SetStart(P(*p1)); t.SetMid(P(*pm)); t.SetEnd(P(*p2))
-    t.SetWidth(FromMM(w)); t.SetLayer(pcbnew.B_Cu); t.SetNet(netitem(name))
-    board.Add(t)
+# A rounded corner is written as a chain of short straight tracks, not as a PCB_ARC. Bantam Tools 1.2.3
+# crashes (assert in CutManager::cut_arc) when it loads this board's copper with Gerber arcs in it, and loads
+# the same routing without them (Zeke, 11 December 2026). CORNER_ARCS=1 writes true arcs again.
+CORNER_ARCS = os.environ.get("CORNER_ARCS", "0") == "1"
+CORNER_CHORD = 0.25          # mm, shortest piece of a corner; the chain keeps both end points and the middle
+for (name, p1, pm, p2, w), (_, _, pts) in zip(arcs, arc_poly):
+    if CORNER_ARCS:
+        t = pcbnew.PCB_ARC(board)
+        t.SetStart(P(*p1)); t.SetMid(P(*pm)); t.SetEnd(P(*p2))
+        t.SetWidth(FromMM(w)); t.SetLayer(pcbnew.B_Cu); t.SetNet(netitem(name))
+        board.Add(t)
+        continue
+    chord = math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1])
+    step = max(k for k in (1, 2, 3, 6) if k == 1 or k * chord <= CORNER_CHORD * 1.5)
+    chain = pts[::step]
+    for a, b in zip(chain, chain[1:]):
+        t = pcbnew.PCB_TRACK(board)
+        t.SetStart(P(*a)); t.SetEnd(P(*b))
+        t.SetWidth(FromMM(w)); t.SetLayer(pcbnew.B_Cu); t.SetNet(netitem(name))
+        board.Add(t)
 shared = 0
 for name, xy in vias:
     ends = sum(1 for t in tracks if t[4] and t[0] == name for q in (t[1], t[2]) if math.hypot(q[0] - xy[0], q[1] - xy[1]) < 1e-3)

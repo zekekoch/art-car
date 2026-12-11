@@ -83,7 +83,7 @@ Pin 1 is the square pad. Pin numbers of the split header run straight through bo
 
 `tools/check_nets.py` checks the first three against M1's and M2's netlists pin by pin (`docs/net-check.txt`).
 
-**Where it sits.** M5 goes to the right of M1. From Core power (J32) and From Core (J30) are on M5's left edge, J32 above J30, as M1's To Brake power (J15) is above To Brake (J13) on M1's right edge; both run pin 1 at the top, so the cables neither cross nor twist. From Safety (J31) is below them on the left edge with pin 1 (APPLY) at the bottom; check that cable's lie against M2 on the bench before cutting it. The motor wires and the pot cable both leave from the right edge: To actuator motor (J33) is at the top right with BRAKE_M+ (J33 pin 1) the upper pole, To actuator pot (J34) below it (Zeke, 11 December 2026; J33 first faced the top edge).
+**Where it sits.** M5 goes to the right of M1. From Core power (J32) and From Core (J30) are on M5's left edge, J32 above J30, as M1's To Brake power (J15) is above To Brake (J13) on M1's right edge; From Core (J30) runs pin 1 at the top. On From Core power (J32) the upper pole is PGND (J32 pin 2) and the lower is VM (J32 pin 1), read from the board file on 11 December 2026; an earlier version of this paragraph said pin 1 was at the top. Meter the two wires against M1's To Brake power (J15) before powering. From Safety (J31) is below them on the left edge with pin 1 (APPLY) at the bottom; check that cable's lie against M2 on the bench before cutting it. The motor wires and the pot cable both leave from the right edge: To actuator motor (J33) is at the top right with BRAKE_M+ (J33 pin 1) the upper pole, To actuator pot (J34) below it (Zeke, 11 December 2026; J33 first faced the top edge).
 
 **Two grounds, joined in the driver.** The motor return (PGND) runs from From Core power (J32 pin 2) to C2 and the driver's two GND pins at its power end. Logic ground (GND) starts at the driver's two GND holes beside VREF and feeds everything else. They meet only inside the driver, so motor current does not flow in the logic ground tracks. From Core (J30) has no ground pin, as on M1; the logic return to M1 is through the driver and the 16 AWG ground wire.
 
@@ -125,6 +125,7 @@ Pads of different parts closer than 1.5 mm (`docs/board-fill.txt`): D1â€“D2, D4â
 |---|---|
 | `fab/drive-brake-m5-B_Cu.gbr`, `fab/drive-brake-m5-Edge_Cuts.gbr` | Copper and outline for the mill |
 | `fab/drive-brake-m5.xln`, `fab/drive-brake-m5.txt` | Drill file (Excellon, mm), the same data under both names |
+| `docs/connector-labels.pdf` | Stick-on pin and name labels for the connectors, one strip of 1/2 in DYMO tape (`scripts/make_connector_labels.py --board m5`). From Core (J30) gets one piece for each half; the two WAGO pieces are at 3.5 mm pitch |
 | `docs/populate-top.svg`, `docs/populate-bottom.svg` | What goes where, each side |
 | `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | 1:1 prints |
 | `docs/board.svg` | Copper and parts |
@@ -142,6 +143,7 @@ Checked in the cloud session of 11 December 2026 (KiCad 7.0.11):
 
 - `tools/check_nets.py`: PASS. 30 parts, 26 nets, every pin on its intended net, cables to M1 and M2 pin for pin.
 - DRC by pcbnew's `WriteDRCReport` with the 0.4 mm rules: 0 clearance violations, 0 unconnected pads. The 44 entries left are 30 "library not configured", 10 silkscreen over copper, 1 silkscreen overlap and 3 courtyard overlaps (From Core power (J32) with mounting hole H1, From Safety (J31) with From Core (J30), R12 with R11).
+- Bantam Tools 1.2.3 loads a copper file of this routing with square corners, and the board was milled from the files with corners as chains of straight tracks (Zeke, 11 December 2026).
 - One tree per net (no loops) and the link-hole spacing, both inside `tools/make_pcb.py`.
 
 Not checked, because KiCad 10 is not available in a cloud session:
@@ -177,6 +179,9 @@ Nothing yet: not milled.
 ## Errata
 
 - **The fab files merged at 08:05 on 11 December 2026 (commit 304cf3b) have a 0.4 mm neck in VM**, about 4 mm long, under the driver between the 1.4 mm trunk and the VIN pins (41.2 to 45.4 mm from the left edge, 25.2 mm down, top view). The router narrowed the track to pass C3's pad and nothing checked track width. Fixed in the files that followed by moving R10 and C3 down 0.2 mm; every segment of the four power nets is now 1.4 mm. A board milled from the first files needs a wire soldered along VM from the end of the wide trunk to the VIN pads before any motor current flows.
+- **The fab files up to commit 7879704 crash Bantam Tools 1.2.3 on load** (Zeke, 11 December 2026): the copper file held 77 arcs, one for each rounded corner, and Bantam asserts in its arc cutting routine. Nothing was milled from them. The corners are now chains of straight tracks about 0.25 mm long, same radius; details in `docs/bench.md`, Mill.
+- **Wire links L1 (GND) and L3 (NEUTRAL) each have one end under the driver (U2)** (Zeke, while populating, 11 December 2026). Neither connects to the driver. The driver has to stand on headers to clear them, and the links have to go in first; Zeke nearly soldered the driver before them. Fit L1, L2 and L3, then the driver on its header pins.
+- **Some track corners milled rough** (Zeke, 11 December 2026): where a track steps sideways in several short jogs, or a rounded corner ends in a bump, the gap to the neighbouring track did not mill out smoothly. The jogs come from the router's 0.2 mm grid; the rounding step only handles a corner between two long legs.
 
 ## Next rev
 
@@ -184,6 +189,9 @@ Nothing yet: not milled.
 - Move C1 next to U1's supply pin.
 - Take up the empty 6 to 7 mm at the top and bottom edges.
 - Have the build fail when a power net has a narrow segment longer than a pad.
+- Give links L1 and L2 a hole each, side by side, instead of the shared hole at 25.4, 38.2. Both wires fit in it (Zeke, 11 December 2026), but separate holes are much easier to solder.
+- No wire-link end under the driver (U2) or any other part; the driver should not need headers for clearance.
+- Straighten the short jogs in tracks before rounding corners, so every bend is one smooth corner.
 - Redraw `docs/circuit.svg`.
 
 ## Regenerating

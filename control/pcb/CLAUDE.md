@@ -18,10 +18,12 @@ Boards are milled on an Othermill from single-sided FR-1 (`docs/bench.md`).
 - 0.4 mm clearance and 0.4 mm minimum track, so a 1/64" end mill fits every gap.
 - Size the outline to the parts before routing (see Sizing, below). Connectors sit next to the parts they serve.
 - Where a track passes another net's pad in open board, keep it 1.3 mm or more from the pad. Bantam cuts with the 1/32" end mill wherever it fits, and in a gap of about 0.8 to 1.1 mm with nothing narrower nearby it cuts alone and can leave a hairline bridge that is slow to find (M4 rev A beside R10, 4 December 2026; `docs/bench.md`). The fix is space in the layout, not Bantam's "Use detail tool everywhere", which costs milling time and 1/64" end mills (Zeke, 4 December 2026). `tools/check_gaps.py` lists the places: pad-to-track gaps of 0.79 to 1.10 mm more than 3 mm from any gap the 1/32" cannot enter. A new board's build runs it with `--strict` and fails until the list is empty; the boards already built list 4 to 6 each and are left as they are. The 1.3 mm and the 3 mm are first figures from one bridge: check a re-routed place in Bantam's preview, and record every bridge found in the board's Errata with its gap. Tracks close to each other, and gaps beside narrower ones, need no extra space.
-- Rounded corners on tracks, no 90° angles.
+- No wire-link hole under another part's body. On M5 rev A two links end under the Pololu driver, which forces it onto headers and forces the links to be fitted first (Zeke, 11 December 2026).
+- No stair-step jogs in a track: one bend, one smooth corner. Runs of short jogs and bumps at corner ends leave the gap beside them milled rough (M5 rev A, Zeke, 11 December 2026).
+- Rounded corners on tracks, no 90° angles. M5 draws them as chains of short straight tracks, not arcs, because Bantam crashed on its arcs (`docs/bench.md`, Mill); do the same on a new board.
 - Each net is one tree: a branch joins the copper its net already has. No two tracks of one net side by side.
 - The isolation gap between logic and battery zones is a 4 mm margin. It may bend around parts as long as the width holds.
-- Wire-link holes: a whole number of 0.1 in apart; 1.3 mm where two wires share a hole; at least 1 mm from any surface-mount pad; at least 0.8 mm from another net's track. The last two were learned on built boards (M3's ISO_GND link, M1's SDA bridge).
+- Wire-link holes: a whole number of 0.1 in apart; one wire per hole, with two links of one net ending in adjacent holes joined by copper (Zeke, 11 December 2026: M5's shared 1.3 mm hole takes both wires, but separate holes are much easier); 1.3 mm only on the older boards where two wires share a hole; at least 1 mm from any surface-mount pad; at least 0.8 mm from another net's track. The last two were learned on built boards (M3's ISO_GND link, M1's SDA bridge).
 
 ## Sizing
 
