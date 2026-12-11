@@ -83,7 +83,7 @@ Pin 1 is the square pad. Pin numbers of the split header run straight through bo
 
 `tools/check_nets.py` checks the first three against M1's and M2's netlists pin by pin (`docs/net-check.txt`).
 
-**Where it sits.** M5 goes to the right of M1. From Core power (J32) and From Core (J30) are on M5's left edge, J32 above J30, as M1's To Brake power (J15) is above To Brake (J13) on M1's right edge; both run pin 1 at the top, so the cables neither cross nor twist. From Safety (J31) is below them on the left edge with pin 1 (APPLY) at the bottom; check that cable's lie against M2 on the bench before cutting it. The motor wires and the pot cable both leave from the right edge: To actuator motor (J33) is at the top right with BRAKE_M+ (J33 pin 1) the upper pole, To actuator pot (J34) below it (Zeke, 11 December 2026; J33 first faced the top edge).
+**Where it sits.** M5 goes to the right of M1. From Core power (J32) and From Core (J30) are on M5's left edge, J32 above J30, as M1's To Brake power (J15) is above To Brake (J13) on M1's right edge; From Core (J30) runs pin 1 at the top. On From Core power (J32) the upper pole is PGND (J32 pin 2) and the lower is VM (J32 pin 1), read from the board file on 11 December 2026; an earlier version of this paragraph said pin 1 was at the top. Meter the two wires against M1's To Brake power (J15) before powering. From Safety (J31) is below them on the left edge with pin 1 (APPLY) at the bottom; check that cable's lie against M2 on the bench before cutting it. The motor wires and the pot cable both leave from the right edge: To actuator motor (J33) is at the top right with BRAKE_M+ (J33 pin 1) the upper pole, To actuator pot (J34) below it (Zeke, 11 December 2026; J33 first faced the top edge).
 
 **Two grounds, joined in the driver.** The motor return (PGND) runs from From Core power (J32 pin 2) to C2 and the driver's two GND pins at its power end. Logic ground (GND) starts at the driver's two GND holes beside VREF and feeds everything else. They meet only inside the driver, so motor current does not flow in the logic ground tracks. From Core (J30) has no ground pin, as on M1; the logic return to M1 is through the driver and the 16 AWG ground wire.
 
@@ -125,6 +125,7 @@ Pads of different parts closer than 1.5 mm (`docs/board-fill.txt`): D1â€“D2, D4â
 |---|---|
 | `fab/drive-brake-m5-B_Cu.gbr`, `fab/drive-brake-m5-Edge_Cuts.gbr` | Copper and outline for the mill |
 | `fab/drive-brake-m5.xln`, `fab/drive-brake-m5.txt` | Drill file (Excellon, mm), the same data under both names |
+| `docs/connector-labels.pdf` | Stick-on pin and name labels for the connectors, one strip of 1/2 in DYMO tape (`scripts/make_connector_labels.py --board m5`). From Core (J30) gets one piece for each half; the two WAGO pieces are at 3.5 mm pitch |
 | `docs/populate-top.svg`, `docs/populate-bottom.svg` | What goes where, each side |
 | `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | 1:1 prints |
 | `docs/board.svg` | Copper and parts |
