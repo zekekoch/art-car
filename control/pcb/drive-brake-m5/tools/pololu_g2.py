@@ -8,6 +8,8 @@
 # Pin names: the bottom silkscreen in Pololu's dimension diagram of 3 March 2016 (isometric view), mirrored
 # to the component side. Zeke supplied both files on 10 December 2026. The names are printed on the driver's
 # underside: compare them with docs/populate-top.svg before soldering.
+# Zeke's own driver is marked md31c (photos, 11 December 2026): same names in the same order. Its hole
+# positions have not been measured against this file.
 #
 # (name, x mm, y mm, pad size x, pad size y). GNDL is the pair of ground holes beside VREF, printed GND.
 POLOLU_W, POLOLU_L = 20.32, 33.02

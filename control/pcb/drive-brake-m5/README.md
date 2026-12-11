@@ -1,6 +1,6 @@
 # Drive controller M5: Brake drive
 
-**Status:** rev A laid out, 11 December 2026; not milled, not built. Built in a cloud session on KiCad 7.0.11: net check passes, DRC shows 0 clearance violations and 0 unconnected pads. ERC, the schematic-parity DRC and `check_gaps.py --strict` have not run: they need KiCad 8 or later (see What has and has not been checked). Run `tools/build.sh` on the Mac before milling if there is time, and compare the driver's printed pin names with `docs/populate-top.svg` before soldering it.
+**Status:** rev A laid out, 11 December 2026; not milled, not built. Built in a cloud session on KiCad 7.0.11: net check passes, DRC shows 0 clearance violations and 0 unconnected pads. ERC, the schematic-parity DRC and `check_gaps.py --strict` have not run: they need KiCad 8 or later (see What has and has not been checked). Run `tools/build.sh` on the Mac before milling if there is time, and try the driver's header pins in the drilled holes before soldering it (the pin names are confirmed against photos of the part; the hole positions are from Pololu's md31a drill guide and the part is marked md31c).
 
 Module 5 of 5 in `control/pcb/drive-board-wiring.md`. It drives the PA-14P brake actuator from a Pololu G2 High-Power Motor Driver 24v13 (item 2992, board md31a) and lets M2 Safety take the driver away from the Teensy in hardware.
 
@@ -90,7 +90,7 @@ Pin 1 is the square pad. Pin numbers of the split header run straight through bo
 ## The Pololu driver on the board
 
 - The driver stands on header pins, component side up, power end towards the top edge. It needs 18 pins: the 8-pin logic row, the 8-pin power row, one of the two GND holes beside VREF (both may be fitted) and VREF. The driver's own 3V3 and VM logic pins land on pads that connect to nothing.
-- **Pin order source.** Hole positions come from Pololu's drill guide `md31a-drill.dxf`; pin names from the bottom-silkscreen view in Pololu's dimension diagram of 3 March 2016, mirrored to the top view (`tools/pololu_g2.py`). Zeke supplied both on 10 December 2026. Nobody has held the driver against the board yet: **before soldering, read the names printed on the driver's underside against `docs/populate-top.svg`.** Logic row from the board's right: VM, 3V3, CS, FLT, SLP, PWM, DIR, GND. Power row from the right: VIN, VIN, OUTA, OUTA, OUTB, OUTB, GND, GND.
+- **Pin order source.** Hole positions come from Pololu's drill guide `md31a-drill.dxf`; pin names from the bottom-silkscreen view in Pololu's dimension diagram of 3 March 2016, mirrored to the top view (`tools/pololu_g2.py`). Zeke supplied both on 10 December 2026. Zeke's photos of his driver (11 December 2026, item 2992, underside marked md31c) show the same names in the same order: VM, 3V3, CS, FLT, SLP, PWM, DIR, GND down the logic edge with VREF beside GND, and VIN, OUTA, OUTB, GND down the power edge, VM and VIN at the same end. The hole positions are still the md31a drill guide's, not measured on the md31c part: **before soldering, push the two header strips into the driver and try them in the drilled board.** Logic row from the board's right: VM, 3V3, CS, FLT, SLP, PWM, DIR, GND. Power row from the right: VIN, VIN, OUTA, OUTA, OUTB, OUTB, GND, GND.
 - The surface-mount parts are on the copper side. Two wire links end under the driver, so **fit the three wire links before the driver**.
 - By the footprint outlines the body of To actuator motor (J33) ends 0.7 mm above the driver's edge and To actuator pot (J34) 0.9 mm right of it. Lay the parts on `docs/assembly-top.pdf` printed at 100 % before soldering.
 
@@ -164,7 +164,7 @@ Not checked, because KiCad 10 is not available in a cloud session:
 
 ## Unverified
 
-- **Pololu pin order against the part**, as above.
+- **Pololu hole positions against the md31c part**, as above. The pin names are confirmed.
 - **R7 value**, as above.
 - **Full retraction in neutral.** Whether running the actuator to its internal retract limit is safe for the brake linkage. If it is not, M2 must time the NEUTRAL signal the way it times APPLY.
 - **12 V operation.** On the house battery alone VM is about 11.5 V. The driver works down to 6.5 V, but actuator force and speed at 12 V are unmeasured.
