@@ -1,43 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="230mm" height="254mm" viewBox="0 0 230 254">
-<title>Drive board mounting plate, 230 x 254 mm</title>
-<g id="cut" fill="none" stroke="#FF0000" stroke-width="0.1">
-<rect x="0" y="0" width="230" height="254" rx="4.0" ry="4.0"/>
-<circle cx="96" cy="12" r="1.6"/>
-<circle cx="39" cy="12" r="1.6"/>
-<circle cx="96" cy="84" r="1.6"/>
-<circle cx="39" cy="84" r="1.6"/>
-<circle cx="96" cy="102" r="1.6"/>
-<circle cx="34" cy="102" r="1.6"/>
-<circle cx="96" cy="152" r="1.6"/>
-<circle cx="34" cy="152" r="1.6"/>
-<circle cx="96" cy="170" r="1.6"/>
-<circle cx="12" cy="242" r="1.6"/>
-<circle cx="12" cy="170" r="1.6"/>
-<circle cx="96" cy="242" r="1.6"/>
-<circle cx="218" cy="169" r="1.6"/>
-<circle cx="116" cy="169" r="1.6"/>
-<circle cx="218" cy="85" r="1.6"/>
-<circle cx="116" cy="85" r="1.6"/>
-<circle cx="4.5" cy="4.5" r="2.15"/>
-<circle cx="225.5" cy="4.5" r="2.15"/>
-<circle cx="4.5" cy="249.5" r="2.15"/>
-<circle cx="225.5" cy="249.5" r="2.15"/>
-</g>
-<g id="score" fill="none" stroke="#0000FF" stroke-width="0.1">
-<rect x="35" y="8" width="65" height="80"/>
-<rect x="30" y="98" width="70" height="58"/>
-<rect x="8" y="166" width="92" height="80"/>
-<rect x="112" y="81" width="110" height="92"/>
-</g>
-<g id="labels" fill="#0000FF" stroke="none" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
-<text x="67.5" y="48" font-size="6">M3 Sevcon</text>
-<text x="67.5" y="54" font-size="3.5">65 x 80 mm</text>
-<text x="65" y="127" font-size="6">M4 Steering</text>
-<text x="65" y="133" font-size="3.5">70 x 58 mm</text>
-<text x="54" y="206" font-size="6">M2 Safety</text>
-<text x="54" y="212" font-size="3.5">92 x 80 mm</text>
-<text x="167" y="127" font-size="6">M1 Core</text>
-<text x="167" y="133" font-size="3.5">110 x 92 mm</text>
-</g>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 652 720">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0 {
+        stroke: red;
+      }
+
+      .st0, .st1 {
+        fill: none;
+        stroke-miterlimit: 11.3;
+        stroke-width: .3px;
+      }
+
+      .st1 {
+        stroke: blue;
+      }
+
+      .st2 {
+        font-size: 9.9px;
+      }
+
+      .st2, .st3 {
+        fill: blue;
+        font-family: Helvetica, Helvetica;
+        isolation: isolate;
+      }
+
+      .st3 {
+        font-size: 17px;
+      }
+    </style>
+  </defs>
+  <rect class="st0" x="0" y="0" width="552" height="646.4" rx="11.3" ry="11.3"/>
+  <g>
+    <circle class="st0" cx="262.2" cy="18" r="4.5"/>
+    <circle class="st0" cx="100.6" cy="18" r="4.5"/>
+    <circle class="st0" cx="262.2" cy="222.1" r="4.5"/>
+    <circle class="st0" cx="100.6" cy="222.1" r="4.5"/>
+    <rect class="st1" x="89.3" y="6.7" width="184.3" height="226.8"/>
+    <text class="st3" transform="translate(138.9 120)"><tspan x="0" y="0">M3 Sevcon</tspan></text>
+    <text class="st2" transform="translate(155.5 137.1)"><tspan x="0" y="0">65 x 80 mm</tspan></text>
+  </g>
+  <g>
+    <circle class="st0" cx="262.2" cy="249.1" r="4.5"/>
+    <circle class="st0" cx="86.5" cy="249.1" r="4.5"/>
+    <circle class="st0" cx="262.2" cy="390.9" r="4.5"/>
+    <circle class="st0" cx="86.5" cy="390.9" r="4.5"/>
+    <rect class="st1" x="75.1" y="237.8" width="198.4" height="164.4"/>
+    <text class="st3" transform="translate(128.5 320)"><tspan x="0" y="0">M4 Steering</tspan></text>
+    <text class="st2" transform="translate(148.4 337)"><tspan x="0" y="0">70 x 58 mm</tspan></text>
+  </g>
+  <g>
+    <circle class="st0" cx="262.2" cy="417.9" r="4.5"/>
+    <circle class="st0" cx="24.1" cy="622" r="4.5"/>
+    <circle class="st0" cx="24.1" cy="417.9" r="4.5"/>
+    <circle class="st0" cx="262.2" cy="622" r="4.5"/>
+    <rect class="st1" x="12.8" y="406.5" width="260.8" height="226.8"/>
+    <text class="st3" transform="translate(104.9 519.9)"><tspan x="0" y="0">M2 Safety</tspan></text>
+    <text class="st2" transform="translate(117.2 536.9)"><tspan x="0" y="0">92 x 80 mm</tspan></text>
+  </g>
+  <g>
+    <circle class="st0" cx="529.7" cy="179.2" r="4.5"/>
+    <circle class="st0" cx="529.7" cy="468.3" r="4.5"/>
+    <circle class="st0" cx="291.6" cy="179.2" r="4.5"/>
+    <circle class="st0" cx="291.6" cy="468.3" r="4.5"/>
+    <rect class="st1" x="254.7" y="193.4" width="311.8" height="260.8" transform="translate(86.8 734.4) rotate(-90)"/>
+    <text class="st3" transform="translate(410.6 356.4) rotate(-90)"><tspan x="0" y="0">M1 Core</tspan></text>
+    <text class="st2" transform="translate(427.6 352.1) rotate(-90)"><tspan x="0" y="0">110 x 92 mm</tspan></text>
+  </g>
 </svg>
