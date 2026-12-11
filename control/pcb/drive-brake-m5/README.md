@@ -126,6 +126,7 @@ Pads of different parts closer than 1.5 mm (`docs/board-fill.txt`): D1â€“D2, D4â
 | `fab/drive-brake-m5-B_Cu.gbr`, `fab/drive-brake-m5-Edge_Cuts.gbr` | Copper and outline for the mill |
 | `fab/drive-brake-m5.xln`, `fab/drive-brake-m5.txt` | Drill file (Excellon, mm), the same data under both names |
 | `docs/connector-labels.pdf` | Stick-on pin and name labels for the connectors, one strip of 1/2 in DYMO tape (`scripts/make_connector_labels.py --board m5`). From Core (J30) gets one piece for each half; the two WAGO pieces are at 3.5 mm pitch |
+| `docs/circuit.svg` | The circuit redrawn for reading (`tools/make_circuit_svg.py`, hand-placed; checked by eye against the netlist on 11 December 2026, not by a tool) |
 | `docs/board-bottom-labeled.svg`, `docs/board-top-labeled.svg` | Each side with every track, part and connector pin named, for probing. Names and colours from `tools/bottom_labels.json` |
 | `docs/populate-top.svg`, `docs/populate-bottom.svg` | What goes where, each side |
 | `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | 1:1 prints |
@@ -152,18 +153,12 @@ Not checked, because KiCad 10 is not available in a cloud session:
 - **ERC** and **schematic-parity DRC.** The schematic file is written in KiCad 10 format and KiCad 7 cannot open it. The board is built from the netlist `tools/make_sch.py` writes itself, so the two come from one description, but KiCad has not compared them.
 - **`check_gaps.py --strict`** (hairline bridges from the 1/32" end mill). A stand-in using the same thresholds listed seven places; the tracks were moved and it now lists none. It is not the real tool: read `docs/gap-check.txt` after a Mac build, or look at Bantam's preview.
 - `docs/schematic.pdf` and `docs/erc-report.txt` are not written by a KiCad 7 build. (The labeled board drawings were missing for the same reason until 11 December 2026; `control/pcb/tools/make_bottom_labeled.py` now runs on KiCad 7.) The November copies were deleted because they showed the old connectors.
-- The hand-drawn `docs/circuit.svg` and its script were deleted for the same reason and not redrawn.
 
 `tools/build.sh` on the Mac runs all of it and rewrites the board from the same scripts.
 
 ## Bench test
 
-1. **Before the driver goes on.** With the links, the mux and the passives fitted, meter To actuator motor (J33 pin 1) to (J33 pin 2), VM to PGND and +5V to GND for shorts.
-2. **Power only.** Connect From Core power (J32) and From Core (J30) to M1, no actuator. The fault LED (D4) is off. SLP at R13 reads about 3.3 V. Measure VREF at R7 and compute the limit.
-3. **Polarity.** Connect the actuator. Jumper NEUTRAL on From Safety (J31 pin 2) to +5V. The actuator must retract and stop at its limit switch. Swap the motor wires if it extends.
-4. **Hardware apply.** Move the jumper to APPLY on From Safety (J31 pin 1). The actuator extends. Stall it by hand or against the linkage and confirm with a clamp meter that current holds near the limit. Remove the jumper within a few seconds; M2 times this in the real system.
-5. **Teensy control.** With From Safety (J31) open, run a sketch that ramps PWM in each direction. Check that BRAKE_POT tracks position and BRAKE_CS reads about 40 mV/A.
-6. **Open wiper.** Pull the wiper wire from To actuator pot (J34 pin 2). BRAKE_POT must read near 0.
+The bring-up steps, with the expected reading at each point, are on the board's site page: [plan/control/m5-brake.html, Bring-up](../../../plan/control/m5-brake.html#bring-up). They are kept there and not here (Zeke, 11 December 2026: he wants them formatted). Record results below, in the Test log.
 
 ## Unverified
 
@@ -193,7 +188,6 @@ Nothing yet: not milled.
 - Give links L1 and L2 a hole each, side by side, instead of the shared hole at 25.4, 38.2. Both wires fit in it (Zeke, 11 December 2026), but separate holes are much easier to solder.
 - No wire-link end under the driver (U2) or any other part; the driver should not need headers for clearance.
 - Straighten the short jogs in tracks before rounding corners, so every bend is one smooth corner.
-- Redraw `docs/circuit.svg`.
 
 ## Regenerating
 

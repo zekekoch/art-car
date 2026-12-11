@@ -6,7 +6,7 @@ Last updated 11 December 2026.
 
 ## Next step
 
-**M5 Brake first: milled 11 December 2026 from the files without arcs (Bantam crashed on the earlier ones; `docs/bench.md`), Zeke is populating it.** Fit wire links L1, L2 and L3 before the driver; two of them end under it (README Errata). Before soldering the driver, try its header pins in the drilled holes. Then the README's bench test, and `tools/build.sh` on a Mac for the checks a cloud session cannot run (ERC, schematic parity, `check_gaps.py --strict`). Tag `m5-revA-milled` on the commit the milled files came from.
+**M5 Brake first: milled 11 December 2026 from the files without arcs (Bantam crashed on the earlier ones; `docs/bench.md`), Zeke is populating it.** Fit wire links L1, L2 and L3 before the driver; two of them end under it (README Errata). Before soldering the driver, try its header pins in the drilled holes. Then the Bring-up steps on `plan/control/m5-brake.html`, and `tools/build.sh` on a Mac for the checks a cloud session cannot run (ERC, schematic parity, `check_gaps.py --strict`). Tag `m5-revA-milled` on the commit the milled files came from.
 
 **Wire the four built boards to the car.** M1 to M4 are cabled to each other on the bench (Zeke, 5 December 2026); Byron's Mega, relay module and wiring come out as the boards go in. Every wire that leaves the boards:
 
