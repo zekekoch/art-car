@@ -142,6 +142,7 @@ Checked in the cloud session of 11 December 2026 (KiCad 7.0.11):
 
 - `tools/check_nets.py`: PASS. 30 parts, 26 nets, every pin on its intended net, cables to M1 and M2 pin for pin.
 - DRC by pcbnew's `WriteDRCReport` with the 0.4 mm rules: 0 clearance violations, 0 unconnected pads. The 44 entries left are 30 "library not configured", 10 silkscreen over copper, 1 silkscreen overlap and 3 courtyard overlaps (From Core power (J32) with mounting hole H1, From Safety (J31) with From Core (J30), R12 with R11).
+- Bantam Tools 1.2.3 loads a copper file of this routing with square corners (Zeke, 11 December 2026). The files with corners as chains of straight tracks have not been reported loaded yet.
 - One tree per net (no loops) and the link-hole spacing, both inside `tools/make_pcb.py`.
 
 Not checked, because KiCad 10 is not available in a cloud session:
@@ -177,6 +178,7 @@ Nothing yet: not milled.
 ## Errata
 
 - **The fab files merged at 08:05 on 11 December 2026 (commit 304cf3b) have a 0.4 mm neck in VM**, about 4 mm long, under the driver between the 1.4 mm trunk and the VIN pins (41.2 to 45.4 mm from the left edge, 25.2 mm down, top view). The router narrowed the track to pass C3's pad and nothing checked track width. Fixed in the files that followed by moving R10 and C3 down 0.2 mm; every segment of the four power nets is now 1.4 mm. A board milled from the first files needs a wire soldered along VM from the end of the wide trunk to the VIN pads before any motor current flows.
+- **The fab files up to commit 7879704 crash Bantam Tools 1.2.3 on load** (Zeke, 11 December 2026): the copper file held 77 arcs, one for each rounded corner, and Bantam asserts in its arc cutting routine. Nothing was milled from them. The corners are now chains of straight tracks about 0.25 mm long, same radius; details in `docs/bench.md`, Mill.
 
 ## Next rev
 
