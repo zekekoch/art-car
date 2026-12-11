@@ -5,7 +5,7 @@
 # edge in the same order, J30 with pin 1 at the top, and the flat cable between J13 and J30 neither crosses
 # nor twists (control/pcb/CLAUDE.md, Parts and connectors). From Safety (J31) is below them, pin 1 at the
 # bottom like Safety's To Brake (J42) on that board's right edge. The actuator's two cables leave from the
-# top edge (motor, J33) and the right edge (pot, J34).
+# right edge: motor (J33) at the top right, pot (J34) below it.
 #
 # The Pololu driver (U2) stands on header pins over the middle of the board, power end up. The surface-mount
 # parts are on the copper side underneath it; nothing through-hole goes under it.
@@ -17,7 +17,7 @@ THT = {
     "J32": (13.4, 14.0, "U"),      # from Core power: GND above VM, as on Core; wires enter from the left edge
     "J30": (6.5, 22.0, "D"),       # from Core: +5V at the top, +3V3_SENS at the bottom
     "J31": (6.5, 50.58, "U"),      # from Safety: APPLY at the bottom, GND at the top
-    "J33": (PX - 5.7, 8.6, "L"),  # to the actuator motor: wires enter from the top edge; pin 1 on the right, over OUTA
+    "J33": (49.8, 10.6, "D"),      # to the actuator motor: wires enter from the right edge, like To actuator pot (J34); pin 1 (BRAKE_M+) above pin 2
     "J34": (55.0, 28.5, "D"),      # to the actuator pot: +3V3_SENS at the top, GND at the bottom
     "C2": (18.4, 22.5, "R"),       # across VM and PGND, left of the driver's power end, + on the left
     "D1": (20.0, 32.2, "D"),       # APPLY into OVERRIDE: cathode (square pad) at the top. Each diode's leads carry
@@ -37,8 +37,8 @@ SMD = {
     "R7": (28.7, 46.63, "V", "/VREF"),
     "R13": (PX - 10.16, 55.0, "V", "/SLP"),      # BRAKE_FAULT passes between its pads
     "R9": (56.0, 47.46, "H", "/FLT_LED"),
-    "R10": (40.0, 28.5, "V", "/BRAKE_CS"),       # BRAKE_POT passes between its pads
-    "C3": (43.4, 28.5, "V", "/BRAKE_CS"),        # and between these
+    "R10": (40.0, 28.7, "V", "/BRAKE_CS"),       # BRAKE_POT passes between its pads
+    "C3": (43.4, 28.7, "V", "/BRAKE_CS"),        # and between these
     "C4": (46.8, 29.86, "V", "/BRAKE_POT"),
     "R11": (50.2, 29.86, "V", "/BRAKE_POT"),
     "R12": (50.6, 34.4, "V", "/POT_WIPER"),
