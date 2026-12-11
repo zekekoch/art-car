@@ -32,7 +32,7 @@
 <p class="lede">Drives the brake actuator, and lets the safety module take the brake away from the Teensy in hardware. Normally the Teensy positions the brake; on a fault M2 applies it; in neutral it is released.</p>
 
 <h2>What it does</h2>
-<p>The brake is a linear actuator pushing the stock hydraulic master cylinder. A Pololu H-bridge module runs its motor in either direction from 24 V. A selector chip sits between the Teensy and the H-bridge: two signals from M2, APPLY and NEUTRAL, switch the H-bridge's inputs from the Teensy to fixed levels.</p><p><b>Status:</b> rev A laid out, 11 December 2026; not milled, not built. What has and has not been checked is in the <a href="../../control/pcb/drive-brake-m5/README.md">README</a>.</p>
+<p>The brake is a linear actuator pushing the stock hydraulic master cylinder. A Pololu H-bridge module runs its motor in either direction from 24 V. A selector chip sits between the Teensy and the H-bridge: two signals from M2, APPLY and NEUTRAL, switch the H-bridge's inputs from the Teensy to fixed levels.</p><p><b>Status:</b> rev A milled and populated, 11 December 2026; bench test not yet run. What has and has not been checked is in the <a href="../../control/pcb/drive-brake-m5/README.md">README</a>.</p>
 
 <h2>The circuit, stage by stage</h2>
 <ol>
@@ -40,7 +40,17 @@
 </ol>
 
 <h2>The board and its parts</h2>
-<p>60 x 63 mm, single-sided. The Pololu driver stands on header pins over the surface-mount parts; three wire links. Drawings: <a href="../../control/pcb/drive-brake-m5/docs/populate-top.svg">top</a>, <a href="../../control/pcb/drive-brake-m5/docs/populate-bottom.svg">copper side</a>. Parts from the netlist:</p>
+<figure>
+  <a href="../../control/pcb/drive-brake-m5/docs/populate-top.svg"><img src="../../control/pcb/drive-brake-m5/docs/populate-top.svg" alt="M5 Brake, top side: where each through-hole part and wire link goes"></a>
+  <figcaption>Top (plain side): the five connectors, C2, the two diodes, the fault LED, the Pololu driver on its header pins and the three wire links. 60 × 63 mm. Red marks pin 1 of each connector and the driver's VM corner pin. Fit the wire links before the driver.</figcaption>
+</figure><figure>
+  <a href="../../control/pcb/drive-brake-m5/docs/populate-bottom.svg"><img src="../../control/pcb/drive-brake-m5/docs/populate-bottom.svg" alt="M5 Brake, copper side: where each surface-mount part goes"></a>
+  <figcaption>Bottom (copper side), drawn as you see it with the copper facing you: U1 and the 1206 parts. Print-ready: <a href="../../control/pcb/drive-brake-m5/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../control/pcb/drive-brake-m5/docs/assembly-bottom.pdf">assembly-bottom.pdf</a>.</figcaption>
+</figure><figure>
+  <a href="../../control/pcb/drive-brake-m5/docs/board-bottom-labeled.svg"><img src="../../control/pcb/drive-brake-m5/docs/board-bottom-labeled.svg" alt="M5 Brake, copper side with tracks, parts and pins named"></a>
+  <figcaption>The copper side again, for probing: tracks and connector pins named. The same from the part side: <a href="../../control/pcb/drive-brake-m5/docs/board-top-labeled.svg">board-top-labeled.svg</a>. The wire links and their positions are in the <a href="../../control/pcb/drive-brake-m5/README.md">README</a>, under Board.</figcaption>
+</figure>
+<p>Parts from the netlist:</p>
 <div class="scroll"><table>
 <tr><th>Ref</th><th>Part</th><th>What it is</th></tr>
 <tr><td>U1</td><td>74HCT157</td><td>Four 2-way selectors (multiplexer); picks Teensy or override</td></tr>
@@ -67,6 +77,10 @@
 <tr><th>File</th><th>What</th></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/drive-brake-m5.kicad_sch">drive-brake-m5.kicad_sch</a></td><td>Schematic, KiCad 10</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/fab">fab/</a></td><td>Mill files: copper, outline, drill</td></tr>
+<tr><td><a href="../../control/pcb/drive-brake-m5/docs/board.svg">board.svg</a></td><td>Copper and parts</td></tr>
+<tr><td><a href="../../control/pcb/drive-brake-m5/docs/populate-top.svg">populate-top.svg</a> · <a href="../../control/pcb/drive-brake-m5/docs/populate-bottom.svg">populate-bottom.svg</a></td><td>Placement sheets for soldering each side</td></tr>
+<tr><td><a href="../../control/pcb/drive-brake-m5/docs/board-bottom-labeled.svg">board-bottom-labeled.svg</a> · <a href="../../control/pcb/drive-brake-m5/docs/board-top-labeled.svg">board-top-labeled.svg</a></td><td>Each side with every track, part and pin named, for probing</td></tr>
+<tr><td><a href="../../control/pcb/drive-brake-m5/docs/connector-labels.pdf">connector-labels.pdf</a></td><td>Stick-on connector labels for 1/2 in DYMO tape</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/drive-brake-m5.kicad_pro">drive-brake-m5.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/README.md">README.md</a></td><td>Design notes</td></tr>

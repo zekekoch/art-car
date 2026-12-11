@@ -64,10 +64,8 @@ cp fab/$N.drl fab/$N.xln && mv fab/$N.drl fab/$N.txt
 "$CLI" pcb export pdf -l B.Fab,B.Cu,Edge.Cuts --mirror $MS -o docs/assembly-bottom.pdf $N.kicad_pcb >/dev/null
 "$CLI" pcb export svg -l B.Cu,F.Cu,F.Fab,B.Fab,Edge.Cuts $MS --page-size-mode 2 --exclude-drawing-sheet -o docs/board.svg $N.kicad_pcb >/dev/null
 "$KPY" "$G/make_assembly.py" $N.kicad_pcb docs 2>&1 | q
-if [ $NEW = 1 ]; then      # needs pcbnew 8 or later
-  "$KPY" "$G/../../tools/make_bottom_labeled.py" $N.kicad_pcb docs/board-bottom-labeled.svg "$G/bottom_labels.json" 2>&1 | q
-  "$KPY" "$G/../../tools/make_bottom_labeled.py" $N.kicad_pcb docs/board-top-labeled.svg "$G/bottom_labels.json" --top 2>&1 | q
-fi
+"$KPY" "$G/../../tools/make_bottom_labeled.py" $N.kicad_pcb docs/board-bottom-labeled.svg "$G/bottom_labels.json" 2>&1 | q
+"$KPY" "$G/../../tools/make_bottom_labeled.py" $N.kicad_pcb docs/board-top-labeled.svg "$G/bottom_labels.json" --top 2>&1 | q
 # copper and parts against the outline (control/pcb/CLAUDE.md, Sizing)
 "$KPY" "$G/../../tools/board_fill.py" $N.kicad_pcb 2>&1 | grep -v -E 'create wxApp|Debug: Adding duplicate' > docs/board-fill.txt || true
 rm -f $N.kicad_prl
