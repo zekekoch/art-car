@@ -136,7 +136,7 @@ def main(pcb, outdir):
                              h=bb.GetHeight() / MM, d=p.GetDrillSize().x / MM,
                              cx=p.GetPosition().x / MM - X0, cy=p.GetPosition().y / MM - Y0,
                              smd=p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD,
-                             first=p.GetNumber() == "1" or (ref.startswith("J") and p.GetShape() == pcbnew.PAD_SHAPE_RECT
+                             first=p.GetNumber() in ("1", "VM") or (ref.startswith("J") and p.GetShape() == pcbnew.PAD_SHAPE_RECT
                                                             and p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD)))
         xs = [x for pl in g for x, _ in pl] + [q["x"] for q in pads] + [q["x"] + q["w"] for q in pads]
         ys = [y for pl in g for _, y in pl] + [q["y"] for q in pads] + [q["y"] + q["h"] for q in pads]
@@ -281,7 +281,7 @@ def main(pcb, outdir):
                 A('<text x="%.1f" y="%.1f" font-weight="bold" fill="#7b3fc4">%s</text><text x="%.1f" y="%.1f">%s</text><text x="%.1f" y="%.1f" fill="#777" font-size="1.6">%s</text>'
                   % (LX, ly, a, LX + 8, ly, esc(c), LX + 40, ly, d))
         ly += 6
-        A('<rect x="%.1f" y="%.1f" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="%.1f" y="%.1f">pin 1 of each header; on diodes the cathode (band); on %s the + lead</text>'
+        A('<rect x="%.1f" y="%.1f" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="%.1f" y="%.1f">pin 1 of each header; on the driver its VM pin; on diodes the cathode (band); on %s the + lead</text>'
           % (LX, ly - 1.8, LX + 4, ly, " ".join(p["ref"] for p in parts if p["fp"].startswith("CP")) or "electrolytics"))
         leds = [p["ref"] for p in mine if p["fp"].startswith("LED")]
         if leds:

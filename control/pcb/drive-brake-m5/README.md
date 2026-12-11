@@ -83,16 +83,16 @@ Pin 1 is the square pad. Pin numbers of the split header run straight through bo
 
 `tools/check_nets.py` checks the first three against M1's and M2's netlists pin by pin (`docs/net-check.txt`).
 
-**Where it sits.** M5 goes to the right of M1. From Core power (J32) and From Core (J30) are on M5's left edge, J32 above J30, as M1's To Brake power (J15) is above To Brake (J13) on M1's right edge; both run pin 1 at the top, so the cables neither cross nor twist. From Safety (J31) is below them on the left edge with pin 1 (APPLY) at the bottom; check that cable's lie against M2 on the bench before cutting it. The motor wires leave from the top edge and the pot cable from the right edge.
+**Where it sits.** M5 goes to the right of M1. From Core power (J32) and From Core (J30) are on M5's left edge, J32 above J30, as M1's To Brake power (J15) is above To Brake (J13) on M1's right edge; both run pin 1 at the top, so the cables neither cross nor twist. From Safety (J31) is below them on the left edge with pin 1 (APPLY) at the bottom; check that cable's lie against M2 on the bench before cutting it. The motor wires and the pot cable both leave from the right edge: To actuator motor (J33) is at the top right with BRAKE_M+ (J33 pin 1) the upper pole, To actuator pot (J34) below it (Zeke, 11 December 2026; J33 first faced the top edge).
 
 **Two grounds, joined in the driver.** The motor return (PGND) runs from From Core power (J32 pin 2) to C2 and the driver's two GND pins at its power end. Logic ground (GND) starts at the driver's two GND holes beside VREF and feeds everything else. They meet only inside the driver, so motor current does not flow in the logic ground tracks. From Core (J30) has no ground pin, as on M1; the logic return to M1 is through the driver and the 16 AWG ground wire.
 
 ## The Pololu driver on the board
 
-- The driver stands on header pins, component side up, power end towards the top edge. It needs 18 pins: the 8-pin logic row, the 8-pin power row, one of the two GND holes beside VREF (both may be fitted) and VREF. The driver's own 3V3 and VM logic pins land on pads that connect to nothing.
+- The driver stands on header pins, component side up, power end towards the top edge. It needs 17 pins: the 8-pin logic row, the 8-pin power row and one pin at VREF. Logic ground is the GND pin at the end of the logic row, beside DIR (Zeke, 11 December 2026); the GND hole beside VREF sits on the same copper and needs no pin. The driver's own 3V3 and VM logic pins land on pads that connect to nothing.
 - **Pin order source.** Hole positions come from Pololu's drill guide `md31a-drill.dxf`; pin names from the bottom-silkscreen view in Pololu's dimension diagram of 3 March 2016, mirrored to the top view (`tools/pololu_g2.py`). Zeke supplied both on 10 December 2026. Zeke's photos of his driver (11 December 2026, item 2992, underside marked md31c) show the same names in the same order: VM, 3V3, CS, FLT, SLP, PWM, DIR, GND down the logic edge with VREF beside GND, and VIN, OUTA, OUTB, GND down the power edge, VM and VIN at the same end. The hole positions are still the md31a drill guide's, not measured on the md31c part: **before soldering, push the two header strips into the driver and try them in the drilled board.** Logic row from the board's right: VM, 3V3, CS, FLT, SLP, PWM, DIR, GND. Power row from the right: VIN, VIN, OUTA, OUTA, OUTB, OUTB, GND, GND.
 - The surface-mount parts are on the copper side. Two wire links end under the driver, so **fit the three wire links before the driver**.
-- By the footprint outlines the body of To actuator motor (J33) ends 0.7 mm above the driver's edge and To actuator pot (J34) 0.9 mm right of it. Lay the parts on `docs/assembly-top.pdf` printed at 100 % before soldering.
+- By the footprint outlines the body of To actuator motor (J33) ends 1.8 mm above the driver's edge and 0.85 mm inside the board's right edge, and To actuator pot (J34) is 0.9 mm right of the driver. The driver's VM pin is the red pad in `docs/populate-top.svg`, at the bottom right. Lay the parts on `docs/assembly-top.pdf` printed at 100 % before soldering.
 
 ## Sizing
 
@@ -104,7 +104,7 @@ Pads of different parts closer than 1.5 mm (`docs/board-fill.txt`): D1–D2, D4�
 
 ## Board
 
-- Single-sided FR-1, 60 x 63 mm, copper on the bottom. 0.4 mm clearance and 0.4 mm signal tracks; the brake current path (VM, PGND, BRAKE_M+, BRAKE_M−) is 1.4 mm.
+- Single-sided FR-1, 60 x 63 mm, copper on the bottom. 0.4 mm clearance and 0.4 mm signal tracks; the brake current path (VM, PGND, BRAKE_M+, BRAKE_M−) is 1.4 mm end to end. BRAKE_M+ runs round the right-hand end of To actuator motor (J33) to reach its upper pole.
 - **Three wire links** (purple in `docs/populate-top.svg`; positions in mm from the top-left corner, seen from the top):
 
 | Link | Net | From | To | Length |
@@ -176,13 +176,14 @@ Nothing yet: not milled.
 
 ## Errata
 
-None recorded: not milled.
+- **The fab files merged at 08:05 on 11 December 2026 (commit 304cf3b) have a 0.4 mm neck in VM**, about 4 mm long, under the driver between the 1.4 mm trunk and the VIN pins (41.2 to 45.4 mm from the left edge, 25.2 mm down, top view). The router narrowed the track to pass C3's pad and nothing checked track width. Fixed in the files that followed by moving R10 and C3 down 0.2 mm; every segment of the four power nets is now 1.4 mm. A board milled from the first files needs a wire soldered along VM from the end of the wide trunk to the VIN pads before any motor current flows.
 
 ## Next rev
 
 - Put the override LED (D3, R6) back.
 - Move C1 next to U1's supply pin.
 - Take up the empty 6 to 7 mm at the top and bottom edges.
+- Have the build fail when a power net has a narrow segment longer than a pad.
 - Redraw `docs/circuit.svg`.
 
 ## Regenerating
