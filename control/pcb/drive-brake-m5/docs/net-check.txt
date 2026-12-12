@@ -1,0 +1,29 @@
+M5 Brake netlist checks (tools/check_nets.py)
+30 parts, 26 nets
+
+1. Footprints
+
+2. Connections
+
+3. Power inputs driven (flags on: +3V3_SENS, +5V, GND, PGND, VM)
+
+4. Output conflicts
+
+5. Cables run 1:1
+  From Core (J30) with Core's To Brake (J13)
+    pin  1  +5V
+    pin  2  BRAKE_CS
+    pin  3  BRAKE_POT
+    pin  4  BRAKE_PWM
+    pin  5  BRAKE_DIR
+    pin  6  BRAKE_FAULT
+    pin  7  +3V3_SENS
+  From Core power (J32) with Core's To Brake power (J15)
+    pin  1  VM
+    pin  2  PGND
+  From Safety (J31) with Safety's To Brake (J42)
+    pin  1  APPLY
+    pin  2  NEUTRAL
+    pin  3  GND
+
+Result: PASS, 0 problems

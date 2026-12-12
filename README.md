@@ -18,6 +18,7 @@ An electric art car on a Taylor-Dunn B 2-48 burden carrier, driven by wire, carr
 | Open work, schedule, decisions, lessons | [`project.html`](project.html) |
 | History: body concepts, the custom drivetrain that was set aside, donor studies | [`history.html`](history.html), [`history/`](history/) |
 | KiCad projects, circuit drawings, bench tests, M2 firmware | [`control/pcb/`](control/pcb/), one folder per board, each with a README |
+| Teensy sketches that belong to no one board (gamepad mapping test and its USB host driver) | [`control/firmware/`](control/firmware/) |
 | Drive board wiring, pin map and parts | [`control/pcb/drive-board-wiring.md`](control/pcb/drive-board-wiring.md) |
 | Walkthrough of the car as received | [`base vehicle/walkthrough/`](base%20vehicle/walkthrough/index.html) |
 | Byron's handover: manuals, datasheets, Mega sketches, commissioning record | [`base vehicle/byron-handover/`](base%20vehicle/byron-handover/) |

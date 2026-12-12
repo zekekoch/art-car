@@ -1,0 +1,428 @@
+(footprint "Pololu_G2_md31_Milled"
+	(version 20260206)
+	(generator "make_fp")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Pololu G2 high-power motor driver 24v13 or 18v17 (board md31a), 20.3 x 33.0 mm, component side up on header pins. Pad names are the names printed on the driver. Pads enlarged for an unplated milled board.")
+	(property "Reference" "REF**"
+		(at 0 -3 0)
+		(layer "F.Fab")
+		(uuid "3ec6d26c-ef4a-5469-920e-e0f588f9396a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Pololu_G2_md31_Milled"
+		(at 0 3 0)
+		(layer "F.Fab")
+		(uuid "9f09f988-c192-5fa4-aec7-94dd4055f306")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -1.27 -1.27)
+		(end 19.05 -1.27)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1f50ed9f-6e60-5780-9bf3-3fe3ff753f70")
+	)
+	(fp_line
+		(start 19.05 -1.27)
+		(end 19.05 31.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f33c8bb4-ba29-52e3-b2d5-c42475726312")
+	)
+	(fp_line
+		(start 19.05 31.75)
+		(end -1.27 31.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8976de32-c1e2-5fab-aef8-8c74c871fabd")
+	)
+	(fp_line
+		(start -1.27 31.75)
+		(end -1.27 -1.27)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "44a015cb-1a48-5df5-a03d-ca31c728b5f4")
+	)
+	(fp_line
+		(start -1.52 -1.52)
+		(end 19.3 -1.52)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "8910e464-53e6-52f5-b7ae-6a3a867c1fb9")
+	)
+	(fp_line
+		(start 19.3 -1.52)
+		(end 19.3 32)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "69e68ef5-c5ae-5fd7-b9f0-a38a02f75cba")
+	)
+	(fp_line
+		(start 19.3 32)
+		(end -1.52 32)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ff06ab31-9fc5-5c3c-ac62-da91e882b9c0")
+	)
+	(fp_line
+		(start -1.52 32)
+		(end -1.52 -1.52)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3e32ad4d-035f-5c6b-a16a-fcc63c304fc5")
+	)
+	(fp_text user "VM"
+		(at 0 2.6 90)
+		(layer "F.Fab")
+		(uuid "9f7dee52-588b-5ab8-b3a4-94b7bb2a8742")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "3V3"
+		(at 2.54 2.6 90)
+		(layer "F.Fab")
+		(uuid "c28f1dad-9f11-50f0-9a08-87a4ea2a3cc6")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "CS"
+		(at 5.08 2.6 90)
+		(layer "F.Fab")
+		(uuid "a622073a-4700-594d-9e46-3e53e638c1e2")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "FLT"
+		(at 7.62 2.6 90)
+		(layer "F.Fab")
+		(uuid "fc689161-040e-577c-a2d9-76e38455b75f")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "SLP"
+		(at 10.16 2.6 90)
+		(layer "F.Fab")
+		(uuid "69428e5a-213c-5deb-a478-2b7b8a35c50e")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "PWM"
+		(at 12.7 2.6 90)
+		(layer "F.Fab")
+		(uuid "ee88c2ea-9c36-5b76-bbcf-ad7fd2c34926")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "DIR"
+		(at 15.24 2.6 90)
+		(layer "F.Fab")
+		(uuid "65564ec6-c196-5d1e-86b8-37f74fd943b3")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at 17.78 2.6 90)
+		(layer "F.Fab")
+		(uuid "c3bedb29-b346-5d4a-bd1c-f0d28975ce40")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "VREF"
+		(at 17.78 7.68 90)
+		(layer "F.Fab")
+		(uuid "2cd5b17a-7501-5641-a634-2dd3f92e736b")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "VIN"
+		(at 0.6 25.34 90)
+		(layer "F.Fab")
+		(uuid "46836380-2100-5864-a0d1-92d398c66eb1")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "OUTA"
+		(at 5.68 25.34 90)
+		(layer "F.Fab")
+		(uuid "1576a9d8-2046-5268-8eca-0c2196e71a2c")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "OUTB"
+		(at 10.76 25.34 90)
+		(layer "F.Fab")
+		(uuid "1ab0d5bd-d40d-5b44-b1c9-479ec3ee0610")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at 15.84 25.34 90)
+		(layer "F.Fab")
+		(uuid "7a2587e1-9c8e-5ca9-a540-23d60f90ffc2")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(pad "VM" thru_hole rect
+		(at 0 0)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e28100c5-d95b-5078-bdab-6c6becbc5e94")
+	)
+	(pad "3V3" thru_hole oval
+		(at 2.54 0)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c27c6d87-6194-5479-9623-4dca07d85395")
+	)
+	(pad "CS" thru_hole oval
+		(at 5.08 0)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "2f4447a1-ac5c-505a-b708-0d024d351f7d")
+	)
+	(pad "FLT" thru_hole oval
+		(at 7.62 0)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f43355c3-d98d-59fa-bbe6-254e706d9695")
+	)
+	(pad "SLP" thru_hole oval
+		(at 10.16 0)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "cf1d804a-e593-5b4b-ae70-74c0e1bc4772")
+	)
+	(pad "PWM" thru_hole oval
+		(at 12.7 0)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "16f8d5d3-303b-56e4-95ab-eda6a3a2a2a9")
+	)
+	(pad "DIR" thru_hole oval
+		(at 15.24 0)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a97e5b44-3626-5b4b-98d6-e929e4080341")
+	)
+	(pad "GNDL" thru_hole oval
+		(at 17.78 0)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9d372ce1-8325-5b29-9b82-db3de01b89ac")
+	)
+	(pad "GNDL" thru_hole oval
+		(at 17.78 2.54)
+		(size 2.2 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e8e3e7b1-54cb-5551-9f13-e2eb6e32ecfb")
+	)
+	(pad "VREF" thru_hole oval
+		(at 17.78 5.08)
+		(size 2.2 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "fe4d23a1-7fc4-515f-aa72-e5e14dd76c11")
+	)
+	(pad "VIN" thru_hole oval
+		(at 0 27.94)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "bc7a2ee0-ebce-5e22-ba10-0871d31bedc2")
+	)
+	(pad "VIN" thru_hole oval
+		(at 2.54 27.94)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "aec92b8e-de88-5210-a73e-43587e23d5fb")
+	)
+	(pad "OUTA" thru_hole oval
+		(at 5.08 27.94)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b7fc8bbd-fb6b-550c-b761-dd01fe62710f")
+	)
+	(pad "OUTA" thru_hole oval
+		(at 7.62 27.94)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6d6dbb26-8bac-5592-8fd3-a5735bd5da29")
+	)
+	(pad "OUTB" thru_hole oval
+		(at 10.16 27.94)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "7134e6b3-6b83-56c7-902e-4c9b763a1ea5")
+	)
+	(pad "OUTB" thru_hole oval
+		(at 12.7 27.94)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "176f0075-d210-5797-94d9-3b10ebdd8a70")
+	)
+	(pad "GND" thru_hole oval
+		(at 15.24 27.94)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6e207687-79ad-503f-8d7c-b6c1ca493ff5")
+	)
+	(pad "GND" thru_hole oval
+		(at 17.78 27.94)
+		(size 1.8 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f0e9844a-4aa5-5bf0-ac9e-1bedceef5aaf")
+	)
+	(pad "GNDL" smd rect
+		(at 17.78 1.07)
+		(size 1.8 4.74)
+		(layers "B.Cu")
+		(uuid "5ca3de9d-7047-5dfd-b6d4-d8b9db76fbf5")
+	)
+	(pad "VIN" smd rect
+		(at 1.27 27.94)
+		(size 4.34 2.6)
+		(layers "B.Cu")
+		(uuid "6368b326-fde3-55fe-baf8-a14daa936ad6")
+	)
+	(pad "OUTA" smd rect
+		(at 6.35 27.94)
+		(size 4.34 2.6)
+		(layers "B.Cu")
+		(uuid "f965ce86-9613-5e73-acec-c3573cbed08e")
+	)
+	(pad "OUTB" smd rect
+		(at 11.43 27.94)
+		(size 4.34 2.6)
+		(layers "B.Cu")
+		(uuid "35820c1b-13ca-58cd-ad70-3c00537003f5")
+	)
+	(pad "GND" smd rect
+		(at 16.51 27.94)
+		(size 4.34 2.6)
+		(layers "B.Cu")
+		(uuid "b906b0b2-84c8-5d68-b515-f66e5c9439ce")
+	)
+	(embedded_fonts no)
+)

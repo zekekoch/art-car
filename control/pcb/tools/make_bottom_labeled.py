@@ -33,6 +33,11 @@ ARGS = [a for a in sys.argv[1:] if a != "--top"]
 PCB, OUT = ARGS[0], ARGS[1]
 CFG = json.load(open(ARGS[2])) if len(ARGS) > 2 and os.path.exists(ARGS[2]) else {}
 b = pcbnew.LoadBoard(PCB)
+def pad_outline(p):
+    try:
+        return p.GetEffectivePolygon(pcbnew.B_Cu, pcbnew.ERROR_INSIDE).Outline(0)
+    except (TypeError, AttributeError):              # KiCad 7 (cloud sessions)
+        return p.GetEffectivePolygon().Outline(0)
 bb = b.GetBoardEdgesBoundingBox()
 OX, OY, W, H = bb.GetLeft() / MM, bb.GetTop() / MM, bb.GetWidth() / MM, bb.GetHeight() / MM
 
@@ -216,7 +221,7 @@ for fp, pads in parts:
             continue
         if p not in pads and not p.IsOnLayer(pcbnew.B_Cu):
             continue
-        o = p.GetEffectivePolygon(pcbnew.B_Cu, pcbnew.ERROR_INSIDE).Outline(0)
+        o = pad_outline(p)
         pts = [(X(o.CPoint(i).x), Y(o.CPoint(i).y)) for i in range(o.PointCount())]
         xs, ys = [q[0] for q in pts], [q[1] for q in pts]
         geo[(fp.GetReference(), p.GetNumber(), c.x, c.y)] = (min(xs), min(ys), max(xs), max(ys))

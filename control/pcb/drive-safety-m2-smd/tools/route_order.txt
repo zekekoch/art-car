@@ -1,0 +1,52 @@
+# Routing order for make_pcb.py; see the comment there. "*" is every net not named, shortest first.
+# A line is a net, or "net: REF.PIN REF.PIN ... | x,y x,y" to route those pads now through the points (mm).
+/LOOP_A
+/+5V: J40.4 F1.1
+/+5V: J40.4 C3.1 U1.1
+# +5V and RESET run side by side between U1's pin rows and out of its left end, to R14 and the programming header
+/+5V@0.4: U1.1 R14.1 | 34.8,22.4 26.4,22.4
+/+5V@0.4: R14.1 J43.2 | 17.5,22.4
+/RESET_N: U1.4 R14.2 | 30.2,23.6 26.4,23.6
+GND: J40.3 R4.2 C3.2 U1.14
+# LOOP_B and a ground track go round the back of From Core (J40), between its pads and the board edge
+/LOOP_B: J7.2 R1.1 | 45.0,44.8 49.8,44.4 49.8,35.5 56.4,33.5 56.4,14.5 52.0,10.0
+GND@0.4: J40.3 R1.2 | 55.4,23.0 55.4,15.0 52.0,12.6
+/LOOP_B: R1.1 R6.1 J9.1
+/NEUTRAL: J40.5 R16.1 J7.3 | 46.0,31.55
+/NEUTRAL: R16.1 J42.2 | 36.9,34.0 32.4,34.0 25.5,34.0 19.5,36.0
+/APPLY: U1.6 R15.1 J42.1
+/ISP_MOSI: U1.7 J43.4 | 21.0,27.4 16.0,27.3
+/ISP_MISO: U1.8 J43.1 | 24.0,19.9 17.0,20.8
+/ISP_SCK: U1.9 J43.3 | 28.4,18.4 25.0,18.4 15.0,19.6 7.2,22.5 7.2,25.5
+/LOOP_C: J9.2 R5.1 R10.1 Q2.1
+/LOOP_C: R10.1 R3.1 R2.1 | 34.6,2.6 29.0,2.6
+/LOOPC_IN
+/LOOPB_IN: R6.2 U1.12 | 37.5,13.8
+/+5V_SAFE: Q2.3 U1.11 | 30.5,12.8
+/+5V_SAFE: Q2.3 R12.1 | 26.0,9.6 17.5,9.6
+/+5V_SAFE: R12.1 R11.1 J41.1 | 10.5,10.4
+/LOOP_LED: R3.2 D1.2 | 24.7,4.6
+# +5V_SAFE reaches R13 on a wire link over the loop tracks
+/+5V_SAFE: Q2.3 R13.1
+/HEARTBEAT: J40.2 R4.1
+/FLT_DRV
+/HB_DRV
+# the heartbeat crosses ground and +5V on a wire link and lands below U1, beside pin 5
+/HEARTBEAT: R4.1 U1.5
+/RESET_N: J43.5 ~
+/SAFE_OK
+*
+# ground: one wire link from the right half of the board to the left, then copper down the left edge and along the bottom
+GND: R8.2 ~
+GND: Q1.1 ~
+GND: R11.2 ~
+GND: J43.6 ~
+GND: J41.2 ~
+GND: D3.1 ~
+GND@0.4: D1.1 ~
+GND@0.4: R2.2 ~
+GND: J42.3 ~
+GND: D4.1 ~
+GND: D2.1 ~
+GND: D5.1 ~
+GND: R16.2 ~

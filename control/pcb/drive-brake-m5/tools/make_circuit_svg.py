@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws docs/circuit.svg: a wired, readable schematic of M5 Brake drive.
+"""Draws docs/circuit.svg: a wired, readable schematic of M5 Brake.
 
 Hand-placed drawing for understanding the circuit. The KiCad schematic and
 docs/netlist.net remain the reference; this file is not checked against them.
@@ -126,207 +126,176 @@ def finish():
     open(out, "w", encoding="utf-8").write("\n".join(o) + "\n")
     print("wrote", os.path.normpath(out))
 
-W, H = 1860, 1580
-start(W, H, "M5 Brake drive: circuit",
-      "Signals run left to right: the Teensy (M1) and the safety module (M2) are at the left, the PA-14P brake actuator at the right. "
+W, H = 2000, 1520
+start(W, H, "M5 Brake: circuit",
+      "Signals run left to right: M1 (Core) and M2 (Safety) are at the left, the actuator at the right. "
       "Orange numbers match the list at the bottom.")
 
-LX, RX = 270, 1560
-AX1, AX2, AY1, AY2 = 700, 940, 170, 650     # U1 mux
-BX1, BX2, BY1, BY2 = 1200, 1440, 170, 650   # U2 H-bridge
+LX, RX = 250, 1660                       # terminal columns
+AX1, AX2, AY1, AY2 = 600, 1050, 330, 560   # U1
+BX1, BX2, BY1, BY2 = 1240, 1500, 150, 620  # U2
 
 # ---- motor supply
-term(LX, 110, "L", "J30.1", "VM", "M1 J15", note="motor supply, 16 AWG")
-wire((LX, 110), (1280, 110), (1280, BY1))
-netlabel(420, 102, "VM")
-dot(1120, 110)
-cap(1120, 110, 160, "C2 470u 50V"); gnd(1120, 160)
-wire((LX, 170), (310, 170), (310, 180)); gnd(310, 180)
-term(LX, 170, "L", "J30.2", "GND", "M1 J15")
+term(LX, 180, "L", "J32.1", "VM", "Core J15.1", note="16 AWG; the lower pole of the WAGO")
+wire((LX, 180), (BX1, 180)); netlabel(400, 172, "VM")
+term(LX, 240, "L", "J32.2", "PGND", "Core J15.2", note="16 AWG; the upper pole")
+wire((LX, 240), (BX1, 240)); netlabel(400, 232, "PGND")
+dot(560, 180); dot(560, 240)
+cap(560, 180, 240, "C2 470µF 50V"); text(540, 200, "+", 14, INK, "middle")
+marker(700, 210, 1)
 
-# ---- U1
-box(AX1, AY1, AX2, AY2)
-text(760, 140, "U1 74HCT157", 15, INK, "start", "bold")
-text(760, 157, "2-way selector (mux)", 12, GREY)
-marker(680, 150, 3)
-pwr(730, AY1, "+5V")
-text(730, AY1 + 16, "16", 12, INK, "middle"); text(730, AY1 + 30, "VCC", 11, GREY, "middle")
-def a_l(y, n, name):
-    text(AX1 + 8, y + 4, f"{n}  {name}", 12)
-def a_r(y, n, name):
-    text(AX2 - 8, y + 4, f"{name}  {n}", 12, INK, "end")
-text(AX1 + 12, 556, "S low: Z = I0 (Teensy)", 11, GREY)
-text(AX1 + 12, 572, "S high: Z = I1 (override)", 11, GREY)
-
-# Teensy inputs
-term(LX, 240, "L", "J30.5", "BRAKE_PWM", "M1 J13")
-wire((LX, 240), (AX1, 240)); a_l(240, 2, "I0a")
-netlabel(580, 232, "BRAKE_PWM")
-dot(340, 240); res(340, 240, 340, 310, "R1 10k"); gnd(340, 310)
-term(LX, 350, "L", "J30.6", "BRAKE_DIR", "M1 J13")
-wire((LX, 350), (AX1, 350)); a_l(350, 5, "I0b")
-netlabel(580, 342, "BRAKE_DIR")
-dot(410, 350); res(410, 350, 410, 420, "R2 10k"); gnd(410, 420)
-marker(480, 212, 1)
-
-# fixed inputs
-a_l(280, 3, "I1a"); wire((AX1, 280), (660, 280)); pwr_left(660, 280, "+5V")
-a_l(460, 11, "I0c"); wire((AX1, 460), (660, 460), (660, 468)); gnd(660, 468)
-a_l(500, 10, "I1c"); wire((AX1, 500), (660, 500)); pwr_left(660, 500, "+5V")
-
-# outputs
-a_r(260, 4, "Za"); wire((AX2, 260), (BX1, 260)); netlabel(1070, 252, "PWM_DRV")
-a_r(370, 7, "Zb"); wire((AX2, 370), (BX1, 370)); netlabel(1070, 362, "DIR_DRV")
-a_r(480, 9, "Zc"); wire((AX2, 480), (960, 480))
-res(960, 480, 1050, 480, "R6 1k")
-led(1050, 480, 550, "#facc15", "D3 yellow"); gnd(1050, 550)
-text(1066, 534, "override active", 11, GREY)
-a_r(560, 12, "Zd"); wire((AX2, 560), (965, 560)); nc(965, 560)
-
-# bottom pins
-BUS = 685
-wire((730, AY2), (730, 760))
-text(730, AY2 - 22, "1", 12, INK, "middle"); text(730, AY2 - 8, "S", 11, GREY, "middle")
-for x, n, name in ((790, 15, "E"), (835, 14, "I0d"), (880, 13, "I1d"), (920, 8, "GND")):
-    wire((x, AY2), (x, BUS))
-    text(x, AY2 - 22, str(n), 12, INK, "middle"); text(x, AY2 - 8, name, 11, GREY, "middle")
-line(790, BUS, 920, BUS)
-for x in (835, 855, 880):
-    dot(x, BUS)
-line(855, BUS, 855, BUS + 10); gnd(855, BUS + 10)
-
-# ---- override inputs from M2
-YN, YA = 760, 880
-term(LX, YN, "L", "J31.2", "NEUTRAL", "M2", note="5 V while the neutral switch is closed")
-wire((LX, YN), (540, YN))
-dot(340, YN); res(340, YN, 340, YN + 70, "R4 10k"); gnd(340, YN + 70)
-dot(480, YN); wire((480, YN), (480, 390), (AX1, 390)); a_l(390, 6, "I1b")
-netlabel(590, 382, "NEUTRAL")
-diode_h(540, 610, YN, "D2 1N4148")
-wire((610, YN), (730, YN))
-dot(650, YN); dot(690, YN)
-res(690, YN, 690, YN + 70, "R5 10k"); gnd(690, YN + 70)
-text(745, YN - 20, "OVERRIDE", 13, NET, "start", "bold")
-text(745, YN - 5, "high when APPLY or NEUTRAL is high", 11, GREY)
-term(LX, YA, "L", "J31.1", "APPLY", "M2", note="5 V = apply the brake now")
-wire((LX, YA), (540, YA))
-dot(340, YA); res(340, YA, 340, YA + 70, "R3 10k"); gnd(340, YA + 70)
-diode_h(540, 610, YA, "D1 1N4148")
-wire((610, YA), (650, YA), (650, YN))
-marker(440, 822, 2)
-wire((LX, 670), (310, 670), (310, 680)); gnd(310, 680)
-term(LX, 670, "L", "J31.3", "GND", "M2")
-
-# ---- +5V in
-wire((LX, 560), (400, 560)); pwr(400, 560, "+5V")
-dot(340, 560); cap(340, 560, 610, "C1 100n"); gnd(340, 610)
-term(LX, 560, "L", "J30.3", "+5V", "M1 J13", note="feeds U1 and every +5V flag")
-
-# ---- U2
+# ---- U2, the driver
 box(BX1, BY1, BX2, BY2)
-text(1300, 140, "U2 Pololu G2 24v13", 15, INK, "start", "bold")
-text(1300, 157, "H-bridge motor driver", 12, GREY)
-marker(1490, 150, 4)
-text(1280, BY1 + 18, "VIN", 12, INK, "middle")
-def b_l(y, name):
+text(1370, 300, "U2 Pololu G2 24v13", 15, INK, "middle", "bold")
+text(1370, 317, "H-bridge motor driver module", 12, GREY, "middle")
+marker(1370, 345, 4)
+for y, name in ((180, "VIN"), (240, "GND (power)"), (370, "DIR"), (450, "PWM")):
     text(BX1 + 8, y + 4, name, 12)
-def b_r(y, name):
+for y, name in ((180, "OUTA"), (240, "OUTB"), (420, "SLP")):
     text(BX2 - 8, y + 4, name, 12, INK, "end")
-b_l(260, "PWM"); b_l(370, "DIR")
-b_l(440, "SLP"); wire((BX1, 440), (1175, 440)); nc(1175, 440)
-text(BX1 + 42, 444, "open: always awake", 11, GREY)
-b_l(500, "3V3"); wire((BX1, 500), (1175, 500)); nc(1175, 500)
-text(BX1 + 42, 504, "output, not used", 11, GREY)
-b_l(580, "VREF")
-res(1110, 580, BX1, 580, "R7 22k")
-wire((1110, 580), (1110, 592)); gnd(1110, 592)
-text(1190, 624, "current limit, about 5 A (placeholder)", 11, GREY, "end")
-b_r(260, "OUTA"); wire((BX2, 260), (RX, 260))
-term(RX, 260, "R", "J2.1", "BRAKE_M+", "actuator motor", note="positive here must retract (brake off)")
-b_r(340, "OUTB"); wire((BX2, 340), (RX, 340))
-term(RX, 340, "R", "J2.2", "BRAKE_M-", "actuator motor", note="16 AWG for both motor wires")
-b_r(500, "VM"); wire((BX2, 500), (1465, 500)); nc(1465, 500)
-text(1477, 504, "output, not used", 11, GREY)
-for x, name in ((1260, "FLT"), (1330, "CS"), (1400, "GND")):
-    text(x, BY2 - 9, name, 12, INK, "middle")
-wire((1400, BY2), (1400, 680)); gnd(1400, 680)
+wire((BX2, 180), (RX, 180)); netlabel(1580, 172, "BRAKE_M+")
+term(RX, 180, "R", "J33.1", "BRAKE_M+", "actuator motor", note="positive here must retract (brake off)")
+wire((BX2, 240), (RX, 240)); netlabel(1580, 232, "BRAKE_M-")
+term(RX, 240, "R", "J33.2", "BRAKE_M-", "actuator motor")
+# SLP pull-up
+wire((BX2, 420), (1570, 420)); netlabel(1535, 438, "SLP")
+res(1570, 350, 1570, 420, "R13 1k")
+line(1560, 350, 1580, 350); text(1570, 344, "+3V3_SENS", 12, INK, "middle")
+# unused pins
+for y, name in ((520, "3V3"), (560, "VM")):
+    text(BX2 - 8, y + 4, name, 12, INK, "end")
+    wire((BX2, y), (BX2 + 25, y)); nc(BX2 + 25, y)
+text(BX2 + 38, 544, "outputs of the module, not used", 11, GREY)
+# bottom pins
+for x, name in ((1280, "VREF"), (1380, "GND"), (1440, "FLT"), (1480, "CS")):
+    text(x, BY2 - 8, name, 11, GREY, "middle")
+res(1280, BY2, 1280, 700, "R7 22k"); gnd(1280, 700)
+netlabel(1250, 640, "VREF")
+marker(1218, 665, 5)
+wire((1380, BY2), (1380, 640)); gnd(1380, 640)
+text(1380, 668, "logic GND", 11, GREY, "middle")
+text(1520, 640, "PGND and GND are joined only", 11, GREY); text(1520, 654, "inside the driver.", 11, GREY)
 
-# ---- fault
-YF = 1010
-wire((1260, BY2), (1260, YF), (LX, YF))
-term(LX, YF, "L", "J30.7", "BRAKE_FAULT", "M1 J13", LARR)
-netlabel(560, YF - 8, "BRAKE_FAULT")
-dot(1100, YF)
-res(1100, YF - 70, 1100, YF, "R8 10k")
-line(1090, YF - 70, 1110, YF - 70); text(1100, YF - 76, "+3V3_SENS", 12, INK, "middle")
-dot(880, YF)
-led(880, YF - 55, YF, "#ef4444", "D4 red, lit on fault")
-res(880, YF - 120, 880, YF - 55, "R9 1k")
-line(870, YF - 120, 890, YF - 120); text(880, YF - 126, "+3V3_SENS", 12, INK, "middle")
-marker(1200, 960, 5)
+# ---- +5V and U1
+term(LX, 295, "L", "J30.1", "+5V", "Core J13.1")
+wire((LX, 295), (700, 295), (700, AY1)); netlabel(350, 287, "+5V")
+dot(440, 295); cap(440, 295, 331, "C1 0.1µF"); gnd(440, 331)
+box(AX1, AY1, AX2, AY2)
+text(825, 425, "U1 74HCT157", 15, INK, "middle", "bold")
+text(825, 442, "two-way selector, 4 channels", 11, GREY, "middle")
+text(825, 456, "S low passes the I0 inputs, S high the I1 inputs", 11, GREY, "middle")
+text(700, AY1 + 16, "16", 12, INK, "middle"); text(700, AY1 + 30, "VCC", 11, GREY, "middle")
+
+# Teensy inputs and outputs to the driver
+for y, net, jp, pi, ch, r, po, out in ((370, "BRAKE_DIR", 5, 14, 4, "R2", 12, "DIR_DRV"),
+                                       (490, "BRAKE_PWM", 4, 5, 2, "R1", 7, "PWM_DRV")):
+    term(LX, y, "L", f"J30.{jp}", net, f"Core J13.{jp}")
+    wire((LX, y), (AX1, y)); netlabel(350, y - 8, net)
+    text(AX1 + 8, y + 4, f"{pi}  {ch}I0", 12)
+    text(AX2 - 8, y + 4, f"{ch}Y  {po}", 12, INK, "end")
+dot(500, 370); res(500, 370, 500, 440, "R2 10k"); gnd(500, 440)
+dot(420, 490); res(420, 490, 420, 560, "R1 10k"); gnd(420, 560)
+marker(300, 330, 2)
+wire((AX2, 370), (BX1, 370)); netlabel(1145, 362, "DIR_DRV")
+wire((AX2, 490), (1140, 490), (1140, 450), (BX1, 450)); netlabel(1190, 442, "PWM_DRV")
+# spare outputs
+for y, name in ((410, "1Y  4"), (430, "3Y  9")):
+    text(AX2 - 8, y + 4, name, 12, INK, "end")
+    wire((AX2, y), (AX2 + 22, y)); nc(AX2 + 22, y)
+text(AX2 + 36, 424, "spare channels, open", 11, GREY)
+
+# bottom pins of U1
+OV = 640
+for x, n, name in ((640, 13, "4I1"), (740, 3, "1I1"), (770, 2, "1I0"), (800, 6, "2I1"), (830, 1, "S")):
+    wire((x, AY2), (x, OV))
+    text(x, AY2 - 22, str(n), 12, INK, "middle"); text(x, AY2 - 8, name, 11, GREY, "middle")
+GB = 590
+for x, n, name in ((930, 15, "E"), (960, 10, "3I1"), (990, 11, "3I0"), (1020, 8, "GND")):
+    wire((x, AY2), (x, GB))
+    text(x, AY2 - 22, str(n), 12, INK, "middle"); text(x, AY2 - 8, name, 11, GREY, "middle")
+line(930, GB, 1020, GB)
+for x in (960, 990):
+    dot(x, GB)
+line(975, GB, 975, GB + 10); gnd(975, GB + 10)
+
+# ---- override from M2
+term(LX, OV, "L", "J31.2", "NEUTRAL", "Safety J42.2")
+wire((LX, OV), (640, OV)); netlabel(350, OV - 8, "NEUTRAL"); dot(640, OV)
+dot(560, OV); wire((560, OV), (560, 600), (540, 600))
+res(440, 600, 540, 600, "R4 10k"); wire((440, 600), (440, 608)); gnd(440, 608)
+diode_h(640, 740, OV, "D2")
+wire((740, OV), (900, OV)); netlabel(865, OV - 8, "OVERRIDE")
+for x in (740, 770, 800, 830, 870):
+    dot(x, OV)
+res(900, OV, 900, 710, "R5 10k"); gnd(900, 710)
+term(LX, 720, "L", "J31.1", "APPLY", "Safety J42.1")
+wire((LX, 720), (560, 720)); netlabel(350, 712, "APPLY")
+diode_h(560, 700, 720, "D1")
+wire((700, 720), (870, 720), (870, OV))
+dot(400, 720); res(400, 720, 400, 790, "R3 10k"); gnd(400, 790)
+marker(780, 690, 3)
+term(LX, 800, "L", "J31.3", "GND", "Safety J42.3")
+wire((LX, 800), (300, 800), (300, 810)); gnd(300, 810)
+text(322, 836, "every ground symbol. From Core (J30) has no ground pin: the logic return to M1 is through the driver and the PGND wire.", 11, GREY)
+
+# ---- fault, right to left
+Y = 930
+wire((1440, BY2), (1440, Y), (LX, Y))
+term(LX, Y, "L", "J30.6", "BRAKE_FAULT", "Core J13.6", LARR)
+netlabel(450, Y - 8, "BRAKE_FAULT")
+dot(700, Y); res(700, Y - 70, 700, Y, "R8 10k")
+line(690, Y - 70, 710, Y - 70); text(700, Y - 76, "+3V3_SENS", 12, INK, "middle")
+dot(950, Y)
+led(950, Y - 55, Y, "#ef4444", "D4 red, lit while low (fault)")
+res(950, Y - 120, 950, Y - 55, "R9 1k")
+line(940, Y - 120, 960, Y - 120); text(950, Y - 126, "+3V3_SENS", 12, INK, "middle")
+marker(1250, Y - 26, 6)
 
 # ---- current sense
-YC = 1090
-wire((1330, BY2), (1330, YC), (1210, YC))
-netlabel(1272, YC - 8, "CS_RAW")
-res(1100, YC, 1210, YC, "R10 10k")
-wire((1100, YC), (LX, YC))
-term(LX, YC, "L", "J30.8", "BRAKE_CS", "M1 J13", LARR)
-netlabel(560, YC - 8, "BRAKE_CS")
-dot(700, YC); cap(700, YC, YC + 50, "C3 100n"); gnd(700, YC + 50)
-text(1155, YC + 22, "40 mV/A + 50 mV. No capacitor directly on CS.", 11, GREY, "middle")
+Y = 1040
+wire((1480, BY2), (1480, Y), (870, Y))
+netlabel(1100, Y - 8, "CS_RAW")
+res(760, Y, 870, Y, "R10 10k")
+wire((760, Y), (LX, Y))
+term(LX, Y, "L", "J30.2", "BRAKE_CS", "Core J13.2", LARR)
+netlabel(450, Y - 8, "BRAKE_CS")
+dot(660, Y); cap(660, Y, Y + 50, "C3 0.1µF"); gnd(660, Y + 50)
+marker(1250, Y - 26, 7)
 
 # ---- position pot
-YS = 1190
-term(LX, YS, "L", "J30.4", "+3V3_SENS", "M1 J13")
-wire((LX, YS), (RX, YS))
-netlabel(450, YS - 8, "+3V3_SENS")
-text(900, YS - 8, "also feeds the +3V3_SENS flags", 11, GREY)
-term(RX, YS, "R", "J2.3", "+3V3_SENS", "pot, top end")
-marker(1490, YS - 30, 6)
-YP = 1250
-term(RX, YP, "R", "J2.4", "POT_WIPER", "pot wiper", LARR)
-wire((RX, YP), (1210, YP))
-res(1100, YP, 1210, YP, "R11 1k")
-wire((1100, YP), (LX, YP))
-term(LX, YP, "L", "J30.9", "BRAKE_POT", "M1 J13", LARR)
-netlabel(450, YP - 8, "BRAKE_POT")
-netlabel(1300, YP + 21, "POT_WIPER")
-dot(1400, YP); res(1400, YP, 1400, YP + 70, "R12 1M"); gnd(1400, YP + 70)
-dot(700, YP); cap(700, YP, YP + 50, "C4 100n"); gnd(700, YP + 50)
-wire((RX, 1320), (1510, 1320), (1510, 1330)); gnd(1510, 1330)
-term(RX, 1320, "R", "J2.5", "GND", "pot, bottom end")
+Y = 1160
+term(LX, Y, "L", "J30.7", "+3V3_SENS", "Core J13.7")
+wire((LX, Y), (RX, Y)); netlabel(450, Y - 8, "+3V3_SENS")
+text(560, Y + 16, "feeds every +3V3_SENS flag", 11, GREY)
+term(RX, Y, "R", "J34.1", "+3V3_SENS", "pot, high end")
+marker(1250, Y - 26, 8)
+Y = 1220
+term(RX, Y, "R", "J34.2", "POT_WIPER", "pot wiper", LARR)
+wire((RX, Y), (870, Y))
+res(760, Y, 870, Y, "R11 1k")
+wire((760, Y), (LX, Y))
+term(LX, Y, "L", "J30.3", "BRAKE_POT", "Core J13.3", LARR)
+netlabel(450, Y - 8, "BRAKE_POT"); netlabel(1300, Y + 21, "POT_WIPER")
+dot(1040, Y); res(1040, Y, 1040, Y + 70, "R12 1M"); gnd(1040, Y + 70)
+dot(660, Y); cap(660, Y, Y + 50, "C4 0.1µF"); gnd(660, Y + 50)
+wire((RX, 1290), (1620, 1290), (1620, 1300)); gnd(1620, 1300)
+term(RX, 1290, "R", "J34.3", "GND", "pot, low end")
 
 # ---- what each stage does
-bx, by = 40, 1400
+bx, by = 40, 1345
 for i, t in enumerate((
     "What each stage does",
-    "1. BRAKE_PWM and BRAKE_DIR arrive from the Teensy at 3.3 V. R1 and R2 pull them low,",
-    "    so a Teensy in reset commands no drive.",
-    "2. APPLY and NEUTRAL arrive from M2 at 5 V. R3 and R4 hold them low when J31 is unwired.",
-    "    D1 and D2 combine them into OVERRIDE (R5 holds it low).",
-    "3. U1 passes the Teensy's PWM and DIR while OVERRIDE is low. When it goes high, PWM is tied",
-    "    to 5 V, DIR copies NEUTRAL, and D3 lights.",
-    "4. U2 switches VM onto the actuator. DIR high makes J2.1 positive. PWM low brakes the motor.",
-    "    R7 sets the current limit.",
-    "5. FLT pulls BRAKE_FAULT low on a fault and lights D4. CS reaches the Teensy through R10 + C3.",
-    "6. Position pot: sensor 3.3 V out, wiper back through R11 + C4. R12 pulls a broken wiper wire to 0 V.",
+    "1. VM and PGND come from M1 on their own 16 AWG pair. C2 holds the supply up while the motor starts and reverses.",
+    "2. BRAKE_PWM and BRAKE_DIR arrive from the Teensy at 3.3 V. R1 and R2 pull them low, so a Teensy in reset commands no drive.",
+    "3. APPLY and NEUTRAL from M2 are joined by D1 and D2 into OVERRIDE, U1's select. Low: the Teensy's PWM and DIR pass. High: PWM is held on",
+    "    (it is OVERRIDE itself) and DIR is NEUTRAL, so APPLY extends the actuator and NEUTRAL retracts it. R3 to R5 hold all three low with M2 unplugged.",
+    "4. U2 switches VM onto the motor: DIR high makes OUTA positive. With PWM low it brakes the motor (both outputs low).",
+    "5. R7 from VREF to ground sets the current limit. Limit in amps = (VREF - 0.05 V) / 0.04. 22 k is a placeholder, about 5 A.",
+    "6. FLT pulls low on a fault. R8 pulls it up to 3.3 V for the Teensy, and D4 lights while it is low. R13 holds SLP high so the driver stays awake.",
+    "7. CS gives 40 mV per amp plus about 50 mV. R10 keeps C3 off the pin itself, as Pololu asks.",
+    "8. The pot runs from the sensor 3.3 V. Its wiper returns through R11 and C4. R12 pulls a broken wiper wire to 0 V, so a near-zero reading is a fault.",
 )):
-    text(bx, by + i * 15 + (i + 1) // 2 * 4 if i else by, t, 13 if i else 14, INK, "start", "bold" if i == 0 else "normal")
-
-# ---- truth table
-tx, ty = 880, 1400
-text(tx, ty, "Who drives the H-bridge", 14, INK, "start", "bold")
-cols = (0, 75, 165, 275, 385)
-rows = (("APPLY", "NEUTRAL", "driver PWM", "driver DIR", "result"),
-        ("low", "low", "Teensy", "Teensy", "normal closed-loop braking"),
-        ("high", "low", "held on", "low", "extend at the current limit (brake on)"),
-        ("any", "high", "held on", "high", "retract to the actuator's limit switch (brake off)"))
-for r, row in enumerate(rows):
-    for cx, cell in zip(cols, row):
-        text(tx + cx, ty + 28 + r * 24, cell, 13, NET if r == 0 else INK, "start", "bold" if r == 0 else "normal")
-line(tx, ty + 36, tx + 700, ty + 36, 1, GREY)
-text(tx, ty + 28 + 4 * 24 + 6, "With J31 unwired, APPLY and NEUTRAL both read low and the Teensy always has control.", 12, GREY)
-text(tx, ty + 28 + 5 * 24 + 2, "Not drawn: H1-H4, M3 mounting holes, no electrical connection.", 12, GREY)
+    text(bx, by + i * 19, t, 13 if i else 14, INK, "start", "bold" if i == 0 else "normal")
+text(bx, by + 10 * 19 + 4, "Not drawn: H1-H4, M3 mounting holes, no electrical connection. The three wire links are part of the GND and NEUTRAL nets.", 12, GREY)
 
 finish()
