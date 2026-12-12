@@ -25,7 +25,7 @@ Stages, in order: **drawn** (schematic passes ERC) → **laid out** (board passe
 
 | Board | Rev | Folder | Stage | Notes |
 |---|---|---|---|---|
-| M1 Core | A | `control/pcb/drive-core-m1` | bench-tested, 2 Dec 2026 | Teensy 4.1; the fitted one died 12 Dec 2026 with M5's reversed U1 (M5 README, Errata); check the board's rails before fitting the spare. A link pad bridged to SDA on 3 Dec; other tight link pads are listed in its README. |
+| M1 Core | A | `control/pcb/drive-core-m1` | bench-tested, 2 Dec 2026, except CAN | Teensy 4.1; the fitted one died 12 Dec 2026 with M5's reversed U1 (M5 README, Errata); check the board's rails before fitting the spare. U4 (CAN transceiver) fitted 4 Dec 2026, not yet tested: README, Bench test: CAN, sketch `docs/m1_can_test`. A link pad bridged to SDA on 3 Dec; other tight link pads are listed in its README. |
 | M2 Safety (ATtiny84A) | A | `control/pcb/drive-safety-m2-revA` | bench-tested, 2 Dec 2026; system-tested with M1 and M3, 3 Dec 2026 | The board in use. A redesign around the ATtiny1614 is planned and deferred. |
 | M2 Safety, surface-mount layout | A | `control/pcb/drive-safety-m2-smd` | routed, 5 Dec 2026; not ready to mill | Rev A's circuit on 58 x 47 mm (rev A is 92 x 80 mm): SOIC ATtiny84A and 1206 parts on the copper side, 4 wire links. DRC clean; 15 mill-gap places still to clear (README, Still to do). Size estimate for M1 to M4 together: `control/pcb/four-boards-size-estimate.md` (two blanks). |
 | M2 Safety (74HCT123) | A | `control/pcb/drive-safety-m2-hct123` | drawn | No-code fallback. Not planned to be built. |
