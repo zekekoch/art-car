@@ -53,6 +53,9 @@
 </figure><figure>
   <a href="../../control/pcb/drive-brake-m5/docs/board-bottom-labeled.svg"><img src="../../control/pcb/drive-brake-m5/docs/board-bottom-labeled.svg" alt="M5 Brake, copper side with tracks, parts and pins named"></a>
   <figcaption>The copper side again, for probing: tracks and connector pins named. The same from the part side: <a href="../../control/pcb/drive-brake-m5/docs/board-top-labeled.svg">board-top-labeled.svg</a>. The wire links and their positions are in the <a href="../../control/pcb/drive-brake-m5/README.md">README</a>, under Board.</figcaption>
+</figure><figure>
+  <a href="../../control/pcb/drive-brake-m5/docs/driver-pinout.svg"><img src="../../control/pcb/drive-brake-m5/docs/driver-pinout.svg" alt="Pololu G2 driver pins as fitted on M5, seen from the top, with the net each pin connects to"></a>
+  <figcaption>The Pololu driver (U2) as it sits on M5, from the top: every pin with its name, its net on M5 and where that goes. Power end (VIN, OUTA, OUTB, GND) towards the top edge, logic end (VM, 3V3, CS, FLT, SLP, PWM, DIR, GND) towards the bottom, VREF beside the logic GND. The two GNDs differ: the power-end pair is PGND, the logic-end pin is logic GND; they meet only inside the driver.</figcaption>
 </figure>
 <p>Parts from the netlist:</p>
 <div class="scroll"><table>
@@ -85,6 +88,7 @@
 <tr><td><a href="../../control/pcb/drive-brake-m5/docs/board.svg">board.svg</a></td><td>Copper and parts</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/docs/populate-top.svg">populate-top.svg</a> · <a href="../../control/pcb/drive-brake-m5/docs/populate-bottom.svg">populate-bottom.svg</a></td><td>Placement sheets for soldering each side</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/docs/board-bottom-labeled.svg">board-bottom-labeled.svg</a> · <a href="../../control/pcb/drive-brake-m5/docs/board-top-labeled.svg">board-top-labeled.svg</a></td><td>Each side with every track, part and pin named, for probing</td></tr>
+<tr><td><a href="../../control/pcb/drive-brake-m5/docs/driver-pinout.svg">driver-pinout.svg</a></td><td>The Pololu driver's pins on M5 and where each goes</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/docs/connector-labels.pdf">connector-labels.pdf</a></td><td>Stick-on connector labels for 1/2 in DYMO tape</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/drive-brake-m5.kicad_pro">drive-brake-m5.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
 <tr><td><a href="../../control/pcb/drive-brake-m5/docs/netlist.net">netlist.net</a></td><td>Netlist</td></tr>

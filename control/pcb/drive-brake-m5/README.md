@@ -126,6 +126,7 @@ Pads of different parts closer than 1.5 mm (`docs/board-fill.txt`): D1â€“D2, D4â
 | `fab/drive-brake-m5-B_Cu.gbr`, `fab/drive-brake-m5-Edge_Cuts.gbr` | Copper and outline for the mill |
 | `fab/drive-brake-m5.xln`, `fab/drive-brake-m5.txt` | Drill file (Excellon, mm), the same data under both names |
 | `docs/connector-labels.pdf` | Stick-on pin and name labels for the connectors, one strip of 1/2 in DYMO tape (`scripts/make_connector_labels.py --board m5`). From Core (J30) gets one piece for each half; the two WAGO pieces are at 3.5 mm pitch |
+| `docs/driver-pinout.svg` | The Pololu driver's pins as fitted, top view, each with its net and where it goes (`tools/make_driver_pinout_svg.py`) |
 | `docs/circuit.svg` | The circuit redrawn for reading (`tools/make_circuit_svg.py`, hand-placed; checked by eye against the netlist on 11 December 2026, not by a tool) |
 | `docs/board-bottom-labeled.svg`, `docs/board-top-labeled.svg` | Each side with every track, part and connector pin named, for probing. Names and colours from `tools/bottom_labels.json` |
 | `docs/populate-top.svg`, `docs/populate-bottom.svg` | What goes where, each side |
