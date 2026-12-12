@@ -9,6 +9,7 @@ Read `docs/status.md` for which folder is the current revision of each module be
 - A connector has exactly as many pins as wires that leave it: no unconnected position, no duplicate of a net as a spare. The boards are built by hand and every connector is crimped by hand, so a cable should be one multi-conductor wire that fills its housing, with no skipped position or loose strand. Where there is a choice, take the one that is simpler to build and to cable (Zeke, 5 December 2026; M3 rev B's J63 pin 4 and J64 pin 3 are the examples).
 - 1206 for surface-mount passives. DIP or through-hole where Zeke has the part or routing needs the room.
 - Write values as his bins have them: 0.1 µF, not 100 nF.
+- A module's connector to Core runs the same way as its partner on Core, so a flat 1:1 cable between them neither crosses nor twists. Core's module connectors sit on M1's bottom edge with pin 1 at the left. M3 rev B gets it right: its M1 connector (J60) runs up M3's left edge with pin 1 at the bottom, so M3 turned a quarter-turn clockwise sits below M1 with a straight cable. M2 rev A (J40) and M4 rev A (J20) run down the left edge with pin 1 at the top instead, so their cables flip over, and M4's two 5-pin halves also cross (Zeke, 4 December 2026). Do it M3's way, and before laying out a module write down where it sits relative to M1 and check the cable path as well as the pin order.
 - Describe a board from its current README and files. M1 is mostly surface-mount with some through-hole; do not call the boards all through-hole.
 
 ## Layout
