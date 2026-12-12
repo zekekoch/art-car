@@ -1,0 +1,18 @@
+Qty,Refs,Value,Footprint,MPN,Note
+3,C1 C3 C4,100n,Capacitor_SMD:C_1206_3216Metric,,
+1,C2,470u 50V,m5_brake:CP_D10_P5_Milled,Panasonic ECA-1HM471,Close to the driver's VIN and GND
+1,D1,1N4148,m5_brake:DO-35_P17.78_Milled,1N4148,Leads formed 0.7 in apart: it bridges tracks
+1,D2,1N4148,m5_brake:DO-35_P15.24_Milled,1N4148,Leads formed 0.6 in apart: it bridges tracks
+1,D4,red,m5_brake:LED_D3_Milled,Kingbright WP710A10ID,Lit while the driver reports a fault
+1,J30,From Core,m5_brake:SL_1x07_Split_4_3_Milled,Molex 70543-0003 + Molex 70543-0002,
+1,J31,From Safety,m5_brake:SL_1x03_Milled,Molex 70543-0002,
+1,J32,From Core power,m5_brake:WAGO_2601_1x02_Horizontal_Milled,WAGO 2601-1102,16 AWG
+1,J33,To actuator motor,m5_brake:WAGO_2601_1x02_Horizontal_Milled,WAGO 2601-1102,16 AWG. Pin 1 positive must retract (brake off)
+1,J34,To actuator pot,m5_brake:SL_1x03_Milled,Molex 70543-0002,
+7,R1 R2 R3 R4 R5 R8 R10,10k,Resistor_SMD:R_1206_3216Metric,,
+1,R7,22k,Resistor_SMD:R_1206_3216Metric,,"Placeholder, about 5 A. Set after the stall-current test"
+2,R9 R11,1k,Resistor_SMD:R_1206_3216Metric,,
+1,R12,1M,Resistor_SMD:R_1206_3216Metric,,
+1,R13,1k,Resistor_SMD:R_1206_3216Metric,,Holds the driver awake: the first md31a boards pull SLP low
+1,U1,74HCT157,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,TI SN74HCT157DR,
+1,U2,Pololu G2 24v13,m5_brake:Pololu_G2_md31_Milled,Pololu 2992,

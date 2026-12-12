@@ -1,0 +1,7 @@
+drive-safety-m2-smd.kicad_pcb: 58 x 47 mm, parts 429 mm2, parts' share 16 %
+  empty margin: left 3.6, top 2.4, right 3.6, bottom 3.6 mm
+  at 25 % the parts would need 1715 mm2
+  share inside the parts' extent: 21 %
+  nearest neighbour: median 1.7 mm, widest 5.2 mm
+  note: further than 5 mm from any other part: J43 (5.2 to R11)
+  WARNING: closer than 1.5 mm: R2-R3 (1.5)
