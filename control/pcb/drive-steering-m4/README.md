@@ -2,7 +2,7 @@
 
 Module 4 of 5 for the Loha Dragon drive controller. It sits between the Teensy on M1 Core and the CL86T steering driver: step, direction and enable go out, alarm and in-position come back, and the steering angle pot is filtered on its way to the Teensy.
 
-**Status:** milled and populated, reported 4 December 2026; not yet tested. Laid out 3 December 2026: ERC 0 violations, DRC 0 violations, 0 unconnected, 0 schematic parity issues (KiCad 10.0.8). Bench sketch: `docs/m4_bench_test/m4_bench_test.ino`.
+**Status:** populated, 4 December 2026; the unpowered checks passed, the powered bench test is still to do (Test log). Milled 4 December 2026; one bridge beside R10 cut by hand (Errata). Laid out 3 December 2026: ERC 0 violations, DRC 0 violations, 0 unconnected, 0 schematic parity issues (KiCad 10.0.8). Bench sketch: `docs/m4_bench_test/m4_bench_test.ino`.
 
 M4 and M5 Brake stay separate boards (decision of 3 December 2026 in `project.html`).
 
@@ -20,6 +20,7 @@ M4 and M5 Brake stay separate boards (decision of 3 December 2026 in `project.ht
 | `docs/populate-top.svg`, `docs/populate-bottom.svg` | Placement sheets for soldering each side, with the wire links listed |
 | `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | Print at 100 % to lay parts on; the bottom one is mirrored, as the copper is seen |
 | `docs/board-bottom-labeled.svg`, `docs/board-top-labeled.svg` | Each side with every track, part and connector pin named, for probing. Names and colours from `tools/bottom_labels.json` |
+| `docs/connector-labels.pdf` | Stick-on pin and name labels for the three headers, one strip of 1/2 in DYMO tape (`scripts/make_connector_labels.py --board m4`). From Core (J20) gets one piece for each 5-pin half |
 | `docs/schematic.pdf`, `docs/circuit.svg` | Schematic, and the circuit redrawn for reading |
 | `docs/netlist.net`, `docs/bom.csv` | Netlist and parts list |
 | `docs/erc-report.txt`, `docs/drc-report.txt`, `docs/net-check.txt` | Check results |
@@ -110,32 +111,63 @@ Checked against `control/orders/digikey-parts-owned.md` on 3 December 2026.
 
 ## Bench test
 
-`docs/m4_bench_test/m4_bench_test.ino` runs on M1's Teensy with M1's Steering connector (J12) plugged into From Core (J20) and M1 powered from its Power in (J1); USB alone leaves +5V off. Open the Serial Monitor and type `?`. It sets STEP, DIR and ENA to static levels for the meter checks (`1`, `2`, `3`), sends single slow pulses (`p`), makes ramped moves that never pass a soft limit (one gearbox output turn each side of zero by default), and prints every change of ALARM and INPOS as it happens, stopping the steps if ALARM changes.
+Steps 1 to 4 need neither the driver nor the motor. Steps 5 to 7 are at the car.
 
-0. Before connecting: check the driver's 5V / 24V selector is on 5V, SW6 on Close and SW8 on (see Driver settings).
-1. Power from M1 with the driver unplugged: all three outputs read 5 V through a 1 k test resistor to 5 V, both LEDs off.
-2. Hold the Teensy in reset: outputs unchanged. A Teensy 4 has no reset button; pressing its program button puts it in the bootloader, which leaves the pins floating the same way.
-3. Connect the driver: the motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.
-4. **Alarm polarity.** With the driver powered and holding, note the alarm LED (D1) and read ALARM at the Teensy. Then hold the shaft or pull a motor phase until the driver faults (its own red LED blinks a code; 7 blinks is a following error) and read both again. Record which state is healthy in the Test log, then set the firmware polarity and D1's colour to match (below).
+1. **Unpowered, with a meter.** No short between +5V, +3V3, +3V3_SENS and GND (From Core, J20 pins 6, 8, 10 and 7). +3V3_SENS (J20 pin 10) is open to both POT_WIPER (To angle pot, J4 pin 2) and STEER_POT (J20 pin 9): this checks the cut beside R10 (Errata). Each wire link, L1 to L5, reads continuous end to end.
+2. **Power from M1 with the driver unplugged.** +5V_DRV (To CL86T, J3 pin 1) reads 5 V, which proves F1. STEP_N, DIR_N and ENA_N (J3 pins 2 to 4) each read 5 V through a 1 k test resistor to 5 V. Both LEDs are off.
+3. **Hold the Teensy in reset:** outputs unchanged.
+4. **Stand in for the driver and the pot.**
+   - Outputs: with the Teensy pins floating or set as inputs, ground STEP, DIR and ENA in turn (J20 pins 1 to 3, to GND on J20 pin 7). The matching output (J3 pins 2 to 4) drops to near 0 V.
+   - Alarm: short ALARM_IN (J3 pin 5) to GND (J3 pin 7). The alarm LED (D1) lights and ALARM (J20 pin 4) falls from 3.3 V to near 0 V.
+   - In-position: short INPOS_IN (J3 pin 6) to GND (J3 pin 7). The in-position LED (D2) lights and INPOS (J20 pin 5) falls the same way.
+   - Angle pot: put any pot on To angle pot (J4). STEER_POT (J20 pin 9) follows the wiper, and reads 0 V with the pot unplugged.
+   - Optional, with a scope: have the Teensy toggle STEP and look for clean pulses on STEP_N (J3 pin 2), the 1 k to 5 V still fitted.
+5. Before connecting the driver: check its 5V / 24V selector is on 5V, SW6 on Close and SW8 on (see Driver settings).
+6. Connect the driver: the motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.
+7. **Alarm polarity.** With the driver powered and holding, note the alarm LED (D1) and read ALARM at the Teensy. Then hold the shaft or pull a motor phase until the driver faults (its own red LED blinks a code; 7 blinks is a following error) and read both again. Record which state is healthy in the Test log, then set the firmware polarity and D1's colour to match (below).
+
+`docs/m4_bench_test/m4_bench_test.ino` runs on M1's Teensy with M1's Steering connector (J12) plugged into From Core (J20) and M1 powered from its Power in (J1); USB alone leaves +5V off. Open the Serial Monitor and type `?`. It sets STEP, DIR and ENA to static levels for the meter checks of steps 2 and 3 (`1`, `2`, `3`), sends single slow pulses (`p`), makes ramped moves that never pass a soft limit (one gearbox output turn each side of zero by default), and prints every change of ALARM and INPOS as it happens, stopping the steps if ALARM changes. It is for steps 2, 3, 6 and 7. Written 4 December 2026 and checked for syntax on a laptop compiler only; not yet built with Teensyduino or run.
 
 ## Not yet known
 
-- **Which state the alarm output rests in.** Two sources disagree. This design was drawn assuming the output conducts (ALARM low) only on a fault. Byron's handover notes (`base vehicle/byron-handover/Programming Architecture/Development_Priorities.md`, P0-A) say it conducts in normal running and goes open on a fault, so ALARM reads high on a fault; that is the fail-safe way round, because a broken alarm wire then also reads as a fault. The board works either way; only the firmware polarity and the meaning of D1 change. D1 lights while ALARM is low: if Byron is right it lights while the driver is healthy, so fit a green LED there instead of red. D1 is a 3 mm LED, so the swap needs no layout change. Bench test step 4 settles it.
+- **Which state the alarm output rests in.** Two sources disagree. This design was drawn assuming the output conducts (ALARM low) only on a fault. Byron's handover notes (`base vehicle/byron-handover/Programming Architecture/Development_Priorities.md`, P0-A) say it conducts in normal running and goes open on a fault, so ALARM reads high on a fault; that is the fail-safe way round, because a broken alarm wire then also reads as a fault. The board works either way; only the firmware polarity and the meaning of D1 change. D1 lights while ALARM is low: if Byron is right it lights while the driver is healthy, so fit a green LED there instead of red. D1 is a 3 mm LED, so the swap needs no layout change. Bench test step 7 settles it.
 - **Whether in-position pulls low when in position or when moving.** The in-position LED (D2) will show it on the bench.
 
 ## Test log
 
 Newest first. A result reported without a reading is recorded as "passed, as reported".
 
-Nothing yet: milled and populated (reported 4 December 2026), not yet tested.
+| Date | Test | Result |
+|---|---|---|
+| 4 December 2026 | Bench test step 1, unpowered: no short between the supplies and GND, the cut beside R10 open, wire links L1 to L5 continuous | Passed, as reported (Zeke). Board populated the same day. Steps 2 to 7 not yet done. |
 
 ## Errata
 
-None found yet.
+- **Hairline bridge beside R10, cut by hand (Zeke, 4 December 2026).** The mill left a sliver of copper between an R10 pad and the +3V3_SENS track that passes it. Zeke cut it with a knife. Bantam's preview shows it before cutting: a small wing on the pad and a bump on the track, pointing at each other. The gap there runs from 0.93 mm at R10's POT_WIPER pad to 1.02 mm at its STEER_POT pad, so it crosses 1.00 mm, twice Bantam's 0.50 mm trace clearance, and the end mill cuts a little narrower than Bantam assumes (`docs/bench.md`). That this is the cause is a guess from this one bridge: M1, M2 and M3 rev B have 33 to 75 gaps of this width each and no other is known to have bridged.
+- **Looking for the cause.** A first guess was the width of the gap, about twice Bantam's 0.50 mm trace clearance; the board has 32 gaps between two nets of 0.90 to 1.20 mm, far too many for that to be it.
+
+  Zeke looked at the five pad-to-track gaps of 0.95 to 1.05 mm other than R10's on 4 December 2026 (U1 pin 8 to ENA, J20 pin 6 to GND, F1 pin 2 to STEP, J20 pin 1 to DIR, U1 pin 4 to DIR): all clean, as reported. At U1 pin 4 he could see the mill had used the 1/64" end mill. His guess is that at R10 Bantam used the 1/32" end mill instead. The board file fits that: four of the five clean places have a gap too narrow for the 1/32" end mill (under 0.794 mm) within 0.7 mm of them, so the 1/64" end mill cuts there anyway; R10 has none within 13 mm. F1 pin 2 is the exception, 6.2 mm from the nearest such gap and clean. Confirmed in Bantam's preview the same day: with "Use detail tool everywhere" ticked, the wing and bump beside R10 are gone. The cause is the 1/32" end mill, not the 1.00 mm gap as first guessed above.
+
+- **From Core (J20) runs the opposite way to Core's Steering connector (J12) (Zeke, 4 December 2026).** J20 runs down M4's left edge with pin 1 at the top; J12 runs along M1's bottom edge with pin 1 at the left. Laid side by side with the connectors facing, the pin 1 ends land at opposite ends, so the 1:1 cable's two 5-pin halves cross and each ribbon flips over. Electrically it is right as long as each half is 1:1 and STEP to INPOS goes to STEP to INPOS: SL housings are keyed, so a half cannot go in backwards, but the two halves are both 5-pin and fit either header. Swapping them puts +5V, GND and +3V3 on the Teensy's STEP to INPOS pins. Before power, beep M1's J12 to M4's J20 pin 1 to pin 1 (STEP), pin 6 to pin 6 (+5V) and pin 7 to pin 7 (GND). Label the cable halves.
 
 ## Next rev
 
 - **Try an octal buffer with inputs on one side and outputs on the other** in place of U1, such as the SN74AHCT245DW already on hand (`control/orders/digikey-parts-owned.md`). STEP, DIR and ENA could then run straight through, which would remove the DIR link (L1). Check its output current against the CL86T's optocoupler inputs first.
+
+- **Give four pad-to-track gaps more room** (`control/pcb/CLAUDE.md`, Layout; `docs/gap-check.txt`). These are the gaps the 1/32" end mill cuts alone; move each track to 1.3 mm or more from the pad. There is open board beside all four. R10's two are the pair that bridged (Errata); the other two were not bridged on the milled board.
+
+  | Gap, mm | Pad | Track | At (x, y) |
+  |---|---|---|---|
+  | 0.81 | +3V3 (R2 pin 1) | ENA | 13, 15 |
+  | 0.93 | POT_WIPER (R10 pin 1) | +3V3_SENS | 33, 46 |
+  | 1.00 | +5V_DRV (F1 pin 2) | STEP | 35, 5 |
+  | 1.02 | STEER_POT (R10 pin 2) | +3V3_SENS | 31, 46 |
+
+- **No gap band to route around.** The first idea, keeping every gap between two nets out of 0.9 to 1.2 mm, is dropped: the bridge came from the 1/32" end mill in one kind of place, not from that width of gap. A trial on 4 December 2026 gave a scratch copy of the router a forbidden band (no other net's copper 0.85 to 1.25 mm from a track or pad) and routed rev A's placement. With rev A's hand-placed waypoints, which were set for the old spacing, 40 connections failed. With no waypoints at all, the old rule left 9 connections unrouted and 37 gaps in the band; the band rule left 13 unrouted and 1 gap in the band. So the rule can be routed to, at the cost of redoing the waypoints, and it makes the router's job somewhat harder. The router change is not in this folder.
+
+- **Pull the outline in and the parts together.** Rev A is 70 x 58 mm with its parts on 9 % of it, and on 13 % of the area the parts themselves span (`../tools/board_fill.py`, 4 December 2026; M1 is 19 % and 25 %). The bottom 9.6 mm is empty, and R10 and C4 sit 7.4 mm from any other part. From Core (J20) is 27.4 mm long, and To CL86T (J3) with To angle pot (J4) below it come to about the same, so roughly 42 x 36 mm is an estimate of where it could land. That figure has not been laid out. Start there and grow it if it will not route with rev A's five links (`control/pcb/CLAUDE.md`, Sizing). The alarm LED (D1) and in-position LED (D2) each sit about 1 mm from their resistor (R6, R9) on a different net; open those to 1.5 mm.
+
+- **Turn From Core (J20) to match Core's Steering connector (J12).** Run it up M4's left edge with pin 1 at the bottom, as M3 rev B's M1 connector (J60) does, keeping J12's pin order. Turned a quarter-turn clockwise, M4 then sits below M1 the same way as M3 and takes a straight 1:1 cable with no cross or flip (`control/pcb/CLAUDE.md`, Parts and connectors). Where M4 goes in the enclosure is not decided yet; check the cable path against it before routing.
 
 ## Regenerating
 

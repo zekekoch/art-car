@@ -1,2922 +1,916 @@
 (export
 	(version "E")
 	(design
-		(source "/Users/zeke/dev/art-car/base vehicle/pcb/drive-brake-m5/drive-brake-m5.kicad_sch")
-		(date "2026-11-11T13:38:39")
-		(tool "Eeschema 10.0.8")
-		(sheet
-			(number "1")
-			(name "/")
-			(tstamps "/")
-			(title_block
-				(title "Drive controller: M5 Brake drive")
-				(company "Loha Dragon base vehicle")
-				(rev "A")
-				(date "2026-11-11")
-				(source "drive-brake-m5.kicad_sch")
-				(comment
-					(number "1")
-					(value "Pololu G2 H-bridge for the PA-14P, hardware override mux, current limit, fault and sense")
-				)
-				(comment
-					(number "2")
-					(value "Module 5 of 5; single-sided, sized for the Othermill")
-				)
-				(comment
-					(number "3")
-					(value "")
-				)
-				(comment
-					(number "4")
-					(value "")
-				)
-				(comment
-					(number "5")
-					(value "")
-				)
-				(comment
-					(number "6")
-					(value "")
-				)
-				(comment
-					(number "7")
-					(value "")
-				)
-				(comment
-					(number "8")
-					(value "")
-				)
-				(comment
-					(number "9")
-					(value "")
-				)
-			)
-		)
+		(source "drive-brake-m5.kicad_sch")
+		(tool "tools/make_sch.py --netlist")
 	)
 	(components
 		(comp
-			(ref "C1")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_1206_3216Metric")
-			(description "Unpolarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "7f65249a-deae-5111-8486-6b083b7eb4a9")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C2")
-			(value "470u 50V")
-			(footprint "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm")
-			(description "Polarized capacitor")
-			(fields
-				(field
-					(name "Note") "Close to the driver's VIN and GND")
-				(field
-					(name "Footprint") "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Polarized capacitor")
-			)
-			(libsource
-				(lib "Device")
-				(part "C_Polarized")
-				(description "Polarized capacitor")
-			)
-			(property
-				(name "Note")
-				(value "Close to the driver's VIN and GND")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "CP_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "78f74c06-d641-5d18-b614-4c0a98ef72c3")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C3")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_1206_3216Metric")
-			(description "Unpolarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "37ca13f3-dc57-57dc-9e86-5b97edf5d490")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C4")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_1206_3216Metric")
-			(description "Unpolarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "9f556c24-3778-5554-b592-eebd88c5b52c")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D1")
-			(value "1N4148")
-			(footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-			(description "Diode")
-			(fields
-				(field
-					(name "Footprint") "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Diode")
-			)
-			(libsource
-				(lib "Device")
-				(part "D")
-				(description "Diode")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "diode")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "TO-???* *_Diode_* *SingleDiode* D_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "33ea3f00-e50a-5afb-8489-afb2d1b75a8a")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D2")
-			(value "1N4148")
-			(footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-			(description "Diode")
-			(fields
-				(field
-					(name "Footprint") "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Diode")
-			)
-			(libsource
-				(lib "Device")
-				(part "D")
-				(description "Diode")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "diode")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "TO-???* *_Diode_* *SingleDiode* D_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "21223e63-f09c-5a21-8571-f92c705c1855")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D3")
-			(value "yellow")
-			(footprint "LED_THT:LED_D3.0mm")
-			(description "Light emitting diode")
-			(fields
-				(field
-					(name "Note") "Lit while an override is active")
-				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Light emitting diode")
-			)
-			(libsource
-				(lib "Device")
-				(part "LED")
-				(description "Light emitting diode")
-			)
-			(property
-				(name "Note")
-				(value "Lit while an override is active")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "LED diode")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "LED* LED_SMD:* LED_THT:*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "3660565c-956f-5103-b793-719363fc88e6")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D4")
-			(value "red")
-			(footprint "LED_THT:LED_D3.0mm")
-			(description "Light emitting diode")
-			(fields
-				(field
-					(name "Note") "Lit while the driver reports a fault")
-				(field
-					(name "Footprint") "LED_THT:LED_D3.0mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Light emitting diode")
-			)
-			(libsource
-				(lib "Device")
-				(part "LED")
-				(description "Light emitting diode")
-			)
-			(property
-				(name "Note")
-				(value "Lit while the driver reports a fault")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "LED diode")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "LED* LED_SMD:* LED_THT:*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "1ded7088-a6db-5bb4-85d9-ed8cc95b4842")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "H1")
-			(value "M3")
-			(footprint "MountingHole:MountingHole_3.2mm_M3")
-			(description "Mounting Hole without connection")
-			(fields
-				(field
-					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Mounting Hole without connection")
-			)
-			(libsource
-				(lib "Mechanical")
-				(part "MountingHole")
-				(description "Mounting Hole without connection")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "mounting hole")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "MountingHole*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "6d6e2d0f-db9c-58ef-8b0d-a8e2ff5091b7")
-			(units
-				(unit
-					(name "A")
-					(pins)
-				)
-			)
-		)
-		(comp
-			(ref "H2")
-			(value "M3")
-			(footprint "MountingHole:MountingHole_3.2mm_M3")
-			(description "Mounting Hole without connection")
-			(fields
-				(field
-					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Mounting Hole without connection")
-			)
-			(libsource
-				(lib "Mechanical")
-				(part "MountingHole")
-				(description "Mounting Hole without connection")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "mounting hole")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "MountingHole*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "49b1ec8b-1b61-5ac3-8a63-cbfaa8d507af")
-			(units
-				(unit
-					(name "A")
-					(pins)
-				)
-			)
-		)
-		(comp
-			(ref "H3")
-			(value "M3")
-			(footprint "MountingHole:MountingHole_3.2mm_M3")
-			(description "Mounting Hole without connection")
-			(fields
-				(field
-					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Mounting Hole without connection")
-			)
-			(libsource
-				(lib "Mechanical")
-				(part "MountingHole")
-				(description "Mounting Hole without connection")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "mounting hole")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "MountingHole*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "26362966-8938-510b-935c-571057413eea")
-			(units
-				(unit
-					(name "A")
-					(pins)
-				)
-			)
-		)
-		(comp
-			(ref "H4")
-			(value "M3")
-			(footprint "MountingHole:MountingHole_3.2mm_M3")
-			(description "Mounting Hole without connection")
-			(fields
-				(field
-					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Mounting Hole without connection")
-			)
-			(libsource
-				(lib "Mechanical")
-				(part "MountingHole")
-				(description "Mounting Hole without connection")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "mounting hole")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "MountingHole*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "5d7c7fa4-906c-5f40-8465-6ae218d34d9e")
-			(units
-				(unit
-					(name "A")
-					(pins)
-				)
-			)
-		)
-		(comp
-			(ref "J2")
-			(value "PA-14P actuator")
-			(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(fields
-				(field
-					(name "MPN") "WAGO 2601-1102 + WAGO 2601-1103")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_01x05")
-				(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "MPN")
-				(value "WAGO 2601-1102 + WAGO 2601-1103")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "44bda1ac-3b6e-51cb-a506-fcf0812b31cf")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "J30")
-			(value "From M1 J13")
-			(description "Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(value "From Core")
+			(footprint "m5_brake:SL_1x07_Split_4_3_Milled")
 			(fields
 				(field
-					(name "MPN") "WAGO 2601-1105 + WAGO 2601-1104")
-				(field
-					(name "Footprint")
+					(name "MPN")
+					"Molex 70543-0003 + Molex 70543-0002"
 				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_01x09")
-				(description "Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "MPN")
-				(value "WAGO 2601-1105 + WAGO 2601-1104")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
 			)
 			(tstamps "f2766e03-6775-5985-ba7b-84a03b14217e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
-						)
-					)
+		)
+		(comp
+			(ref "J32")
+			(value "From Core power")
+			(footprint "m5_brake:WAGO_2601_1x02_Horizontal_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"WAGO 2601-1102"
+				)
+				(field
+					(name "Note")
+					"16 AWG"
 				)
 			)
+			(tstamps "943bb4ec-4bd2-5797-ad4d-a3144e2a253f")
 		)
 		(comp
 			(ref "J31")
-			(value "From M2 Safety")
-			(footprint "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1103_1x03_P3.50mm_Horizontal")
-			(description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(value "From Safety")
+			(footprint "m5_brake:SL_1x03_Milled")
 			(fields
 				(field
-					(name "MPN") "WAGO 2601-1103")
-				(field
-					(name "Footprint") "TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1103_1x03_P3.50mm_Horizontal")
-				(field
-					(name "Datasheet")
+					(name "MPN")
+					"Molex 70543-0002"
 				)
-				(field
-					(name "Description") "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_01x03")
-				(description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "MPN")
-				(value "WAGO 2601-1103")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
 			)
 			(tstamps "bdaeba59-26a1-55d1-8739-72b997b10667")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R1")
-			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "cf17a9a2-5d84-58ab-a3a9-92f7c03da942")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R2")
-			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "15d78779-ac2e-556d-8e40-ab62c4bafddf")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R3")
-			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "2590d5ae-4ced-5438-b4b9-a67f9ac91343")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R4")
-			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "ce6ff6b3-6aef-52c1-8b10-8dd8c848c825")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R5")
-			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "20a9ead4-d5bd-5a69-b928-87d0294d331e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R6")
-			(value "1k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "553b40d3-afcd-50b3-87e7-b9b19c43c3c5")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R7")
-			(value "22k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Note") "Placeholder, about 5 A. Set after the stall-current test")
-				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Note")
-				(value "Placeholder, about 5 A. Set after the stall-current test")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "718c521d-3cd5-5476-bcdf-a74727df54e4")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R8")
-			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "91736df6-b464-5d3c-8c6a-72b003ea350c")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R9")
-			(value "1k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "06e99c8a-c7d7-591b-853f-ac9fd66c404a")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R10")
-			(value "10k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "dda04eab-317f-5526-8c3e-33af74dc25c9")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R11")
-			(value "1k")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "f0192ad5-e3bf-5798-a559-7a0629ca9155")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R12")
-			(value "1M")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "72885b7b-bc51-591b-a762-bab870368ef1")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
 		)
 		(comp
 			(ref "U1")
 			(value "74HCT157")
 			(footprint "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS157")
-			(description "Quad 2 to 1 line Multiplexer")
 			(fields
 				(field
-					(name "MPN") "TI SN74HCT157DR")
-				(field
-					(name "Footprint") "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm")
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS157")
-				(field
-					(name "Description") "Quad 2 to 1 line Multiplexer")
-			)
-			(libsource
-				(lib "74xx")
-				(part "74LS157")
-				(description "Quad 2 to 1 line Multiplexer")
-			)
-			(property
-				(name "MPN")
-				(value "TI SN74HCT157DR")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "TTL MUX MUX2")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "DIP?16*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "c7223f27-2375-5e0b-94fb-12d8fc9b6120")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "15")
-						)
-						(pin
-							(num "16")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "12")
-						)
-					)
+					(name "MPN")
+					"TI SN74HCT157DR"
 				)
 			)
+			(tstamps "c7223f27-2375-5e0b-94fb-12d8fc9b6120")
 		)
 		(comp
 			(ref "U2")
 			(value "Pololu G2 24v13")
-			(datasheet "https://www.pololu.com/product/2992")
-			(description "Pololu G2 high-power motor driver 24v13, 6.5-40 V, 13 A continuous")
+			(footprint "m5_brake:Pololu_G2_md31_Milled")
 			(fields
 				(field
-					(name "MPN") "Pololu 2992")
-				(field
-					(name "Footprint")
+					(name "MPN")
+					"Pololu 2992"
 				)
-				(field
-					(name "Datasheet") "https://www.pololu.com/product/2992")
-				(field
-					(name "Description") "Pololu G2 high-power motor driver 24v13, 6.5-40 V, 13 A continuous")
-			)
-			(libsource
-				(lib "drive_brake")
-				(part "Pololu_G2_24v13")
-				(description "Pololu G2 high-power motor driver 24v13, 6.5-40 V, 13 A continuous")
-			)
-			(property
-				(name "MPN")
-				(value "Pololu 2992")
-			)
-			(property
-				(name "Sheetname")
-				(value "drive-brake-m5")
-			)
-			(property
-				(name "Sheetfile")
-				(value "drive-brake-m5.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
 			)
 			(tstamps "1c76555c-d0d0-5d8a-acfc-6042ca3feb51")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "PWM")
-						)
-						(pin
-							(num "DIR")
-						)
-						(pin
-							(num "SLP")
-						)
-						(pin
-							(num "VREF")
-						)
-						(pin
-							(num "3V3")
-						)
-						(pin
-							(num "VM")
-						)
-						(pin
-							(num "VIN")
-						)
-						(pin
-							(num "GND")
-						)
-						(pin
-							(num "OUTA")
-						)
-						(pin
-							(num "OUTB")
-						)
-						(pin
-							(num "FLT")
-						)
-						(pin
-							(num "CS")
-						)
-					)
-				)
-			)
 		)
-	)
-	(groups)
-	(variants)
-	(libparts
-		(libpart
-			(lib "74xx")
-			(part "74LS157")
-			(description "Quad 2 to 1 line Multiplexer")
-			(docs "http://www.ti.com/lit/gpn/sn74LS157")
-			(footprints
-				(fp "DIP?16*")
-			)
+		(comp
+			(ref "R1")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "cf17a9a2-5d84-58ab-a3a9-92f7c03da942")
+		)
+		(comp
+			(ref "R2")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "15d78779-ac2e-556d-8e40-ab62c4bafddf")
+		)
+		(comp
+			(ref "R3")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "2590d5ae-4ced-5438-b4b9-a67f9ac91343")
+		)
+		(comp
+			(ref "R4")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "ce6ff6b3-6aef-52c1-8b10-8dd8c848c825")
+		)
+		(comp
+			(ref "D1")
+			(value "1N4148")
+			(footprint "m5_brake:DO-35_P17.78_Milled")
 			(fields
 				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "74LS157")
-				(field
-					(name "Footprint")
+					(name "MPN")
+					"1N4148"
 				)
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS157")
-				(field
-					(name "Description") "Quad 2 to 1 line Multiplexer")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "S")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "I0a")
-					(type "input")
-				)
-				(pin
-					(num "3")
-					(name "I1a")
-					(type "input")
-				)
-				(pin
-					(num "4")
-					(name "Za")
-					(type "output")
-				)
-				(pin
-					(num "5")
-					(name "I0b")
-					(type "input")
-				)
-				(pin
-					(num "6")
-					(name "I1b")
-					(type "input")
-				)
-				(pin
-					(num "7")
-					(name "Zb")
-					(type "output")
-				)
-				(pin
-					(num "8")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "9")
-					(name "Zc")
-					(type "output")
-				)
-				(pin
-					(num "10")
-					(name "I1c")
-					(type "input")
-				)
-				(pin
-					(num "11")
-					(name "I0c")
-					(type "input")
-				)
-				(pin
-					(num "12")
-					(name "Zd")
-					(type "output")
-				)
-				(pin
-					(num "13")
-					(name "I1d")
-					(type "input")
-				)
-				(pin
-					(num "14")
-					(name "I0d")
-					(type "input")
-				)
-				(pin
-					(num "15")
-					(name "E")
-					(type "input")
-				)
-				(pin
-					(num "16")
-					(name "VCC")
-					(type "power_in")
+					(name "Note")
+					"Leads formed 0.7 in apart: it bridges tracks"
 				)
 			)
+			(tstamps "33ea3f00-e50a-5afb-8489-afb2d1b75a8a")
 		)
-		(libpart
-			(lib "Connector_Generic")
-			(part "Conn_01x03")
-			(description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(footprints
-				(fp "Connector*:*_1x??_*")
-			)
+		(comp
+			(ref "D2")
+			(value "1N4148")
+			(footprint "m5_brake:DO-35_P15.24_Milled")
 			(fields
 				(field
-					(name "Reference") "J")
-				(field
-					(name "Value") "Conn_01x03")
-				(field
-					(name "Footprint")
+					(name "MPN")
+					"1N4148"
 				)
 				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "Pin_1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "Pin_2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "Pin_3")
-					(type "passive")
+					(name "Note")
+					"Leads formed 0.6 in apart: it bridges tracks"
 				)
 			)
+			(tstamps "21223e63-f09c-5a21-8571-f92c705c1855")
 		)
-		(libpart
-			(lib "Connector_Generic")
-			(part "Conn_01x05")
-			(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(footprints
-				(fp "Connector*:*_1x??_*")
-			)
+		(comp
+			(ref "R5")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "20a9ead4-d5bd-5a69-b928-87d0294d331e")
+		)
+		(comp
+			(ref "C1")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields)
+			(tstamps "7f65249a-deae-5111-8486-6b083b7eb4a9")
+		)
+		(comp
+			(ref "C2")
+			(value "470u 50V")
+			(footprint "m5_brake:CP_D10_P5_Milled")
 			(fields
 				(field
-					(name "Reference") "J")
-				(field
-					(name "Value") "Conn_01x05")
-				(field
-					(name "Footprint")
+					(name "MPN")
+					"Panasonic ECA-1HM471"
 				)
 				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "Pin_1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "Pin_2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "Pin_3")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "Pin_4")
-					(type "passive")
-				)
-				(pin
-					(num "5")
-					(name "Pin_5")
-					(type "passive")
+					(name "Note")
+					"Close to the driver's VIN and GND"
 				)
 			)
+			(tstamps "78f74c06-d641-5d18-b614-4c0a98ef72c3")
 		)
-		(libpart
-			(lib "Connector_Generic")
-			(part "Conn_01x09")
-			(description "Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(footprints
-				(fp "Connector*:*_1x??_*")
-			)
+		(comp
+			(ref "R13")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "Reference") "J")
-				(field
-					(name "Value") "Conn_01x09")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "Pin_1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "Pin_2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "Pin_3")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "Pin_4")
-					(type "passive")
-				)
-				(pin
-					(num "5")
-					(name "Pin_5")
-					(type "passive")
-				)
-				(pin
-					(num "6")
-					(name "Pin_6")
-					(type "passive")
-				)
-				(pin
-					(num "7")
-					(name "Pin_7")
-					(type "passive")
-				)
-				(pin
-					(num "8")
-					(name "Pin_8")
-					(type "passive")
-				)
-				(pin
-					(num "9")
-					(name "Pin_9")
-					(type "passive")
+					(name "Note")
+					"Holds the driver awake: the first md31a boards pull SLP low"
 				)
 			)
+			(tstamps "ac348d43-4928-5224-b126-be708f3850e3")
 		)
-		(libpart
-			(lib "Device")
-			(part "C")
-			(description "Unpolarized capacitor")
-			(footprints
-				(fp "C_*")
-			)
+		(comp
+			(ref "R7")
+			(value "22k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
 			(fields
 				(field
-					(name "Reference") "C")
-				(field
-					(name "Value") "C")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
+					(name "Note")
+					"Placeholder, about 5 A. Set after the stall-current test"
 				)
 			)
+			(tstamps "718c521d-3cd5-5476-bcdf-a74727df54e4")
 		)
-		(libpart
-			(lib "Device")
-			(part "C_Polarized")
-			(description "Polarized capacitor")
-			(footprints
-				(fp "CP_*")
-			)
+		(comp
+			(ref "R8")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "91736df6-b464-5d3c-8c6a-72b003ea350c")
+		)
+		(comp
+			(ref "R9")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "06e99c8a-c7d7-591b-853f-ac9fd66c404a")
+		)
+		(comp
+			(ref "D4")
+			(value "red")
+			(footprint "m5_brake:LED_D3_Milled")
 			(fields
 				(field
-					(name "Reference") "C")
-				(field
-					(name "Value") "C_Polarized")
-				(field
-					(name "Footprint")
+					(name "MPN")
+					"Kingbright WP710A10ID"
 				)
 				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Polarized capacitor")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
+					(name "Note")
+					"Lit while the driver reports a fault"
 				)
 			)
+			(tstamps "1ded7088-a6db-5bb4-85d9-ed8cc95b4842")
 		)
-		(libpart
-			(lib "Device")
-			(part "D")
-			(description "Diode")
-			(footprints
-				(fp "TO-???*")
-				(fp "*_Diode_*")
-				(fp "*SingleDiode*")
-				(fp "D_*")
-			)
+		(comp
+			(ref "R10")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "dda04eab-317f-5526-8c3e-33af74dc25c9")
+		)
+		(comp
+			(ref "C3")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields)
+			(tstamps "37ca13f3-dc57-57dc-9e86-5b97edf5d490")
+		)
+		(comp
+			(ref "R11")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "f0192ad5-e3bf-5798-a559-7a0629ca9155")
+		)
+		(comp
+			(ref "C4")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields)
+			(tstamps "9f556c24-3778-5554-b592-eebd88c5b52c")
+		)
+		(comp
+			(ref "R12")
+			(value "1M")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "72885b7b-bc51-591b-a762-bab870368ef1")
+		)
+		(comp
+			(ref "J33")
+			(value "To actuator motor")
+			(footprint "m5_brake:WAGO_2601_1x02_Horizontal_Milled")
 			(fields
 				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "D")
-				(field
-					(name "Footprint")
+					(name "MPN")
+					"WAGO 2601-1102"
 				)
 				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Diode")
-				(field
-					(name "Sim.Device") "D")
-				(field
-					(name "Sim.Pins") "1=K 2=A")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "K")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "A")
-					(type "passive")
+					(name "Note")
+					"16 AWG. Pin 1 positive must retract (brake off)"
 				)
 			)
+			(tstamps "0cdd7495-c94a-571b-9e1e-1c6fcc573eb9")
 		)
-		(libpart
-			(lib "Device")
-			(part "LED")
-			(description "Light emitting diode")
-			(footprints
-				(fp "LED*")
-				(fp "LED_SMD:*")
-				(fp "LED_THT:*")
-			)
+		(comp
+			(ref "J34")
+			(value "To actuator pot")
+			(footprint "m5_brake:SL_1x03_Milled")
 			(fields
 				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "LED")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Light emitting diode")
-				(field
-					(name "Sim.Pins") "1=K 2=A")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "K")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "A")
-					(type "passive")
+					(name "MPN")
+					"Molex 70543-0002"
 				)
 			)
+			(tstamps "82f8a8fa-0610-569d-9bea-654149879d4f")
 		)
-		(libpart
-			(lib "Device")
-			(part "R")
-			(description "Resistor")
-			(footprints
-				(fp "R_*")
-			)
-			(fields
-				(field
-					(name "Reference") "R")
-				(field
-					(name "Value") "R")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
+		(comp
+			(ref "H1")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(fields)
+			(tstamps "6d6e2d0f-db9c-58ef-8b0d-a8e2ff5091b7")
 		)
-		(libpart
-			(lib "Mechanical")
-			(part "MountingHole")
-			(description "Mounting Hole without connection")
-			(footprints
-				(fp "MountingHole*")
-			)
-			(fields
-				(field
-					(name "Reference") "H")
-				(field
-					(name "Value") "MountingHole")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Mounting Hole without connection")
-			)
+		(comp
+			(ref "H2")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(fields)
+			(tstamps "49b1ec8b-1b61-5ac3-8a63-cbfaa8d507af")
 		)
-		(libpart
-			(lib "drive_brake")
-			(part "Pololu_G2_24v13")
-			(description "Pololu G2 high-power motor driver 24v13, 6.5-40 V, 13 A continuous")
-			(docs "https://www.pololu.com/product/2992")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "Pololu_G2_24v13")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet") "https://www.pololu.com/product/2992")
-				(field
-					(name "Description") "Pololu G2 high-power motor driver 24v13, 6.5-40 V, 13 A continuous")
-			)
-			(pins
-				(pin
-					(num "3V3")
-					(name "3V3")
-					(type "power_out")
-				)
-				(pin
-					(num "CS")
-					(name "CS")
-					(type "output")
-				)
-				(pin
-					(num "DIR")
-					(name "DIR")
-					(type "input")
-				)
-				(pin
-					(num "FLT")
-					(name "FLT")
-					(type "open_collector")
-				)
-				(pin
-					(num "GND")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "OUTA")
-					(name "OUTA")
-					(type "output")
-				)
-				(pin
-					(num "OUTB")
-					(name "OUTB")
-					(type "output")
-				)
-				(pin
-					(num "PWM")
-					(name "PWM")
-					(type "input")
-				)
-				(pin
-					(num "SLP")
-					(name "SLP")
-					(type "input")
-				)
-				(pin
-					(num "VIN")
-					(name "VIN")
-					(type "power_in")
-				)
-				(pin
-					(num "VM")
-					(name "VM")
-					(type "passive")
-				)
-				(pin
-					(num "VREF")
-					(name "VREF")
-					(type "passive")
-				)
-			)
+		(comp
+			(ref "H3")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(fields)
+			(tstamps "26362966-8938-510b-935c-571057413eea")
 		)
-	)
-	(libraries
-		(library
-			(logical "drive_brake")
-			(uri "${KIPRJMOD}/drive_brake.kicad_sym")
+		(comp
+			(ref "H4")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(fields)
+			(tstamps "5d7c7fa4-906c-5f40-8465-6ae218d34d9e")
 		)
 	)
 	(nets
 		(net
 			(code "1")
 			(name "/+3V3_SENS")
-			(class "Default")
 			(node
-				(ref "J2")
-				(pin "3")
-				(pinfunction "Pin_3_3")
+				(ref "J30")
+				(pin "7")
+				(pinfunction "Pin_7")
 				(pintype "passive")
 			)
 			(node
-				(ref "J30")
-				(pin "4")
-				(pinfunction "Pin_4_4")
+				(ref "R13")
+				(pin "1")
+				(pinfunction "~")
 				(pintype "passive")
 			)
 			(node
 				(ref "R8")
 				(pin "1")
+				(pinfunction "~")
 				(pintype "passive")
 			)
 			(node
 				(ref "R9")
 				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J34")
+				(pin "1")
+				(pinfunction "Pin_1")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "2")
 			(name "/+5V")
-			(class "Default")
-			(node
-				(ref "C1")
-				(pin "1")
-				(pintype "passive")
-			)
 			(node
 				(ref "J30")
-				(pin "3")
-				(pinfunction "Pin_3_3")
+				(pin "1")
+				(pinfunction "Pin_1")
 				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "10")
-				(pinfunction "I1c_10")
-				(pintype "input")
 			)
 			(node
 				(ref "U1")
 				(pin "16")
-				(pinfunction "VCC_16")
+				(pinfunction "VCC")
 				(pintype "power_in")
 			)
 			(node
-				(ref "U1")
-				(pin "3")
-				(pinfunction "I1a_3")
-				(pintype "input")
+				(ref "C1")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "3")
 			(name "/APPLY")
-			(class "Default")
-			(node
-				(ref "D1")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
 			(node
 				(ref "J31")
 				(pin "1")
-				(pinfunction "Pin_1_1")
+				(pinfunction "Pin_1")
 				(pintype "passive")
 			)
 			(node
 				(ref "R3")
 				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "4")
 			(name "/BRAKE_CS")
-			(class "Default")
-			(node
-				(ref "C3")
-				(pin "1")
-				(pintype "passive")
-			)
 			(node
 				(ref "J30")
-				(pin "8")
-				(pinfunction "Pin_8_8")
+				(pin "2")
+				(pinfunction "Pin_2")
 				(pintype "passive")
 			)
 			(node
 				(ref "R10")
 				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pinfunction "~")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "5")
 			(name "/BRAKE_DIR")
-			(class "Default")
 			(node
 				(ref "J30")
-				(pin "6")
-				(pinfunction "Pin_6_6")
-				(pintype "passive")
-			)
-			(node
-				(ref "R2")
-				(pin "1")
+				(pin "5")
+				(pinfunction "Pin_5")
 				(pintype "passive")
 			)
 			(node
 				(ref "U1")
-				(pin "5")
-				(pinfunction "I0b_5")
+				(pin "14")
+				(pinfunction "I0d")
 				(pintype "input")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "6")
 			(name "/BRAKE_FAULT")
-			(class "Default")
-			(node
-				(ref "D4")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
 			(node
 				(ref "J30")
-				(pin "7")
-				(pinfunction "Pin_7_7")
-				(pintype "passive")
-			)
-			(node
-				(ref "R8")
-				(pin "2")
+				(pin "6")
+				(pinfunction "Pin_6")
 				(pintype "passive")
 			)
 			(node
 				(ref "U2")
 				(pin "FLT")
-				(pinfunction "FLT_FLT")
+				(pinfunction "FLT")
 				(pintype "open_collector")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "1")
+				(pinfunction "K")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "7")
 			(name "/BRAKE_M+")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
 			(node
 				(ref "U2")
 				(pin "OUTA")
-				(pinfunction "OUTA_OUTA")
+				(pinfunction "OUTA")
 				(pintype "output")
+			)
+			(node
+				(ref "J33")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "8")
 			(name "/BRAKE_M-")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
 			(node
 				(ref "U2")
 				(pin "OUTB")
-				(pinfunction "OUTB_OUTB")
+				(pinfunction "OUTB")
 				(pintype "output")
+			)
+			(node
+				(ref "J33")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "9")
 			(name "/BRAKE_POT")
-			(class "Default")
-			(node
-				(ref "C4")
-				(pin "1")
-				(pintype "passive")
-			)
 			(node
 				(ref "J30")
-				(pin "9")
-				(pinfunction "Pin_9_9")
+				(pin "3")
+				(pinfunction "Pin_3")
 				(pintype "passive")
 			)
 			(node
 				(ref "R11")
 				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pinfunction "~")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "10")
 			(name "/BRAKE_PWM")
-			(class "Default")
 			(node
 				(ref "J30")
-				(pin "5")
-				(pinfunction "Pin_5_5")
-				(pintype "passive")
-			)
-			(node
-				(ref "R1")
-				(pin "1")
+				(pin "4")
+				(pinfunction "Pin_4")
 				(pintype "passive")
 			)
 			(node
 				(ref "U1")
-				(pin "2")
-				(pinfunction "I0a_2")
+				(pin "5")
+				(pinfunction "I0b")
 				(pintype "input")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "11")
 			(name "/CS_RAW")
-			(class "Default")
-			(node
-				(ref "R10")
-				(pin "1")
-				(pintype "passive")
-			)
 			(node
 				(ref "U2")
 				(pin "CS")
-				(pinfunction "CS_CS")
+				(pinfunction "CS")
 				(pintype "output")
+			)
+			(node
+				(ref "R10")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "12")
 			(name "/DIR_DRV")
-			(class "Default")
 			(node
 				(ref "U1")
-				(pin "7")
-				(pinfunction "Zb_7")
+				(pin "12")
+				(pinfunction "Zd")
 				(pintype "output")
 			)
 			(node
 				(ref "U2")
 				(pin "DIR")
-				(pinfunction "DIR_DIR")
+				(pinfunction "DIR")
 				(pintype "input")
 			)
 		)
 		(net
 			(code "13")
 			(name "/FLT_LED")
-			(class "Default")
-			(node
-				(ref "D4")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
 			(node
 				(ref "R9")
 				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "2")
+				(pinfunction "A")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "14")
 			(name "/NEUTRAL")
-			(class "Default")
-			(node
-				(ref "D2")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
 			(node
 				(ref "J31")
 				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R4")
-				(pin "1")
+				(pinfunction "Pin_2")
 				(pintype "passive")
 			)
 			(node
 				(ref "U1")
-				(pin "6")
-				(pinfunction "I1b_6")
+				(pin "13")
+				(pinfunction "I1d")
 				(pintype "input")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "A")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "15")
 			(name "/OVERRIDE")
-			(class "Default")
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "S")
+				(pintype "input")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "I0a")
+				(pintype "input")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "I1a")
+				(pintype "input")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "I1b")
+				(pintype "input")
+			)
 			(node
 				(ref "D1")
 				(pin "1")
-				(pinfunction "K_1")
+				(pinfunction "K")
 				(pintype "passive")
 			)
 			(node
 				(ref "D2")
 				(pin "1")
-				(pinfunction "K_1")
+				(pinfunction "K")
 				(pintype "passive")
 			)
 			(node
 				(ref "R5")
 				(pin "1")
+				(pinfunction "~")
 				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "1")
-				(pinfunction "S_1")
-				(pintype "input")
 			)
 		)
 		(net
 			(code "16")
-			(name "/OVR_BUF")
-			(class "Default")
+			(name "/PGND")
 			(node
-				(ref "R6")
-				(pin "1")
+				(ref "J32")
+				(pin "2")
+				(pinfunction "Pin_2")
 				(pintype "passive")
 			)
 			(node
-				(ref "U1")
-				(pin "9")
-				(pinfunction "Zc_9")
-				(pintype "output")
+				(ref "U2")
+				(pin "GND")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "17")
-			(name "/OVR_LED")
-			(class "Default")
-			(node
-				(ref "D3")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R6")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "18")
 			(name "/POT_WIPER")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "4")
-				(pinfunction "Pin_4_4")
-				(pintype "passive")
-			)
 			(node
 				(ref "R11")
 				(pin "1")
+				(pinfunction "~")
 				(pintype "passive")
 			)
 			(node
 				(ref "R12")
 				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J34")
+				(pin "2")
+				(pinfunction "Pin_2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "19")
+			(code "18")
 			(name "/PWM_DRV")
-			(class "Default")
 			(node
 				(ref "U1")
-				(pin "4")
-				(pinfunction "Za_4")
+				(pin "7")
+				(pinfunction "Zb")
 				(pintype "output")
 			)
 			(node
 				(ref "U2")
 				(pin "PWM")
-				(pinfunction "PWM_PWM")
+				(pinfunction "PWM")
 				(pintype "input")
+			)
+		)
+		(net
+			(code "19")
+			(name "/SLP")
+			(node
+				(ref "U2")
+				(pin "SLP")
+				(pinfunction "SLP")
+				(pintype "input")
+			)
+			(node
+				(ref "R13")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "20")
 			(name "/VM")
-			(class "Default")
 			(node
-				(ref "C2")
+				(ref "J32")
 				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J30")
-				(pin "1")
-				(pinfunction "Pin_1_1")
+				(pinfunction "Pin_1")
 				(pintype "passive")
 			)
 			(node
 				(ref "U2")
 				(pin "VIN")
-				(pinfunction "VIN_VIN")
+				(pinfunction "VIN")
 				(pintype "power_in")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "21")
 			(name "/VREF")
-			(class "Default")
-			(node
-				(ref "R7")
-				(pin "1")
-				(pintype "passive")
-			)
 			(node
 				(ref "U2")
 				(pin "VREF")
-				(pinfunction "VREF_VREF")
+				(pinfunction "VREF")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pinfunction "~")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "22")
 			(name "GND")
-			(class "Default")
-			(node
-				(ref "C1")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C2")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C3")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C4")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D3")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J2")
-				(pin "5")
-				(pinfunction "Pin_5_5")
-				(pintype "passive")
-			)
-			(node
-				(ref "J30")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
 			(node
 				(ref "J31")
 				(pin "3")
-				(pinfunction "Pin_3_3")
+				(pinfunction "Pin_3")
 				(pintype "passive")
 			)
 			(node
-				(ref "R1")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R12")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R2")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R3")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R4")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R5")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R7")
-				(pin "2")
-				(pintype "passive")
+				(ref "U1")
+				(pin "10")
+				(pinfunction "I1c")
+				(pintype "input")
 			)
 			(node
 				(ref "U1")
 				(pin "11")
-				(pinfunction "I0c_11")
-				(pintype "input")
-			)
-			(node
-				(ref "U1")
-				(pin "13")
-				(pinfunction "I1d_13")
-				(pintype "input")
-			)
-			(node
-				(ref "U1")
-				(pin "14")
-				(pinfunction "I0d_14")
+				(pinfunction "I0c")
 				(pintype "input")
 			)
 			(node
 				(ref "U1")
 				(pin "15")
-				(pinfunction "E_15")
+				(pinfunction "E")
 				(pintype "input")
 			)
 			(node
 				(ref "U1")
 				(pin "8")
-				(pinfunction "GND_8")
+				(pinfunction "GND")
 				(pintype "power_in")
 			)
 			(node
 				(ref "U2")
-				(pin "GND")
-				(pinfunction "GND_GND")
-				(pintype "power_in")
+				(pin "GNDL")
+				(pinfunction "GNDL")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C1")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J34")
+				(pin "3")
+				(pinfunction "Pin_3")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "23")
-			(name "unconnected-(U1-Zd-Pad12)")
-			(class "Default")
+			(name "unconnected-(U1-Za-Pad4)")
 			(node
 				(ref "U1")
-				(pin "12")
-				(pinfunction "Zd_12")
+				(pin "4")
+				(pinfunction "Za")
 				(pintype "output+no_connect")
 			)
 		)
 		(net
 			(code "24")
-			(name "unconnected-(U2-Pad3V3)")
-			(class "Default")
+			(name "unconnected-(U1-Zc-Pad9)")
 			(node
-				(ref "U2")
-				(pin "3V3")
-				(pinfunction "3V3_3V3")
-				(pintype "power_out+no_connect")
+				(ref "U1")
+				(pin "9")
+				(pinfunction "Zc")
+				(pintype "output+no_connect")
 			)
 		)
 		(net
 			(code "25")
-			(name "unconnected-(U2-PadSLP)")
-			(class "Default")
+			(name "unconnected-(U2-3V3-Pad3V3)")
 			(node
 				(ref "U2")
-				(pin "SLP")
-				(pinfunction "SLP_SLP")
-				(pintype "input+no_connect")
+				(pin "3V3")
+				(pinfunction "3V3")
+				(pintype "power_out+no_connect")
 			)
 		)
 		(net
 			(code "26")
-			(name "unconnected-(U2-PadVM)")
-			(class "Default")
+			(name "unconnected-(U2-VM-PadVM)")
 			(node
 				(ref "U2")
 				(pin "VM")
-				(pinfunction "VM_VM")
+				(pinfunction "VM")
 				(pintype "passive+no_connect")
 			)
 		)

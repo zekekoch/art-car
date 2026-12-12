@@ -2,11 +2,22 @@
 
 Where each piece of the car stands and what comes next. Read this at the start of a session; update it at the end (`/wrap` does both). One row per thing, one line per row: detail belongs in the board's README.
 
-Last updated 4 December 2026.
+Last updated 11 December 2026.
 
 ## Next step
 
-**M3 rev B on the car:** match today's throttle voltages (0.50 V idle, 1.44 V full, measured at Byron's DAC output against B− on 3 December 2026) at the Sevcon (throttle, Sevcon pin 19) with traction power on. Everything before that has passed on the bench. While at the car, power the steering driver and read whether ALM+ to ALM- conducts while it is healthy (M4 README, Not yet known), and note its 5V / 24V selector and SW6 and SW8.
+**M5 Brake first: populated; bring-up steps 0 to 2 passed 12 December 2026, then U1 (74HCT157) burned because it was fitted backwards, and M1's Teensy 4.1 died with it** (M5 README, Errata and Test log). Next: replace U1 (pin-1 dot top right from the copper side; spares on hand), power M5 alone on the bench, check M1's rails and To Brake (J13) with no Teensy fitted, fit the spare Teensy and reflash it, then resume at step 3 on `plan/control/m5-brake.html`. Still owed: `tools/build.sh` on a Mac for ERC, schematic parity and `check_gaps.py --strict`, and tag `m5-revA-milled` on the commit the milled files came from.
+
+**Wire the four built boards to the car.** M1 to M4 are cabled to each other on the bench (Zeke, 5 December 2026); Byron's Mega, relay module and wiring come out as the boards go in. Every wire that leaves the boards:
+
+- Power: 24 V and 12 V, each through an inline 10 A fuse, to M1's Power in (J1).
+- Sevcon: FS1, REV and FWD from M3's To Sevcon switches (J63 pins 1, 3, 5) to Sevcon pins 3, 11 and 18; THROTTLE from M3's To Sevcon throttle (J64 pin 1) to Sevcon pin 19; B− (J64 pin 2) to the Sevcon's B− terminal. Key switch (Sevcon pin 1) and the contactor coil (Sevcon pins 16, 17) stay on the car's wiring.
+- CAN: Sevcon pins 8, 15 and 22 go to the D9 breakout for the CANable and to no board; CAN termination (Sevcon pin 23) is spliced to CAN Low (Sevcon pin 15) near the plug. The cable and adapter side still carries one terminator too many (40 Ω read on 3 December).
+- E-stop and neutral: stood in by three latching single-pole buttons for now (Zeke, 5 December 2026): one between FS1 return (M3 J63 pin 2) and B1−, one across M2's To E-stop (J9 pins 1 and 2), one across LOOP_A and LOOP_B on M2's To Neutral (J7 pins 1 and 2). An on/off button there opens the contacts with no brake apply, but NEUTRAL (J7 pin 3) stays low, so the Teensy never reads neutral. A real e-stop with two NC blocks is needed before anyone drives.
+- Steering: M4's To CL86T (J3) to the driver, after M4's powered bench test (README steps 2 to 4). Read the alarm polarity, the 5V / 24V selector, SW6 and SW8 while there.
+- Brake: a Cytron MDD20A straight from M1 until M5 exists (`control/pcb/drive-brake-m5/README.md`).
+
+Then, with traction power on and the wheels off the ground, match the throttle voltages (0.50 V idle, 1.44 V full, measured at Byron's DAC output against B− on 3 December 2026) at the throttle input (Sevcon pin 19). The drive firmware is at stage 0, logic and host tests only (`control/firmware/drive`), so the M3 bench sketch is still what exercises the Sevcon.
 
 ## Drive controller boards
 
@@ -14,14 +25,15 @@ Stages, in order: **drawn** (schematic passes ERC) → **laid out** (board passe
 
 | Board | Rev | Folder | Stage | Notes |
 |---|---|---|---|---|
-| M1 Core | A | `control/pcb/drive-core-m1` | bench-tested, 2 Dec 2026 | Teensy 4.1. A link pad bridged to SDA on 3 Dec; other tight link pads are listed in its README. |
+| M1 Core | A | `control/pcb/drive-core-m1` | bench-tested, 2 Dec 2026, except CAN | Teensy 4.1; the fitted one died 12 Dec 2026 with M5's reversed U1 (M5 README, Errata); check the board's rails before fitting the spare. U4 (CAN transceiver) fitted 4 Dec 2026, not yet tested: README, Bench test: CAN, sketch `docs/m1_can_test`. A link pad bridged to SDA on 3 Dec; other tight link pads are listed in its README. |
 | M2 Safety (ATtiny84A) | A | `control/pcb/drive-safety-m2-revA` | bench-tested, 2 Dec 2026; system-tested with M1 and M3, 3 Dec 2026 | The board in use. A redesign around the ATtiny1614 is planned and deferred. |
+| M2 Safety, surface-mount layout | A | `control/pcb/drive-safety-m2-smd` | routed, 5 Dec 2026; not ready to mill | Rev A's circuit on 58 x 47 mm (rev A is 92 x 80 mm): SOIC ATtiny84A and 1206 parts on the copper side, 4 wire links. DRC clean; 15 mill-gap places still to clear (README, Still to do). Size estimate for M1 to M4 together: `control/pcb/four-boards-size-estimate.md` (two blanks). |
 | M2 Safety (74HCT123) | A | `control/pcb/drive-safety-m2-hct123` | drawn | No-code fallback. Not planned to be built. |
 | M3 Sevcon, one board | B | `control/pcb/drive-sevcon-m3-revB` | system-tested with M1 and M2, 3 Dec 2026 | Two hand fixes on the built board (ISO_GND link, SparkFun DAC pin order). U3 (ISO1050) is not fitted and must stay that way. |
 | M3 throttle and CAN | A | `control/pcb/drive-sevcon-m3-revA` | drawn; superseded by rev B | Not built. |
 | Sevcon PhotoMOS interface | A | `control/pcb/sevcon-photomos-interface` | laid out; superseded by M3 rev B | Not built. |
-| M4 Steering | A | `control/pcb/drive-steering-m4` | populated, reported 4 Dec 2026; not tested | 70 x 58 mm, five wire links. Bench sketch `docs/m4_bench_test`. Kept a separate board from M5 (decision of 3 Dec 2026). Alarm polarity open: D1's colour waits on it. |
-| M5 Brake | A | `control/pcb/drive-brake-m5` | drawn | Needs the PA-14P stall current at 24 V and 12 V before layout. |
+| M4 Steering | A | `control/pcb/drive-steering-m4` | populated, 4 Dec 2026 | Unpowered checks passed 4 Dec 2026; powered bench test (README steps 2 to 4) still to do, no driver needed. 70 x 58 mm, five wire links. Bench sketch `docs/m4_bench_test`. One hairline bridge beside R10 cut by hand; cause: Bantam's 1/32" end mill (README Errata, `docs/bench.md`). Next rev moves four tracks away from pads for it. Kept a separate board from M5 (decision of 3 Dec 2026). Alarm polarity open: D1's colour waits on it. The angle pot's 3-pin SL (70543-0002) is not in the DigiKey owned list; `docs/bench.md` says 3-pin SL is owned. |
+| M5 Brake | A | `control/pcb/drive-brake-m5` | populated; bring-up stopped at step 3, 12 Dec 2026 (U1 fitted backwards, burned) | VREF 0.275 V with R7, about 5.6 A. Fit links L1 to L3 before the driver, which stands on headers (README Errata). 60 x 63 mm, three wire links, Pololu G2 24v13 on header pins. To actuator motor (J33) and To actuator pot (J34) both face the right edge. Fab files replaced later on 11 Dec: the first set had a 0.4 mm neck in VM (README Errata). Built in a cloud session on KiCad 7: net check passes, DRC 0 clearance violations and 0 unconnected; ERC, schematic parity and `check_gaps.py --strict` not run (README, What has and has not been checked). Pin names confirmed against photos of the driver (marked md31c), 11 Dec 2026; hole positions are from the md31a drill guide, so try the header pins in the drilled board before soldering. No override LED on rev A. R7 (22 k, about 5 A) is a placeholder until the PA-14P stall current at 24 V and 12 V is measured. Until M5 is built the Teensy drives a Cytron MDD20A directly from M1 (decision of 5 Dec 2026 in `project.html`); M2's To Brake (J42) stays unconnected, so nothing applies the brake in hardware. |
 
 The commit a board was milled from is tagged `<board>-rev<letter>-milled`. M1 rev A has no tag: it was milled between 23 and 25 November 2026 and the files were first committed on 30 November, so no commit is known to match the copper.
 
@@ -31,13 +43,15 @@ The commit a board was milled from is tagged `<board>-rev<letter>-milled`. M1 re
 |---|---|---|
 | Mega sketch running on the car | separate repo, `github.com/zekekoch/loha-drive` | On the MacBook Air, branch `button-drive-dpad-steer` has no upstream and the release-debounce change flashed to the car on 10 November 2026 is uncommitted (checked 3 Dec 2026). The iMac has no clone of it (checked 3 Dec 2026). |
 | M2 Safety firmware | `control/pcb/drive-safety-m2-revA/firmware` | Flashed and running on the built board. |
-| M3 bench sketch | `control/pcb/drive-sevcon-m3-revB/docs/m3_bench_test` | Runs on M1's Teensy. |
+| M3 bench sketch | `control/pcb/drive-sevcon-m3-revB/docs/m3_bench_test` | Runs on M1's Teensy. Reflashed onto the Teensy 4.1 at the iMac on 5 Dec 2026, after the gamepad test. |
 | M4 bench sketch | `control/pcb/drive-steering-m4/docs/m4_bench_test` | Written 4 Dec 2026; checked for syntax on a laptop compiler only, not yet built with Teensyduino or run. |
-| Teensy drive firmware | `control/firmware/drive` | Stage 0: drive logic and host tests pass (4 Dec 2026); not yet built for or run on the Teensy. |
+| Gamepad mapping test | `control/firmware/gamepad_map` | Runs on a Teensy 4.1. Every control of the 8BitDo SN30 Pro USB mapped on 5 Dec 2026 (its README, Test log). `xinput_pad.h` is the USB host driver the drive firmware will use. |
+| Teensy drive firmware | `control/firmware/drive` | Stage 0: drive logic and host tests pass (4 Dec 2026); not yet built for or run on the Teensy. Gamepad input will come from `control/firmware/gamepad_map/xinput_pad.h`. |
 
 ## Base vehicle
 
 - Frame measured and drawn, 2 December 2026 (`base vehicle/measure/`).
+- The steering stepper is not attached to the steering column (Zeke, 5 December 2026), so the car cannot be driven yet; steering tests turn the motor only.
 - Still unread on the car: load plate and serial, motor nameplate, Sevcon label (400 A or 500 A), cell capacity, main fuse. See `docs/vehicle-facts.md`.
 
 ## Repo housekeeping still open

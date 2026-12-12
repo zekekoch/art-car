@@ -40,6 +40,9 @@ python3 "$G/make_circuit_svg.py" "$P"
 "$KPY" "$G/make_pcb.py" "$P" 2>&1 | q
 "$KPY" "$G/set_rules.py" $N.kicad_pcb 2>&1 | q
 "$CLI" pcb drc --schematic-parity --severity-all -o docs/drc-report.txt $N.kicad_pcb || true
+# pad-to-track gaps the 1/32" end mill cuts alone. Rev A is milled with four of them, so this only reports;
+# a new revision adds --strict here so the build fails until the list is empty (control/pcb/CLAUDE.md, Layout)
+python3 "$G/../../tools/check_gaps.py" $N.kicad_pcb docs/gap-check.txt >/dev/null
 mkdir -p fab
 "$CLI" pcb export gerbers -l B.Cu,Edge.Cuts --no-protel-ext -o fab/ $N.kicad_pcb >/dev/null
 "$CLI" pcb export drill --format excellon --excellon-units mm -o fab/ $N.kicad_pcb >/dev/null

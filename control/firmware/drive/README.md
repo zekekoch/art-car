@@ -11,7 +11,7 @@ Firmware for M1 Core's Teensy 4.1: throttle, direction and FS1 to the Sevcon thr
 | `drive_logic.h` | The drive state machine and the demand-to-DAC map. Pure C++, no Arduino calls |
 | `test_host.cpp`, `Makefile` | Host tests: `make test` on the Mac or in a cloud session |
 
-Still to come, in this folder: `drive.ino`, `config.h` (pins from `control/pcb/drive-board-wiring.md`, every limit), `input_usb.h` (USB host gamepad, filling one `Controls` struct that the control box will fill later), `sevcon.h`, `steering.h`, `brake.h`, `safety.h` (gated heartbeat, SAFE_OK, NEUTRAL) and `telemetry.h` (the Mega's serial line formats, so loha-drive's dashboard keeps working).
+Still to come, in this folder: `drive.ino`, `config.h` (pins from `control/pcb/drive-board-wiring.md`, every limit), `input_usb.h` (USB host gamepad through `XInputPad`, filling one `Controls` struct that the control box will fill later), `sevcon.h`, `steering.h`, `brake.h`, `safety.h` (gated heartbeat, SAFE_OK, NEUTRAL) and `telemetry.h` (the Mega's serial line formats, so loha-drive's dashboard keeps working).
 
 ## What carries over from the Mega
 
@@ -26,11 +26,7 @@ Changed: throttle demand starts at 20 % (about 0.86 V, DAC code 704 on M3 at 5.0
 
 ## Gamepad connection
 
-A corded USB pad with its cable cut and a 4-pin Molex SL housing crimped on, plugged into a 4-pin SL header soldered onto the Teensy 4.1's USB host pads (Zeke, 4 December 2026). The host pads are five: 5V, D−, D+, GND, GND. The header takes the first four; the second GND is left empty. Check the order against the labels on the Teensy before soldering, and the pad's wire colours with a meter before crimping: USB's usual colours are red 5V, white D−, green D+, black GND, but cheap pads don't always follow them. Keep the D+ and D− wires twisted together up to the housing.
-
-`control/pcb/drive-core-m1/docs/usb_pad_test/usb_pad_test.ino` prints what a pad sends, to choose one and map its buttons.
-
-**The pad: 8BitDo SN30 Pro USB, wired** (ordered 4 December 2026). 8BitDo lists two modes for it, X-input (Windows) and Switch ([product page](https://8bitdo.com/sn30-pro-usb-gamepad)); neither that page nor the manual says how it picks one. USBHost_t36 (checked against its `joystick.cpp`, 4 December 2026) knows both IDs: `045E:028E`, the Xbox 360 wired ID that X-input pads report, which it files under its SWITCH type but reads with the X-input report layout, and `057E:2009`, the Switch Pro controller, read through the HID parser. The pad test sketch prints which one the pad came up as. Not yet tried on the Teensy.
+The gamepad is the 8BitDo SN30 Pro USB, wired, on the Teensy 4.1's USB host pads. Its wiring, wire colours and the map of every control are in `control/firmware/gamepad_map/README.md` (5 December 2026). This firmware reads it with `XInputPad` from `control/firmware/gamepad_map/xinput_pad.h`, not USBHost_t36's `JoystickController`, which misreads this gamepad (decision of 5 December 2026 in `project.html`).
 
 ## Heartbeat
 
