@@ -143,6 +143,13 @@ def main(pcb, outdir):
         parts.append(dict(ref=ref, val=bin_value(ref, f.GetValue()), fp=str(f.GetFPID().GetLibItemName()), bottom=f.IsFlipped(),
                           g=g, pads=pads, box=(min(xs), min(ys), max(xs), max(ys))))
 
+    # The red pad is the side the part itself marks: pin 1 of an IC or header (dot, notch, square pad), the band
+    # of a diode, the flat of an LED, the stripe of an electrolytic. Diodes and LEDs have their marked (-) lead on
+    # pad 1; an electrolytic has + on pad 1 and its stripe on pad 2 (Zeke, 12 December 2026).
+    for p in parts:
+        for q in p["pads"]:
+            q["red"] = (not q["first"]) if p["fp"].startswith("CP") else q["first"]
+
     for side in ("top", "bottom"):
         mir = side == "bottom"
         fx = (lambda x: W - x) if mir else (lambda x: x)
@@ -160,7 +167,7 @@ def main(pcb, outdir):
             for q in p["pads"]:
                 if q["smd"] and not mir:
                     continue
-                mark = own and q["first"] and (prefix(p["ref"]) in ("D", "U", "Q", "J", "JP") or p["fp"].startswith("CP"))
+                mark = own and q["red"] and (prefix(p["ref"]) in ("D", "U", "Q", "J", "JP") or p["fp"].startswith("CP"))
                 x = fx(q["x"]) - (q["w"] if mir else 0)
                 A('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="0.4" fill="%s"/>'
                   % (x, q["y"], q["w"], q["h"], "#d0342c" if mark else ("#c4c4c4" if own else "#e3e3e3")))
@@ -203,7 +210,7 @@ def main(pcb, outdir):
                     A('<polyline points="%s" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>'
                       % " ".join("%.2f,%.2f" % (fx(x), y) for x, y in pl))
                 for q in p["pads"]:      # redraw marked pads over the tint
-                    if q["first"] and not (q["smd"] and not mir) and (prefix(p["ref"]) in ("D", "U", "Q", "J", "JP") or p["fp"].startswith("CP")):
+                    if q["red"] and not (q["smd"] and not mir) and (prefix(p["ref"]) in ("D", "U", "Q", "J", "JP") or p["fp"].startswith("CP")):
                         x = fx(q["x"]) - (q["w"] if mir else 0)
                         A('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="0.4" fill="#d0342c"/>' % (x, q["y"], q["w"], q["h"]))
                         if q["d"] and not q["smd"]:
@@ -353,12 +360,27 @@ def main(pcb, outdir):
                 A('<text x="%.1f" y="%.1f" font-weight="bold" fill="#7b3fc4">%s</text><text x="%.1f" y="%.1f">%s</text><text x="%.1f" y="%.1f" fill="#777" font-size="1.6">%s</text>'
                   % (LX, ly, a, LX + 8, ly, esc(c), LX + 40, ly, d))
         ly += 6
-        A('<rect x="%.1f" y="%.1f" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="%.1f" y="%.1f">pad 1: pin 1 of each header and IC, the driver\'s VM pin, \u2212 of diodes and LED, + of %s</text>'
-          % (LX, ly - 1.8, LX + 4, ly, " ".join(p["ref"] for p in parts if p["fp"].startswith("CP")) or "electrolytics"))
-        if any("ic" in p for p in mine):
-            ly += 3.3
-            A('<circle cx="%.1f" cy="%.1f" r="0.8" fill="#333"/><text x="%.1f" y="%.1f"><tspan font-weight="bold">ICs:</tspan> the dot and notch on the chip go where the dot and notch are drawn.</text>'
-            % (LX + 1.3, ly - 0.7, LX + 4, ly))
+        A('<rect x="%.1f" y="%.1f" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="%.1f" y="%.1f" font-weight="bold">Red pad: the side the part marks</text>'
+          % (LX, ly - 1.8, LX + 4, ly))
+        bullets = []
+        if any(prefix(p["ref"]) == "U" and "Pololu" not in p["fp"] for p in mine):
+            bullets.append("pin 1 of ICs (dot / notch)")
+        if any(prefix(p["ref"]) in ("J", "JP") for p in mine):
+            bullets.append("pin 1 of headers")
+        if any("Pololu" in p["fp"] for p in mine):
+            bullets.append("the driver: its VM pin")
+        ds = [p["ref"] for p in mine if prefix(p["ref"]) == "D" and not p["fp"].startswith("LED")]
+        if ds:
+            bullets.append("\u2212 of %s (diode: banded end)" % ", ".join(ds))
+        ls = [p["ref"] for p in mine if p["fp"].startswith("LED")]
+        if ls:
+            bullets.append("\u2212 of %s (LED: flat, short lead)" % ", ".join(ls))
+        cs = [p["ref"] for p in mine if p["fp"].startswith("CP")]
+        if cs:
+            bullets.append("\u2212 of %s (capacitor: striped side)" % ", ".join(cs))
+        for t in bullets:
+            ly += 3.0
+            A('<text x="%.1f" y="%.1f">\u2022 %s</text>' % (LX + 5, ly, esc(t)))
         for p in [p for p in mine if "ic" in p]:      # each IC drawn large, as it looks from this side
             ic = p["ic"]
             k = 2.6
@@ -408,16 +430,9 @@ def main(pcb, outdir):
             A('<text x="%.1f" y="%.1f">so the printing on it reads <tspan font-weight="bold">%s</tspan>.</text>'
               % (LX + 4, ly, {0: "the right way up", 180: "upside down", 90: "top to bottom", 270: "bottom to top"}[th]))
         if any(prefix(p["ref"]) == "D" or p["fp"].startswith("CP") for p in mine):
-            ly += 3.3
-            A('<text x="%.1f" y="%.1f"><tspan font-weight="bold" fill="#d0342c">+</tspan> / <tspan font-weight="bold" fill="#1f5fbf">\u2212</tspan> beside each polarised part\'s leads. Diodes: the band is the \u2212 end.</text>'
+            ly += 4.0
+            A('<text x="%.1f" y="%.1f"><tspan font-weight="bold" fill="#d0342c">+</tspan> / <tspan font-weight="bold" fill="#1f5fbf">\u2212</tspan> are written beside each polarised part\'s leads.</text>'
               % (LX + 4, ly))
-        leds = [p["ref"] for p in mine if p["fp"].startswith("LED")]
-        if leds:
-            ly += 3.3
-            A('<text x="%.1f" y="%.1f"><tspan font-weight="bold">%s (LED):</tspan> the short lead, by the flat on the rim, is \u2212.</text>'
-              % (LX + 4, ly, " ".join(leds)))
-            ly += 3.0
-            A('<text x="%.1f" y="%.1f">It goes in the red pad, the long lead in the other.</text>' % (LX + 4, ly))
         A('</g>')
 
         title = ("M5 Brake, top (plain side): through-hole parts and wire links" if not mir else
