@@ -171,7 +171,11 @@ The bring-up steps, with the expected reading at each point, are on the board's 
 
 ## Test log
 
-Nothing yet: not milled.
+**12 December 2026, bring-up steps 0 to 2** (Zeke, at the bench; driver soldered straight into the board, no header socket). Board milled from the files without arcs.
+
+- Step 0 (labels, links, copper inspection) and step 1 (shorts, nothing connected): passed, as reported.
+- Step 2, power from M1 on a 12 V bench supply: M1 to M4 draw 84 mA at 12 V; with M5's From Core power (J32) plugged in, 98 mA, so M5 idles at about 14 mA. With the supply's limit at 0.5 A it first sat at 5 to 6 V in current limit, most likely latched while C2 (470 µF) charged at power-on; at a 100 to 200 mA limit it came up at 12 V. Fault LED (D4) off; VM, +5V, +3V3_SENS, SLP and BRAKE_M+ to BRAKE_M− as expected, as reported.
+- VREF read 1.211 V (about 29 A, the driver's default): R7 had been left off. With R7 (22 k) fitted, VREF 0.275 V, a limit of about 5.6 A by (VREF − 0.05 V) / 0.04. Not yet confirmed with the clamp meter (step 4).
 
 ## Errata
 
