@@ -98,7 +98,7 @@ Worth knowing at the bench: uploading a sketch to the Teensy stops the heartbeat
 
 ## Errata
 
-None recorded against the rev A board as built.
+- **The cable from Core's Safety connector (J10) to J40 flips over (Zeke, 4 December 2026).** J40 runs down M2's left edge with pin 1 at the top; J10 runs along M1's bottom edge with pin 1 at the left, so with the connectors facing, a 1:1 cable has to turn over. It is one keyed 5-pin housing at each end, so a 1:1 cable can only go in the right way: the twist is untidy, not a wiring fault. This cable ran M2 with M1 in the system test of 3 December 2026. To check one before power: beep J10 to J40 pin 3 to pin 3 (GND) and pin 4 to pin 4 (+5V).
 
 ## Unverified
 
@@ -144,3 +144,7 @@ SAFE_OK and NEUTRAL can't tell the Teensy why it was shut off. Add a status line
 In the car the board won't be reachable, so state goes to the Teensy and the dashboard instead. Drop D1 loop, D3 safe, D4 apply and D5 fault with their 1 k resistors. Keep one LED, power or heartbeat, for bench work when the serial line itself is the problem.
 
 D1 runs from LOOP_C and D3 from +5V_SAFE, so removing them takes about 6 mA off the loop. Most of the roughly 40 mA on the safe rail today is on the M3 PhotoMOS board (its LEDs and per-channel indicators), which section 1 changes.
+
+### 4. Turn J40 to match Core's Safety connector (J10)
+
+Run J40 up M2's left edge with pin 1 at the bottom, as M3 rev B's M1 connector (J60) does. Turned a quarter-turn clockwise, M2 then sits below M1 the same way as M3 and takes a straight 1:1 cable (`control/pcb/CLAUDE.md`, Parts and connectors). If section 2 makes J40 six pins, M1's J10 changes with it; keep the two in the same order.
