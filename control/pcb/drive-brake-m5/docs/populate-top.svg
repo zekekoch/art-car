@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -8 156.0 78.2" width="1404" height="703">
-<rect x="-3" y="-8" width="156.0" height="78.2" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -8 156.0 90.9" width="1404" height="818">
+<rect x="-3" y="-8" width="156.0" height="90.9" fill="#fff"/>
 <text x="0" y="-3" font-family="Helvetica,Arial,sans-serif" font-size="3" font-weight="bold" fill="#111">M5 Brake, top (plain side): through-hole parts and wire links</text>
 <rect x="0" y="0" width="60.00" height="63.00" fill="#fcfcfa" stroke="#333" stroke-width="0.3"/>
 <g stroke="#e3e3e3" stroke-linecap="round" fill="none">
@@ -635,8 +635,8 @@
 <rect x="18.90" y="48.88" width="2.20" height="2.20" rx="0.4" fill="#c4c4c4"/>
 <rect x="21.90" y="31.10" width="2.20" height="2.20" rx="0.4" fill="#d0342c"/>
 <rect x="21.90" y="46.34" width="2.20" height="2.20" rx="0.4" fill="#c4c4c4"/>
-<rect x="17.20" y="21.20" width="2.40" height="2.60" rx="0.4" fill="#d0342c"/>
-<rect x="22.20" y="21.20" width="2.40" height="2.60" rx="0.4" fill="#c4c4c4"/>
+<rect x="17.20" y="21.20" width="2.40" height="2.60" rx="0.4" fill="#c4c4c4"/>
+<rect x="22.20" y="21.20" width="2.40" height="2.60" rx="0.4" fill="#d0342c"/>
 <rect x="5.10" y="49.68" width="2.80" height="1.80" rx="0.4" fill="#d0342c"/>
 <rect x="5.10" y="47.14" width="2.80" height="1.80" rx="0.4" fill="#c4c4c4"/>
 <rect x="5.10" y="44.60" width="2.80" height="1.80" rx="0.4" fill="#c4c4c4"/>
@@ -778,8 +778,8 @@
 <rect x="15.42" y="17.38" width="10.60" height="10.24" fill="#cfe3f5" fill-opacity="0.55"/>
 <polyline points="25.90,22.50 25.86,23.15 25.73,23.79 25.52,24.41 25.23,25.00 24.87,25.54 24.44,26.04 23.94,26.47 23.40,26.83 22.81,27.12 22.19,27.33 21.55,27.46 20.90,27.50 20.25,27.46 19.61,27.33 18.99,27.12 18.40,26.83 17.86,26.47 17.36,26.04 16.93,25.54 16.57,25.00 16.28,24.41 16.07,23.79 15.94,23.15 15.90,22.50 15.94,21.85 16.07,21.21 16.28,20.59 16.57,20.00 16.93,19.46 17.36,18.96 17.86,18.53 18.40,18.17 18.99,17.88 19.61,17.67 20.25,17.54 20.90,17.50 21.55,17.54 22.19,17.67 22.81,17.88 23.40,18.17 23.94,18.53 24.44,18.96 24.87,19.46 25.23,20.00 25.52,20.59 25.73,21.21 25.86,21.85 25.90,22.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
 <polyline points="26.02,22.50 25.98,23.17 25.85,23.83 25.63,24.46 25.33,25.06 24.96,25.62 24.52,26.12 24.02,26.56 23.46,26.93 22.86,27.23 22.23,27.45 21.57,27.58 20.90,27.62 20.23,27.58 19.57,27.45 18.94,27.23 18.34,26.93 17.78,26.56 17.28,26.12 16.84,25.62 16.47,25.06 16.17,24.46 15.95,23.83 15.82,23.17 15.78,22.50 15.82,21.83 15.95,21.17 16.17,20.54 16.47,19.94 16.84,19.38 17.28,18.88 17.78,18.44 18.34,18.07 18.94,17.77 19.57,17.55 20.23,17.42 20.90,17.38 21.57,17.42 22.23,17.55 22.86,17.77 23.46,18.07 24.02,18.44 24.52,18.88 24.96,19.38 25.33,19.94 25.63,20.54 25.85,21.17 25.98,21.83 26.02,22.50" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
-<rect x="17.20" y="21.20" width="2.40" height="2.60" rx="0.4" fill="#d0342c"/>
-<circle cx="18.40" cy="22.50" r="0.50" fill="#fff"/>
+<rect x="22.20" y="21.20" width="2.40" height="2.60" rx="0.4" fill="#d0342c"/>
+<circle cx="23.40" cy="22.50" r="0.50" fill="#fff"/>
 <rect x="3.54" y="42.89" width="7.12" height="10.60" fill="#d5ecd0" fill-opacity="0.55"/>
 <polyline points="3.54,53.49 3.54,51.08" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
 <polyline points="5.95,53.49 3.54,53.49" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
@@ -931,6 +931,18 @@
 <polyline points="52.34,36.19 53.32,36.19" fill="none" stroke="#333" stroke-width="0.18" stroke-linejoin="round"/>
 <rect x="53.60" y="27.60" width="2.80" height="1.80" rx="0.4" fill="#d0342c"/>
 <circle cx="55.00" cy="28.50" r="0.55" fill="#fff"/>
+<text x="52.40" y="53.35" font-family="Helvetica,Arial,sans-serif" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#1f5fbf">−</text>
+<text x="52.40" y="45.81" font-family="Helvetica,Arial,sans-serif" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#d0342c">+</text>
+<polygon points="20.95,39.09 20.95,43.09 19.05,43.09 19.05,39.09" fill="#f2c9a0" stroke="#333" stroke-width="0.18"/>
+<polygon points="20.95,39.09 20.95,39.89 19.05,39.89 19.05,39.09" fill="#222"/>
+<text x="20.00" y="30.65" font-family="Helvetica,Arial,sans-serif" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#1f5fbf">−</text>
+<text x="20.00" y="53.23" font-family="Helvetica,Arial,sans-serif" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#d0342c">+</text>
+<polygon points="23.95,37.82 23.95,41.82 22.05,41.82 22.05,37.82" fill="#f2c9a0" stroke="#333" stroke-width="0.18"/>
+<polygon points="23.95,37.82 23.95,38.62 22.05,38.62 22.05,37.82" fill="#222"/>
+<text x="23.00" y="30.65" font-family="Helvetica,Arial,sans-serif" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#1f5fbf">−</text>
+<text x="23.00" y="50.69" font-family="Helvetica,Arial,sans-serif" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#d0342c">+</text>
+<text x="26.00" y="23.35" font-family="Helvetica,Arial,sans-serif" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#1f5fbf">−</text>
+<text x="15.80" y="23.35" font-family="Helvetica,Arial,sans-serif" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#d0342c">+</text>
 <polyline points="25.40,38.20 42.60,33.80" fill="none" stroke="#7b3fc4" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="25.40" cy="38.20" r="0.7" fill="#7b3fc4"/>
 <circle cx="42.60" cy="33.80" r="0.7" fill="#7b3fc4"/>
@@ -945,8 +957,8 @@
 <g transform="rotate(-90 39.61 35.22)" font-size="2.60" stroke-width="0.57"><text x="39.61" y="34.75" font-weight="bold">U2</text><text x="39.61" y="37.69">Pololu G2 24v13</text></g>
 <g font-size="1.45" stroke-width="0.32"><text x="51.70" y="12.15" font-weight="bold">J33</text><text x="51.70" y="13.78">To actuator motor</text></g>
 <g font-size="1.64" stroke-width="0.36"><text x="11.50" y="11.90" font-weight="bold">J32</text><text x="11.50" y="13.75">From Core power</text></g>
-<text transform="rotate(-90 20.00 41.09)" x="20.00" y="41.72" font-size="1.76" stroke-width="0.39"><tspan font-weight="bold">D1</tspan> 1N4148</text>
-<text transform="rotate(-90 23.00 39.82)" x="23.00" y="40.45" font-size="1.76" stroke-width="0.39"><tspan font-weight="bold">D2</tspan> 1N4148</text>
+<text transform="rotate(-90 20.00 45.29)" x="20.00" y="45.92" font-size="1.76" stroke-width="0.39"><tspan font-weight="bold">D1</tspan> 1N4148</text>
+<text transform="rotate(-90 23.00 44.02)" x="23.00" y="44.65" font-size="1.76" stroke-width="0.39"><tspan font-weight="bold">D2</tspan> 1N4148</text>
 <g font-size="1.96" stroke-width="0.43"><text x="20.72" y="22.15" font-weight="bold">C2</text><text x="20.72" y="24.36">470uF 50V</text></g>
 <g transform="rotate(-90 7.10 48.19)" font-size="1.61" stroke-width="0.35"><text x="7.10" y="47.90" font-weight="bold">J31</text><text x="7.10" y="49.72">From Safety</text></g>
 <g transform="rotate(-90 5.90 30.85)" font-size="2.60" stroke-width="0.57"><text x="5.90" y="30.38" font-weight="bold">J30</text><text x="5.90" y="33.32">From Core</text></g>
@@ -960,8 +972,8 @@
 <g transform="rotate(-90 39.61 35.22)" font-size="2.60" stroke-width="0.57"><text x="39.61" y="34.75" font-weight="bold">U2</text><text x="39.61" y="37.69">Pololu G2 24v13</text></g>
 <g font-size="1.45" stroke-width="0.32"><text x="51.70" y="12.15" font-weight="bold">J33</text><text x="51.70" y="13.78">To actuator motor</text></g>
 <g font-size="1.64" stroke-width="0.36"><text x="11.50" y="11.90" font-weight="bold">J32</text><text x="11.50" y="13.75">From Core power</text></g>
-<text transform="rotate(-90 20.00 41.09)" x="20.00" y="41.72" font-size="1.76" stroke-width="0.39"><tspan font-weight="bold">D1</tspan> 1N4148</text>
-<text transform="rotate(-90 23.00 39.82)" x="23.00" y="40.45" font-size="1.76" stroke-width="0.39"><tspan font-weight="bold">D2</tspan> 1N4148</text>
+<text transform="rotate(-90 20.00 45.29)" x="20.00" y="45.92" font-size="1.76" stroke-width="0.39"><tspan font-weight="bold">D1</tspan> 1N4148</text>
+<text transform="rotate(-90 23.00 44.02)" x="23.00" y="44.65" font-size="1.76" stroke-width="0.39"><tspan font-weight="bold">D2</tspan> 1N4148</text>
 <g font-size="1.96" stroke-width="0.43"><text x="20.72" y="22.15" font-weight="bold">C2</text><text x="20.72" y="24.36">470uF 50V</text></g>
 <g transform="rotate(-90 7.10 48.19)" font-size="1.61" stroke-width="0.35"><text x="7.10" y="47.90" font-weight="bold">J31</text><text x="7.10" y="49.72">From Safety</text></g>
 <g transform="rotate(-90 5.90 30.85)" font-size="2.60" stroke-width="0.57"><text x="5.90" y="30.38" font-weight="bold">J30</text><text x="5.90" y="33.32">From Core</text></g>
@@ -986,8 +998,12 @@
 <text x="66.0" y="44.3" font-weight="bold" fill="#7b3fc4">L1</text><text x="74.0" y="44.3">GND  17.8 mm</text><text x="106.0" y="44.3" fill="#777" font-size="1.6">kit jumper, 7 x 0.1 in</text>
 <text x="66.0" y="47.6" font-weight="bold" fill="#7b3fc4">L2</text><text x="74.0" y="47.6">GND  4.9 mm</text><text x="106.0" y="47.6" fill="#777" font-size="1.6">kit jumper, 2 x 0.1 in</text>
 <text x="66.0" y="50.9" font-weight="bold" fill="#7b3fc4">L3</text><text x="74.0" y="50.9">NEUTRAL  12.7 mm</text><text x="106.0" y="50.9" fill="#777" font-size="1.6">kit jumper, 5 x 0.1 in</text>
-<rect x="66.0" y="55.1" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="70.0" y="56.9">pin 1 of each header; on the driver its VM pin; on diodes the cathode (band); on C2 the + lead</text>
-<text x="70.0" y="60.2"><tspan font-weight="bold">D4 (LED):</tspan> the short lead, by the flat on the rim, is the cathode.</text>
-<text x="70.0" y="63.2">It goes in the red pad, the long lead in the other.</text>
+<rect x="66.0" y="55.1" width="2.6" height="2.2" rx="0.4" fill="#d0342c"/><text x="70.0" y="56.9" font-weight="bold">Red pad: the side the part marks</text>
+<text x="71.0" y="59.9">• pin 1 of headers</text>
+<text x="71.0" y="62.9">• the driver: its VM pin</text>
+<text x="71.0" y="65.9">• − of D1, D2 (diode: banded end)</text>
+<text x="71.0" y="68.9">• − of D4 (LED: flat, short lead)</text>
+<text x="71.0" y="71.9">• − of C2 (capacitor: striped side)</text>
+<text x="70.0" y="75.9"><tspan font-weight="bold" fill="#d0342c">+</tspan> / <tspan font-weight="bold" fill="#1f5fbf">−</tspan> are written beside each polarised part's leads.</text>
 </g>
 </svg>
