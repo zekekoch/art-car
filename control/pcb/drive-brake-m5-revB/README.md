@@ -215,7 +215,7 @@ Nothing yet: rev B has not been milled. Rev A's log, including the reversed U1 t
 
 ## Errata
 
-- **The fab files up to commit 489e133 crash Bantam Tools 1.2.3 on load** (Zeke, 15 December 2026, with the copper file from his third Mac build). The file has no arcs. What it has that rev A's and M4's copper files do not: five zero-length draws, each where a route line starts on a pad and names that pad's centre again. `tools/make_pcb.py` now drops zero-length and repeated tracks when it writes the board. Whether that is the cause is not confirmed until the new file loads.
+- **Rev B's copper crashed Bantam Tools 1.2.3 on load; the cause was a rounded-rectangle surface-mount pad** (Zeke, 15 December 2026). The crash report ends in the same assert as on 11 December (`omc::CutManager::cut_arc`). The file had no arcs; the outline and drill files loaded. Zeke loaded seven test coppers. Crashed: square corners with raw stair-steps, straightened with square corners, rounded corners without straightening, pads only with no tracks, the full board with the 2512 pads' 0.249999 mm corner radius snapped to 0.25 mm, and pads only without the 2512 pads. Loaded: the full board with every rounded-rectangle pad (the 1206, 2512 and SOIC library footprints) made a plain rectangle. `tools/make_pcb.py` now does that to every such pad (`PAD_ROUND=1` brings them back). Which rounded pad trips Bantam was not found: rev A and M4 have rounded 1206 and SOIC pads and load. The zero-length draws removed earlier the same day were not the cause; they stay removed.
 
 ## Next rev
 
