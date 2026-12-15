@@ -82,8 +82,13 @@ def all_gaps(board):
         with open(os.path.join(tmp, stem + ".kicad_dru"), "w") as f:
             f.write(f"(version 1)\n(rule mill_gap (constraint clearance (min {WIDEST + 0.005:.3f}mm)))\n")
         report = os.path.join(tmp, "drc.txt")
-        subprocess.run([cli(), "pcb", "drc", "--severity-all", "-o", report, os.path.join(tmp, stem + ".kicad_pcb")],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # --all-track-errors: without it KiCad reports one clearance entry per track segment, so a pad's narrowest
+        # gap can go unreported and the pad is then listed for a wider one (M5 rev B, 15 December 2026)
+        for extra in (["--all-track-errors"], []):          # a kicad-cli without the option still gives the short report
+            subprocess.run([cli(), "pcb", "drc", "--severity-all"] + extra + ["-o", report, os.path.join(tmp, stem + ".kicad_pcb")],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if os.path.exists(report):
+                break
         if not os.path.exists(report):
             sys.exit("check_gaps: kicad-cli did not write a DRC report; the gaps were not checked")
         with open(report) as f:

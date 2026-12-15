@@ -67,7 +67,7 @@ TPS = {
     "TP7": (22.6, 14.0),       # VM
     "TP8": (22.6, 10.6),       # PGND
     "TP9": (35.6, 10.6),       # BRAKE_M+
-    "TP10": (36.0, 15.0),      # BRAKE_M-
+    "TP10": (36.4, 15.0),      # BRAKE_M-
 }
 LINKS_UNDER = set()
 LINKS = []                        # rev B has no wire links: JP1 and JP2 (0 ohm, copper side) do their job

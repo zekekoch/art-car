@@ -63,7 +63,8 @@ for f in flags:
 
 # The unused mux output (U1 pin 7) and the driver's 3V3 and VM outputs carry no-connect flags in the schematic;
 # nothing else may be unconnected.
-UNUSED = {n for n in nets if (n.startswith("unconnected-(U1") and ("Pad4)" in n or "Pad9)" in n)) or n in ("unconnected-(U2-3V3-Pad3V3)", "unconnected-(U2-VM-PadVM)")}
+UNUSED = {n for n in nets if (n.startswith("unconnected-(U1") and ("Pad4)" in n or "Pad9)" in n)) or n in ("unconnected-(U2-3V3-Pad3V3)", "unconnected-(U2-VM-PadVM)",
+                       "unconnected-(U2-Pad3V3)", "unconnected-(U2-PadVM)")}   # the second pair: KiCad 10's names
 say("M5 Brake netlist checks (tools/check_nets.py)")
 say("%d parts, %d nets" % (len(comps), len(nets)))
 say()

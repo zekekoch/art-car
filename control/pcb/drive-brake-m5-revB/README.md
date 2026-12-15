@@ -190,7 +190,9 @@ Holes: 0.9 mm (diodes, LEDs, SL headers), 1.0 mm (driver sockets, test pins), 1.
 - One tree per net (no loops), inside `tools/make_pcb.py`. No arcs in the copper file.
 - A stand-in for `check_gaps.py` that reproduces what the Mac listed for TP3 and gives the same figures for the other four gaps: it lists none now. It cannot reproduce the real tool exactly, because KiCad's DRC reports one clearance entry per track.
 
-**Still to do:** `tools/build.sh` on the Mac again. Expect the same ERC and parity results, the WAGO connectors back at the left and right edges (no courtyard overlap with TP7 to TP10), and an empty `docs/gap-check.txt`.
+**Second Mac build, same day, after those fixes:** ERC and parity unchanged, the WAGO connectors back at the board edges (eight courtyard overlaps, the same eight as the cloud build). `check_gaps.py` listed four more: R13 and R1 (twice) against tracks that pass between their own pads 0.70 mm from each, and BRAKE_M− (TP10) to PGND at 1.09 mm. The first three were the tool's fault, not the board's: KiCad's DRC reports one clearance entry per track segment unless asked for all, so the 0.70 mm gaps went unreported and the pads were listed for a wider gap further along the same track. `check_gaps.py` now passes `--all-track-errors`. TP10 moved 0.4 mm right. `check_nets.py` failed on the driver's two unused pins because KiCad 10 names their nets differently from the netlist `make_sch.py` writes; it accepts both names now.
+
+**Still to do:** `tools/build.sh` on the Mac a third time, for an empty `docs/gap-check.txt` and a passing `docs/net-check.txt`.
 
 The labeled board drawings use `paint-order` for their text halos (`control/pcb/tools/make_bottom_labeled.py`, all boards), which Illustrator ignores. Not fixed here.
 
