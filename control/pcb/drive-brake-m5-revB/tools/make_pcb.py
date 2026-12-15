@@ -87,6 +87,15 @@ for ref, c in comps.items():
         if k in ("Footprint", "Value", "Reference"):
             continue
         KC.set_field(fp, k, v)
+    # Bantam Tools 1.2.3 crashed on rev B's pads alone (15 December 2026). A library pad whose corner radius
+    # is a ratio of its width comes out a hair off a round number (the 2512's 0.249999 mm), so the pieces
+    # KiCad builds the pad from miss each other by a nanometre. Snap every such radius to 0.01 mm.
+    for p_ in fp.Pads():
+        if p_.GetShape() == pcbnew.PAD_SHAPE_ROUNDRECT:
+            if os.environ.get("PAD_FIX", "snap") == "rect":
+                p_.SetShape(pcbnew.PAD_SHAPE_RECT)
+            elif os.environ.get("PAD_FIX", "snap") == "snap":
+                p_.SetRoundRectCornerRadius(pcbnew.FromMM(round(pcbnew.ToMM(p_.GetRoundRectCornerRadius()), 2)))
     board.Add(fp)
     fp.Reference().SetLayer(pcbnew.F_Fab)         # no silkscreen on a milled board
     for pad in fp.Pads():
