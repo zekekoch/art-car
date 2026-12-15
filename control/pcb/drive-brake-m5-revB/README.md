@@ -1,6 +1,6 @@
 # Drive controller M5: Brake drive, rev B
 
-**Status:** rev B laid out 15 December 2026, not yet milled. It replaces rev A (`../drive-brake-m5/`), whose traces were destroyed while desoldering the driver (Zeke, 15 December 2026). Zeke ran `tools/build.sh` on the Mac (KiCad 10) three times on 15 December 2026; the third is clean: ERC 0 errors, DRC with schematic parity 0 unconnected pads and no parity or clearance entries, `check_gaps.py --strict` 0 gaps, net check PASS. The first two found five mill gaps, a test pin too close to PGND and a placement fault in the generator, all fixed (see What has and has not been checked).
+**Status:** rev B laid out and milled 15 December 2026 (milled about 9 AM with a new end mill; "sooo much cleaner" than before, Zeke). Not yet populated or tested. It replaces rev A (`../drive-brake-m5/`), whose traces were destroyed while desoldering the driver (Zeke, 15 December 2026). Zeke ran `tools/build.sh` on the Mac (KiCad 10) three times on 15 December 2026; the third is clean: ERC 0 errors, DRC with schematic parity 0 unconnected pads and no parity or clearance entries, `check_gaps.py --strict` 0 gaps, net check PASS. The first two found five mill gaps, a test pin too close to PGND and a placement fault in the generator, all fixed (see What has and has not been checked).
 
 **What changed from rev A:** ten test pins (Test pins, below); no wire links, two 0 Ω 2512 resistors (JP1, JP2) carry NEUTRAL and the sense ground over other tracks instead; 1 k in series with BRAKE_PWM and BRAKE_DIR (R14, R15); the override LED (D3, R6) is back; the driver stands on socket strips; C1 is beside U1's supply pin; To actuator pot (J34) moved to the bottom edge; the board is 54 x 66 mm (rev A 60 x 63).
 
@@ -213,7 +213,9 @@ The bring-up steps, with the expected reading at each point, are on the board's 
 
 ## Test log
 
-Nothing yet: rev B has not been milled. Rev A's log, including the reversed U1 that killed M1's Teensy, is in `../drive-brake-m5/README.md`.
+- **15 December 2026, milled.** Zeke fitted a new end mill first and reported the board much cleaner than earlier ones. Which end mill was replaced was not said. Nothing populated or powered yet.
+
+Rev A's log, including the reversed U1 that killed M1's Teensy, is in `../drive-brake-m5/README.md`.
 
 ## Errata
 

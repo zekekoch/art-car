@@ -19,6 +19,7 @@ What is on the bench and the preferences that follow from it. This is the checke
 
 - **Mill:** an original Othermill upgraded to an Othermill Pro (Zeke, 3 December 2026), run from Bantam Tools software. End mills: 1/64" and 1/32".
 - **Stock:** single-sided FR-1, blanks 4 x 5 in. Boards are single-sided wherever possible; "slightly double-sided" (wire links on the plain side) is acceptable.
+- **A fresh end mill makes a much cleaner board** (Zeke, 15 December 2026, M5 rev B: "I upgraded my bit and the board is sooo much cleaner"). Which end mill and what it replaced were not said. Some of the rough gaps blamed on rev A's stair-step tracks may have been a worn end mill.
 - **Bantam does not list `.drl` files.** Export the Excellon drill file as `.xln` and `.txt` (the build scripts do).
 - **Measure the blank and enter that thickness in Bantam.** A board came out milled too deep (reported 1 December 2026). The likely cause: Bantam's material thickness was set to 1.40 mm and FR-1 is usually about 1.6 mm. If the stock is thicker than the setting, every cut goes deeper by the difference, which ruins traces and breaks 1/64" end mills. Measure with calipers before each job.
 - **These are bottom-copper jobs.** M1 was milled mirrored once (23 November 2026). Compare the Bantam preview with `docs/assembly-bottom.pdf` before cutting.
