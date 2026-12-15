@@ -1,0 +1,60 @@
+# Routing order for make_pcb.py; see the comment there. "*" is every net not named, shortest first.
+# A line is a net, or "net: REF.PIN REF.PIN ... | x,y x,y" to route those pads now through the points (mm).
+# "net: REF.PIN ~" joins that pad to the net's copper wherever it is nearest.
+# --- the brake current path, 1.4 mm
+# the motor pair first, up to To actuator motor (J33): VM then has to pass below the power row
+/BRAKE_M-: U2.OUTB J33.2 | 39.0,16.0 39.0,14.2
+/BRAKE_M-: TP10.1 ~
+# BRAKE_M+ goes round the right-hand end of the terminal to its upper pole
+/BRAKE_M+: U2.OUTA J33.1 | 44.2,19.4 51.6,19.4 51.6,10.6
+/BRAKE_M+: J33.1 TP9.1
+/VM: J32.1 C2.1 | 18.4,14.0
+/VM: C2.1 U2.VIN | 18.4,25.2 49.2,25.2
+/VM: TP7.1 ~
+/PGND: J32.2 TP8.1 U2.GND | 32.4,10.6
+/PGND: U2.GND C2.2
+# --- mux outputs; PWM_DRV and CS_RAW pass between the pads of JP2
+/DIR_DRV
+/PWM_DRV: U1.7 U2.PWM | 37.8,30.4 42.0,30.4 42.0,44.0 37.8,46.0
+/CS_RAW: R10.1 U2.CS | 44.4,44.0 45.4,45.6
+# --- under the chip: OVERRIDE along the top of the channel, GND along the bottom and out to JP2
+/OVERRIDE: U1.1 U1.2 U1.3 U1.6 | 30.2,34.2 36.4,34.2
+GND: U1.15 U1.11 U1.10 JP2.1 | 31.4,35.4 37.8,35.4
+GND: U1.8 JP2.1
+# --- From Core (J30), top to bottom as the tracks lie
+/BRAKE_CS: J30.2 R10.2 C3.1 | 13.2,24.6 15.8,27.2 42.0,27.2
+/BRAKE_POT: J30.3 TP4.1 C4.1 | 13.0,27.0 14.6,28.6 48.0,28.6
+# down the right edge past the driver's VM pin to To actuator pot (J34): BRAKE_POT outside, GND_S inside
+/BRAKE_POT: C4.1 R11.2 | 53.2,28.6 53.2,57.2
+/GND_S: JP2.2 C3.2 C4.2
+/GND_S: C4.2 J34.3 | 52.2,32.4 52.2,53.2 44.6,53.2
+/GND_S: J34.3 R12.2
+/BRAKE_PWM: J30.4 R1.1 R14.1 | 11.0,30.0 20.0,30.0
+/PWM_IN: R14.2 U1.5 | 35.2,30.4
+/OVERRIDE: U1.1 D2.1 R6.1 R5.1 D1.1
+/+5V: J30.1 TP2.1
+/+5V: J30.1 C1.1 U1.16 | 4.4,22.0 3.6,23.0 3.6,30.4 4.6,31.4 10.8,31.4 14.0,34.6 27.0,34.6
+GND: J31.3 R1.2 | 4.4,45.4 3.6,44.4 3.6,34.0 4.6,33.0
+GND: R1.2 R2.2 R5.2 | 10.6,33.6 13.0,36.0
+# GND goes down between the pads of R15 and of JP1 to the driver's logic ground
+GND: R5.2 TP1.1 | 19.2,40.0 19.2,50.6
+GND: R5.2 D3.1 | 20.4,37.4 23.0,38.2
+GND: D3.1 C1.2 U1.15 | 30.0,39.2 31.4,39.2
+GND: TP1.1 R7.2 U2.GNDL
+GND: R4.2 ~
+GND: J31.3 R3.2
+/BRAKE_DIR: J30.5 R2.1 R15.1 | 8.2,35.0 12.6,39.4
+/DIR_IN: R15.2 U1.14 | 22.0,40.8 32.6,40.8
+# BRAKE_FAULT and +3V3_SENS go down between the pads of JP1, then along the bottom to the driver
+/BRAKE_FAULT: J30.6 R8.2 U2.FLT | 8.2,37.4 12.6,41.8 15.0,41.8 15.8,42.6 18.2,42.6 18.2,54.0 19.6,55.4 41.4,55.4 42.8,54.0
+/BRAKE_FAULT: D4.1 ~
+/+3V3_SENS: J30.7 R8.1 TP3.1 R9.1 R13.1 | 8.2,40.0 13.0,44.8 17.2,44.8 17.2,55.4 18.6,56.8 39.4,56.8
+/+3V3_SENS: J34.1 ~
+# --- From Safety (J31)
+/NEUTRAL: J31.2 TP6.1 JP1.1
+/NEUTRAL_B: JP1.2 R4.1 D2.2
+/NEUTRAL_B: D2.2 U1.13 | 33.0,42.8
+/APPLY: J31.1 R3.1 TP5.1 D1.2
+/POT_WIPER: R11.1 J34.2 | 42.0,58.4
+/POT_WIPER: J34.2 R12.1
+*

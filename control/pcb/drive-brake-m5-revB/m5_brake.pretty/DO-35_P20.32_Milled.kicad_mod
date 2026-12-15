@@ -1,0 +1,157 @@
+(footprint "DO-35_P20.32_Milled"
+	(version 20260206)
+	(generator "make_fp")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "DO-35 axial diode, leads 20.32 mm apart. Pad 1 (square) is the cathode. Pads enlarged for an unplated milled board.")
+	(property "Reference" "REF**"
+		(at 0 -3 0)
+		(layer "F.Fab")
+		(uuid "1d395fe9-618d-5ace-ac27-ac5115c841be")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "DO-35_P20.32_Milled"
+		(at 0 3 0)
+		(layer "F.Fab")
+		(uuid "ae15f3b3-28db-5988-8144-31cc15a15979")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start 8.16 -1)
+		(end 12.16 -1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b4465f0f-29cb-5c98-98ba-f5d10e4dc6e9")
+	)
+	(fp_line
+		(start 12.16 -1)
+		(end 12.16 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "24636819-f063-5c2d-bda0-c0b008a8ef8e")
+	)
+	(fp_line
+		(start 12.16 1)
+		(end 8.16 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1a806db6-7537-5e32-b6f0-63424d82a31c")
+	)
+	(fp_line
+		(start 8.16 1)
+		(end 8.16 -1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "02291a40-c1a6-5c12-bdb6-4230a7206c9e")
+	)
+	(fp_line
+		(start 8.76 -1)
+		(end 8.76 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "91ab78c1-0f97-5afc-9d16-dcdf62e84155")
+	)
+	(fp_line
+		(start 0 0)
+		(end 8.16 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a3b025c9-9efe-5ee4-8bec-8ff2a1d5d1a3")
+	)
+	(fp_line
+		(start 12.16 0)
+		(end 20.32 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8ff9a550-6846-5458-b436-f6f966444e6b")
+	)
+	(fp_line
+		(start -1.35 -1.35)
+		(end 21.67 -1.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ecef2550-2c6d-5b9f-bfbf-e9672521f58b")
+	)
+	(fp_line
+		(start 21.67 -1.35)
+		(end 21.67 1.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4d90f125-2a9a-54a4-b9e9-b8c5c22e616e")
+	)
+	(fp_line
+		(start 21.67 1.35)
+		(end -1.35 1.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e73c6261-65b3-56df-b049-c0a02a33c282")
+	)
+	(fp_line
+		(start -1.35 1.35)
+		(end -1.35 -1.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "971f277a-d176-5021-8776-37501c196d98")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2.2 2.2)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a89e6ee2-ef01-5c48-88e3-63accfa887d7")
+	)
+	(pad "2" thru_hole oval
+		(at 20.32 0)
+		(size 2.2 2.2)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "fbe22c94-3165-5044-9077-d65468e213f0")
+	)
+	(embedded_fonts no)
+)
