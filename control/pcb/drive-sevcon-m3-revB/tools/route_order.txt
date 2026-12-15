@@ -1,0 +1,91 @@
+# Routing order for make_pcb.py; see the comment there. "*" is every net not named, shortest first.
+# the two tracks under U4, fed from J62 straight above it
+/+5V_SAFE: J62.1 C10.1 U4.15 U4.13 U4.11 U4.9
+GND: J62.2 C10.2 U4.2 U4.4 U4.6 U4.8
+# each LED resistor is fed from the U4 pin on its own row
+/+5V_SAFE: U4.15 R22.1
+/+5V_SAFE: U4.13 R21.1
+/+5V_SAFE: U4.11 R20.1
+/+5V_SAFE: U4.9 R23.1
+/K_FS1
+/K_REV
+/K_FWD
+/K_SPARE
+/A_FS1
+/A_REV
+/A_FWD
+/A_SPARE
+/FS1
+/REV
+# FWD stays level until it is past the lane SCL and SDA come down
+/FWD: J60.4 U4.5 | 19.6,23.2
+/SPARE_IN
+GND: U4.8 J65.2
+# down the left of the board to U1, left to right: +5V, +3V3 (both leave J60 on its edge side), SDA, SCL, GND
+GND: J65.2 U1.4 | 19.2,36.4 19.2,42.1
+/SCL: J60.3 U1.3 | 15.6,25.8 15.6,43.4
+/SDA: J60.2 U1.2 | 14.4,28.3 14.4,44.7
+/+3V3: J60.7 C4.1 U1.1 | 3.6,15.6 3.6,46.4 12.0,47.0
+# +5V passes between C4's pads and over PS1 pin 1 to pin 2
+/+5V: J60.8 PS1.2 | 2.6,13.0 2.6,48.6 18.0,48.6 22.4,50.6
+/+5V: PS1.2 C1.1
+# the lower logic ground: from the track beside J65, by whatever copper path there is
+GND: J65.2 C4.2
+GND: C4.2 PS1.1 C1.2
+# optional CAN, logic side
+/SEV_CAN_TX
+/SEV_CAN_RX
+GND: C1.2 U3.4
+GND: C7.2 ~
+# battery side, right-hand column
+/FS1_A
+/FS1_RTN
+/REV_A
+/SPARE_A
+/SPARE_B
+# battery side, lower area. I2C: SDA passes between R3's pads
+/ISO_SDA: U1.7 R2.2 A1.4 | 35.5,46.0
+/ISO_SCL: U1.6 R3.2 A1.3
+# B1- trunk: along the top of the lower area, then down the board edge behind J64. Everything else that
+# needs B1- up here drops onto it ("~" joins the net's existing copper at the nearest point).
+/ISO_GND: U1.5 J64.2 | 30.0,41.4 58.0,41.4 62.8,43.0 62.8,57.6
+/ISO_GND: J64.2 J64.3
+/ISO_GND: A1.2 ~
+/ISO_GND: C6.2 ~
+/ISO_GND: R5.2 ~
+# A0 is tied to the breakout's GND pin by a track under its row of pins
+/ISO_GND: A1.2 A1.5 | 48.46,54.2 40.84,54.2
+/DAC_OUT: A1.6 R4.1 | 38.3,55.6 52.4,55.6
+/THROTTLE
+/ISO_9V
+/PWR_LED
+# B1- for the supply parts, built outward from J64 so each piece starts on copper that is already there:
+# along to C8 and C3, under U2's output and C3's + pin to U2, up to C2, over PS1 pin 4 to pin 3
+/ISO_GND: J64.3 C8.2 C3.2
+/ISO_GND: C3.2 U2.2 | 44.5,63.0 36.46,63.0
+/ISO_GND: U2.2 C2.2
+/ISO_GND: C2.2 PS1.3 | 32.8,52.2 27.0,51.4
+/ISO_GND: C5.2 ~
+/ISO_GND: D1.1 ~
+/ISO_5V: U2.1 C3.1
+/ISO_5V: U2.1 R2.1 R3.1 C5.1 U1.8
+# isolated 5 V to the breakout passes between R4's pads
+/ISO_5V: C3.1 C8.1 A1.1 | 42.5,57.84 55.0,57.84 55.0,54.6
+# the REV and FWD contact returns: a wire link down to B1- from one pad, then the pad next to it
+/FWD_A
+/ISO_GND: U6.5 ~
+/ISO_GND: U6.5 U5.8
+# optional CAN, battery side
+/ISO_GND: PS1.3 U3.5 | 26.4,57.4 27.4,58.6 27.4,65.6
+/SEV_CANL: U3.6 JP1.2 J64.4 | 33.0,68.83
+/CAN_TERM
+/SEV_CANH: U3.7 R6.1 J64.5 | 36.0,71.37 37.0,74.3
+/ISO_5V: U3.8 ~
+# optional CAN, logic side: +3V3 for U3, R7 and C7 joins the +3V3 track above on a wire link
+/+3V3: U3.1 ~
+/+3V3: R7.1 ~
+/+3V3: C7.1 ~
+# J60's own GND pin joins the rest on a wire link
+GND: J60.1 ~
+*
+---

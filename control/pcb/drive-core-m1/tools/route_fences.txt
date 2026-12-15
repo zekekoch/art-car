@@ -1,0 +1,23 @@
+# net x0 y0 x1 y1 (mm): keep this net's copper out of the rectangle
+# brake signals go between the Teensy's rows to J13, not around the outside
+/BRAKE_CS 46 0 110 39.2
+/BRAKE_POT 46 0 110 39.2
+/BRAKE_PWM 0 56.2 110 92
+/BRAKE_DIR 0 56.2 110 92
+/BRAKE_FAULT 0 56.2 110 92
+# lights TX also goes between the rows and out the right-hand end
+/LIGHTS_TX 0 56.2 66.6 92
+# these reach J11 from the board-edge side, leaving the space above J11 for its straight runs
+/SDA 12.9 57.0 36.5 78.4
+/SCL 12.9 57.0 36.5 78.4
+/+3V3 12.9 57.0 36.5 78.4
+/+5V 12.9 57.0 36.5 78.4
+# fused 5 V reaches J6 around the outside, not under its other pins
+/+5V_CTRL 10.5 9.6 30 30
+# CAN to the transceiver stays above the Teensy; the gap between the rows and the left edge are spoken for
+/CAN_RX 0 41.5 110 92
+/CAN_RX 0 30 12.8 41.5
+/CAN_TX 0 41.5 110 92
+/CAN_TX 0 30 12.8 41.5
+# CAN receive crosses 3.3 V on a wire link rather than looping under the chip
+/CAN_RX 17.9 28.9 23.1 32.7

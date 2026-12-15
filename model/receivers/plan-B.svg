@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -80 212 202" width="1272" height="1212" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect x="-50" y="-80" width="212" height="202" fill="#fff"/>
+<defs><pattern id="hatch" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.2" stroke="#8a96a5" stroke-width=".35"/></pattern></defs>
+<text x="-48.00" y="-73.00" font-size="4.2" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="1.18" stroke-linejoin="round">Option B: tubes centred under each pod</text>
+<text x="-48.00" y="-73.00" font-size="4.2" text-anchor="start" font-weight="700" fill="#1b2a41">Option B: tubes centred under each pod</text>
+<text x="-48.00" y="-67.50" font-size="2.4" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.67" stroke-linejoin="round">Plan, front on the left, vehicle's left side at the bottom. Inches. Receivers on top of the frame; deck built over them.</text>
+<text x="-48.00" y="-67.50" font-size="2.4" text-anchor="start" font-weight="400" fill="#6c7a89">Plan, front on the left, vehicle's left side at the bottom. Inches. Receivers on top of the frame; deck built over them.</text>
+<polygon points="46.75,21.50 72.25,21.50 72.25,57.50 46.75,57.50" fill="#d8ecd5" fill-opacity="1" stroke="none" stroke-width="0"/>
+<polygon points="46.75,-57.50 72.25,-57.50 72.25,-21.50 46.75,-21.50" fill="#d8ecd5" fill-opacity="1" stroke="none" stroke-width="0"/>
+<polygon points="46.75,21.50 46.75,33.50 46.68,35.38 46.45,37.25 46.09,39.10 45.58,40.92 44.92,42.68 44.13,44.40 43.21,46.04 42.17,47.61 41.00,49.09 39.72,50.47 38.34,51.75 36.86,52.92 35.29,53.96 33.65,54.88 31.93,55.67 30.17,56.33 28.35,56.84 26.50,57.20 24.63,57.43 22.75,57.50 20.87,57.43 19.00,57.20 17.15,56.84 15.33,56.33 13.57,55.67 11.85,54.88 10.21,53.96 8.64,52.92 7.16,51.75 5.78,50.47 4.50,49.09 3.33,47.61 2.29,46.04 1.37,44.40 0.58,42.68 -0.08,40.92 -0.59,39.10 -0.95,37.25 -1.18,35.38 -1.25,33.50 -1.25,21.50" fill="#f3ead6" fill-opacity="0.9" stroke="#1b2a41" stroke-width="0.35"/>
+<polygon points="-1.25,-21.50 -1.25,-33.50 -1.18,-35.38 -0.95,-37.25 -0.59,-39.10 -0.08,-40.92 0.58,-42.68 1.37,-44.40 2.29,-46.04 3.33,-47.61 4.50,-49.09 5.78,-50.47 7.16,-51.75 8.64,-52.92 10.21,-53.96 11.85,-54.88 13.57,-55.67 15.33,-56.33 17.15,-56.84 19.00,-57.20 20.87,-57.43 22.75,-57.50 24.63,-57.43 26.50,-57.20 28.35,-56.84 30.17,-56.33 31.93,-55.67 33.65,-54.88 35.29,-53.96 36.86,-52.92 38.34,-51.75 39.72,-50.47 41.00,-49.09 42.17,-47.61 43.21,-46.04 44.13,-44.40 44.92,-42.68 45.58,-40.92 46.09,-39.10 46.45,-37.25 46.68,-35.38 46.75,-33.50 46.75,-21.50" fill="#f3ead6" fill-opacity="0.9" stroke="#1b2a41" stroke-width="0.35"/>
+<polygon points="120.25,21.50 120.25,33.50 120.18,35.38 119.95,37.25 119.59,39.10 119.08,40.92 118.42,42.68 117.63,44.40 116.71,46.04 115.67,47.61 114.50,49.09 113.22,50.47 111.84,51.75 110.36,52.92 108.79,53.96 107.15,54.88 105.43,55.67 103.67,56.33 101.85,56.84 100.00,57.20 98.13,57.43 96.25,57.50 94.37,57.43 92.50,57.20 90.65,56.84 88.83,56.33 87.07,55.67 85.35,54.88 83.71,53.96 82.14,52.92 80.66,51.75 79.28,50.47 78.00,49.09 76.83,47.61 75.79,46.04 74.87,44.40 74.08,42.68 73.42,40.92 72.91,39.10 72.55,37.25 72.32,35.38 72.25,33.50 72.25,21.50" fill="#f3ead6" fill-opacity="0.9" stroke="#1b2a41" stroke-width="0.35"/>
+<polygon points="72.25,-21.50 72.25,-33.50 72.32,-35.38 72.55,-37.25 72.91,-39.10 73.42,-40.92 74.08,-42.68 74.87,-44.40 75.79,-46.04 76.83,-47.61 78.00,-49.09 79.28,-50.47 80.66,-51.75 82.14,-52.92 83.71,-53.96 85.35,-54.88 87.07,-55.67 88.83,-56.33 90.65,-56.84 92.50,-57.20 94.37,-57.43 96.25,-57.50 98.13,-57.43 100.00,-57.20 101.85,-56.84 103.67,-56.33 105.43,-55.67 107.15,-54.88 108.79,-53.96 110.36,-52.92 111.84,-51.75 113.22,-50.47 114.50,-49.09 115.67,-47.61 116.71,-46.04 117.63,-44.40 118.42,-42.68 119.08,-40.92 119.59,-39.10 119.95,-37.25 120.18,-35.38 120.25,-33.50 120.25,-21.50" fill="#f3ead6" fill-opacity="0.9" stroke="#1b2a41" stroke-width="0.35"/>
+<polygon points="-42.50,-26.00 -26.50,-26.00 -24.46,-25.92 -22.43,-25.68 -20.43,-25.28 -18.47,-24.73 -16.55,-24.02 -14.70,-23.17 -12.92,-22.17 -11.22,-21.03 -9.61,-19.77 -8.12,-18.38 -6.73,-16.89 -5.47,-15.28 -4.33,-13.58 -3.33,-11.80 -2.48,-9.95 -1.77,-8.03 -1.22,-6.07 -0.82,-4.07 -0.58,-2.04 -0.50,-0.00 -0.58,2.04 -0.82,4.07 -1.22,6.07 -1.77,8.03 -2.48,9.95 -3.33,11.80 -4.33,13.58 -5.47,15.28 -6.73,16.89 -8.12,18.38 -9.61,19.77 -11.22,21.03 -12.92,22.17 -14.70,23.17 -16.55,24.02 -18.47,24.73 -20.43,25.28 -22.43,25.68 -24.46,25.92 -26.50,26.00 -42.50,26.00" fill="#f3ead6" fill-opacity="0.9" stroke="#1b2a41" stroke-width="0.35"/>
+<polygon points="120.75,-24.00 132.75,-24.00 134.63,-23.93 136.50,-23.70 138.35,-23.34 140.17,-22.83 141.93,-22.17 143.65,-21.38 145.29,-20.46 146.86,-19.42 148.34,-18.25 149.72,-16.97 151.00,-15.59 152.17,-14.11 153.21,-12.54 154.13,-10.90 154.92,-9.18 155.58,-7.42 156.09,-5.60 156.45,-3.75 156.68,-1.88 156.75,-0.00 156.68,1.88 156.45,3.75 156.09,5.60 155.58,7.42 154.92,9.18 154.13,10.90 153.21,12.54 152.17,14.11 151.00,15.59 149.72,16.97 148.34,18.25 146.86,19.42 145.29,20.46 143.65,21.38 141.93,22.17 140.17,22.83 138.35,23.34 136.50,23.70 134.63,23.93 132.75,24.00 120.75,24.00" fill="#f3ead6" fill-opacity="0.9" stroke="#1b2a41" stroke-width="0.35"/>
+<polygon points="0.00,-23.00 119.00,-22.50 119.00,22.50 0.00,23.00" fill="#eef1f5" fill-opacity="0.85" stroke="#1b2a41" stroke-width="0.5"/>
+<polygon points="1.50,-21.25 18.00,-21.25 18.00,21.25 1.50,21.25" fill="#fff" fill-opacity="0.7" stroke="#8a96a5" stroke-width="0.25" stroke-dasharray="1 .8"/>
+<text x="9.75" y="-18.05" font-size="2.2" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.62" stroke-linejoin="round">front</text>
+<text x="9.75" y="-18.05" font-size="2.2" text-anchor="middle" font-weight="400" fill="#6c7a89">front</text>
+<polygon points="42.75,-19.00 65.00,-19.00 65.00,19.00 42.75,19.00" fill="#fff" fill-opacity="0.7" stroke="#8a96a5" stroke-width="0.25" stroke-dasharray="1 .8"/>
+<text x="53.88" y="-15.80" font-size="2.2" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.62" stroke-linejoin="round">battery</text>
+<text x="53.88" y="-15.80" font-size="2.2" text-anchor="middle" font-weight="400" fill="#6c7a89">battery</text>
+<polygon points="66.50,-16.00 73.50,-16.00 73.50,16.00 66.50,16.00" fill="#fff" fill-opacity="0.7" stroke="#8a96a5" stroke-width="0.25" stroke-dasharray="1 .8"/>
+<text x="70.00" y="-12.80" font-size="2.2" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.62" stroke-linejoin="round">electronics</text>
+<text x="70.00" y="-12.80" font-size="2.2" text-anchor="middle" font-weight="400" fill="#6c7a89">electronics</text>
+<polygon points="75.00,-5.75 93.00,-5.75 93.00,5.75 75.00,5.75" fill="#fff" fill-opacity="0.7" stroke="#8a96a5" stroke-width="0.25" stroke-dasharray="1 .8"/>
+<text x="84.00" y="0.90" font-size="2.2" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.62" stroke-linejoin="round">motor</text>
+<text x="84.00" y="0.90" font-size="2.2" text-anchor="middle" font-weight="400" fill="#6c7a89">motor</text>
+<polygon points="100.50,-19.00 117.50,-19.00 117.50,19.00 100.50,19.00" fill="#fff" fill-opacity="0.7" stroke="#8a96a5" stroke-width="0.25" stroke-dasharray="1 .8"/>
+<text x="109.00" y="-15.80" font-size="2.2" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.62" stroke-linejoin="round">back</text>
+<text x="109.00" y="-15.80" font-size="2.2" text-anchor="middle" font-weight="400" fill="#6c7a89">back</text>
+<polygon points="20.25,12.37 41.25,12.37 41.25,21.37 20.25,21.37" fill="#f6f6f6" fill-opacity="1" stroke="#8a96a5" stroke-width="0.2"/>
+<polygon points="20.25,-12.37 41.25,-12.37 41.25,-21.37 20.25,-21.37" fill="#f6f6f6" fill-opacity="1" stroke="#8a96a5" stroke-width="0.2"/>
+<line x1="30.75" y1="-24.87" x2="30.75" y2="24.87" stroke="#8a96a5" stroke-width="0.2" stroke-dasharray="2 1 .5 1"/>
+<polygon points="75.00,12.14 95.50,12.14 95.50,21.14 75.00,21.14" fill="#f6f6f6" fill-opacity="1" stroke="#8a96a5" stroke-width="0.2"/>
+<polygon points="75.00,-12.14 95.50,-12.14 95.50,-21.14 75.00,-21.14" fill="#f6f6f6" fill-opacity="1" stroke="#8a96a5" stroke-width="0.2"/>
+<line x1="85.25" y1="-24.64" x2="85.25" y2="24.64" stroke="#8a96a5" stroke-width="0.2" stroke-dasharray="2 1 .5 1"/>
+<polygon points="18.50,-21.42 20.00,-21.42 20.00,21.42 18.50,21.42" fill="url(#hatch)" fill-opacity="1" stroke="#8a96a5" stroke-width="0.15"/>
+<polygon points="41.25,-21.32 42.75,-21.32 42.75,21.32 41.25,21.32" fill="url(#hatch)" fill-opacity="1" stroke="#8a96a5" stroke-width="0.15"/>
+<polygon points="65.00,-21.22 66.50,-21.22 66.50,21.22 65.00,21.22" fill="url(#hatch)" fill-opacity="1" stroke="#8a96a5" stroke-width="0.15"/>
+<polygon points="73.50,-21.19 75.00,-21.19 75.00,21.19 73.50,21.19" fill="url(#hatch)" fill-opacity="1" stroke="#8a96a5" stroke-width="0.15"/>
+<polygon points="97.25,-21.09 98.75,-21.09 98.75,21.09 97.25,21.09" fill="url(#hatch)" fill-opacity="1" stroke="#8a96a5" stroke-width="0.15"/>
+<polygon points="8.00,-13.00 20.00,-13.00 20.00,-3.00 8.00,-3.00" fill="#d9534f" fill-opacity="0.25" stroke="#d9534f" stroke-width="0.25"/>
+<text x="14.00" y="-7.10" font-size="2.1" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.59" stroke-linejoin="round">steering</text>
+<text x="14.00" y="-7.10" font-size="2.1" text-anchor="middle" font-weight="400" fill="#d9534f">steering</text>
+<polygon points="-3.00,18.00 2.00,18.00 2.00,20.00 -3.00,20.00" fill="none" fill-opacity="1" stroke="#6c7a89" stroke-width="0.25"/>
+<line x1="1.38" y1="21.62" x2="13.38" y2="21.57" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="16.12" y1="21.56" x2="29.38" y2="21.50" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="32.12" y1="21.49" x2="86.88" y2="21.26" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="89.62" y1="21.25" x2="102.88" y2="21.19" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="105.62" y1="21.18" x2="117.62" y2="21.13" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="1.38" y1="-21.62" x2="13.38" y2="-21.57" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="16.12" y1="-21.56" x2="29.38" y2="-21.50" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="32.12" y1="-21.49" x2="86.88" y2="-21.26" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="89.62" y1="-21.25" x2="102.88" y2="-21.19" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="105.62" y1="-21.18" x2="117.62" y2="-21.13" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="1.38" y1="-21.62" x2="1.38" y2="-21.12" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="1.38" y1="-18.37" x2="1.38" y2="18.37" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="1.38" y1="21.12" x2="1.38" y2="21.62" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="117.62" y1="-21.13" x2="117.62" y2="-20.69" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="117.62" y1="-17.94" x2="117.62" y2="17.94" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="117.62" y1="20.69" x2="117.62" y2="21.13" stroke="#9a6b2f" stroke-width="0.45"/>
+<line x1="14.75" y1="9.94" x2="14.75" y2="55.13" stroke="#c98b2b" stroke-width="1.8"/>
+<line x1="30.75" y1="9.87" x2="30.75" y2="55.13" stroke="#c98b2b" stroke-width="1.8"/>
+<line x1="14.75" y1="-9.94" x2="14.75" y2="-55.13" stroke="#c98b2b" stroke-width="1.8"/>
+<line x1="30.75" y1="-9.87" x2="30.75" y2="-55.13" stroke="#c98b2b" stroke-width="1.8"/>
+<line x1="88.25" y1="9.63" x2="88.25" y2="55.13" stroke="#c98b2b" stroke-width="1.8"/>
+<line x1="104.25" y1="9.56" x2="104.25" y2="55.13" stroke="#c98b2b" stroke-width="1.8"/>
+<line x1="88.25" y1="-9.63" x2="88.25" y2="-55.13" stroke="#c98b2b" stroke-width="1.8"/>
+<line x1="104.25" y1="-9.56" x2="104.25" y2="-55.13" stroke="#c98b2b" stroke-width="1.8"/>
+<line x1="13.00" y1="19.74" x2="-41.50" y2="19.74" stroke="#c98b2b" stroke-width="1.8"/>
+<line x1="13.00" y1="-19.74" x2="-41.50" y2="-19.74" stroke="#c98b2b" stroke-width="1.8"/>
+<line x1="106.00" y1="19.31" x2="146.00" y2="19.31" stroke="#c98b2b" stroke-width="1.8"/>
+<line x1="106.00" y1="-19.31" x2="146.00" y2="-19.31" stroke="#c98b2b" stroke-width="1.8"/>
+<polygon points="13.50,-22.94 16.00,-22.94 16.00,22.94 13.50,22.94" fill="#46566b" fill-opacity="0.55" stroke="#1b2a41" stroke-width="0.2"/>
+<polygon points="29.50,-22.87 32.00,-22.87 32.00,22.87 29.50,22.87" fill="#46566b" fill-opacity="0.55" stroke="#1b2a41" stroke-width="0.2"/>
+<polygon points="87.00,-22.63 89.50,-22.63 89.50,22.63 87.00,22.63" fill="#46566b" fill-opacity="0.55" stroke="#1b2a41" stroke-width="0.2"/>
+<polygon points="103.00,-22.56 105.50,-22.56 105.50,22.56 103.00,22.56" fill="#46566b" fill-opacity="0.55" stroke="#1b2a41" stroke-width="0.2"/>
+<polygon points="0.00,18.49 13.50,18.49 13.50,20.99 0.00,20.99" fill="#46566b" fill-opacity="0.55" stroke="#1b2a41" stroke-width="0.2"/>
+<polygon points="0.00,-20.99 13.50,-20.99 13.50,-18.49 0.00,-18.49" fill="#46566b" fill-opacity="0.55" stroke="#1b2a41" stroke-width="0.2"/>
+<polygon points="105.50,18.06 119.00,18.06 119.00,20.56 105.50,20.56" fill="#46566b" fill-opacity="0.55" stroke="#1b2a41" stroke-width="0.2"/>
+<polygon points="105.50,-20.56 119.00,-20.56 119.00,-18.06 105.50,-18.06" fill="#46566b" fill-opacity="0.55" stroke="#1b2a41" stroke-width="0.2"/>
+<text x="22.75" y="44.30" font-size="2.6" text-anchor="middle" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.73" stroke-linejoin="round">front left pod</text>
+<text x="22.75" y="44.30" font-size="2.6" text-anchor="middle" font-weight="700" fill="#1b2a41">front left pod</text>
+<text x="22.75" y="47.90" font-size="2.1" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.59" stroke-linejoin="round">arms -8.0, +8.0 from pod centre</text>
+<text x="22.75" y="47.90" font-size="2.1" text-anchor="middle" font-weight="400" fill="#6c7a89">arms -8.0, +8.0 from pod centre</text>
+<text x="22.75" y="-44.30" font-size="2.6" text-anchor="middle" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.73" stroke-linejoin="round">front right pod</text>
+<text x="22.75" y="-44.30" font-size="2.6" text-anchor="middle" font-weight="700" fill="#1b2a41">front right pod</text>
+<text x="22.75" y="-47.90" font-size="2.1" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.59" stroke-linejoin="round">arms -8.0, +8.0 from pod centre</text>
+<text x="22.75" y="-47.90" font-size="2.1" text-anchor="middle" font-weight="400" fill="#6c7a89">arms -8.0, +8.0 from pod centre</text>
+<text x="96.25" y="44.30" font-size="2.6" text-anchor="middle" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.73" stroke-linejoin="round">rear left pod</text>
+<text x="96.25" y="44.30" font-size="2.6" text-anchor="middle" font-weight="700" fill="#1b2a41">rear left pod</text>
+<text x="96.25" y="47.90" font-size="2.1" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.59" stroke-linejoin="round">arms -8.0, +8.0 from pod centre</text>
+<text x="96.25" y="47.90" font-size="2.1" text-anchor="middle" font-weight="400" fill="#6c7a89">arms -8.0, +8.0 from pod centre</text>
+<text x="96.25" y="-44.30" font-size="2.6" text-anchor="middle" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.73" stroke-linejoin="round">rear right pod</text>
+<text x="96.25" y="-44.30" font-size="2.6" text-anchor="middle" font-weight="700" fill="#1b2a41">rear right pod</text>
+<text x="96.25" y="-47.90" font-size="2.1" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.59" stroke-linejoin="round">arms -8.0, +8.0 from pod centre</text>
+<text x="96.25" y="-47.90" font-size="2.1" text-anchor="middle" font-weight="400" fill="#6c7a89">arms -8.0, +8.0 from pod centre</text>
+<text x="-14.80" y="0.00" font-size="2.6" text-anchor="middle" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.73" stroke-linejoin="round">driver pod</text>
+<text x="-14.80" y="0.00" font-size="2.6" text-anchor="middle" font-weight="700" fill="#1b2a41">driver pod</text>
+<text x="143.55" y="0.00" font-size="2.6" text-anchor="middle" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.73" stroke-linejoin="round">rear end pod</text>
+<text x="143.55" y="0.00" font-size="2.6" text-anchor="middle" font-weight="700" fill="#1b2a41">rear end pod</text>
+<line x1="46.75" y1="51.50" x2="72.25" y2="51.50" stroke="#3c8d4f" stroke-width="0.3"/>
+<line x1="46.75" y1="50.30" x2="46.75" y2="52.70" stroke="#3c8d4f" stroke-width="0.3"/>
+<line x1="72.25" y1="50.30" x2="72.25" y2="52.70" stroke="#3c8d4f" stroke-width="0.3"/>
+<text x="59.50" y="50.30" font-size="2.6" text-anchor="middle" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.73" stroke-linejoin="round">25.5 walkway</text>
+<text x="59.50" y="50.30" font-size="2.6" text-anchor="middle" font-weight="700" fill="#3c8d4f">25.5 walkway</text>
+<line x1="46.75" y1="-51.50" x2="72.25" y2="-51.50" stroke="#3c8d4f" stroke-width="0.3"/>
+<line x1="46.75" y1="-52.70" x2="46.75" y2="-50.30" stroke="#3c8d4f" stroke-width="0.3"/>
+<line x1="72.25" y1="-52.70" x2="72.25" y2="-50.30" stroke="#3c8d4f" stroke-width="0.3"/>
+<text x="59.50" y="-48.30" font-size="2.6" text-anchor="middle" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.73" stroke-linejoin="round">25.5 walkway</text>
+<text x="59.50" y="-48.30" font-size="2.6" text-anchor="middle" font-weight="700" fill="#3c8d4f">25.5 walkway</text>
+<line x1="0.00" y1="24.00" x2="0.00" y2="64.50" stroke="#8a96a5" stroke-width="0.15"/>
+<line x1="14.75" y1="23.94" x2="14.75" y2="64.50" stroke="#8a96a5" stroke-width="0.15"/>
+<line x1="30.75" y1="23.87" x2="30.75" y2="64.50" stroke="#8a96a5" stroke-width="0.15"/>
+<line x1="88.25" y1="23.63" x2="88.25" y2="64.50" stroke="#8a96a5" stroke-width="0.15"/>
+<line x1="104.25" y1="23.56" x2="104.25" y2="64.50" stroke="#8a96a5" stroke-width="0.15"/>
+<line x1="119.00" y1="23.50" x2="119.00" y2="64.50" stroke="#8a96a5" stroke-width="0.15"/>
+<line x1="0.00" y1="63.00" x2="14.75" y2="63.00" stroke="#1b2a41" stroke-width="0.25"/>
+<text x="7.38" y="62.20" font-size="2.3" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">14.75</text>
+<text x="7.38" y="62.20" font-size="2.3" text-anchor="middle" font-weight="400" fill="#1b2a41">14.75</text>
+<line x1="14.75" y1="63.00" x2="30.75" y2="63.00" stroke="#1b2a41" stroke-width="0.25"/>
+<text x="22.75" y="62.20" font-size="2.3" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">16</text>
+<text x="22.75" y="62.20" font-size="2.3" text-anchor="middle" font-weight="400" fill="#1b2a41">16</text>
+<line x1="30.75" y1="63.00" x2="88.25" y2="63.00" stroke="#1b2a41" stroke-width="0.25"/>
+<text x="59.50" y="62.20" font-size="2.3" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">57.5</text>
+<text x="59.50" y="62.20" font-size="2.3" text-anchor="middle" font-weight="400" fill="#1b2a41">57.5</text>
+<line x1="88.25" y1="63.00" x2="104.25" y2="63.00" stroke="#1b2a41" stroke-width="0.25"/>
+<text x="96.25" y="62.20" font-size="2.3" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">16</text>
+<text x="96.25" y="62.20" font-size="2.3" text-anchor="middle" font-weight="400" fill="#1b2a41">16</text>
+<line x1="104.25" y1="63.00" x2="119.00" y2="63.00" stroke="#1b2a41" stroke-width="0.25"/>
+<text x="111.62" y="62.20" font-size="2.3" text-anchor="middle" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">14.75</text>
+<text x="111.62" y="62.20" font-size="2.3" text-anchor="middle" font-weight="400" fill="#1b2a41">14.75</text>
+<text x="-48.00" y="63.80" font-size="2.3" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">tube stations from the front face:</text>
+<text x="-48.00" y="63.80" font-size="2.3" text-anchor="start" font-weight="400" fill="#6c7a89">tube stations from the front face:</text>
+<text x="121.00" y="63.80" font-size="2.3" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">14.75, 30.75, 88.25, 104.25</text>
+<text x="121.00" y="63.80" font-size="2.3" text-anchor="start" font-weight="400" fill="#1b2a41">14.75, 30.75, 88.25, 104.25</text>
+<text x="-48.00" y="70.00" font-size="2.8" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.78" stroke-linejoin="round">Bays</text>
+<text x="-48.00" y="70.00" font-size="2.8" text-anchor="start" font-weight="700" fill="#1b2a41">Bays</text>
+<text x="-48.00" y="74.00" font-size="2.4" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.67" stroke-linejoin="round">front:</text>
+<text x="-48.00" y="74.00" font-size="2.4" text-anchor="start" font-weight="700" fill="#1b2a41">front:</text>
+<text x="-31.00" y="74.00" font-size="2.4" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.67" stroke-linejoin="round">tube across it</text>
+<text x="-31.00" y="74.00" font-size="2.4" text-anchor="start" font-weight="700" fill="#d9534f">tube across it</text>
+<text x="-10.00" y="74.00" font-size="2.3" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">end-pod receivers along both edges, 2.5 in over it</text>
+<text x="-10.00" y="74.00" font-size="2.3" text-anchor="start" font-weight="400" fill="#6c7a89">end-pod receivers along both edges, 2.5 in over it</text>
+<text x="-48.00" y="77.40" font-size="2.4" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.67" stroke-linejoin="round">battery:</text>
+<text x="-48.00" y="77.40" font-size="2.4" text-anchor="start" font-weight="700" fill="#1b2a41">battery:</text>
+<text x="-31.00" y="77.40" font-size="2.4" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.67" stroke-linejoin="round">open</text>
+<text x="-31.00" y="77.40" font-size="2.4" text-anchor="start" font-weight="700" fill="#3c8d4f">open</text>
+<text x="-10.00" y="77.40" font-size="2.3" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">under the walkway</text>
+<text x="-10.00" y="77.40" font-size="2.3" text-anchor="start" font-weight="400" fill="#6c7a89">under the walkway</text>
+<text x="-48.00" y="80.80" font-size="2.4" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.67" stroke-linejoin="round">electronics:</text>
+<text x="-48.00" y="80.80" font-size="2.4" text-anchor="start" font-weight="700" fill="#1b2a41">electronics:</text>
+<text x="-31.00" y="80.80" font-size="2.4" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.67" stroke-linejoin="round">open</text>
+<text x="-31.00" y="80.80" font-size="2.4" text-anchor="start" font-weight="700" fill="#3c8d4f">open</text>
+<text x="-10.00" y="80.80" font-size="2.3" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">under the walkway</text>
+<text x="-10.00" y="80.80" font-size="2.3" text-anchor="start" font-weight="400" fill="#6c7a89">under the walkway</text>
+<text x="-48.00" y="84.20" font-size="2.4" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.67" stroke-linejoin="round">motor:</text>
+<text x="-48.00" y="84.20" font-size="2.4" text-anchor="start" font-weight="700" fill="#1b2a41">motor:</text>
+<text x="-31.00" y="84.20" font-size="2.4" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.67" stroke-linejoin="round">tube across it</text>
+<text x="-31.00" y="84.20" font-size="2.4" text-anchor="start" font-weight="700" fill="#d9534f">tube across it</text>
+<text x="-10.00" y="84.20" font-size="2.3" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round"></text>
+<text x="-10.00" y="84.20" font-size="2.3" text-anchor="start" font-weight="400" fill="#6c7a89"></text>
+<text x="-48.00" y="87.60" font-size="2.4" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.67" stroke-linejoin="round">back:</text>
+<text x="-48.00" y="87.60" font-size="2.4" text-anchor="start" font-weight="700" fill="#1b2a41">back:</text>
+<text x="-31.00" y="87.60" font-size="2.4" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.67" stroke-linejoin="round">tube across it</text>
+<text x="-31.00" y="87.60" font-size="2.4" text-anchor="start" font-weight="700" fill="#d9534f">tube across it</text>
+<text x="-10.00" y="87.60" font-size="2.3" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">end-pod receivers along both edges, 0.9 in over it</text>
+<text x="-10.00" y="87.60" font-size="2.3" text-anchor="start" font-weight="400" fill="#6c7a89">end-pod receivers along both edges, 0.9 in over it</text>
+<text x="92.00" y="70.00" font-size="2.8" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.78" stroke-linejoin="round">Steering keep-out (by eye)</text>
+<text x="92.00" y="70.00" font-size="2.8" text-anchor="start" font-weight="700" fill="#1b2a41">Steering keep-out (by eye)</text>
+<text x="92.00" y="74.00" font-size="2.4" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.67" stroke-linejoin="round">crossed by: tube at 14.8 over 2.5 in of it</text>
+<text x="92.00" y="74.00" font-size="2.4" text-anchor="start" font-weight="400" fill="#d9534f">crossed by: tube at 14.8 over 2.5 in of it</text>
+<text x="92.00" y="79.00" font-size="2.8" text-anchor="start" font-weight="700" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.78" stroke-linejoin="round">Worst static moment per arm, in-lb</text>
+<text x="92.00" y="79.00" font-size="2.8" text-anchor="start" font-weight="700" fill="#1b2a41">Worst static moment per arm, in-lb</text>
+<text x="92.00" y="83.00" font-size="2.3" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">front side pods: 7,072 (15.5 ksi at x3 in 2x3x3/16)</text>
+<text x="92.00" y="83.00" font-size="2.3" text-anchor="start" font-weight="400" fill="#1b2a41">front side pods: 7,072 (15.5 ksi at x3 in 2x3x3/16)</text>
+<text x="92.00" y="86.40" font-size="2.3" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">rear side pods: 7,170 (15.7 ksi at x3 in 2x3x3/16)</text>
+<text x="92.00" y="86.40" font-size="2.3" text-anchor="start" font-weight="400" fill="#1b2a41">rear side pods: 7,170 (15.7 ksi at x3 in 2x3x3/16)</text>
+<text x="92.00" y="89.80" font-size="2.3" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">rear end pod: 6,682 (14.6 ksi at x3 in 2x3x3/16)</text>
+<text x="92.00" y="89.80" font-size="2.3" text-anchor="start" font-weight="400" fill="#1b2a41">rear end pod: 6,682 (14.6 ksi at x3 in 2x3x3/16)</text>
+<text x="92.00" y="93.20" font-size="2.3" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.64" stroke-linejoin="round">September design, for scale: 6,220 (13.6 ksi)</text>
+<text x="92.00" y="93.20" font-size="2.3" text-anchor="start" font-weight="400" fill="#6c7a89">September design, for scale: 6,220 (13.6 ksi)</text>
+<polygon points="-48.00,116.00 -45.00,116.00 -45.00,118.00 -48.00,118.00" fill="#46566b" fill-opacity="0.8" stroke="none" stroke-width="0"/>
+<text x="-44.00" y="117.70" font-size="2.2" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.62" stroke-linejoin="round">receiver 2½ × 3½ on top of the frame</text>
+<text x="-44.00" y="117.70" font-size="2.2" text-anchor="start" font-weight="400" fill="#1b2a41">receiver 2½ × 3½ on top of the frame</text>
+<polygon points="1.40,116.00 4.40,116.00 4.40,118.00 1.40,118.00" fill="#c98b2b" fill-opacity="0.8" stroke="none" stroke-width="0"/>
+<text x="5.40" y="117.70" font-size="2.2" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.62" stroke-linejoin="round">pod arm 2 × 3</text>
+<text x="5.40" y="117.70" font-size="2.2" text-anchor="start" font-weight="400" fill="#1b2a41">pod arm 2 × 3</text>
+<polygon points="24.35,116.00 27.35,116.00 27.35,118.00 24.35,118.00" fill="#9a6b2f" fill-opacity="0.8" stroke="none" stroke-width="0"/>
+<text x="28.35" y="117.70" font-size="2.2" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.62" stroke-linejoin="round">top rail, notched at receivers</text>
+<text x="28.35" y="117.70" font-size="2.2" text-anchor="start" font-weight="400" fill="#1b2a41">top rail, notched at receivers</text>
+<polygon points="66.85,116.00 69.85,116.00 69.85,118.00 66.85,118.00" fill="#d8ecd5" fill-opacity="0.8" stroke="none" stroke-width="0"/>
+<text x="70.85" y="117.70" font-size="2.2" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.62" stroke-linejoin="round">walkway</text>
+<text x="70.85" y="117.70" font-size="2.2" text-anchor="start" font-weight="400" fill="#1b2a41">walkway</text>
+<polygon points="82.90,116.00 85.90,116.00 85.90,118.00 82.90,118.00" fill="#d9534f" fill-opacity="0.8" stroke="none" stroke-width="0"/>
+<text x="86.90" y="117.70" font-size="2.2" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.62" stroke-linejoin="round">steering keep-out</text>
+<text x="86.90" y="117.70" font-size="2.2" text-anchor="start" font-weight="400" fill="#1b2a41">steering keep-out</text>
+<polygon points="110.45,116.00 113.45,116.00 113.45,118.00 110.45,118.00" fill="#8a96a5" fill-opacity="0.8" stroke="none" stroke-width="0"/>
+<text x="114.45" y="117.70" font-size="2.2" text-anchor="start" font-weight="400" fill="#fff" stroke="#fff" stroke-opacity=".85" stroke-width="0.62" stroke-linejoin="round">cross member (estimated)</text>
+<text x="114.45" y="117.70" font-size="2.2" text-anchor="start" font-weight="400" fill="#1b2a41">cross member (estimated)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0NmM1NDliYy0xOTU0LTRkZDctODQ3Mi04MzhhNjg1ODc4Y2IAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKNk0kz2IXoKiakYGLYMeDgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiYjQ0Nzc1Yi1jZTcyLTQ3YzItODhhNy0wMzc4MDIxYzkzOWNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoVijvx+tjEoX9QKqwJA9mNwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggasZSuC6wp6Bn/tSROQtK+vhcpV72Tp1HinLfVDaBqM6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKDa/4yOTG1M8mo4EURDwYoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIC8tt28Dlq0TgyCaX7f9PvMA5GikdtKsC72jfDtWjs8JZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXsPZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ2YzU0OWJjLTE5NTQtNGRkNy04NDcyLTgzOGE2ODU4NzhjYi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjlmYzE4YTBhLWE3MjEtNDcxNC1hMWZmLTNlNzI1YzdlNjU3YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBqxlK4LrCnoGf+1JE5C0r6+FylXvZOnUeKct9UNoGozqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggwDG8bsgiLsnx7zVOcwpxFgH1oupQmPD3qTUoPSqRfE2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggLOCU1b/4XambNnspsiguYkyLq74BOi/RWBUwEDMv/yd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBThOxMEAw2QTWBk+baPp5q6GYBtv+wtrYDu4KvU9gbeaH87hNym7kZHoDGh8I++Xs3KQAxgLoU98g7WUS047HQ=</c2pa:manifest></metadata></svg>

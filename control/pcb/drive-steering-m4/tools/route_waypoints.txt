@@ -1,0 +1,1 @@
+# net x y ...: the net's copper passes through these points (mm). Not used on M4; the waypoints are in route_order.txt.

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<title>Drive controller wiring, rough, rev 0</title>
+<defs>
+<style>
+.bg{fill:#ffffff}
+.ext{fill:#f1efe8;stroke:#5f5e5a;stroke-width:1}
+.mod{fill:#e1f5ee;stroke:#0f6e56;stroke-width:1}
+.iso{fill:#faeeda;stroke:#854f0b;stroke-width:1}
+.outline{fill:none;stroke:#888780;stroke-width:1;stroke-dasharray:6 4}
+.w{stroke:#2c2c2a;stroke-width:1.5;fill:none}
+.wp{stroke:#a32d2d;stroke-width:2.5;fill:none}
+.wi{stroke:#854f0b;stroke-width:1.5;fill:none}
+.h{font-size:14px;font-weight:600;fill:#2c2c2a}
+.s{font-size:11.5px;fill:#444441}
+.l{font-size:11px;fill:#2c2c2a}
+.n{font-size:12px;fill:#5f5e5a}
+</style>
+</defs>
+<rect class="bg" width="1100" height="900"/>
+<text class="h" x="20" y="26">Drive controller wiring — rough, rev 0</text>
+<text class="n" x="20" y="44">Five modules now, one board later. Red = power, brown = Sevcon-side (isolated from the board), black = signal.</text>
+
+<rect class="outline" x="380" y="56" width="340" height="800" rx="10"/>
+<text class="n" x="392" y="72">Final drive board (modules merge here)</text>
+
+<rect class="mod" x="400" y="82" width="300" height="190" rx="6"/>
+<text class="h" x="414" y="104">M1 Core</text>
+<text class="s" x="414" y="124">Teensy 4.1 on sockets</text>
+<text class="s" x="414" y="141">24 V / 12 V diode-OR, TVS, bulk cap</text>
+<text class="s" x="414" y="158">5 V buck module, 3.3 V sensor regulator</text>
+<text class="s" x="414" y="175">CAN transceiver for the control box</text>
+<text class="s" x="414" y="192">Lights serial out, status LEDs</text>
+
+<rect class="mod" x="400" y="290" width="300" height="120" rx="6"/>
+<text class="h" x="414" y="312">M2 Safety</text>
+<text class="s" x="414" y="332">Watchdog one-shot on Teensy heartbeat</text>
+<text class="s" x="414" y="349">Neutral + e-stop loop gates +5V_SAFE</text>
+<text class="s" x="414" y="366">Brake auto-apply timer</text>
+
+<rect class="iso" x="400" y="430" width="300" height="120" rx="6"/>
+<text class="h" x="414" y="452">M3 Sevcon interface (isolated)</text>
+<text class="s" x="414" y="472">PhotoMOS x3: FWD, REV, FS1</text>
+<text class="s" x="414" y="489">I2C isolator + MCP4725 throttle DAC</text>
+<text class="s" x="414" y="506">Isolated 5 V supply, optional CAN</text>
+
+<rect class="mod" x="400" y="570" width="300" height="120" rx="6"/>
+<text class="h" x="414" y="592">M4 Steering interface</text>
+<text class="s" x="414" y="612">Buffer sinks step, direction, enable</text>
+<text class="s" x="414" y="629">Alarm and in-position inputs</text>
+<text class="s" x="414" y="646">Steering angle pot input</text>
+
+<rect class="mod" x="400" y="710" width="300" height="130" rx="6"/>
+<text class="h" x="414" y="732">M5 Brake drive</text>
+<text class="s" x="414" y="752">Pololu G2 24v13 H-bridge</text>
+<text class="s" x="414" y="769">Override mux: Teensy / auto-apply / neutral</text>
+<text class="s" x="414" y="786">Current limit set, current sense out</text>
+
+<rect class="ext" x="20" y="82" width="210" height="40" rx="6"/>
+<text class="h" x="32" y="107">Lights board</text>
+<rect class="ext" x="20" y="132" width="210" height="40" rx="6"/>
+<text class="h" x="32" y="150">24 V bus (Orion)</text>
+<text class="s" x="32" y="165">inline 10 A fuse</text>
+<rect class="ext" x="20" y="182" width="210" height="40" rx="6"/>
+<text class="h" x="32" y="200">12 V house battery</text>
+<text class="s" x="32" y="215">inline 10 A fuse</text>
+<rect class="ext" x="20" y="236" width="210" height="100" rx="6"/>
+<text class="h" x="32" y="258">Control box</text>
+<text class="s" x="32" y="276">Teensy 3.2 + CAN transceiver</text>
+<text class="s" x="32" y="292">Joystick now, wheel later</text>
+<text class="s" x="32" y="308">E-stop, pole 2 (NC)</text>
+<rect class="ext" x="20" y="350" width="210" height="50" rx="6"/>
+<text class="h" x="32" y="371">Neutral switch</text>
+<text class="s" x="32" y="388">latching, 1 NC + 1 NO</text>
+
+<path class="w" d="M400 102 H230"/>
+<text class="l" x="240" y="97">J8: TX+, TX- (2)</text>
+<path class="wp" d="M230 152 H400"/>
+<text class="l" x="240" y="147">J1: +24 V, GND</text>
+<path class="wp" d="M230 202 H400"/>
+<text class="l" x="240" y="197">J1: +12 V, GND</text>
+<path class="w" d="M230 256 H400"/>
+<text class="l" x="240" y="251">J6: 5 V, GND, CAN pair (4)</text>
+<path class="w" d="M230 316 H400"/>
+<text class="l" x="240" y="311">J6: e-stop loop (2)</text>
+<path class="w" d="M230 375 H400"/>
+<text class="l" x="240" y="370">J7: 5 V, NC, NO (3)</text>
+
+<rect class="ext" x="870" y="420" width="210" height="96" rx="6"/>
+<text class="h" x="882" y="442">Sevcon Gen4</text>
+<text class="s" x="882" y="460">FWD 18, REV 11, FS1 3</text>
+<text class="s" x="882" y="476">Throttle 19</text>
+<text class="s" x="882" y="492">CAN H 8, L 23, GND 22</text>
+<rect class="ext" x="870" y="524" width="210" height="36" rx="6"/>
+<text class="h" x="882" y="539">E-stop pole 1 (NC)</text>
+<text class="s" x="882" y="554">then on to B1-</text>
+<rect class="ext" x="870" y="574" width="210" height="60" rx="6"/>
+<text class="h" x="882" y="596">CL86T steering driver</text>
+<text class="s" x="882" y="614">48 V and motor wired separately</text>
+<rect class="ext" x="870" y="644" width="210" height="44" rx="6"/>
+<text class="h" x="882" y="663">Steering angle pot</text>
+<text class="s" x="882" y="679">10-turn, on worm output</text>
+<rect class="ext" x="870" y="716" width="210" height="110" rx="6"/>
+<text class="h" x="882" y="738">PA-14P brake actuator</text>
+<text class="s" x="882" y="756">motor + 10 k feedback pot</text>
+
+<path class="wi" d="M700 446 H870"/>
+<text class="l" x="710" y="441">J5: FWD, REV, FS1 (3)</text>
+<path class="wi" d="M700 476 H870"/>
+<text class="l" x="710" y="471">J5: throttle, B- ref (2)</text>
+<path class="wi" d="M700 506 H870" stroke-dasharray="5 4"/>
+<text class="l" x="710" y="501">J5: CAN x3 (optional)</text>
+<path class="wi" d="M700 542 H870"/>
+<text class="l" x="710" y="537">J5: FS1 return (1)</text>
+<path class="w" d="M700 604 H870"/>
+<text class="l" x="710" y="599">J3: 5 V, step, dir, enable,</text>
+<text class="l" x="710" y="618">alarm, in-pos, GND (7)</text>
+<path class="w" d="M700 666 H870"/>
+<text class="l" x="710" y="661">J4: 3.3 V, wiper, GND (3)</text>
+<path class="wp" d="M700 746 H870"/>
+<text class="l" x="710" y="741">J2: motor +, - (16 AWG)</text>
+<path class="w" d="M700 800 H870"/>
+<text class="l" x="710" y="795">J2: 3.3 V, wiper, GND (3)</text>
+
+<path class="w" d="M550 272 V290"/>
+<path class="w" d="M550 410 V430"/>
+<path class="w" d="M550 550 V570"/>
+<path class="w" d="M550 690 V710"/>
+<text class="n" x="20" y="440">Between modules (short jumpers now,</text>
+<text class="n" x="20" y="456">traces on the final board):</text>
+<text class="s" x="20" y="478">M1 to all: 5 V, 3.3 V, GND</text>
+<text class="s" x="20" y="495">M1 to M2: heartbeat, SAFE_OK, NEUTRAL</text>
+<text class="s" x="20" y="512">M2 to M3: +5V_SAFE (PhotoMOS LED supply)</text>
+<text class="s" x="20" y="529">M1 to M3: FWD, REV, FS1, SDA, SCL</text>
+<text class="s" x="20" y="546">M1 to M4: step, dir, enable, alarm,</text>
+<text class="s" x="20" y="563">in-position, angle</text>
+<text class="s" x="20" y="580">M1 to M5: VM, PWM, DIR, fault,</text>
+<text class="s" x="20" y="597">current sense, pot</text>
+<text class="s" x="20" y="614">M2 to M5: APPLY, NEUTRAL</text>
+<text class="n" x="20" y="650">Pin tables and Teensy pin map:</text>
+<text class="n" x="20" y="666">drive-board-wiring.md</text>
+<text class="n" x="20" y="682">Parts: drive-board-bom.csv</text>
+</svg>

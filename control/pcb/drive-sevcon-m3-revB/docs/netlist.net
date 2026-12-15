@@ -1,0 +1,4333 @@
+(export
+	(version "E")
+	(design
+		(source "/Users/zeke/dev/art-car/control/pcb/drive-sevcon-m3-revB/drive-sevcon-m3-revB.kicad_sch")
+		(date "2026-12-03T05:27:19")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Drive controller: M3 Sevcon, one board")
+				(company "Loha Dragon base vehicle")
+				(rev "B")
+				(date "2026-12-02")
+				(source "drive-sevcon-m3-revB.kicad_sch")
+				(comment
+					(number "1")
+					(value "ULN2003A-driven PhotoMOS switches, isolated throttle DAC, CAN transceiver (do not fit)")
+				)
+				(comment
+					(number "2")
+					(value "Merges sevcon-photomos-interface rev A and drive-sevcon-m3-revA rev A; not laid out")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "A1")
+			(value "MCP4725 breakout")
+			(footprint "m3_oneboard:PinSocket_1x06_Milled")
+			(datasheet "https://www.adafruit.com/product/935")
+			(fields
+				(field
+					(name "MPN") "Adafruit 935 or the one on the car")
+				(field
+					(name "Note") "Pin order assumed Adafruit 935: check. Solder its header pins straight in, or fit a 6-pin socket")
+				(field
+					(name "Footprint") "m3_oneboard:PinSocket_1x06_Milled")
+				(field
+					(name "Datasheet") "https://www.adafruit.com/product/935")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "m3_oneboard")
+				(part "MCP4725_Breakout")
+				(description "MCP4725 12-bit I2C DAC on a 6-pin breakout, pins in Adafruit 935 order: VDD GND SCL SDA A0 VOUT")
+			)
+			(property
+				(name "MPN")
+				(value "Adafruit 935 or the one on the car")
+			)
+			(property
+				(name "Note")
+				(value "Pin order assumed Adafruit 935: check. Solder its header pins straight in, or fit a 6-pin socket")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a14337eb-4087-5875-95d9-c2be7d7136e0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C1")
+			(value "4.7u")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "Note") "PS1 input")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Note")
+				(value "PS1 input")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a77ae7a3-8470-52ae-b34b-4fc67059f07a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "4.7u")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "74cd5473-d277-5922-9e5a-d8f9a0f2f1ae")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "10u 16V")
+			(footprint "m3_oneboard:CP_D5_P2_Milled")
+			(fields
+				(field
+					(name "Note") "Electrolytic or tantalum: the LP2950 is not stable with a ceramic alone")
+				(field
+					(name "Footprint") "m3_oneboard:CP_D5_P2_Milled")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "Note")
+				(value "Electrolytic or tantalum: the LP2950 is not stable with a ceramic alone")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "29edf89a-8b42-5530-ad44-6c6874fd187b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "Note") "U1 side 1")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Note")
+				(value "U1 side 1")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9f655c2b-bb0c-5109-b780-224a342351e7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7b194c86-5437-5ea9-ad1b-fe4f02ca0309")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "95c6b300-d79e-50fc-9b15-e5e6d3e4827f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "Note") "U3 side 1, not used")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Note")
+				(value "U3 side 1, not used")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1922df32-6c59-56bd-b5a2-5c25f960ecd9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "Note") "U3 side 2, not used")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Note")
+				(value "U3 side 2, not used")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5771f36c-cc6d-5fd1-8164-8b9c0b06dce8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "Note") "+5V_SAFE rail, near R20 to R23")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Note")
+				(value "+5V_SAFE rail, near R20 to R23")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cd9c9474-9525-5dc3-be97-652859642d94")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "green")
+			(footprint "m3_oneboard:LED_D3_Milled")
+			(fields
+				(field
+					(name "Note") "Isolated supply is up")
+				(field
+					(name "Footprint") "m3_oneboard:LED_D3_Milled")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Note")
+				(value "Isolated supply is up")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LED diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4ca6c68d-7805-5932-85d4-e1d8c57665d0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H1")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "43548057-d4c1-580b-a642-e249fc868b79")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H2")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "69a456f8-66b6-5e1e-9724-cf82b9eb1853")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H3")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a69e6d67-9bee-5e55-867a-aa91b3ca2d5f")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H4")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "554f3ef7-51ea-5b9f-bd35-bdf89297b755")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "J60")
+			(value "From M1 J11")
+			(footprint "m3_oneboard:SL_1x08_Milled")
+			(fields
+				(field
+					(name "MPN") "Molex 70543-0007")
+				(field
+					(name "Footprint") "m3_oneboard:SL_1x08_Milled")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x08")
+				(description "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "MPN")
+				(value "Molex 70543-0007")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "23db7c96-a747-57a7-bce5-a6548f582fd1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J61")
+			(value "From M1 J14 (CAN, optional)")
+			(footprint "m3_oneboard:SL_1x02_Milled")
+			(fields
+				(field
+					(name "MPN") "Molex 70543-0001")
+				(field
+					(name "Footprint") "m3_oneboard:SL_1x02_Milled")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "MPN")
+				(value "Molex 70543-0001")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2b4d84f7-27b3-5cef-a48d-67f4b12deb58")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J62")
+			(value "From M2 J41")
+			(footprint "m3_oneboard:SL_1x02_Milled")
+			(fields
+				(field
+					(name "MPN") "Molex 70543-0001")
+				(field
+					(name "Footprint") "m3_oneboard:SL_1x02_Milled")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "MPN")
+				(value "Molex 70543-0001")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0a6421dc-edff-5850-a172-4b95b382a8fd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J63")
+			(value "Sevcon switches")
+			(footprint "m3_oneboard:SL_1x05_Milled")
+			(fields
+				(field
+					(name "MPN") "Molex 70543-0004")
+				(field
+					(name "Footprint") "m3_oneboard:SL_1x05_Milled")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x05")
+				(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "MPN")
+				(value "Molex 70543-0004")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "52f66f03-d5b2-5422-9672-b1de1d19ed10")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J64")
+			(value "Sevcon throttle and CAN")
+			(footprint "m3_oneboard:SL_1x05_Milled")
+			(fields
+				(field
+					(name "MPN") "Molex 70543-0004")
+				(field
+					(name "Footprint") "m3_oneboard:SL_1x05_Milled")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x05")
+				(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "MPN")
+				(value "Molex 70543-0004")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0fa2babd-ee40-5e5e-906e-78ff21602db0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J65")
+			(value "Spare command")
+			(footprint "m3_oneboard:PinHeader_1x02_Milled")
+			(fields
+				(field
+					(name "Note") "Optional 0.1 in header for the SPARE channel; leave off if unused")
+				(field
+					(name "Footprint") "m3_oneboard:PinHeader_1x02_Milled")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Note")
+				(value "Optional 0.1 in header for the SPARE channel; leave off if unused")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "11c268d3-a348-5691-97d5-356b820b507e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J66")
+			(value "Spare contact (optional)")
+			(footprint "m3_oneboard:SL_1x02_Milled")
+			(fields
+				(field
+					(name "MPN") "Molex 70543-0001")
+				(field
+					(name "Footprint") "m3_oneboard:SL_1x02_Milled")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "MPN")
+				(value "Molex 70543-0001")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f92635c6-1e05-538f-9f30-9cfcdfa88785")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP1")
+			(value "CAN term")
+			(footprint "m3_oneboard:PinHeader_1x02_Milled")
+			(fields
+				(field
+					(name "Note") "Two holes 2.54 mm apart (a solder-jumper gap is too fine to mill): fit a header and shunt, or a wire, only if this board is at the end of the bus")
+				(field
+					(name "Footprint") "m3_oneboard:PinHeader_1x02_Milled")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "Note")
+				(value "Two holes 2.54 mm apart (a solder-jumper gap is too fine to mill): fit a header and shunt, or a wire, only if this board is at the end of the bus")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4acb1104-e395-5b43-b17d-618b84400f6f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "PS1")
+			(value "NME0509SC")
+			(footprint "m3_oneboard:SIP-4_DCDC_Milled")
+			(datasheet "https://www.mornsun-power.com/html/pdf/B0509S-1WR3.html")
+			(fields
+				(field
+					(name "MPN") "Murata NME0509SC")
+				(field
+					(name "Note") "Mornsun B0509S-1WR3 fits the same pads")
+				(field
+					(name "Footprint") "m3_oneboard:SIP-4_DCDC_Milled")
+				(field
+					(name "Datasheet") "https://www.mornsun-power.com/html/pdf/B0509S-1WR3.html")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "m3_oneboard")
+				(part "B0509S-1WR3")
+				(description "Mornsun isolated DC-DC, 5 V in, 9 V 111 mA out, unregulated, 1500 VDC isolation, SIP-4")
+			)
+			(property
+				(name "MPN")
+				(value "Murata NME0509SC")
+			)
+			(property
+				(name "Note")
+				(value "Mornsun B0509S-1WR3 fits the same pads")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "983516f6-9a24-5e2c-93e2-f56f8aef370b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "680")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Note") "About 10 mA: the converter's minimum load")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Note")
+				(value "About 10 mA: the converter's minimum load")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5035597a-86c1-53bc-bf37-ba0b61d4fa33")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "59a7abca-c060-5634-8347-9c26cdc46eb0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "33c0f957-eb13-55f5-ae25-b21f29d5bb4c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "470")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e05d26ac-f285-55ab-a564-9c41c32b246d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "100k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "90857491-a986-5838-b0dd-4569648b3955")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "120")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Note") "Not used")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Note")
+				(value "Not used")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3033eb4f-4e30-569f-ac10-6b75d8f10f60")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Note") "Not used. Keeps the bus recessive while the Teensy resets")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Note")
+				(value "Not used. Keeps the bus recessive while the Teensy resets")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00baa4e3-bfbd-5d1d-b836-33d6b996b2c5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R20")
+			(value "330")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fcea61d5-7741-57c9-aabe-87d094459847")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R21")
+			(value "330")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "075e0ee0-2d04-5520-a5df-71923c298b26")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R22")
+			(value "330")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c8a4b536-8aad-5819-850c-5fe687475746")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R23")
+			(value "330")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "df8d8137-992e-52db-a23c-7951c71622b6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "ISO1540")
+			(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+			(datasheet "http://www.ti.com/lit/ds/symlink/iso1541.pdf")
+			(fields
+				(field
+					(name "MPN") "TI ISO1540DR")
+				(field
+					(name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/iso1541.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Isolator")
+				(part "ISO1540")
+				(description "I2C Isolator, 2.5 kVrms, Bidirectional clock and data, SOIC-8")
+			)
+			(property
+				(name "MPN")
+				(value "TI ISO1540DR")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "digital isolator i2c")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOIC*3.9x4.9mm*P1.27mm*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7d907f06-95e4-5552-b07c-d7050fde0edf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "LP2950-5.0")
+			(footprint "m3_oneboard:TO-92_Wide_Milled")
+			(datasheet "http://www.ti.com/lit/ds/symlink/lp2951.pdf")
+			(fields
+				(field
+					(name "MPN") "TI LP2950ACZ-5.0")
+				(field
+					(name "Footprint") "m3_oneboard:TO-92_Wide_Milled")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/lp2951.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Regulator_Linear")
+				(part "LP2950-5.0_TO92")
+				(description "Micropower Voltage Regulators with Shutdown, 100mA, Fixed Output 5.0V, TO-92")
+			)
+			(property
+				(name "MPN")
+				(value "TI LP2950ACZ-5.0")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Micropower Voltage Regulator 100mA Positive")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?92*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1dd16be6-2e24-53d1-b731-bc9cd6f34184")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "ISO1050DUB")
+			(footprint "Package_SO:SOP-8_6.62x9.15mm_P2.54mm")
+			(datasheet "http://www.ti.com/lit/ds/symlink/iso1050.pdf")
+			(fields
+				(field
+					(name "MPN") "TI ISO1050DUBR")
+				(field
+					(name "Note") "Do not fit: the Sevcon's CAN port is already isolated from B- (docs/vehicle-facts.md)")
+				(field
+					(name "Footprint") "Package_SO:SOP-8_6.62x9.15mm_P2.54mm")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/iso1050.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Interface_CAN_LIN")
+				(part "ISO1050DUB")
+				(description "Isolated CAN Transceiver, SOP-8")
+			)
+			(property
+				(name "MPN")
+				(value "TI ISO1050DUBR")
+			)
+			(property
+				(name "Note")
+				(value "Do not fit: the Sevcon's CAN port is already isolated from B- (docs/vehicle-facts.md)")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "CAN Isolated")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOP*6.62x9.15mm*P2.54mm*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4967831b-1f6a-5670-8420-aec65c2ef67f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "ULN2003A")
+			(footprint "m3_oneboard:DIP-16_Milled")
+			(datasheet "http://www.ti.com/lit/ds/symlink/uln2003a.pdf")
+			(fields
+				(field
+					(name "MPN") "TI ULN2003AN")
+				(field
+					(name "Note") "DIP-16, soldered or in a socket")
+				(field
+					(name "Footprint") "m3_oneboard:DIP-16_Milled")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/uln2003a.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_Array")
+				(part "ULN2003A")
+				(description "High Voltage, High Current Darlington Transistor Arrays, SOIC16/SOIC16W/DIP16/TSSOP16")
+			)
+			(property
+				(name "MPN")
+				(value "TI ULN2003AN")
+			)
+			(property
+				(name "Note")
+				(value "DIP-16, soldered or in a socket")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "darlington transistor array")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP*W7.62mm* SOIC*3.9x9.9mm*P1.27mm* SSOP*4.4x5.2mm*P0.65mm* TSSOP*4.4x5mm*P0.65mm* SOIC*W*5.3x10.2mm*P1.27mm*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "738dc70f-7467-5ef9-bdfe-41eee2d1affd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "10")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "AQW210EHA")
+			(footprint "m3_oneboard:Panasonic_AQW21xEHA_SMD")
+			(datasheet "https://industry.panasonic.com/global/en/products/control/relay/photomos/ge/aqw21eh")
+			(fields
+				(field
+					(name "MPN") "Panasonic AQW210EHA")
+				(field
+					(name "Footprint") "m3_oneboard:Panasonic_AQW21xEHA_SMD")
+				(field
+					(name "Datasheet") "https://industry.panasonic.com/global/en/products/control/relay/photomos/ge/aqw21eh")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "m3_oneboard")
+				(part "AQW210EHA")
+				(description "Dual MOSFET Photorelay 1-Form-A, Voff 60V, Ion 0,5A, DIP8")
+			)
+			(property
+				(name "MPN")
+				(value "Panasonic AQW210EHA")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "PhotoMOS photorelay solid state relay 2 Form A")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*AQW21*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dab2e3b8-0307-5f6b-9fa2-ac3cd2600963" "1962a684-4bed-5d22-a2c1-b7c13c2ca3a1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "AQW210EHA")
+			(footprint "m3_oneboard:Panasonic_AQW21xEHA_SMD")
+			(datasheet "https://industry.panasonic.com/global/en/products/control/relay/photomos/ge/aqw21eh")
+			(fields
+				(field
+					(name "MPN") "Panasonic AQW210EHA")
+				(field
+					(name "Footprint") "m3_oneboard:Panasonic_AQW21xEHA_SMD")
+				(field
+					(name "Datasheet") "https://industry.panasonic.com/global/en/products/control/relay/photomos/ge/aqw21eh")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "m3_oneboard")
+				(part "AQW210EHA")
+				(description "Dual MOSFET Photorelay 1-Form-A, Voff 60V, Ion 0,5A, DIP8")
+			)
+			(property
+				(name "MPN")
+				(value "Panasonic AQW210EHA")
+			)
+			(property
+				(name "Sheetname")
+				(value "drive-sevcon-m3-revB")
+			)
+			(property
+				(name "Sheetfile")
+				(value "drive-sevcon-m3-revB.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "PhotoMOS photorelay solid state relay 2 Form A")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*AQW21*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e04ce4c4-8201-55e4-8692-4ff46c1cdeb6" "b9b612c0-cc96-5e4d-96a2-e2ca9a3504e0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x02")
+			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x05")
+			(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x05")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x08")
+			(description "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x08")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "Pin_7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "Pin_8")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C_Polarized")
+			(description "Polarized capacitor")
+			(footprints
+				(fp "CP_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C_Polarized")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "LED")
+			(description "Light emitting diode")
+			(footprints
+				(fp "LED*")
+				(fp "LED_SMD:*")
+				(fp "LED_THT:*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "LED")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Light emitting diode")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Interface_CAN_LIN")
+			(part "ISO1050DUB")
+			(description "Isolated CAN Transceiver, SOP-8")
+			(docs "http://www.ti.com/lit/ds/symlink/iso1050.pdf")
+			(footprints
+				(fp "SOP*6.62x9.15mm*P2.54mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ISO1050DUB")
+				(field
+					(name "Footprint") "Package_SO:SOP-8_6.62x9.15mm_P2.54mm")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/iso1050.pdf")
+				(field
+					(name "Description") "Isolated CAN Transceiver, SOP-8")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC1")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "RXD")
+					(type "output")
+				)
+				(pin
+					(num "3")
+					(name "TXD")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "GND1")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "GND2")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "CANL")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "CANH")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "VCC2")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Isolator")
+			(part "ISO1540")
+			(description "I2C Isolator, 2.5 kVrms, Bidirectional clock and data, SOIC-8")
+			(docs "http://www.ti.com/lit/ds/symlink/iso1541.pdf")
+			(footprints
+				(fp "SOIC*3.9x4.9mm*P1.27mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ISO1540")
+				(field
+					(name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/iso1541.pdf")
+				(field
+					(name "Description") "I2C Isolator, 2.5 kVrms, Bidirectional clock and data, SOIC-8")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC1")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "SDA1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "SCL1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "GND1")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "GND2")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "SCL2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "SDA2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "VCC2")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Jumper")
+			(part "SolderJumper_2_Open")
+			(description "Solder Jumper, 2-pole, open")
+			(footprints
+				(fp "SolderJumper*Open*")
+			)
+			(fields
+				(field
+					(name "Reference") "JP")
+				(field
+					(name "Value") "SolderJumper_2_Open")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "B")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Mechanical")
+			(part "MountingHole")
+			(description "Mounting Hole without connection")
+			(footprints
+				(fp "MountingHole*")
+			)
+			(fields
+				(field
+					(name "Reference") "H")
+				(field
+					(name "Value") "MountingHole")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+		)
+		(libpart
+			(lib "Regulator_Linear")
+			(part "LP2950-5.0_TO92")
+			(description "Micropower Voltage Regulators with Shutdown, 100mA, Fixed Output 5.0V, TO-92")
+			(docs "http://www.ti.com/lit/ds/symlink/lp2951.pdf")
+			(footprints
+				(fp "TO?92*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LP2950-5.0_TO92")
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/lp2951.pdf")
+				(field
+					(name "Description") "Micropower Voltage Regulators with Shutdown, 100mA, Fixed Output 5.0V, TO-92")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VO")
+					(type "power_out")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "VI")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_Array")
+			(part "ULN2003A")
+			(description "High Voltage, High Current Darlington Transistor Arrays, SOIC16/SOIC16W/DIP16/TSSOP16")
+			(docs "http://www.ti.com/lit/ds/symlink/uln2003a.pdf")
+			(footprints
+				(fp "DIP*W7.62mm*")
+				(fp "SOIC*3.9x9.9mm*P1.27mm*")
+				(fp "SSOP*4.4x5.2mm*P0.65mm*")
+				(fp "TSSOP*4.4x5mm*P0.65mm*")
+				(fp "SOIC*W*5.3x10.2mm*P1.27mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ULN2003A")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/uln2003a.pdf")
+				(field
+					(name "Description") "High Voltage, High Current Darlington Transistor Arrays, SOIC16/SOIC16W/DIP16/TSSOP16")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "I1")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "I2")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "I3")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "I4")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "I5")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "I6")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "I7")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "9")
+					(name "COM")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "O7")
+					(type "open_collector")
+				)
+				(pin
+					(num "11")
+					(name "O6")
+					(type "open_collector")
+				)
+				(pin
+					(num "12")
+					(name "O5")
+					(type "open_collector")
+				)
+				(pin
+					(num "13")
+					(name "O4")
+					(type "open_collector")
+				)
+				(pin
+					(num "14")
+					(name "O3")
+					(type "open_collector")
+				)
+				(pin
+					(num "15")
+					(name "O2")
+					(type "open_collector")
+				)
+				(pin
+					(num "16")
+					(name "O1")
+					(type "open_collector")
+				)
+			)
+		)
+		(libpart
+			(lib "m3_oneboard")
+			(part "AQW210EHA")
+			(description "Dual MOSFET Photorelay 1-Form-A, Voff 60V, Ion 0,5A, DIP8")
+			(docs "https://industry.panasonic.com/global/en/products/control/relay/photomos/ge/aqw21eh")
+			(footprints
+				(fp "*AQW21*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "AQW210EHA")
+				(field
+					(name "Footprint") "m3_oneboard:Panasonic_AQW21xEHA_SMD")
+				(field
+					(name "Datasheet") "https://industry.panasonic.com/global/en/products/control/relay/photomos/ge/aqw21eh")
+				(field
+					(name "Description") "Dual MOSFET Photorelay 1-Form-A, Voff 60V, Ion 0,5A, DIP8")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "m3_oneboard")
+			(part "B0509S-1WR3")
+			(description "Mornsun isolated DC-DC, 5 V in, 9 V 111 mA out, unregulated, 1500 VDC isolation, SIP-4")
+			(docs "https://www.mornsun-power.com/html/pdf/B0509S-1WR3.html")
+			(fields
+				(field
+					(name "Reference") "PS")
+				(field
+					(name "Value") "B0509S-1WR3")
+				(field
+					(name "Footprint") "Converter_DCDC:Converter_DCDC_TRACO_TME_03xxS_05xxS_12xxS_Single_THT")
+				(field
+					(name "Datasheet") "https://www.mornsun-power.com/html/pdf/B0509S-1WR3.html")
+				(field
+					(name "Description") "Mornsun isolated DC-DC, 5 V in, 9 V 111 mA out, unregulated, 1500 VDC isolation, SIP-4")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "+Vin")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "0V")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "+Vo")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "m3_oneboard")
+			(part "MCP4725_Breakout")
+			(description "MCP4725 12-bit I2C DAC on a 6-pin breakout, pins in Adafruit 935 order: VDD GND SCL SDA A0 VOUT")
+			(docs "https://www.adafruit.com/product/935")
+			(fields
+				(field
+					(name "Reference") "A")
+				(field
+					(name "Value") "MCP4725_Breakout")
+				(field
+					(name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical")
+				(field
+					(name "Datasheet") "https://www.adafruit.com/product/935")
+				(field
+					(name "Description") "MCP4725 12-bit I2C DAC on a 6-pin breakout, pins in Adafruit 935 order: VDD GND SCL SDA A0 VOUT")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "A0")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "VOUT")
+					(type "output")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "Interface_CAN_LIN")
+			(uri "${KICAD10_SYMBOL_DIR}/Interface_CAN_LIN.kicad_sym")
+		)
+		(library
+			(logical "Isolator")
+			(uri "${KICAD10_SYMBOL_DIR}/Isolator.kicad_sym")
+		)
+		(library
+			(logical "Jumper")
+			(uri "${KICAD10_SYMBOL_DIR}/Jumper.kicad_sym")
+		)
+		(library
+			(logical "Mechanical")
+			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
+		)
+		(library
+			(logical "Regulator_Linear")
+			(uri "${KICAD10_SYMBOL_DIR}/Regulator_Linear.kicad_sym")
+		)
+		(library
+			(logical "Transistor_Array")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_Array.kicad_sym")
+		)
+		(library
+			(logical "m3_oneboard")
+			(uri "${KIPRJMOD}/m3_oneboard.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "/+3V3")
+			(class "Default")
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J60")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "VCC1_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "VCC1_1")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "/+5V")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J60")
+				(pin "8")
+				(pinfunction "Pin_8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "PS1")
+				(pin "2")
+				(pinfunction "+Vin_2")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "3")
+			(name "/+5V_SAFE")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J62")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R22")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R23")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "11")
+				(pinfunction "O6_11")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "U4")
+				(pin "13")
+				(pinfunction "O4_13")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "U4")
+				(pin "15")
+				(pinfunction "O2_15")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "U4")
+				(pin "9")
+				(pinfunction "COM_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/A_FS1")
+			(class "Default")
+			(node
+				(ref "R22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/A_FWD")
+			(class "Default")
+			(node
+				(ref "R20")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/A_REV")
+			(class "Default")
+			(node
+				(ref "R21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/A_SPARE")
+			(class "Default")
+			(node
+				(ref "R23")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/CAN_TERM")
+			(class "Default")
+			(node
+				(ref "JP1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/DAC_OUT")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "6")
+				(pinfunction "VOUT_6")
+				(pintype "output")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/FS1")
+			(class "Default")
+			(node
+				(ref "J60")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "I1_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "11")
+			(name "/FS1_A")
+			(class "Default")
+			(node
+				(ref "J63")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "/FS1_RTN")
+			(class "Default")
+			(node
+				(ref "J63")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/FWD")
+			(class "Default")
+			(node
+				(ref "J60")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "I5_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "14")
+			(name "/FWD_A")
+			(class "Default")
+			(node
+				(ref "J63")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/ISO_5V")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "1")
+				(pinfunction "VDD_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "VCC2_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "VO_1")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U3")
+				(pin "8")
+				(pinfunction "VCC2_8")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "16")
+			(name "/ISO_9V")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "PS1")
+				(pin "4")
+				(pinfunction "+Vo_4")
+				(pintype "power_out")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "VI_3")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "17")
+			(name "/ISO_GND")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "A1")
+				(pin "5")
+				(pinfunction "A0_5")
+				(pintype "input")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J64")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J64")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "PS1")
+				(pin "3")
+				(pinfunction "0V_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "GND2_5")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "GND2_5")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/ISO_SCL")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "3")
+				(pinfunction "SCL_3")
+				(pintype "input")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "SCL2_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "19")
+			(name "/ISO_SDA")
+			(class "Default")
+			(node
+				(ref "A1")
+				(pin "4")
+				(pinfunction "SDA_4")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "SDA2_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "20")
+			(name "/K_FS1")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "16")
+				(pinfunction "O1_16")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "U5")
+				(pin "4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/K_FWD")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "12")
+				(pinfunction "O5_12")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "/K_REV")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "14")
+				(pinfunction "O3_14")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "/K_SPARE")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "10")
+				(pinfunction "O7_10")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "/PWR_LED")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "/REV")
+			(class "Default")
+			(node
+				(ref "J60")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "I3_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "26")
+			(name "/REV_A")
+			(class "Default")
+			(node
+				(ref "J63")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "/SCL")
+			(class "Default")
+			(node
+				(ref "J60")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "SCL1_3")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "28")
+			(name "/SDA")
+			(class "Default")
+			(node
+				(ref "J60")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "SDA1_2")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "29")
+			(name "/SEV_CANH")
+			(class "Default")
+			(node
+				(ref "J64")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "CANH_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "30")
+			(name "/SEV_CANL")
+			(class "Default")
+			(node
+				(ref "J64")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP1")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "CANL_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "31")
+			(name "/SEV_CAN_RX")
+			(class "Default")
+			(node
+				(ref "J61")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "RXD_2")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "32")
+			(name "/SEV_CAN_TX")
+			(class "Default")
+			(node
+				(ref "J61")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "TXD_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "33")
+			(name "/SPARE_A")
+			(class "Default")
+			(node
+				(ref "J66")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "/SPARE_B")
+			(class "Default")
+			(node
+				(ref "J66")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "/SPARE_IN")
+			(class "Default")
+			(node
+				(ref "J65")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "I7_7")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "36")
+			(name "/THROTTLE")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J64")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J60")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J62")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J65")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "PS1")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "GND1_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "GND1_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "I2_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "I4_4")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "6")
+				(pinfunction "I6_6")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "38")
+			(name "unconnected-(J63-Pin_4-Pad4)")
+			(class "Default")
+			(node
+				(ref "J63")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive+no_connect")
+			)
+		)
+	)
+)

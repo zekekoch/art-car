@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two chairs on the receivers — Art car v2</title>
+<link rel="stylesheet" href="../../site.css">
+<style>
+.basevehicle3d{position:relative;aspect-ratio:3/2;width:100%;border:1px solid var(--line-soft);background:#fff;margin:18px 0 8px}
+.basevehicle3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.basevehicle3d .bar3d{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.basevehicle3d button{font:inherit;padding:4px 10px;border:1px solid var(--line-soft);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+.basevehicle3d button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.basevehicle3d label{margin-left:6px;color:var(--muted)}
+.basevehicle3d .hint3d{position:absolute;left:12px;bottom:8px;margin:0;font-size:12px;color:var(--muted);pointer-events:none}
+.basevehicle3d .err3d{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted);max-width:none}
+@media (max-width:600px){.basevehicle3d{aspect-ratio:1/1}}
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../../index.html">Art car v2</a>
+  <nav>
+    <a href="../../plan/base-vehicle.html">Base Vehicle</a>
+    <a href="../../plan/pods.html">Pods</a>
+    <a href="../../plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a href="../../project.html">Project</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow">Working drawing · chairs · 4 December 2026</p>
+<h1>Two chairs on the receivers</h1>
+<p class="lede">Both chairs ride on the <a href="../receivers/index.html">option A receivers</a> (decided 3 December): the same six pods, the same U footprint, the same seat. What changes is everything around the riders. These are massing models to compare the look and the envelope, not built designs.</p>
+
+<h2>Chair 1: plan of record</h2>
+<p>The loveseat pod from <a href="../../loveseat.md">loveseat.md</a> and <a href="../../plan/pods.html">the pods page</a>: a faceted wall of lit light modules (six facets on the arc), a padded fabric band at the rim, 25&Prime; over the pod floor, a seat 17&Prime; to the cushion and 20&Prime; deep against the back, consoles past 70&deg; at each end of the arc, and a mirror skirt under the floor. Riders face the car with their feet on the deck.</p>
+<p>Roof: the cloverleaf from <a href="../../plan/roof.html">the roof page</a>, refitted to these pods. Six leaves of 32&Prime; radius centred on the pods with the middle filled, so it reads as one mass; rim top at 102&Prime;, a 3&Prime; lit fascia, twelve 41 &times; 21&Prime; flex panels (two per leaf), about 140 sq ft of shade. The eight posts stand on the outer rail at the walkway gaps and just inside the front and rear rails, so none lands on a pod or over an interior bay. 75&frac12;&Prime; of headroom over the deck.</p>
+<div class="basevehicle3d" data-model="CHAIRS_POR" role="img" aria-label="Interactive 3D model of the plan-of-record pods on the option A receivers"></div>
+
+<h2>Chair 1 with disc canopies</h2>
+<p>Chair 1 with chair 2's per-pod canopies, but each canopy is one flat disc instead of the stepped pyramid: 3&Prime; thick aluminium with a lit edge like the cloverleaf's, on the same curved post and at the same heights as the devo hat (side pods 100&Prime; to the underside, driver 96&Prime;, rear pod 92&Prime;). Each 60&Prime; disc carries two 41 &times; 21&Prime; flex panels and each 48&Prime; disc one, so ten panels, about 1 kW, against the cloverleaf's twelve. Tallest point 103&Prime;.</p>
+<div class="basevehicle3d" data-model="CHAIRS_DISC" role="img" aria-label="Interactive 3D model of the plan-of-record pods with one flat disc canopy each"></div>
+
+<h2>Chair 2: devo hat</h2>
+<figure>
+  <img src="../../sketches/devo-hat.png" alt="Selina's devo hat sketch: red stepped tubs with a curved black post holding a stepped red canopy with a solar disc on top">
+  <figcaption>Selina's sketch.</figcaption>
+</figure>
+<p>The same footprint and seat, with the sketch's tub: four red bands that step 1&frac14;&Prime; wider toward the top with a lit groove between each, a chrome band at the foot, a dark padded roll at the rim, and a 2&frac12;&Prime; curved post rising from the back of the tub, 35&deg; off the centre line so it misses the riders' heads, to a round stepped canopy with a solar disc on top.</p>
+<div class="basevehicle3d" data-model="CHAIRS_DEVO" role="img" aria-label="Interactive 3D model of the devo hat pods on the option A receivers"></div>
+
+<h3>Canopies</h3>
+<ul>
+<li><b>Size.</b> 60&Prime; across on the four side pods, 48&Prime; on the driver and rear pods. Each solar disc is about 4 sq ft (2.5 on the end pods), so about 21 sq ft across the car: roughly 300&ndash;350 W of panel at noon if it were all cells.</li>
+<li><b>Heights.</b> The side pods sit on the outer rail only, so left and right canopies clear each other by 7&Prime;; all four are at 100&Prime; to the underside. The driver's is at 96&Prime;. The rear pod's overlaps its neighbours by 4&frac12;&Prime;, so it sits under them at 92&Prime;. Tallest point 113&Prime; (9&prime; 5&Prime;).</li>
+<li><b>Headroom.</b> The lowest canopy (rear pod) is 68&frac12;&Prime; over its pod floor, about 15&Prime; over a seated head; the side pods have 76&frac12;&Prime;. Standing up in a pod is not possible under any of them.</li>
+<li><b>Transport.</b> A canopy and its post come off as one piece and stack flat; 60&Prime; fits across the trailer's 6&prime; width.</li>
+</ul>
+
+<h2>Side by side</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Plan of record</th><th>Devo hat</th></tr>
+<tr><td>Wall</td><td>Six flat light-module facets, identical, swappable</td><td>Four curved stepped bands, lit grooves between</td></tr>
+<tr><td>Rim</td><td>Fabric band, 25&Prime; over the pod floor</td><td>Dark padded roll, 25&Prime;</td></tr>
+<tr><td>Shade</td><td>Cloverleaf roof over the whole car, or a flat disc per pod</td><td>One stepped canopy per pod, solar on top</td></tr>
+<tr><td>Overall height</td><td>102&Prime; (cloverleaf) or 103&Prime; (discs)</td><td>113&Prime; (highest canopy)</td></tr>
+<tr><td>Build</td><td>Flat laser-cut ply, the existing cut list</td><td>Curved bands need a form or bent sheet; canopy and post are new parts</td></tr>
+</table></div>
+<h2>Print at 1:12</h2>
+<p>One base, two sets of pods (chair 1 with discs, and the devo hat) and the cloverleaf roof, as 3MF plates for a 256 mm bed in <a href="print/">print/</a> (<a href="print/contents.txt">what is on each plate</a>). The pods' arms are printed tongues that slide into the printed receivers and take a 1.75 mm filament pin; the roof's posts drop into sockets on the base, so one base takes either set of pods or the shared roof. Supports on for the pods only.</p>
+<p class="muted">Rebuilt by <a href="make_chairs.py">make_chairs.py</a> from the receiver layout; numbers in <a href="summary.json">summary.json</a>. Drag a model to orbit, scroll or pinch to zoom, untick Pods to see the frame and receivers alone.</p>
+</main>
+<script src="../drivetrain/three.min.js"></script>
+<script src="por.js"></script>
+<script src="disc.js"></script>
+<script src="devo.js"></script>
+<script src="../base-vehicle/viewer.js"></script>
+</body>
+</html>

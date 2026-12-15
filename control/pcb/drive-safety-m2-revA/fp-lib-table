@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "drive_safety")(type "KiCad")(uri "${KIPRJMOD}/drive_safety.pretty")(options "")(descr "Project footprints"))
+)

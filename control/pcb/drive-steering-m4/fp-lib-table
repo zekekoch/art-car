@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "m4_steering")(type "KiCad")(uri "${KIPRJMOD}/m4_steering.pretty")(options "")(descr "Milled-board footprints, from tools/make_fp.py"))
+)

@@ -1,0 +1,5 @@
+Verifying 262144 bytes of flash against input file board_dump_full.hex
+Reading | ################################################## | 100% 33.11s
+262144 bytes of flash verified
+
+Avrdude done.  Thank you.

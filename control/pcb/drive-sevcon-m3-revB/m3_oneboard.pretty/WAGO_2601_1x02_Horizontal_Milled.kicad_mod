@@ -1,0 +1,165 @@
+(footprint "WAGO_2601_1x02_Horizontal_Milled"
+	(version 20221018)
+	(generator m3_oneboard_gen)
+	(layer "F.Cu")
+	(descr "WAGO 2601-1102 lever terminal block, 2 pole, 3.5 mm pitch, wire entry parallel to the board. Each pole is one copper island under both of its pins, for an unplated milled board.")
+	(tags "THT Terminal Block WAGO 2601-1102 pitch 3.5mm")
+	(attr through_hole)
+	(fp_text reference "REF**"
+		(at 1.75 -10.27)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text value "WAGO_2601_1x02_Horizontal_Milled"
+		(at 1.75 6.47)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 1.75 -2.5)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -2.44 -9.15)
+		(end 6.06 -9.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 6.06 -9.15)
+		(end 6.06 5.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 6.06 5.35)
+		(end -0.44 5.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -0.44 5.35)
+		(end -2.44 3.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -2.44 3.35)
+		(end -2.44 -9.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -2.56 -9.27)
+		(end 6.18 -9.27)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 6.18 -9.27)
+		(end 6.18 5.47)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -2.56 -9.27)
+		(end -2.56 5.47)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -2.94 -9.65)
+		(end 6.56 5.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.CrtYd")
+	)
+	(pad "1" thru_hole rect
+		(at 0 -5)
+		(size 2.6 2.8)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2.6 2.8)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "1" smd rect
+		(at 0 -2.5)
+		(size 2.6 5)
+		(layers "B.Cu")
+	)
+	(pad "2" thru_hole oval
+		(at 3.5 -5)
+		(size 2.6 2.8)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "2" thru_hole oval
+		(at 3.5 0)
+		(size 2.6 2.8)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "2" smd rect
+		(at 3.5 -2.5)
+		(size 2.6 5)
+		(layers "B.Cu")
+	)
+	(model "${KICAD7_3DMODEL_DIR}/TerminalBlock_WAGO.3dshapes/TerminalBlock_WAGO_2601-1102_1x02_P3.50mm_Horizontal.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

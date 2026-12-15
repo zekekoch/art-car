@@ -1,0 +1,24 @@
+{
+ "title": "M5 Brake",
+ "groups": [
+  ["GND", "#4a4a4a", ["GND"]],
+  ["Motor supply and motor", "#d6332b", ["VM", "PGND", "BRAKE_M+", "BRAKE_M-"]],
+  ["+5V, +3V3_SENS", "#e08a00", ["+5V", "+3V3_SENS"]],
+  ["Override from Safety", "#2e9a48", ["APPLY", "NEUTRAL", "OVERRIDE"]],
+  ["Teensy and driver signals", "#8a56c2", ["BRAKE_*", "PWM_DRV", "DIR_DRV", "CS_RAW", "POT_WIPER", "SLP", "VREF", "FLT_LED"]]
+ ],
+ "names": {
+  "D1": "apply diode",
+  "D2": "neutral diode",
+  "D4": "fault",
+  "J30": "From Core",
+  "J31": "From Safety",
+  "J32": "From Core power",
+  "J33": "To actuator motor",
+  "J34": "To actuator pot",
+  "U1": "override mux",
+  "U2": "Pololu driver"
+ },
+ "pins": {},
+ "pin_names": {}
+}

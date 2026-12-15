@@ -1,0 +1,7 @@
+Quantity,Manufacturer Part Number,Customer Reference
+50,ERJ-8ENF4701V,"Resistor 4.7k 1% 1206 / M1 2, M2 2, M3 2, M4 2 (replaces RC1206FR-074K7L)"
+25,ERJ-8ENF2201V,Resistor 2.2k 1% 1206 / M2 1 (replaces RC1206FR-072K2L)
+25,GRM31CR61H106KA12L,10 uF 50 V X5R 1206 / M1 2 (replaces CL31B106KBHNNNE)
+2,SN74HCT125N,Quad buffer DIP-14 / M4 breadboard (replaces SN74AHCT125N)
+5,ISO1640BDR,I2C isolator SOIC-8 / M3 (replaces ISO1540DR)
+5,ISO1050DUB,Isolated CAN transceiver SOP-8 / M3 (replaces ISO1050DUBR)

@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "m3_oneboard")(type "KiCad")(uri "${KIPRJMOD}/m3_oneboard.kicad_sym")(options "")(descr "Project parts"))
+)

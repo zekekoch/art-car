@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M3 Sevcon — Art car v2</title>
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../../index.html">Art car v2</a>
+  <nav>
+    <a href="../../plan/base-vehicle.html">Base Vehicle</a>
+    <a href="../../plan/power.html">Power</a>
+    <a class="here" href="../../plan/control.html">Control</a>
+    <a href="../../plan/pods.html">Pods</a>
+    <a href="../../plan/roof.html">Roof</a>
+    <a href="../../plan/lighting.html">Lighting</a>
+    <a href="../../plan/specification.html">Specification</a>
+    <a href="../../plan/bom.html">BOM</a>
+    <a href="../../plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a href="../../project.html">Project</a>
+    <a href="../../history.html">History</a>
+    <a href="../../notebook/art-car-design-notebook.html">Notebook</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow"><a href="../control.html">Control</a> · drive board module 3 of 5 · one board, rev B</p>
+<h1>M3 Sevcon</h1>
+<p class="lede">Everything that touches the Sevcon Gen4, on one board, with nothing connecting the Teensy's ground to the battery negative. Isolated solid-state contacts close the FWD, REV and FS1 inputs, and an isolated supply and DAC make the 0–5 V throttle.</p>
+
+<div class="note"><b>Do not fit the CAN transceiver (U3, ISO1050).</b> Measured 3 December 2026: the Sevcon's CAN port is already isolated from the pack negative and is referenced to CAN Ground (Sevcon pin 22). U3's bus side sits on B1−, so it would share no reference with the Sevcon. To read the Sevcon over CAN, wire CAN High (Sevcon pin 8), CAN Low (Sevcon pin 15) and CAN Ground (Sevcon pin 22) to a transceiver at logic potential, and never tie CAN Ground to B1−. The throttle and the contacts are unaffected. Readings: <a href="../../docs/vehicle-facts.md">vehicle-facts.md</a>.</div>
+
+<h2>What it does</h2>
+<p>The Sevcon's inputs are referenced to the traction pack's negative terminal. Today the hobby relays isolate three of them, but the throttle DAC ties the Arduino's ground to the pack. M3 isolates all of it: light crosses the gap for the contacts, and a digital isolator plus a small isolated DC-DC converter carry the throttle.</p>
+<p><b>Status:</b> rev B is milled and soldered (3 December 2026), with two fixes made by hand, listed under <a href="#asbuilt">As built</a>. Bench testing started 3 December 2026: every test of the board alone (sections 1 to 4 below) passes, and so does the test with M2 (section 5). Not yet on the car. It plugs into M1 rev A and M2 rev A as built.</p>
+<p>Rev B merges the two rev A designs, a PhotoMOS contact board and a throttle board, which were never built. Their files are linked at the bottom of the <a href="#files">file list</a>.</p>
+
+<h2>The circuit, stage by stage</h2>
+<figure>
+  <a href="../../control/pcb/drive-sevcon-m3-revB/docs/circuit.svg"><img src="../../control/pcb/drive-sevcon-m3-revB/docs/circuit.svg" alt="M3 one-board rev B circuit diagram"></a>
+  <figcaption>The circuit redrawn for reading. The numbers match the list below.</figcaption>
+</figure>
+<ol>
+<li><b>Command in.</b> A Teensy pin going high turns on one channel of U4, a ULN2003A transistor array, which pulls current through a 330 Ω resistor (R20–R23) and the LED inside a PhotoMOS relay (U5, U6). The LED supply is <code>+5V_SAFE</code> from M2, so M2, the neutral switch or the e-stop can open every contact at once. An unpowered or floating input reads as off.</li>
+<li><b>Contact out.</b> Each PhotoMOS output is a dry contact between a Sevcon input and B1−. FWD and REV return to B1− on the board. FS1's return leaves on To Sevcon switches (J63 pin 2) and goes through e-stop pole 1 first.</li>
+<li><b>Isolated supply.</b> PS1 turns M1's 5 V into an isolated 9 V. R1 and D1 are its minimum load, and D1 shows the isolated side is up.</li>
+<li><b>Regulator.</b> U2 regulates the 9 V to exactly 5.0 V, because the DAC's output scales with its supply.</li>
+<li><b>I2C across the gap.</b> U1 (ISO1540) carries SDA and SCL to the battery side; R2 and R3 are the pull-ups there.</li>
+<li><b>DAC.</b> A1, an MCP4725 breakout, turns the number the Teensy sends into a voltage between 0 and 5 V.</li>
+<li><b>Throttle out.</b> R4 and C6 filter it. R5 pulls the throttle to 0 V whenever the isolated side has no power.</li>
+<li><b>CAN: not fitted.</b> U3 (ISO1050) stays off the board; see the note at the top.</li>
+</ol>
+
+<h2>The board and its parts</h2>
+<figure>
+  <a href="../../control/pcb/drive-sevcon-m3-revB/docs/populate-top.svg"><img src="../../control/pcb/drive-sevcon-m3-revB/docs/populate-top.svg" alt="M3 one-board, top side: where each through-hole part and wire link goes"></a>
+  <figcaption>Top (plain side): the through-hole parts and the wire links. 65 × 80 mm. Red marks pin 1 of each header, the + lead of C3 and the cathode of D1. The LED's short lead, by the flat on its rim, goes in the red pad. Link L1 cannot be fitted as drawn: see <a href="#asbuilt">As built</a>.</figcaption>
+</figure><figure>
+  <a href="../../control/pcb/drive-sevcon-m3-revB/docs/populate-bottom.svg"><img src="../../control/pcb/drive-sevcon-m3-revB/docs/populate-bottom.svg" alt="M3 one-board, copper side: where each surface-mount part goes"></a>
+  <figcaption>Bottom (copper side), drawn as you see it with the copper facing you: the surface-mount parts. Leave U3 off. Print-ready: <a href="../../control/pcb/drive-sevcon-m3-revB/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../control/pcb/drive-sevcon-m3-revB/docs/assembly-bottom.pdf">assembly-bottom.pdf</a>.</figcaption>
+</figure><figure>
+  <a href="../../control/pcb/drive-sevcon-m3-revB/docs/board-bottom-labeled.svg"><img src="../../control/pcb/drive-sevcon-m3-revB/docs/board-bottom-labeled.svg" alt="M3 one-board, copper side with tracks, parts and pins named"></a>
+  <figcaption>The copper side again, for probing: tracks and connector pins named. Click to open it full size.</figcaption>
+</figure>
+<div class="scroll"><table>
+<tr><th>Ref</th><th>Part</th><th>What it is</th></tr>
+<tr><td>U4</td><td>ULN2003A (DIP-16)</td><td>Seven-transistor driver array; channels 1, 3, 5 and 7 drive FS1, REV, FWD and SPARE</td></tr>
+<tr><td>U5, U6</td><td>Panasonic AQW210EHA</td><td>PhotoMOS relay, two isolated contacts each. U5: FS1 and REV. U6: FWD and SPARE</td></tr>
+<tr><td>R20–R23</td><td>330 Ω, 1206</td><td>PhotoMOS LED current, about 7.7 mA</td></tr>
+<tr><td>C10</td><td>100 nF</td><td>Decoupling on <code>+5V_SAFE</code></td></tr>
+<tr><td>PS1</td><td>Murata NME0509SC</td><td>Isolated DC-DC converter, 5 V in, 9 V out</td></tr>
+<tr><td>U2</td><td>LP2950-5.0</td><td>5.0 V linear regulator on the isolated side</td></tr>
+<tr><td>R1, D1</td><td>680 Ω, green 3 mm LED</td><td>Minimum load for PS1, and the isolated side's power light</td></tr>
+<tr><td>U1</td><td>ISO1540</td><td>I2C isolator</td></tr>
+<tr><td>R2, R3</td><td>4.7 k</td><td>I2C pull-ups on the isolated side</td></tr>
+<tr><td>A1</td><td>MCP4725 breakout</td><td>12-bit I2C DAC: the throttle voltage. The pads are in Adafruit 935's order; see <a href="#asbuilt">As built</a> for the SparkFun board</td></tr>
+<tr><td>R4, C6</td><td>470 Ω, 100 nF</td><td>Throttle output filter</td></tr>
+<tr><td>R5</td><td>100 k</td><td>Pulls the throttle to 0 V when unpowered</td></tr>
+<tr><td>C1–C5</td><td>4.7 µF, 10 µF electrolytic (C3), 100 nF</td><td>Converter, regulator and chip decoupling</td></tr>
+<tr><td>U3, C7, C8, R6, R7, CAN terminator link (JP1), From Core CAN (J61)</td><td>ISO1050DUB and its parts</td><td>The CAN option. Do not fit U3; the rest do nothing without it</td></tr>
+<tr><td>From Core (J60)</td><td>Molex SL, 8 pin</td><td>From M1's Sevcon connector (J11), one to one: GND, SDA, SCL, FWD, REV, FS1, +3V3, +5V</td></tr>
+<tr><td>From Safety (J62)</td><td>Molex SL, 2 pin</td><td>From M2's Sevcon Interface connector (J41): <code>+5V_SAFE</code>, GND</td></tr>
+<tr><td>To Sevcon switches (J63)</td><td>Molex SL, 5 pin</td><td>Sevcon switches, at battery potential: 1 FS1 (Sevcon pin 3), 2 FS1 return to e-stop pole 1 then B1−, 3 REV (Sevcon pin 11), 4 unused, 5 FWD (Sevcon pin 18)</td></tr>
+<tr><td>To Sevcon throttle (J64)</td><td>Molex SL, 5 pin</td><td>Sevcon throttle, at battery potential: 1 THROTTLE (Sevcon pin 19), 2 and 3 B1−, 4 and 5 CAN, left unwired</td></tr>
+<tr><td>Spare command (J65), Spare contact (J66)</td><td>2-pin header, Molex SL 2 pin</td><td>Spare command in and spare contact out; optional</td></tr>
+</table></div>
+
+<p>The connector pin orders in this table are copied from the Connectors section of the <a href="https://github.com/zekekoch/art-car/blob/master/control/pcb/drive-sevcon-m3-revB/README.md#connectors">README</a>, which is the source; where the two differ, the README is right.</p>
+<h2 id="asbuilt">As built: two fixes made by hand</h2>
+<ul>
+<li><b>Link L1 is on the copper side.</b> As drawn, L1's upper hole is inside the pad of U6 pin 5, under the lead, so the top-side jumper cannot be soldered. L1 is the only path from the FWD and REV contact returns to B1−. On this board it is a short insulated wire on the copper side, from L1's lower pad to the lead of U6 pin 5, run outboard of U6 and clear of the isolation gap.</li>
+<li><b>The DAC breakout is a SparkFun board, wired with two crossovers.</b> Its header reads OUT, GND, SCL, SDA, VCC, GND; the pads expect VOUT, A0 (ground), SDA, SCL, GND, VDD, counting from the centre of the board toward To Sevcon throttle (J64). OUT and the first GND fit. SCL and SDA are crossed with wires, and VCC goes to the VDD pad at that end. Plugged straight in, it would be powered backwards.</li>
+</ul>
+<p>Both are corrected in the next revision, which also drops the CAN parts. Details: <a href="../../control/pcb/drive-sevcon-m3-revB/README.md">README</a>.</p>
+
+<h2 id="files">Files</h2>
+<div class="scroll"><table>
+<tr><th>File</th><th>What</th></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/docs/schematic.pdf">schematic.pdf</a></td><td>Schematic as PDF</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/drive-sevcon-m3-revB.kicad_pro">drive-sevcon-m3-revB.kicad_pro</a></td><td>Project file: open this one in KiCad 10</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/drive-sevcon-m3-revB.kicad_sch">drive-sevcon-m3-revB.kicad_sch</a></td><td>Schematic</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/drive-sevcon-m3-revB.kicad_pcb">drive-sevcon-m3-revB.kicad_pcb</a></td><td>Board layout</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-sevcon-m3-revB/fab">fab/</a></td><td>Gerbers and drill file for Bantam / Othermill</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/docs/populate-top.svg">populate-top.svg</a> · <a href="../../control/pcb/drive-sevcon-m3-revB/docs/populate-bottom.svg">populate-bottom.svg</a></td><td>Placement sheets for soldering each side</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/docs/board-bottom-labeled.svg">board-bottom-labeled.svg</a></td><td>Copper side with every track, part and pin named, for probing</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/docs/bom.csv">bom.csv</a></td><td>Parts list</td></tr>
+<tr><td><a href="../../control/pcb/drive-sevcon-m3-revB/README.md">README.md</a></td><td>Design notes, pin tables, known flaws, open items</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-sevcon-m3-revB">whole folder</a></td><td>Everything, on GitHub</td></tr>
+<tr><td><b>Rev A, two boards, never built</b></td><td></td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/sevcon-photomos-interface">sevcon-photomos-interface</a></td><td>The contact board: schematic, layout and fab files</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-sevcon-m3-revA">drive-sevcon-m3-revA</a></td><td>The throttle board: schematic only</td></tr>
+</table></div>
+
+<h2>Testing this board alone</h2>
+<p>Traction power off throughout, and nothing from To Sevcon switches (J63) or To Sevcon throttle (J64) connected to the car. Needs: a 5 V supply, a meter, and a Teensy with an I2C scan sketch. "Battery ground" below is B1− on To Sevcon throttle (J64 pin 2).</p>
+<h3>1. Before power</h3>
+<ol>
+<li><b>Isolation.</b> GND on From Core (J60 pin 1) to battery ground reads open circuit.</li>
+<li><b>Link L1.</b> U6 pin 5 and U5 pin 8 each read under 1 Ω to battery ground.</li>
+<li><b>DAC wiring.</b> The breakout's VCC reads near 0 Ω to the VDD pad of the MCP4725 breakout (A1), the pad nearest To Sevcon throttle (J64), and is not shorted to battery ground.</li>
+<li><b>Pull-down.</b> THROTTLE on To Sevcon throttle (J64 pin 1) to battery ground reads about 100 kΩ.</li>
+</ol>
+<h3>2. Isolated supply</h3>
+<ol>
+<li>Put 5 V on +5V of From Core (J60 pin 8) with its GND (J60 pin 1) as ground. The isolated-supply LED (D1) lights.</li>
+<li>The isolated 5 V, probed at the breakout's VDD pad against battery ground, reads 4.95 to 5.05 V.</li>
+</ol>
+<h3>3. Throttle</h3>
+<ol>
+<li>Plug M1's Sevcon connector (J11) into From Core (J60), power M1 from its Power in (J1) and load <a href="../../control/pcb/drive-sevcon-m3-revB/docs/m3_bench_test/m3_bench_test.ino">m3_bench_test.ino</a>. It scans I2C on start: the SparkFun breakout on this board answers at 0x60 (Adafruit's would be 0x62). Without M1, a bare Teensy needs 4.7 k pull-ups from SDA and SCL to 3.3 V, and 3.3 V on +3V3 of From Core (J60 pin 7).</li>
+<li>Send <code>E</code> to write 0 to the DAC's EEPROM, cycle the power and send <code>d</code>: output and EEPROM both read 0. This breakout arrived set to 2048, so it powered up at 2.5 V.</li>
+<li>Write 0, 2048 and 4095 (<code>z</code>, <code>m</code>, <code>x</code>). THROTTLE on To Sevcon throttle (J64 pin 1) against battery ground reads about 0 V, 2.5 V and 5.0 V.</li>
+<li>Remove the 5 V. THROTTLE falls to 0 V.</li>
+</ol>
+<h3>4. Contacts</h3>
+<ol>
+<li>With From Core (J60) powered, put 5 V on <code>+5V_SAFE</code> of From Safety (J62 pin 1) and ground on its GND (J62 pin 2). Every contact reads open.</li>
+<li>Take each command to 3.3 V, one at a time (<code>1</code>, <code>r</code>, <code>f</code>, or <code>w</code> to walk them). Only its own contact closes (25 Ω or less):
+<br>FS1 command, From Core (J60 pin 6): FS1 on To Sevcon switches (J63 pin 1) to FS1 return (J63 pin 2).
+<br>REV command, From Core (J60 pin 5): REV on To Sevcon switches (J63 pin 3) to battery ground.
+<br>FWD command, From Core (J60 pin 4): FWD on To Sevcon switches (J63 pin 5) to battery ground.
+<br>REV and FWD close to battery ground, not to the FS1 return on To Sevcon switches (J63 pin 2), which on the bench connects to nothing else.</li>
+<li>With a command held high, the drop across its 330 Ω resistor is 1.65 V or more (5 mA).</li>
+<li><b>Safe supply off.</b> With every command still high, remove the 5 V from <code>+5V_SAFE</code> on From Safety (J62 pin 1). Every contact opens. This is what M2, the neutral switch and the e-stop do.</li>
+</ol>
+<h3>5. With M2, then on the car</h3>
+<ol>
+<li>Connect M2's Sevcon Interface connector (J41) to From Safety (J62) in place of the bench supply. Contacts close only with the safety loop closed and the heartbeat running. Press and release the e-stop with commands held high: M2 re-enables without a fault.</li>
+<li>Before connecting THROTTLE on To Sevcon throttle (J64 pin 1) to the car, measure what today's DAC puts on the Sevcon's throttle input (pin 19) at zero and at full throttle. This board must reproduce both. Measured at the DAC's output against B− at the battery pack on 3 December 2026: 0.50 V idle, 1.44 V at full demand (DAC codes 410 and 1179 on a 5.00 V supply).</li>
+</ol>
+
+<h2>Firmware</h2>
+<ul><li>No firmware on the board. The Teensy drives FWD, REV and FS1 on pins 2, 3 and 4 (high = contact closed) and the DAC over I2C on pins 18 and 19.</li><li>Bench test: <a href="../../control/pcb/drive-sevcon-m3-revB/docs/m3_bench_test/m3_bench_test.ino">m3_bench_test.ino</a>.</li><li>The DAC on this board is at I2C address 0x60 (SparkFun breakout). Scan again if the breakout is changed.</li><li>Write 0 to the MCP4725's EEPROM once, so it powers up at zero throttle.</li></ul>
+
+<h2>Not yet verified</h2>
+<ul>
+<li>Bench-tested alone on 3 December 2026 and passing: isolation, the isolated 5 V, the DAC at 0x60 and its three throttle voltages, the throttle falling to 0 V unpowered, FS1, REV and FWD closing only on their own commands (REV and FWD read 25 Ω), and every contact opening with the safe supply off. </li><li>Tested with M2 on 3 December 2026 and passing: contacts close only with the loop closed and the heartbeat running; the e-stop, neutral and a stopped heartbeat each open them; after a stopped heartbeat M2 stays latched until the e-stop is cycled. The throttle output holds its voltage when the e-stop opens (the DAC is not on the safe supply); FS1 and the direction contacts are what stop the Sevcon. <code>+5V_SAFE</code> measured 4.74 V with three channels on, and 2.87 V across a 330 Ω resistor: 8.7 mA per PhotoMOS LED against a 5 mA minimum. Not yet on the car.</li><li>A PhotoMOS usually fails shorted, where a relay usually fails open. A shorted FS1 channel is why FS1 also runs through the e-stop.</li><li>The voltages today's DAC puts on the Sevcon's throttle input, which this board has to match.</li><li>The Sevcon's CAN isolation is a DC reading with a meter; its voltage rating is not known.</li>
+</ul>
+
+<footer class="src"><a href="m2-safety.html">← M2 Safety</a> · <a href="../control.html">All modules</a> · <a href="m4-steering.html">M4 Steering →</a></footer>
+</main>
+</body>
+</html>

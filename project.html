@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project — Art car v2</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="index.html">Art car v2</a>
+  <nav>
+    <a href="plan/base-vehicle.html">Base Vehicle</a>
+    <a href="plan/power.html">Power</a>
+    <a href="plan/control.html">Control</a>
+    <a href="plan/pods.html">Pods</a>
+    <a href="plan/roof.html">Roof</a>
+    <a href="plan/lighting.html">Lighting</a>
+    <a href="plan/specification.html">Specification</a>
+    <a href="plan/bom.html">BOM</a>
+    <a href="plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a class="here" href="project.html">Project</a>
+    <a href="history.html">History</a>
+    <a href="notebook/art-car-design-notebook.html">Notebook</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow">Project log · started 1 December 2026</p>
+<h1>Project</h1>
+<p class="lede">Decisions made, things learned the hard way, the schedule, and the open work, in one place. Edit this file directly: add a row, move an item, strike it when done. Each system page keeps its own detailed open items; this page is the short list across all of them.</p>
+
+<h2 id="open">Open work</h2>
+<p>The state of each drive-controller board and the next step are kept in <a href="docs/status.md"><code>docs/status.md</code></a>, which is updated at the end of every working session. Where a row below disagrees with it, that file is right.</p>
+<h3>Now</h3>
+<div class="scroll"><table>
+<tr><th>#</th><th>Item</th><th>System</th><th>Blocked by</th></tr>
+<tr><td>1</td><td>Read the labels on the car: load plate and serial, motor plate, cell capacity, BMS, shunt, main fuse, Orion 24 V, steering motor</td><td><a href="plan/base-vehicle.html">Base vehicle</a> / <a href="plan/power.html">Power</a></td><td>—</td></tr>
+<tr><td>2</td><td>Measure the chassis: frame rails, deck, overall width and weight</td><td><a href="plan/base-vehicle.html">Base vehicle</a></td><td>—</td></tr>
+<tr><td>3</td><td>Mill M1 Core and run its bench test</td><td><a href="plan/control/m1-core.html">M1</a></td><td>Paper check of footprints</td></tr>
+<tr><td>4</td><td>Mill and populate the M2 Safety board (breadboard version passes its bench test), repeat the test on the board</td><td><a href="plan/control/m2-safety.html">M2</a></td><td>USBtinyISP</td></tr>
+<tr><td>5</td><td>Measure PA-14P stall current at 24 V and 12 V</td><td><a href="plan/control/m5-brake.html">M5</a></td><td>—</td></tr>
+</table></div>
+<h3>Next</h3>
+<div class="scroll"><table>
+<tr><th>#</th><th>Item</th><th>System</th></tr>
+<tr><td>6</td><td>Decide how many pods this chassis carries; redraw pod and roof mounts on the Taylor-Dunn frame</td><td><a href="plan/pods.html">Pods</a> / <a href="plan/roof.html">Roof</a></td></tr>
+<tr><td>7</td><td>Lay out M2, M3 throttle board, M4, M5</td><td><a href="plan/control.html">Control</a></td></tr>
+<tr><td>8</td><td>Build the PhotoMOS board and try it on the existing Mega</td><td><a href="plan/control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>9</td><td>Design the control box; define the CAN messages</td><td><a href="plan/control.html">Control</a></td></tr>
+<tr><td>10</td><td>Trace the power wiring and correct the diagram</td><td><a href="plan/power.html">Power</a></td></tr>
+<tr><td>11</td><td>Remove the front tower and animatronics drivers</td><td><a href="plan/base-vehicle.html">Base vehicle</a></td></tr>
+</table></div>
+<h3>Later</h3>
+<div class="scroll"><table>
+<tr><th>#</th><th>Item</th><th>System</th></tr>
+<tr><td>12</td><td>Teensy drive firmware</td><td><a href="plan/control.html">Control</a></td></tr>
+<tr><td>13</td><td>Commissioning gates G01–G20 on the new hardware</td><td><a href="plan/base-vehicle.html">Base vehicle</a></td></tr>
+<tr><td>14</td><td>Energy budget on the real pack; solar</td><td><a href="plan/power.html">Power</a> / <a href="plan/lighting.html">Lighting</a></td></tr>
+<tr><td>15</td><td>Rewrite specification, BOM and construction for the base vehicle</td><td><a href="plan/specification.html">Specification</a></td></tr>
+</table></div>
+
+<h2 id="schedule">Schedule</h2>
+<p>No dates are set. Fill in the target column; the order is the dependency order.</p>
+<div class="scroll"><table>
+<tr><th>Milestone</th><th>Target</th><th>Done when</th></tr>
+<tr><td>Car identified and measured</td><td></td><td>Open items 1 and 2 closed; base vehicle page has no “not yet read”</td></tr>
+<tr><td>Drive board proven on the bench</td><td></td><td>M1–M5 each pass their own bench test</td></tr>
+<tr><td>Wired drive, wheels off the ground</td><td></td><td>Control box drives throttle, steering and brake; e-stop and heartbeat loss both stop it</td></tr>
+<tr><td>First drive</td><td></td><td>Commissioning gates signed off</td></tr>
+<tr><td>Body design frozen on this chassis</td><td></td><td>Pod count and mounts drawn; payload checked against the plate</td></tr>
+<tr><td>First pod built and weighed</td><td></td><td></td></tr>
+<tr><td>All modules built; trailer fit</td><td></td><td></td></tr>
+<tr><td>Playa</td><td></td><td></td></tr>
+</table></div>
+
+<h2 id="decisions">Decisions</h2>
+<p>Newest first. Older design decisions, September 2026 and before, are in the <a href="history.html#log">History decision log</a>.</p>
+<div class="scroll"><table>
+<tr><th>Date</th><th>Decision</th><th>Why</th><th>Where</th></tr>
+<tr><td>2026-12-11</td><td>No wire-link hole under another part's body, one wire per link hole, and no stair-step jogs in tracks</td><td>Zeke, populating M5 rev A: links L1 and L3 end under the Pololu driver, so it must sit on headers and go on after the links, and he nearly soldered it first. L1 and L2 share a hole: both wires fit, but adjacent holes would be much better. Runs of short jogs left the gaps beside them milled rough</td><td><a href="control/pcb/CLAUDE.md">pcb/CLAUDE.md</a>, <a href="control/pcb/drive-brake-m5/README.md">M5 README</a></td></tr>
+<tr><td>2026-12-11</td><td>M5's rounded track corners are written as chains of short straight tracks, not arcs</td><td>Bantam Tools 1.2.3 crashed loading M5's copper with its 77 arcs and loaded the same routing without them (Zeke). M4's arcs load, so the fault is one arc on M5 that was not found; straight pieces of about 0.25 mm keep the rounding and avoid the question</td><td><a href="docs/bench.md">bench.md</a>, <a href="control/pcb/drive-brake-m5/README.md">M5 README</a></td></tr>
+<tr><td>2026-12-11</td><td>M5's To actuator motor (J33) faces the right edge, beside To actuator pot (J34); logic ground is the driver's GND pin at the end of its logic row, so the driver takes 17 header pins</td><td>Zeke, on seeing the first drawings: both actuator cables then leave the same side, and the GND hole beside VREF needs no extra pin. BRAKE_M+ runs round the end of the terminal to keep pin 1 positive for retract</td><td><a href="control/pcb/drive-brake-m5/README.md">M5 README</a></td></tr>
+<tr><td>2026-12-11</td><td>M5 rev A laid out before the PA-14P stall current is measured, with R7 at its 22 k placeholder</td><td>Zeke has the Pololu driver and wanted to mill the board (10 December 2026). The stall current only sets R7, a 1206 resistor that can be changed on the built board; nothing else in the layout depends on it. This lifts the "cannot be laid out until the stall current is known" of 3 December</td><td><a href="control/pcb/drive-brake-m5/README.md">M5 README</a></td></tr>
+<tr><td>2026-12-11</td><td>M5's connectors: From Core (J30) is a 4 + 3 Molex SL like M1's To Brake (J13), motor power comes in on its own WAGO (J32), From Safety (J31) and To actuator pot (J34) are 3-pin SL, To actuator motor (J33) is a WAGO</td><td>The November schematic had WAGO blocks of 9, 3 and 5 poles. M1 rev A as built splits the brake cable into a WAGO for VM and GND and an SL header for signals, and the folder rule is SL for signals and WAGO only for current. Each cable is now pin for pin with the connector at its other end</td><td><a href="control/pcb/drive-brake-m5/README.md">M5 README</a></td></tr>
+<tr><td>2026-12-11</td><td>M5 has two ground nets, PGND for the motor return and GND for logic, joined only inside the Pololu driver</td><td>The actuator's stall current then stays out of the logic ground tracks, and the board needs one fewer crossing on its single copper side</td><td><a href="control/pcb/drive-brake-m5/README.md">M5 README</a></td></tr>
+<tr><td>2026-12-11</td><td>M5's mux uses channel 2 for PWM and channel 4 for DIR; the unused channels' inputs are tied off</td><td>The November schematic used channels 1 and 2. With the SOIC on the copper side only two tracks fit between its pin rows, and this assignment brings every signal to the side of the chip it arrives from</td><td><a href="control/pcb/drive-brake-m5/README.md">M5 README</a></td></tr>
+<tr><td>2026-12-11</td><td>M5 pulls the driver's SLP pin up to +3V3_SENS through R13 (1 k)</td><td>Pololu's drawing for the md31a board shows SLP pulled low on the driver, so left open, as the November schematic had it, the driver would stay asleep</td><td><a href="control/pcb/drive-brake-m5/README.md">M5 README</a></td></tr>
+<tr><td>2026-12-11</td><td>M5 rev A has no override LED (D3 and R6 removed)</td><td>It could not be placed outside the driver's outline with a ground nearby without a fourth wire link, and the folder rule is never to add a link for a nicety. M2's apply LED shows the apply pulse. Owed to the next rev</td><td><a href="control/pcb/drive-brake-m5/README.md">M5 README</a></td></tr>
+<tr><td>2026-12-11</td><td>M5 is 60 x 63 mm with three hand-placed wire links, and D1 and D2 with their leads formed 0.7 in and 0.6 in apart as bridges</td><td>Sized from the edges at 52 mm wide first; it would not route there, and 8 mm more made room for the link holes and the diodes' long leads. The router's own link search left connections unrouted, so the three links are placed by hand in <code>tools/placement.py</code></td><td><a href="control/pcb/drive-brake-m5/README.md">M5 README</a></td></tr>
+<tr><td>2026-12-11</td><td>M5 rev A's fab files come from a cloud build on KiCad 7, without ERC, schematic parity or <code>check_gaps.py</code></td><td>Zeke asked at 11 PM for a board to mill in the morning and the cloud session cannot reach his Mac. The board and the netlist come from one generator script and pass the net check and DRC; the README lists what is still to run on the Mac</td><td><a href="control/pcb/drive-brake-m5/README.md">M5 README</a></td></tr>
+<tr><td>2026-12-05</td><td>Until M5 is built, the Teensy drives a Cytron MDD20A directly from M1: BRAKE_PWM and BRAKE_DIR on To Brake (J13 pins 4 and 5), motor power and ground from To Brake power (J15)</td><td>M5 waits on the Pololu G2 and the PA-14P stall current. The Cytron driver takes PWM and direction at 3.3 V. What is missing without M5: the hardware brake apply and release from M2, a current limit, fault and current sense. Decided by Zeke before this session and first written down here. The driver is a Cytron MDD20A Zeke has on hand, not the MDD10A that Byron fitted; Cytron states its inputs are compatible with 1.8 V, 3.3 V, 5 V and 12 V logic (quoted by Zeke, 5 December 2026). Its datasheet (rev 1.0, July 2020) gives a high as 1.5 V or more and says PWM low brakes the motor; it does not say in words whether the inputs are pulled low on the board, so a 10 k from PWM to ground is fitted. Details in <code>docs/bench.md</code>, Parts</td><td><a href="control/pcb/drive-brake-m5/README.md">M5 README</a></td></tr>
+<tr><td>2026-12-05</td><td>The Teensy reads the 8BitDo SN30 Pro USB gamepad with our own USB host driver, <code>XInputPad</code>, not USBHost_t36's <code>JoystickController</code></td><td><code>JoystickController</code> claims the gamepad (045E:028E) as a Switch controller: the sticks read 0, the left trigger lands in an axis it does not report, and the button bytes are swapped. The gamepad's report is the plain 20-byte XInput one, which takes about a hundred lines to read</td><td><a href="control/firmware/gamepad_map/README.md">gamepad map</a></td></tr>
+<tr><td>2026-12-04</td><td>A track passing another net's pad in open board stays 1.3 mm or more from it. Bantam's &ldquo;Use detail tool everywhere&rdquo; stays off</td><td>The 1/32&Prime; end mill cuts such a gap alone and left a hairline bridge beside R10 on M4 rev A; these bridges are slow to find. Ticking the box removed it from the preview but takes M4's traces from 7 min 35 s to 11 min and wears the 1/64&Prime; end mill. There is room on the boards to move the tracks</td><td><a href="control/pcb/CLAUDE.md">board rules</a>, <a href="docs/bench.md">bench</a></td></tr>
+<tr><td>2026-12-04</td><td>A board's outline is worked out before layout: connector lengths set the sides and part area at a 25% share sets the area. Layout starts at that size and grows only if it will not route. Parts sit beside what they connect to, at least 1.5 mm apart pad to pad on different nets. <code>board_fill.py</code> warns on empty margins, spread-out parts and pairs under 1.5 mm. No wire link is added and assembly is not made harder to save space</td><td>M4 rev A was 70 &times; 58 mm with its parts on 9% of it, against 19% on M1 and 17% on M3 rev B, because the outline was typed in by feel: empty margins, and wide gaps between the parts. The boards have to fit in the car, but this is about not wasting board, not about the smallest board</td><td><a href="control/pcb/CLAUDE.md">board rules</a></td></tr>
+<tr><td>2026-12-04</td><td>Teensy drive firmware lives in <code>control/firmware/drive/</code> in this repo; loha-drive stays as the Mega's archive and rollback</td><td>Next to the boards it drives; one repo to pull. Settles the open item in status</td><td><a href="control/firmware/drive/README.md">firmware</a></td></tr>
+<tr><td>2026-12-04</td><td>Teensy firmware starts at 20 % throttle demand (about 0.86 V), raised 10 points at a time on the ground</td><td>The Mega sent about 93 %; the Sevcon is in closed-loop speed mode, so demand sets target speed</td><td><a href="control/firmware/drive/README.md">firmware</a></td></tr>
+<tr><td>2026-12-04</td><td>In neutral the firmware releases the brake</td><td>Matches what M5 does in hardware; neutral is for pushing the car</td><td><a href="control/firmware/drive/README.md">firmware</a></td></tr>
+<tr><td>2026-12-04</td><td>Until the control box exists, drive input is a corded USB gamepad on the Teensy 4.1's USB host port, through a small adapter board</td><td>Wired, as the October decision asks; needs no spare Teensy pins (M1 rev A breaks none out) and no wires bodged onto the Teensy for the wireless PS2 receiver; sticks and buttons carry the Mega's control map over. Zeke has several corded USB pads</td><td><a href="docs/status.md">status</a></td></tr>
+<tr><td>2026-12-04</td><td>Side pods sit on the outer 1&frac12;″ rail only: open end 21.5″ off the centreline (was 15)</td><td>Pods over the frame blocked the interior bays and panels. Costs arm moment: worst arm 10,486 in&middot;lb, 23 ksi at &times;3 in 3/16 wall, so the loaded arms go to &frac14; wall or 2 &times; 4</td><td><a href="model/receivers/README.md">receivers</a></td></tr>
+<tr><td>2026-12-04</td><td>Pod receivers: option A, four full-width receiver tubes on the cross members at 19.25, 42, 74.25 and 98″ from the front face, end pods on lengthwise receivers just inside the top rail</td><td>The only layout that crosses no bay: battery, electronics and motor stay open from the top. Costs off-centre arms (rear pods' inner arm in ¼″ wall) and two arm patterns; cross members still to tape</td><td><a href="model/receivers/index.html">receivers</a>, <a href="model/chairs/index.html">chairs</a></td></tr>
+<tr><td>2026-12-03</td><td>M4 and M5 stay separate boards; M4 laid out first</td><td>They share no signals, and M1 already has a connector for each, so one board would save no connectors. Apart, the brake's stall current stays out of the steering pot's ground. M5 cannot be laid out until the PA-14P stall current is known, and a spare M5 can be swapped without touching steering. The plan merges all the modules into one board later anyway</td><td><a href="control/pcb/drive-steering-m4/README.md">M4 README</a>, <a href="docs/status.md">status</a></td></tr>
+<tr><td>2026-12-03</td><td>Board folders carry their revision: <code>drive-sevcon-m3-revA</code> and <code>-revB</code>, <code>drive-safety-m2-revA</code> (ATtiny84A) and <code>-hct123</code> (the fallback). A new revision gets a new folder, and the commit a board was milled from is tagged</td><td>A session reviewed the superseded M3 folder on 2 December because its name looked current</td><td><a href="docs/status.md">status</a></td></tr>
+<tr><td>2026-12-03</td><td>Project facts, rules and status live in the repo; Claude's private memory is switched off for this project</td><td>Memory stays on one computer and does not reach the other Mac, cloud sessions or other people</td><td><a href="CLAUDE.md">CLAUDE.md</a>, <a href="docs/status.md">status</a></td></tr>
+<tr><td>2026-12-03</td><td>U3 (ISO1050) is not fitted on M3. The Sevcon's CAN is read by a transceiver at logic potential: CAN High (Sevcon pin 8), CAN Low (Sevcon pin 15), CAN Ground (Sevcon pin 22)</td><td>The Sevcon's CAN port measured isolated from B−, so an isolated transceiver with its bus side on B1− shares no reference with it</td><td><a href="docs/vehicle-facts.md">vehicle facts</a></td></tr>
+<tr><td>2026-12-02</td><td>M3 is one board (rev B), drawn to fit M1 and M2 as built. The M2 redesign around the ATtiny1614 is deferred</td><td>M2 works as built; redesigning both at once would hold up the Sevcon interface</td><td><a href="plan/control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>2026-12-02</td><td>A ULN2003A (DIP) drives M3's PhotoMOS LEDs, not the 74HCT08 first drawn</td><td>The ULN2003A is on hand; the 74HCT08 is not</td><td><a href="plan/control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>2026-12-02</td><td>M3 keeps B1− off J63 and reaches it by a wire link</td><td>No short between neighbouring J63 pins can then look like a direction command</td><td><a href="plan/control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>2026-12-02</td><td>Molex SL headers on every module; WAGO 2601 only where wire gauge needs it. Boards are sized to their parts, with rounded track corners and one tree per net</td><td>SL matches M1 and M2 and keeps cables pluggable; the first M3 layout was 100 mm wide and fits in 65 mm</td><td><a href="control/pcb/CLAUDE.md">board rules</a></td></tr>
+<tr><td>2026-12-01</td><td>Site reorganised around the base vehicle: Base Vehicle, Power, Control. Custom drivetrain moved to History.</td><td>The chassis question is settled</td><td><a href="history.html#custom-drivetrain">History</a></td></tr>
+<tr><td>2026-11-21</td><td>STEER_POT on Teensy pin 27, HEARTBEAT on pin 28</td><td>Both sit above their connectors; two fewer wire jumpers on M1</td><td><a href="control/pcb/drive-board-wiring.md">wiring doc</a></td></tr>
+<tr><td>2026-11-20</td><td>M1 uses Molex SL headers for signals and WAGO 2601 lever blocks only for power</td><td>SL contacts are rated 3 A; brake current stays on the WAGO blocks</td><td><a href="plan/control/m1-core.html">M1</a></td></tr>
+<tr><td>2026-11-11</td><td>M2 Safety built around an ATtiny84; the 74HCT123 version kept as fallback</td><td>Catches a too-fast heartbeat, latches faults, checks its own output transistor</td><td><a href="plan/control/m2-safety.html">M2</a></td></tr>
+<tr><td>2026-11-11</td><td>Drive controller split into five modules, each milled and tested alone, merged into one board later</td><td>Single-sided boards on the Othermill; a fault is confined to one small board</td><td><a href="plan/control.html">Control</a></td></tr>
+<tr><td>2026-11-11</td><td>Throttle DAC powered from an isolated 9 V regulated to 5.0 V, not an unregulated 5 V converter</td><td>DAC output scales with its supply</td><td><a href="plan/control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>2026-10-29</td><td>FWD / REV / FS1 switched by PhotoMOS contacts instead of hobby relays</td><td>Byron's advice: relays fail. Nothing moves or wears at the Sevcon's 1 mA</td><td><a href="plan/control/m3-sevcon.html">M3</a></td></tr>
+<tr><td>2026-10</td><td>Wired controls, not the wireless PS2 gamepad</td><td>Shared radio band on the playa; Byron's advice</td><td><a href="plan/control.html">Control</a></td></tr>
+<tr><td>2026-10</td><td>Base vehicle bought from Byron: Taylor-Dunn B 2-48 with lithium pack and Sevcon Gen4</td><td>A working drivetrain and power system instead of building four hub-motor corners</td><td><a href="plan/base-vehicle.html">Base vehicle</a></td></tr>
+</table></div>
+
+<h2 id="learned">Learned</h2>
+<div class="scroll"><table>
+<tr><th>What</th><th>How we know</th><th>So</th></tr>
+<tr><td>The Sevcon accepts inputs only in order: direction, then FS1, then throttle</td><td>Byron's walkthrough; commissioning record</td><td>Firmware sequences them; a restart returns to neutral</td></tr>
+<tr><td>The motor is sep-ex DC, not AC</td><td>Commissioning record and the controller's own parameter file</td><td>Use the Gen4 DC guide; ignore AC wiring drawings</td></tr>
+<tr><td>Triangle on the gamepad commands near-full throttle, not 20 %</td><td>Sevcon end voltage was lowered to 1.5 V to get the wheels to engage</td><td>Rescale before anyone drives it</td></tr>
+<tr><td>Reverse was weak because reverse maximum speed was set near 500 rpm</td><td>Raised to 1,000 rpm; reverse then worked</td><td>It is a setting, not a fault</td></tr>
+<tr><td>The Arduino needs its own supply</td><td>Relay chatter stopped when it got one</td><td>M1 has its own regulator and bulk capacitor</td></tr>
+<tr><td>A PhotoMOS fails shorted; a relay fails open</td><td>Datasheet failure modes</td><td>FS1 also runs through the e-stop</td></tr>
+<tr><td>The Sevcon's CAN port is isolated from B−</td><td>Measured 3 December 2026: CAN Ground (Sevcon pin 22) to B− open, CAN High (Sevcon pin 8) to B− 0.003 V</td><td>M3's U3 stays unfitted; CAN goes to a logic-side transceiver</td></tr>
+<tr><td>A soldered wire-link pad can bridge to a track 0.75 mm away, though the board passes DRC at 0.4 mm</td><td>M1's GND link held SDA low, 3 December 2026</td><td>Link pads stay 0.8 mm from other nets and 1 mm from surface-mount pads</td></tr>
+<tr><td>A git pull was pending for a day and the M2–M5 schematics looked lost</td><td>1 December: local master was six commits behind</td><td>Pull before starting a session</td></tr>
+</table></div>
+
+<footer class="src">This page is hand-edited HTML like the rest of the site. Module-level detail lives on each <a href="plan/control.html">control</a> page and in the READMEs beside the KiCad files.</footer>
+</main>
+</body>
+</html>

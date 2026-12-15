@@ -1,0 +1,88 @@
+# Vehicle facts
+
+One place for the base vehicle's hard facts: what is fitted, how it is wired, and where each fact comes from. When a doc elsewhere disagrees with this page, check the source listed here and fix the one that is wrong.
+
+Last checked 3 December 2026.
+
+## Motor controller
+
+| Fact | Value | Source |
+|---|---|---|
+| Model | Sevcon (BorgWarner) **Gen4 DC**, sep-ex, for brushed DC motors. Not an AC Gen4 and not a Millipak. | Controller's own parameter file `base vehicle/loha.dcf` (product name "Gen4 DC"); Byron's knowledge-transfer sheet |
+| Part number | 634F75601 | `base vehicle/byron-handover/Commissioning/Knowledge_Transfer_Integrated_2026-10-26.xlsx`, marked "Confirmed" |
+| Voltage class and size | 36/48 V. The Gen4 DC guide lists only Size 4 (400 A or 500 A armature, 50 A field). Which current rating this unit is has not been read off the label. | `manuals/Gen4 DC Product Guide.pdf`, table 4 |
+| Bought from | Electric Motorsports (Raul Aguilar), San Leandro, new | Knowledge-transfer sheet |
+| CAN | CANopen node 1, 500 kbit/s | `loha.dcf` |
+| Model plate photo | **None in the repo yet.** The walkthrough frame `base vehicle/walkthrough/keyframes/17-gen4.jpg` shows the box but not its label. Photograph the label and add it here. | |
+| Manual to use | `manuals/Gen4 DC Product Guide.pdf`. The handover's `Gen4 Product Manual V3 4.pdf` is the AC Gen4 manual; its wiring drawings do not apply. | |
+
+### Throttle input
+
+Pin 19 is "Pot 1 wiper in". Per the Gen4 DC guide it takes either a 3-wire pot (500 Ω to 10 kΩ, fed from the controller's 5 V on pin 7 or 10 V on pin 6) or a voltage source of 0 to 5 V or 0 to 10 V. It is referenced to the controller's B− terminal, and the guide says the throttle ground must run straight to B−, with no shared path. Leave at least 0.5 V between the top of the valid throttle range and the wire-off fault level.
+
+As commissioned by Byron (still in the controller): voltage input from an MCP4725 DAC, start voltage about 0.7 V, end voltage 1.5 V (`0x2910`, changed from 4.5 V). The DAC idles at about 0.50 V and Triangle sends about 1.45 V, which is near full demand, not 20 %. Measured again on 3 December 2026 with a multimeter, red probe on the DAC breakout's OUT pad, black probe on B− at the 48 V battery pack: 0.50 V idle, 1.44 V with Triangle held. A steady reading against B− shows the DAC's ground is tied to B−, the reference the Sevcon uses for this input. The reading is at the DAC end of the throttle wire. From OUT to the throttle input (Sevcon pin 19) the meter read 30 Ω the same day: not a plain wire (the leads alone read 0.3 Ω), and far too low for a divider. Whether it is a series resistor, a connector or the probe contact on the plug is not known; the voltage at pin 19 itself has not been measured. Into an input of 10 kΩ or more, 30 Ω drops under 5 mV at 1.44 V. Pin 19's input resistance is not confirmed. Not being chased: this cable is replaced when the M-boards go in (Zeke, 3 December 2026). Pin 6 (pot supply) is cut and unused. M3 keeps the voltage-source approach, isolated and referenced to B−.
+
+### Signal connector
+
+23-way AMPSeal, Tyco 770680-1. Pin numbers from the Gen4 DC guide, table 17.
+
+| Pin | Gen4 DC function | Use on this car | M3 plan |
+|---|---|---|---|
+| 1 | Key switch in | Pack voltage with key on | not M3 |
+| 3 | Digital input 3, usually FS1 | FS1 (foot switch), switched to B− | FS1 pin 3: matches |
+| 8 | CAN High | CAN H | not through M3: port is isolated, see the CAN note below |
+| 11 | Digital input 2, usually REV | Reverse, switched to B− | REV pin 11: matches |
+| 15 | CAN Low | See note below | not through M3: port is isolated, see the CAN note below |
+| 16 | Output supply + (battery voltage to the contactor coil's high side) | Line contactor coil | not M3 |
+| 17 | Contactor out 1, low side, usually the line contactor | Line contactor coil | not M3 |
+| 18 | Digital input 1, usually FWD | Forward, switched to B− | FWD pin 18: matches |
+| 19 | Pot 1 wiper in (throttle) | Throttle from DAC | throttle pin 19: matches |
+| 22 | CAN ground (not B−) | CAN ground | to the logic-side CAN node's ground, never B1− |
+| 23 | CAN termination: link to pin 15 to switch in the internal 120 Ω | Jumper to 15 | |
+
+Cut and insulated in the new plug: 2, 4, 5, 6, 7, 9, 10, 12, 13, 14, 20, 21 (`sevcon_new_plug_keep_cut.png`).
+
+Digital inputs 1 to 3 are type A/B: about 68 to 82 kΩ to B+ and 70 kΩ to B−, so a switch to B− works as the car is wired now, and only about 1 mA flows.
+
+**Pin pictures corrected 2 Dec 2026.** `sevcon_pinout_front.png`, `sevcon_pinout_wireside.png` and `sevcon_new_plug_keep_cut.png` used to label pin 23 "CAN Low" and pin 15 "CAN term", and the M3 docs wired CAN Low to 23. The guide has them the other way round: 15 is CAN Low and 23 is the termination link. With the 15–23 jumper in place it worked either way, but if the jumper is ever removed (for example, if another node becomes the bus end), the CAN Low wire must be on pin 15. The pictures, the M3 README, `drive-board-wiring.md`, the control page and the M3 circuit drawing now say pin 15. The pictures also used to mark pins 16/17 as "which is which unverified"; per the guide, 16 is the battery-voltage supply and 17 the switched low side, and the pinout pictures now say so.
+
+**CAN port is isolated from B−. Measured 3 Dec 2026.** The guide only says CAN ground (pin 22) "should not be connected to B-", which doesn't say whether the port is isolated. Measured at the D9 breakout on the Sevcon's CAN wires, with the D9 cable to the CANable unplugged, against the controller's B− stud:
+
+| Measurement | Reading | If tied to B− it would read |
+|---|---|---|
+| CAN ground (pin 22) to B−, pack disconnected | open | near 0 Ω |
+| CAN High (pin 8) to B−, key on | 0.003 V | about 2.5 V |
+| CAN High (pin 8) to CAN ground (pin 22), key on | 2.96 V | (shows the transceiver was powered) |
+| CAN High (pin 8) to CAN Low (pin 15), key off | 120 Ω | (the internal terminator, via the 15–23 jumper) |
+
+So the Sevcon's CAN transceiver is referenced to CAN ground (pin 22), with no DC path to B−. A CAN node at logic potential can connect to pins 8, 15 and 22 directly; pin 22 goes to that node's ground and stays off B1−. This is a DC measurement with a multimeter: it does not give the isolation's voltage rating.
+
+**What this changes on M3.** M3's optional CAN circuit (U3, ISO1050, on both the rev A board and the one-board rev B) was drawn on the assumption that the Sevcon's CAN was referenced to B−: U3's bus side sits on ISO_GND (B1−) and pin 22 is left unconnected. With the port isolated, U3 and the Sevcon share no reference. **Do not fit U3.** To read the Sevcon over CAN, wire CAN High (pin 8), CAN Low (pin 15) and CAN ground (pin 22) to a transceiver at logic potential, for example M1's U4 on the control-box bus at 500 kbit/s. The next M3 revision drops U3, C7, C8, R6, R7, JP1, J61 and the CAN pins on J64.
+
+With the D9 cable plugged in, CAN High to CAN Low read 40 Ω, so the cable and CANable side has two terminators (60 Ω). The bus should have two in total, the Sevcon's and one at the other end.
+
+## Earlier mix-ups, settled
+
+- **AC or DC.** The walkthrough notes (items 17 and 21) said the Gen4 drives AC motors and the motor "must be AC". That came from the AC Gen4 manual in the handover folder. The controller's own file, the part number and the commissioning record all say Gen4 DC sep-ex, so the motor is a separately excited brushed DC motor. The motor's nameplate is still unread.
+- **Throttle scale.** Older notes say Triangle is 20 % throttle. That was true with the 4.5 V end voltage; at 1.5 V it is about 92 %.
+
+## Base vehicle
+
+| Fact | Value | Source |
+|---|---|---|
+| Vehicle | Taylor-Dunn B 2-48 burden carrier, 48 V. Bought running from Byron, October 2026. Serial, load plate and axle ratio not read yet. | `plan/base-vehicle.html` |
+| Service manual | Taylor-Dunn MB-248-10 (covers the DC GT-drive B 2-48) | `base vehicle/byron-handover/Vehicle Drive/MB-248-10.pdf` |
+| Drive | Sep-ex brushed DC motor on the Taylor-Dunn GT rear transaxle; rear-wheel drive; wheelbase about 55 in | walkthrough, spec sheet |
+| Traction battery | 16S LiFePO4: 51.2 V nominal, 58.4 V full; Bluetooth BMS and smart shunt; disconnects, about 250 A main fuse, line contactor ahead of the Sevcon | `plan/power.html` |
+| Sevcon battery limits (reported) | Battery current limit 25 A, regen 0 A (`0x2870` / `0x2871`); "fully charged battery" set to 48 V, to be checked against the 58.4 V pack | `plan/power.html`, knowledge-transfer sheet |
+| House battery | 4S LiFePO4, 12.8 V, own BMS, 250 A fuse and bus | `plan/base-vehicle.html` |
+| DC buses | 48 V, 24 V and 12 V; Victron Orion-Tr isolated converters, so pack negative is not the 12 V or 24 V ground | `plan/power.html` |
+| Steering | Stepper on a worm gearbox; StepperOnline CL86T V3.0 closed-loop driver on 48 V | walkthrough |
+| Steering driver wiring | Encoder block (EB+, EB-, EA+, EA-, VCC, EGND) fully wired, so the motor has an encoder and runs closed loop. Only PUL+, PUL-, DIR+ and DIR- are wired; ENA, BRK/PEND and ALM are empty. The label shows a 5V / 24V control-signal selector (setting not read). Byron's inventory (`LohaDragon_Animatronic_Inventory.md`, item 3.2) lists steering as a 17HS24-2104S "open loop"; that does not match this driver's wiring. Motor label not read. | Zeke's photo of the driver on the car, 3 December 2026 |
+| Brake | Progressive Automations PA-14P actuator with position feedback on the stock hydraulic brake, 24 V | `plan/base-vehicle.html` |
+| Brake actuator wires | Five wires at the actuator. Red and black are the motor: thicker than the other three (they took 22 AWG ferrules, the rest 24 AWG). Blue to yellow reads 10 kΩ: the pot's two ends. The fifth wire is the wiper. Which pot end is high, and which motor polarity retracts, not yet found. Byron's harness splices on its own red, green and blue wires, so colours further along the harness do not match. 24 V taken from Byron's setup; the actuator's label not read. | Zeke, ohmmeter at the car, 12 December 2026 |
+| Drive sequence | Direction first, then FS1, then throttle; the Sevcon refuses any other order | walkthrough, commissioning record |
+| Camp power | 58.4 V charger, WZRELB 3000 W pure-sine inverter, stereo | walkthrough |
+| Stance | The deck slopes as the car sits unloaded: the rear rides high because the suspension is set up for more weight in back. Expected to level under load; not measured. | Zeke, 1 December 2026 |
+
+**The 1 December 2026 scans were taken with the rear on a jack.** `base vehicle/measure/Mission District.ply` and the Scaniverse OBJ zip (both kept out of git) show about 27 in from frame to ground at the rear and 18 in at the front, which overstates the natural rake. Frame geometry from those scans is valid; deck heights, ground clearance and wheel-to-frame positions are not the resting stance. Model the frame in its own coordinates with the deck plane as datum, treat rake and ride height as separate parameters, and take them only from tape measurements made with the car off the jack.

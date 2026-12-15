@@ -1,0 +1,32 @@
+Qty,Refs,Value,Footprint,MPN,Note
+1,A1,MCP4725 breakout,m3_oneboard:PinSocket_1x06_Milled,Adafruit 935 or the one on the car,"Pin order assumed Adafruit 935: check. Solder its header pins straight in, or fit a 6-pin socket"
+1,C1,4.7u,Capacitor_SMD:C_1206_3216Metric,,PS1 input
+1,C2,4.7u,Capacitor_SMD:C_1206_3216Metric,,
+1,C3,10u 16V,m3_oneboard:CP_D5_P2_Milled,,Electrolytic or tantalum: the LP2950 is not stable with a ceramic alone
+1,C4,100n,Capacitor_SMD:C_1206_3216Metric,,U1 side 1
+2,C5 C6,100n,Capacitor_SMD:C_1206_3216Metric,,
+1,C7,100n,Capacitor_SMD:C_1206_3216Metric,,"U3 side 1, not used"
+1,C8,100n,Capacitor_SMD:C_1206_3216Metric,,"U3 side 2, not used"
+1,C10,100n,Capacitor_SMD:C_1206_3216Metric,,"+5V_SAFE rail, near R20 to R23"
+1,D1,green,m3_oneboard:LED_D3_Milled,,Isolated supply is up
+1,J60,From M1 J11,m3_oneboard:SL_1x08_Milled,Molex 70543-0007,
+1,J61,"From M1 J14 (CAN, optional)",m3_oneboard:SL_1x02_Milled,Molex 70543-0001,
+1,J62,From M2 J41,m3_oneboard:SL_1x02_Milled,Molex 70543-0001,
+1,J63,Sevcon switches,m3_oneboard:SL_1x05_Milled,Molex 70543-0004,
+1,J64,Sevcon throttle and CAN,m3_oneboard:SL_1x05_Milled,Molex 70543-0004,
+1,J65,Spare command,m3_oneboard:PinHeader_1x02_Milled,,Optional 0.1 in header for the SPARE channel; leave off if unused
+1,J66,Spare contact (optional),m3_oneboard:SL_1x02_Milled,Molex 70543-0001,
+1,JP1,CAN term,m3_oneboard:PinHeader_1x02_Milled,,"Two holes 2.54 mm apart (a solder-jumper gap is too fine to mill): fit a header and shunt, or a wire, only if this board is at the end of the bus"
+1,PS1,NME0509SC,m3_oneboard:SIP-4_DCDC_Milled,Murata NME0509SC,Mornsun B0509S-1WR3 fits the same pads
+1,R1,680,Resistor_SMD:R_1206_3216Metric,,About 10 mA: the converter's minimum load
+2,R2 R3,4.7k,Resistor_SMD:R_1206_3216Metric,,
+1,R4,470,Resistor_SMD:R_1206_3216Metric,,
+1,R5,100k,Resistor_SMD:R_1206_3216Metric,,
+1,R6,120,Resistor_SMD:R_1206_3216Metric,,Not used
+1,R7,10k,Resistor_SMD:R_1206_3216Metric,,Not used. Keeps the bus recessive while the Teensy resets
+4,R20 R21 R22 R23,330,Resistor_SMD:R_1206_3216Metric,,
+1,U1,ISO1540,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,TI ISO1540DR,
+1,U2,LP2950-5.0,m3_oneboard:TO-92_Wide_Milled,TI LP2950ACZ-5.0,
+1,U3,ISO1050DUB,Package_SO:SOP-8_6.62x9.15mm_P2.54mm,TI ISO1050DUBR,Do not fit: the Sevcon's CAN port is already isolated from B- (docs/vehicle-facts.md)
+1,U4,ULN2003A,m3_oneboard:DIP-16_Milled,TI ULN2003AN,"DIP-16, soldered or in a socket"
+2,U5 U6,AQW210EHA,m3_oneboard:Panasonic_AQW21xEHA_SMD,Panasonic AQW210EHA,

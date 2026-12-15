@@ -1,0 +1,394 @@
+# Base vehicle walkthrough — transcript
+
+Source: `base vehicle walkthrough.mov` (15:05, recorded 28 Oct 2026). Machine transcription (Whisper medium.en), one line per speech segment.
+Part names the recognizer misheard are corrected (VMS → BMS, sub-con → Sevcon, "lead depot" → LiFePO4); `[?]` marks a guess and `[unclear]` a lost phrase.
+Speakers are not separated: the seller explains, Zeke asks.
+
+- **[0:00]** I'll just run the report that way. Most of this is documented, but I'll quickly go through what we've discussed.
+- **[0:08]** So we have two battery systems here. This is the main battery. Then we have the four in series.
+- **[0:14]** Just the four in the back. And this is on this BMS here. And this, the 12 volt is good for stereo, high amp stereo.
+- **[0:23]** You can run a full stereo off of this. And it has a fuse, its own fuse here. Its own 12 volt bus here. That's 250 amps.
+- **[0:33]** This is the main BMS for the main battery here. It has a smart shunt, which links to a phone app. It'll tell you the voltage.
+- **[0:41]** It has a BMS, a Bluetooth. It will do basically the same thing.
+- **[0:45]** Currently, these two are joined by this DC converter, which steps the power down from this voltage to the 12 volt here.
+- **[0:55]** And that allows the stereo to pull off the main battery. There's a switch in the electronics that will enable you to shut that off at a certain level so that you get that run home voltage.
+- **[1:06]** You have two isolated converters here. Those are good for power electronics.
+- **[1:11]** They prevent any transients from going through. One's at 12 volt, one's at 24 volt.
+- **[1:17]** I'm sorry, the red thing? Oh, that's your BMS.
+- **[1:23]** This is the main bus for the battery voltage. So anything that's pulling the 48 volts.
+- **[1:30]** All the inverters are connected to this and the chargers. So everything is connected to this main bus.
+- **[1:37]** This is the fuse for the main battery.
+- **[1:39]** I'm sorry, what kind of fuse is that? It's like a 250 amp.
+- **[1:47]** What happens when it blows? Well, you have to replace it.
+- **[1:53]** That's what this thing here is? How would I know what to buy? Replace fuse, I see.
+- **[2:06]** This is the line contactor. What does that mean?
+- **[2:10]** The Sevcon will tell the line contactor to turn on and that will enable power to the system.
+- **[2:17]** That way it's not permanently energized.
+- **[2:20]** This here is an old fuse. It's not necessary. That was replaced by that.
+- **[2:27]** This is your Sevcon Gen 4 controller. So that's the motor controller.
+- **[2:31]** You replaced that. That's a new thing. Brand new.
+- **[2:35]** And the documentation for that is there, but the guy who will sell it to you,
+- **[2:39]** he's like the main dude in Boston, America. [unclear]
+- **[2:43]** So that's where I will and he'll do any engineering you need on it.
+- **[2:47]** But I don't think you will. It's nice to have that resource.
+- **[2:51]** And his name is in the documentation? Yeah, he's a good guy.
+- **[2:56]** There's too much in here. You'll take some of this out.
+- **[2:59]** But this is the steering driver here.
+- **[3:02]** And what does that mean that it's a steering driver?
+- **[3:05]** It's like a stepper motor controller? Yeah, the stepper motor controller.
+- **[3:09]** So you'll probably take those two out to free up space.
+- **[3:12]** But those are basically for your animatronics.
+- **[3:15]** Yeah, I was using them for animatronics.
+- **[3:18]** This is the 24-volt bus. So that's good for your LEDs.
+- **[3:24]** And that's the 54-volt [the 48 V bus] and that's labeled.
+- **[3:27]** And this is the 12-volt bus. That's also good for LEDs depending on how many you're stringing.
+- **[3:33]** So that's that compartment.
+- **[3:36]** The motor came with the vehicle, relatively low mileage.
+- **[3:45]** And this is an AC inverter. So you can run 3,000 watts.
+- **[3:53]** So any AC electronics are in your camp.
+- **[3:56]** This is, I believe, the 12-volt inverter for the 12-volt bus for the LEDs.
+- **[4:03]** That's a power amp on the 12-volt system for your stereo.
+- **[4:08]** This is the main battery charger at 58.4 volts.
+- **[4:12]** That's the maximum [for LiFePO4].
+- **[4:15]** And that's the rear compartment.
+- **[4:19]** Coming forward, all we have here is the linear actuator for the brake system.
+- **[4:31]** And a geared stepper motor for the drive.
+- **[4:37]** So then that's just a regular stepper motor and that's controlled by that stepper motor driver which is hooked up to the Arduino.
+- **[4:43]** And so then this gear basically is actually correct with the drive shaft.
+- **[4:50]** And so this thing I have to take off. Is that these screws?
+- **[4:53]** No. I will give you the key shaft and then buy the shaft coupler from McMaster-Carr.
+- **[5:01]** And those will match.
+- **[5:03]** But you're saying the shaft goes…
+- **[5:06]** I insert it from up here?
+- **[5:07]** Yeah.
+- **[5:08]** Okay.
+- **[5:09]** I'll show you how to do that. We're done.
+- **[5:11]** So then what are these like?
+- **[5:13]** So these are…
+- **[5:15]** Are these labeled? How do I know what all these are?
+- **[5:18]** That's a good question.
+- **[5:20]** Oh, one is.
+- **[5:22]** These are linear actuators.
+- **[5:24]** Okay.
+- **[5:25]** These are all linear actuators.
+- **[5:28]** We can label these for you if you'd like, but these three, these are LEDs.
+- **[5:32]** Okay.
+- **[5:33]** So the three wires, LEDs primarily.
+- **[5:38]** And those are already connected in on the other end?
+- **[5:40]** Okay.
+- **[5:41]** These were for the steppers in the front.
+- **[5:44]** Okay.
+- **[5:45]** For the animatronics.
+- **[5:46]** And if it says L.A., that was for a linear actuator.
+- **[5:50]** Okay. So that was like for the head moving up and down or something?
+- **[5:53]** Yeah.
+- **[5:54]** Okay. So I'm not using that.
+- **[5:55]** So the only linear actuator that I need is this one here that's the brake?
+- **[5:58]** Correct.
+- **[5:59]** And where's the actual motor? Where's the actuator?
+- **[6:01]** This is it right here.
+- **[6:02]** Oh, that's it. Okay.
+- **[6:03]** So while we're on that topic, you're going to rewire.
+- **[6:09]** So it's temporarily wired in here.
+- **[6:13]** So you'll rewire it.
+- **[6:15]** And the colors are on the schematic.
+- **[6:17]** But this is the connector that goes back.
+- **[6:21]** This is a shielded connector.
+- **[6:23]** And that's just like four wires, three wires?
+- **[6:26]** Yeah, it's just three wires.
+- **[6:27]** Yeah. Okay.
+- **[6:28]** And then the other two are just power and ground?
+- **[6:31]** Red and black?
+- **[6:32]** It's just power, ground, and then it tells you the position.
+- **[6:37]** Okay.
+- **[6:38]** And it's set up.
+- **[6:40]** I was trying to simplify.
+- **[6:42]** I pulled this board out.
+- **[6:44]** Let's do this board.
+- **[6:45]** Yeah.
+- **[6:46]** So that everything is visible and it's not in a compound space.
+- **[6:50]** So let me go through this sequence.
+- **[6:55]** So on each side of the battery is the primary switch.
+- **[7:01]** And that switch is right here.
+- **[7:06]** Yeah.
+- **[7:08]** This thing here?
+- **[7:09]** Yeah.
+- **[7:10]** Okay. And what does it do?
+- **[7:11]** I go in and out.
+- **[7:12]** I see. Got it.
+- **[7:13]** Okay.
+- **[7:14]** If it's this way, it's off.
+- **[7:15]** And if it's towards the driver, it's on.
+- **[7:17]** So that enables the circuit to activate.
+- **[7:19]** Yep.
+- **[7:20]** And there's one on each side?
+- **[7:21]** There's one on each side of the battery.
+- **[7:23]** We'll leave the other one.
+- **[7:24]** Oh, leave the other one for now?
+- **[7:26]** Okay.
+- **[7:27]** Here's the key.
+- **[7:29]** Yeah.
+- **[7:30]** So you'll have your key wherever you want.
+- **[7:32]** Yeah.
+- **[7:33]** And that was the line contactor that you just heard.
+- **[7:36]** Yeah.
+- **[7:37]** So your primary computerized systems, the power is coming from this 24 volt.
+- **[7:45]** Okay.
+- **[7:46]** Into this small converter here.
+- **[7:49]** Okay.
+- **[7:50]** The converter steps it down to 12 volts.
+- **[7:52]** Okay.
+- **[7:53]** Which is what the Arduino is using.
+- **[7:55]** Okay.
+- **[7:56]** Converter, Arduino Mega.
+- **[7:58]** Yeah.
+- **[7:59]** This is the linear actuator.
+- **[8:02]** For the brake?
+- **[8:03]** For the brake.
+- **[8:04]** And that's the only thing that it's doing.
+- **[8:05]** Okay.
+- **[8:06]** Probably the only thing it should do since brakes are important.
+- **[8:09]** And these are the relay switches.
+- **[8:11]** Yeah.
+- **[8:12]** The relay switches talk to the Sevcon.
+- **[8:14]** Okay.
+- **[8:15]** Sevcon's producing, I think, 26 volts.
+- **[8:19]** And so the 26 volts is going to ground, and it's just grounding the switch to tell
+- **[8:24]** if it's high or low.
+- **[8:26]** Yep.
+- **[8:28]** Okay.
+- **[8:29]** The way that...
+- **[8:30]** So the relays are just there to move the 12 volts to 26 volts.
+- **[8:34]** Yeah.
+- **[8:35]** Just to tell the Sevcon what to do.
+- **[8:37]** Yep.
+- **[8:38]** There are typically more safeties, and I've put them in there.
+- **[8:42]** There's typically a seat switch.
+- **[8:44]** Yep.
+- **[8:45]** So you sit down and it forces the driver to be in position.
+- **[8:48]** Yep.
+- **[8:49]** You may or may not want that.
+- **[8:50]** Yeah.
+- **[8:51]** That's not currently set up.
+- **[8:52]** Okay.
+- **[8:53]** The FS1 switch is the foot safety switch, and this tells the computer that you are
+- **[8:58]** pressing the foot down on the accelerator.
+- **[9:00]** I see.
+- **[9:01]** That's like the golf cart mode.
+- **[9:02]** Yeah, that's golf cart.
+- **[9:03]** That way it doesn't get a stray signal.
+- **[9:06]** Right.
+- **[9:07]** Yeah.
+- **[9:08]** And then reverse and forward.
+- **[9:10]** Okay.
+- **[9:11]** And right now all that is controlled by that?
+- **[9:14]** Correct.
+- **[9:15]** Okay.
+- **[9:16]** And we can do that if you like.
+- **[9:18]** Okay.
+- **[9:19]** And hold on.
+- **[9:20]** What's this stuff?
+- **[9:21]** PWM.
+- **[9:22]** So when you set...
+- **[9:24]** So the suggestion for setting this up...
+- **[9:28]** There's a development board in there.
+- **[9:32]** Okay.
+- **[9:33]** A development for the Sevcon?
+- **[9:34]** For this.
+- **[9:35]** Oh, okay.
+- **[9:36]** And it's a board that you can put on top of this.
+- **[9:38]** Yeah.
+- **[9:39]** And solder, hard solder, all of these pins in.
+- **[9:42]** Yeah.
+- **[9:43]** So you solder all your pins in into one master board.
+- **[9:47]** Yeah.
+- **[9:48]** And just put in the box and leave it alone.
+- **[9:52]** Yeah.
+- **[9:53]** This is just...
+- **[9:54]** Because this is a world that I know more about.
+- **[9:58]** Mm-hmm.
+- **[9:59]** This is just a standard stepper motor controller.
+- **[10:02]** Is there anything special about this?
+- **[10:04]** This is just a driver.
+- **[10:06]** Yeah.
+- **[10:07]** It will drive any motor.
+- **[10:08]** Yeah.
+- **[10:09]** Any pulse.
+- **[10:10]** Yeah.
+- **[10:11]** PWM [?].
+- **[10:12]** Okay.
+- **[10:13]** And this is just a voltage regulator.
+- **[10:14]** Yeah.
+- **[10:15]** Nothing special.
+- **[10:16]** Nothing special there.
+- **[10:17]** And then you just chose the Mega because you needed more pins than you can get on
+- **[10:20]** a smaller Arduino.
+- **[10:21]** It's fast.
+- **[10:22]** It's better to use...
+- **[10:23]** You could use a smaller board.
+- **[10:25]** Yeah.
+- **[10:26]** But...
+- **[10:27]** And how many...
+- **[10:28]** Because you're not really using that many pins.
+- **[10:29]** I'm not really optimizing for space.
+- **[10:30]** No, I got it.
+- **[10:31]** It's really just about having memory.
+- **[10:32]** Yeah.
+- **[10:33]** It's really about the clock speed.
+- **[10:34]** Yeah.
+- **[10:35]** It's just the clock speed.
+- **[10:36]** Yeah.
+- **[10:37]** Yeah.
+- **[10:38]** Okay.
+- **[10:39]** And then what is up here?
+- **[10:40]** The one recommendation...
+- **[10:41]** Yeah.
+- **[10:42]** Okay.
+- **[10:43]** One recommendation is to put industrial...
+- **[10:44]** Relays.
+- **[10:45]** Relays in.
+- **[10:46]** Yeah.
+- **[10:47]** Just because...
+- **[10:48]** Yeah, relays fail.
+- **[10:49]** Yeah.
+- **[10:50]** Relays do fail.
+- **[10:51]** Relays will not fail.
+- **[10:52]** What is this thing here?
+- **[10:54]** This is the digital-to-analog controller.
+- **[10:58]** So the Sevcon expects a analog input.
+- **[11:02]** Okay.
+- **[11:03]** For a potentiometer...
+- **[11:04]** Oh, the brake.
+- **[11:05]** On the throttle.
+- **[11:06]** Oh, throttle.
+- **[11:07]** Okay.
+- **[11:08]** On the throttle.
+- **[11:09]** Okay.
+- **[11:10]** So this converts this accelerator and it tells it in analog where it wants you to go.
+- **[11:15]** And that...
+- **[11:16]** You're doing that instead of analog out here because it's smoother or because it was
+- **[11:19]** easier or...
+- **[11:20]** Yeah, because the digital-to-analog controller is designed to deal with that.
+- **[11:27]** Okay.
+- **[11:28]** Okay.
+- **[11:29]** Just encapsulates it.
+- **[11:30]** Great.
+- **[11:31]** You don't want to use the Arduino because, I mean, there's other things bouncing around
+- **[11:37]** in the program.
+- **[11:38]** Yeah.
+- **[11:39]** So this isolates the throttle.
+- **[11:41]** Yep.
+- **[11:42]** Okay.
+- **[11:43]** So it's...
+- **[11:44]** Great.
+- **[11:45]** It's just a little safer.
+- **[11:46]** This is...
+- **[11:47]** And then where's...
+- **[11:48]** [unclear]
+- **[11:49]** And the brake is not part of this?
+- **[11:51]** This is the brake.
+- **[11:52]** Yeah.
+- **[11:53]** This is the brake.
+- **[11:54]** This is the direction control.
+- **[11:55]** Oh, I see.
+- **[11:56]** Okay.
+- **[11:57]** And this is the accelerator.
+- **[11:58]** And what about steering?
+- **[11:59]** And steering is done all by this.
+- **[12:04]** Through the Arduino or not?
+- **[12:05]** Through the Arduino.
+- **[12:06]** Okay.
+- **[12:07]** So the Arduino will tell the direction.
+- **[12:09]** Okay.
+- **[12:10]** And so where is this wired into here?
+- **[12:13]** I think it's over...
+- **[12:15]** I think it's right here.
+- **[12:16]** I see this pin.
+- **[12:17]** This black and...
+- **[12:18]** Yeah.
+- **[12:19]** Two wires right here.
+- **[12:20]** Yeah.
+- **[12:21]** I see them there.
+- **[12:22]** Okay.
+- **[12:23]** Oh, hold on.
+- **[12:24]** Yeah.
+- **[12:25]** Okay.
+- **[12:26]** And direction.
+- **[12:27]** Okay.
+- **[12:28]** Great.
+- **[12:29]** And all of these are carefully documented with the colors and I'll send you photos as well.
+- **[12:30]** Okay.
+- **[12:31]** So the sequence of operation is turn the battery on, key switch on, and for movement,
+- **[12:44]** the program requires a direction to be chosen, then the foot safety switch signal is your
+- **[12:51]** push on the gas, and then the accelerator.
+- **[12:54]** So it has to be in that sequence, direction chosen.
+- **[12:58]** Typically these golf carts...
+- **[13:00]** It's like a golf cart.
+- **[13:00]** Yeah, yeah, yeah.
+- **[13:02]** I have one.
+- **[13:02]** Yeah, exactly.
+- **[13:04]** So it won't accept any other input.
+- **[13:07]** And then this is the receiver for the PlayStation 2.
+- **[13:12]** You can make up your own mind whether you want to do wireless or wired.
+- **[13:16]** I mean, I tend to think wired is good because there's a lot of things that share a frequency [?]
+- **[13:21]** right there.
+- **[13:22]** But this is what I had and I had to get it working.
+- **[13:24]** So what you'll see is a red power LED.
+- **[13:28]** If you see the blinking RX, it means it's not linked.
+- **[13:30]** Right, you can't find it.
+- **[13:32]** Yeah.
+- **[13:32]** So start...
+- **[13:34]** You always press...
+- **[13:34]** Yeah.
+- **[13:36]** Start.
+- **[13:36]** Well...
+- **[13:38]** Okay.
+- **[13:38]** There's the power switch.
+- **[13:40]** Yeah, yeah, yeah.
+- **[13:40]** It took me three hours, man.
+- **[13:42]** I think I lost the project at that point.
+- **[13:43]** Yeah.
+- **[13:44]** Okay.
+- **[13:45]** So make sure that's on.
+- **[13:46]** Yeah.
+- **[13:47]** Start.
+- **[13:48]** Yeah.
+- **[13:49]** Just to make sure you're clear.
+- **[13:50]** Yeah, yeah, clear a bit.
+- **[13:51]** You'll see that the brake, it sets so the brake automatically releases right now.
+- **[14:00]** Okay.
+- **[14:02]** And all of this needs to be tuned.
+- **[14:04]** Yeah.
+- **[14:05]** But that's all...
+- **[14:06]** You're just saying software tuned.
+- **[14:07]** Yeah, software tuned.
+- **[14:08]** Like that's constants and stuff.
+- **[14:09]** Okay.
+- **[14:10]** Software tuned.
+- **[14:11]** Yeah.
+- **[14:13]** So this is FS1, foot safety one.
+- **[14:15]** The right, the right, top right, okay.
+- **[14:17]** Accelerator here.
+- **[14:18]** Okay.
+- **[14:22]** Oh, there we go.
+- **[14:24]** Sweet.
+- **[14:27]** Reverse, same.
+- **[14:29]** Yeah.
+- **[14:30]** It doesn't have a lot of torque right now on the reverse.
+- **[14:33]** Yeah.
+- **[14:34]** That's fine.
+- **[14:35]** So that's a setting issue.
+- **[14:36]** Yeah, yeah, yeah.
+- **[14:37]** So if you're on a slope and you're trying to get reverse, just know that's...
+- **[14:39]** Yeah.
+- **[14:40]** And then steering right now is left.
+- **[14:45]** Okay.
+- **[14:46]** And then this is also really slow.
+- **[14:49]** Yeah.
+- **[14:50]** But primarily because...
+- **[14:52]** Yeah.
+- **[14:53]** Oh, it's trying to get ready for you, Zeke.
+- **[14:58]** Yeah, yeah.
+- **[14:59]** Okay.
+- **[15:02]** So if you want to hear...
+- **[15:04]** Yeah, I'll stop.
