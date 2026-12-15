@@ -30,6 +30,7 @@
 <p class="eyebrow"><a href="../control.html">Control</a> · drive board module 5 of 5 · rev B</p>
 <h1>M5 Brake</h1>
 <p class="lede">Drives the brake actuator, and lets the safety module take the brake away from the Teensy in hardware. Normally the Teensy positions the brake; on a fault M2 applies it; in neutral it is released.</p>
+<p><b>Status:</b> rev B was milled on 15 December 2026 and is not yet populated. Rev A is gone: its traces were destroyed while desoldering the driver. The steps under Bring-up below are for rev B.</p>
 
 <h2>What it does</h2>
 <p>The brake is a linear actuator pushing the stock hydraulic master cylinder. A Pololu H-bridge module runs its motor in either direction from 24 V. A selector chip sits between the Teensy and the H-bridge: two signals from M2, APPLY and NEUTRAL, switch the H-bridge's inputs from the Teensy to fixed levels.</p><p><b>Status:</b> rev B laid out 15 December 2026, not yet milled. It adds ten test pins, drops the wire links and puts the driver on sockets. Rev A was milled on 11 December 2026 and lost when its driver was desoldered; its files and test log are in <a href="../../control/pcb/drive-brake-m5/README.md">its own folder</a>. What has and has not been checked on rev B is in the <a href="../../control/pcb/drive-brake-m5-revB/README.md">README</a>.</p>
