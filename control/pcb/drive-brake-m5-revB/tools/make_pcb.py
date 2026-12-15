@@ -760,11 +760,21 @@ for k3, ends in sorted(meet.items()):
         r *= 0.7
     rounded += done
     kept += not done
+print("tracks: zero-length and repeated ones are dropped when written")
 print("corners: %d rounded (up to %.1f mm radius), %d left sharp for want of room" % (rounded, CORNER_R, kept))
 tracks = [tuple(t) for t in tracks]
 
 # ------------------------------------------------------------------ write tracks
+# No zero-length track and no track written twice. Rev B's first copper file had five zero-length draws (a
+# route line that starts on a pad and names that pad's centre again) and Bantam Tools 1.2.3 crashed loading
+# it; rev A's and M4's files, which load, have none (15 December 2026).
+written, dropped = set(), 0
 for name, a, b, w, layer in tracks:
+    key = (name, layer) + tuple(sorted(((round(a[0], 4), round(a[1], 4)), (round(b[0], 4), round(b[1], 4)))))
+    if math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-4 or key in written:
+        dropped += 1
+        continue
+    written.add(key)
     t = pcbnew.PCB_TRACK(board)
     t.SetStart(P(*a)); t.SetEnd(P(*b))
     t.SetWidth(FromMM(w)); t.SetLayer(pcbnew.F_Cu if layer else pcbnew.B_Cu); t.SetNet(netitem(name))
