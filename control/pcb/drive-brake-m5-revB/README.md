@@ -215,7 +215,7 @@ Nothing yet: rev B has not been milled. Rev A's log, including the reversed U1 t
 
 ## Errata
 
-- **The fab files up to commit 7fd0bd3 crash Bantam Tools 1.2.3 on load** (Zeke, 15 December 2026, with the copper file from his third Mac build). The file has no arcs. What it has that rev A's and M4's copper files do not: five zero-length draws, each where a route line starts on a pad and names that pad's centre again. `tools/make_pcb.py` now drops zero-length and repeated tracks when it writes the board. Whether that is the cause is not confirmed until the new file loads.
+- **The fab files up to commit 489e133 crash Bantam Tools 1.2.3 on load** (Zeke, 15 December 2026, with the copper file from his third Mac build). The file has no arcs. What it has that rev A's and M4's copper files do not: five zero-length draws, each where a route line starts on a pad and names that pad's centre again. `tools/make_pcb.py` now drops zero-length and repeated tracks when it writes the board. Whether that is the cause is not confirmed until the new file loads.
 
 ## Next rev
 
