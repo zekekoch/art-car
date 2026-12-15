@@ -31,7 +31,7 @@ THT = {
 MODS = {"U2": (PX, PY, 180)}
 # SMD two-pin, copper side: ref -> (centre x, y, "H" or "V", net on the left / top pad)
 SMD = {
-    "R1": (9.8, 31.54, "V", "/BRAKE_PWM"),       # +5V passes between its pads
+    "R1": (9.8, 31.4, "V", "/BRAKE_PWM"),       # +5V passes between its pads
     "R2": (14.6, 37.46, "V", "GND"),
     "R14": (22.6, 30.4, "H", "/BRAKE_PWM"),
     "R5": (19.2, 34.6, "V", "/OVERRIDE"),       # +5V passes between its pads
@@ -46,8 +46,8 @@ SMD = {
     "R9": (25.6, 55.4, "V", "/FLT_LED"),         # BRAKE_FAULT passes between its pads
     "R13": (PX - 10.16, 55.4, "V", "/SLP"),      # and between these
     "JP2": (43.55, 35.0, "H", "GND"),             # PWM_DRV and CS_RAW pass between its pads
-    "R10": (43.8, 28.7, "V", "/BRAKE_CS"),       # BRAKE_POT passes between its pads
-    "C3": (47.1, 28.7, "V", "/BRAKE_CS"),        # and between these
+    "R10": (44.4, 28.6, "V", "/BRAKE_CS"),       # BRAKE_POT passes between its pads
+    "C3": (47.5, 28.6, "V", "/BRAKE_CS"),        # and between these
     "C4": (50.4, 30.06, "V", "/BRAKE_POT"),
     "R11": (44.6, 57.2, "H", "/POT_WIPER"),      # GND_S passes between its pads to J34 pin 3
     "R12": (43.33, 63.6, "H", "/POT_WIPER"),     # under J34 pins 2 and 3
@@ -60,7 +60,7 @@ HOLES = {"H1": (4.0, 4.0), "H2": (W - 3.6, 4.0), "H3": (4.0, H - 4.0), "H4": (W 
 TPS = {
     "TP1": (26.6, 50.6),       # GND
     "TP2": (11.4, 22.0),       # +5V
-    "TP3": (20.6, 57.4),       # +3V3_SENS
+    "TP3": (20.6, 58.0),       # +3V3_SENS
     "TP4": (11.4, 27.0),       # BRAKE_POT
     "TP5": (12.8, 52.8),       # APPLY
     "TP6": (12.8, 48.0),       # NEUTRAL

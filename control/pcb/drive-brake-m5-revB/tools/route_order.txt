@@ -16,7 +16,7 @@
 # --- mux outputs; PWM_DRV and CS_RAW pass between the pads of JP2
 /DIR_DRV
 /PWM_DRV: U1.7 U2.PWM | 37.8,30.4 42.0,30.4 42.0,44.0 37.8,46.0
-/CS_RAW: R10.1 U2.CS | 43.8,44.0 45.4,45.6
+/CS_RAW: R10.1 U2.CS | 44.4,44.0 45.4,45.6
 # --- under the chip: OVERRIDE along the top of the channel, GND along the bottom and out to JP2
 /OVERRIDE: U1.1 U1.2 U1.3 U1.6 | 30.2,34.2 36.4,34.2
 GND: U1.15 U1.11 U1.10 JP2.1 | 31.4,35.4 37.8,35.4
@@ -46,7 +46,7 @@ GND: J31.3 R3.2
 /BRAKE_DIR: J30.5 R2.1 R15.1 | 8.2,35.0 12.6,39.4
 /DIR_IN: R15.2 U1.14 | 22.0,40.8 32.6,40.8
 # BRAKE_FAULT and +3V3_SENS go down between the pads of JP1, then along the bottom to the driver
-/BRAKE_FAULT: J30.6 R8.2 U2.FLT | 8.2,37.4 12.6,41.8 18.2,41.8 18.2,54.0 19.6,55.4 42.8,55.4
+/BRAKE_FAULT: J30.6 R8.2 U2.FLT | 8.2,37.4 12.6,41.8 15.0,41.8 15.8,42.6 18.2,42.6 18.2,54.0 19.6,55.4 41.4,55.4 42.8,54.0
 /BRAKE_FAULT: D4.1 ~
 /+3V3_SENS: J30.7 R8.1 TP3.1 R9.1 R13.1 | 8.2,40.0 13.0,44.8 17.2,44.8 17.2,55.4 18.6,56.8 39.4,56.8
 /+3V3_SENS: J34.1 ~

@@ -1,6 +1,6 @@
 # Drive controller M5: Brake drive, rev B
 
-**Status:** rev B laid out 15 December 2026, not yet milled. It replaces rev A (`../drive-brake-m5/`), whose traces were destroyed while desoldering the driver (Zeke, 15 December 2026). Built in a cloud session on KiCad 7.0.11: net check passes, DRC shows 0 clearance violations and 0 unconnected pads. ERC, the schematic-parity DRC and `check_gaps.py --strict` have not run: they need KiCad 8 or later (see What has and has not been checked). Run `tools/build.sh` on the Mac before milling if there is time.
+**Status:** rev B laid out 15 December 2026, not yet milled. It replaces rev A (`../drive-brake-m5/`), whose traces were destroyed while desoldering the driver (Zeke, 15 December 2026). Zeke ran `tools/build.sh` on the Mac (KiCad 10) on 15 December 2026: ERC 0 errors, DRC with schematic parity 0 unconnected pads and no parity entries, and `check_gaps.py --strict` listed five gaps, which are now moved (see What has and has not been checked). The files here are a cloud build on KiCad 7.0.11 after that fix; run `tools/build.sh` on the Mac once more and mill from what it writes if `docs/gap-check.txt` comes out empty.
 
 **What changed from rev A:** ten test pins (Test pins, below); no wire links, two 0 Ω 2512 resistors (JP1, JP2) carry NEUTRAL and the sense ground over other tracks instead; 1 k in series with BRAKE_PWM and BRAKE_DIR (R14, R15); the override LED (D3, R6) is back; the driver stands on socket strips; C1 is beside U1's supply pin; To actuator pot (J34) moved to the bottom edge; the board is 54 x 66 mm (rev A 60 x 63).
 
@@ -130,9 +130,10 @@ Pads of different parts closer than 1.5 mm (`docs/board-fill.txt`), with the rea
 
 - JP2 and U1 (0.5 mm): the nearest U1 pins are 8, which is GND like the jumper's pad, and 9, which connects to nothing.
 - C1 and U1 (0.7 mm): the decoupling capacitor is against U1's supply pin on purpose; the close pads are the same two nets.
-- R7 and the driver (0.9 mm), J30 and R1, J31 and R3, J34 and R11, J34 and R12, JP1 and R8 (1.1 mm): a 1206 beside the header pin it serves, as on rev A.
+- R7 and the driver (0.9 mm), J31 and R3, J34 and R11, J34 and R12, JP1 and R8 (1.1 mm), J30 and R1 (1.2 mm): a 1206 beside the header pin it serves, as on rev A.
+- C3 and C4 (1.1 mm), C3 and R10 (1.3 mm): the current-sense filter, moved right on 15 December 2026 to open the gap between R10 and PWM_DRV.
 - R3 and NEUTRAL (TP6) (1.0 mm), D4 and R4 (1.0 mm), C1 and D2 (1.1 mm): the tightest joints between unrelated parts. Solder the 1206 first, then the through-hole part.
-- The rest are 1.3 to 1.5 mm: R14, R5 and R6 beside each other, D4 and R4 beside GND (TP1), D2 and R7, R11 and R13, VM (TP7) and PGND (TP8), C1, D3 and R6.
+- The rest are 1.3 to 1.5 mm: R1 and BRAKE_POT (TP4), R14, R5 and R6 beside each other, D4 and R4 beside GND (TP1), D2 and R7, R11 and R13, VM (TP7) and PGND (TP8), C1, D3 and R6.
 
 Solder the 1206 and 2512 parts and U1 first, then the diodes and LEDs, then the headers, sockets and test pins.
 
@@ -150,7 +151,7 @@ Solder the 1206 and 2512 parts and U1 first, then the diodes and LEDs, then the 
 - **Diodes as bridges.** D1 and D2 carry OVERRIDE over the tracks between the connectors and the mux. Form D1's leads 0.8 in (20.32 mm) apart and D2's 0.4 in (10.16 mm). Band (the − end) towards the top edge, in the square pad.
 - **Resistors as bridges.** One 0.4 mm track passes between the pads of some 1206 parts, for example NEUTRAL between R3's and GND_S between R11's. `docs/board-bottom-labeled.svg` names every track.
 - C1 (0.1 µF) is against U1's supply pin (U1 pin 16).
-- Corners: a run of short jogs from the router's 0.2 mm grid is replaced by one straight track where clearance allows (`tools/make_pcb.py`, 14 pieces on this board), then corners are rounded as chains of straight tracks. No arcs: Bantam Tools 1.2.3 crashes on them.
+- Corners: a run of short jogs from the router's 0.2 mm grid is replaced by one straight track where clearance allows (`tools/make_pcb.py`, 15 pieces on this board), then corners are rounded as chains of straight tracks. No arcs: Bantam Tools 1.2.3 crashes on them.
 
 ## Files
 
@@ -175,21 +176,23 @@ Holes: 0.9 mm (diodes, LEDs, SL headers), 1.0 mm (driver sockets, test pins), 1.
 
 ## What has and has not been checked
 
-Checked in the cloud session of 15 December 2026 (KiCad 7.0.11):
+**On the Mac, KiCad 10, `tools/build.sh` (Zeke, 15 December 2026), on the first rev B files:**
+
+- ERC: 0 errors. The 21 warnings are all "configuration does not include the footprint library m5_brake".
+- DRC with schematic parity: 0 unconnected pads, 0 footprint errors, no parity entries.
+- `check_gaps.py --strict` listed five pad-to-track gaps of 0.79 to 1.10 mm: +3V3_SENS (TP3) and R15 and R11 to BRAKE_FAULT, C3 to VM, R10 to PWM_DRV. Fixed the same day: TP3 moved 0.6 mm down, BRAKE_FAULT dips 0.8 mm below R15 and turns up to the driver before it reaches R11, R10 and C3 moved 0.6 and 0.4 mm right and 0.1 mm up, R1 centred on the +5V track between its pads.
+- That build also showed a fault in the generator: **KiCad 10 placed both WAGO connectors 5 mm from where KiCad 7 did**, under the motor-side test pins. The WAGO footprint has three pads to each number and `make_pcb.py` took whichever the KiCad version listed first. It now takes the pad nearest the footprint's anchor, so both versions give the layout drawn here. Rev A's generator has the same fault; rev A was only ever built on KiCad 7.
+
+**In the cloud session after those fixes (KiCad 7.0.11):**
 
 - `tools/check_nets.py`: PASS. 46 parts, 31 nets, every pin on its intended net, cables to M1 and M2 pin for pin.
-- DRC by pcbnew's `WriteDRCReport` with the 0.4 mm rules: 0 clearance violations, 0 unconnected pads. The 83 entries left are 46 "library not configured", 29 silkscreen, and 8 courtyard overlaps: From Core power (J32) with mounting hole H1 and From Safety (J31) with From Core (J30), both as on rev A; To actuator pot (J34) with mounting hole H4; U1 with C1 and with JP2 (Sizing); the override LED (D3) with the neutral diode (D2), bodies about 0.7 mm apart on the top; and the caps of APPLY (TP5) and NEUTRAL (TP6) with the apply diode (D1), 0.1 mm by the outlines, about 0.3 mm clear by the real parts.
+- DRC by pcbnew's `WriteDRCReport` with the 0.4 mm rules: 0 clearance violations, 0 unconnected pads. Eight courtyard overlaps: From Core power (J32) with mounting hole H1 and From Safety (J31) with From Core (J30), both as on rev A; To actuator pot (J34) with mounting hole H4; U1 with C1 and with JP2 (Sizing); the override LED (D3) with the neutral diode (D2), bodies about 0.7 mm apart on the top; and the caps of APPLY (TP5) and NEUTRAL (TP6) with the apply diode (D1), 0.1 mm by the outlines, about 0.3 mm clear by the real parts.
 - One tree per net (no loops), inside `tools/make_pcb.py`. No arcs in the copper file.
-- A stand-in for `check_gaps.py` with the same thresholds: no pad-to-track gap between 0.79 and 1.12 mm, the range the 1/32 in end mill leaves as a sliver. Smallest pad-to-track gap 0.56 mm.
+- A stand-in for `check_gaps.py` that reproduces what the Mac listed for TP3 and gives the same figures for the other four gaps: it lists none now. It cannot reproduce the real tool exactly, because KiCad's DRC reports one clearance entry per track.
 
-Not checked, because KiCad 10 is not available in a cloud session:
+**Still to do:** `tools/build.sh` on the Mac again. Expect the same ERC and parity results, the WAGO connectors back at the left and right edges (no courtyard overlap with TP7 to TP10), and an empty `docs/gap-check.txt`.
 
-- **ERC** and **schematic-parity DRC.** The schematic file is written in KiCad 10 format and KiCad 7 cannot open it. The board is built from the netlist `tools/make_sch.py` writes itself, so the two come from one description, but KiCad has not compared them.
-- **`check_gaps.py --strict`** itself: read `docs/gap-check.txt` after a Mac build, or look at Bantam's preview.
-- `docs/schematic.pdf` and `docs/erc-report.txt` are not written by a KiCad 7 build.
-- The labeled board drawings use `paint-order` for their text halos (`control/pcb/tools/make_bottom_labeled.py`, all boards), which Illustrator ignores. Not fixed here.
-
-`tools/build.sh` on the Mac runs all of it and rewrites the board from the same scripts.
+The labeled board drawings use `paint-order` for their text halos (`control/pcb/tools/make_bottom_labeled.py`, all boards), which Illustrator ignores. Not fixed here.
 
 ## Bench test
 
@@ -214,7 +217,6 @@ None yet.
 
 ## Next rev
 
-- Fix what the Mac build's ERC, parity DRC and `check_gaps.py --strict` turn up.
 - Move the top mounting holes down beside the WAGO connectors and take up the 9 mm above them.
 - Have the build fail when a power net has a narrow segment longer than a pad (carried from rev A).
 - Dymo labels for the test pins.

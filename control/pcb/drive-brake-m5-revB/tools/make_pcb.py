@@ -62,9 +62,13 @@ def pad_xy(pad):
     return ToMM(p.x) - OX, ToMM(p.y) - OY
 
 def padof(fp, num):
-    for p in fp.Pads():
-        if p.GetNumber() == num:
-            return p
+    """The pad of that number. The WAGO blocks have three pads to a number; take the one nearest the footprint's
+    anchor, so the placement does not depend on the order a KiCad version lists pads in (KiCad 10 put both WAGO
+    blocks 5 mm from where KiCad 7 did, 15 December 2026)."""
+    o = fp.GetPosition()
+    c = [p for p in fp.Pads() if p.GetNumber() == num]
+    key = lambda p: math.hypot(p.GetPosition().x - o.x, p.GetPosition().y - o.y)
+    return min(c, key=key) if c else None
 
 DIRS = {"R": (1, 0), "L": (-1, 0), "U": (0, -1), "D": (0, 1)}
 fps = {}
