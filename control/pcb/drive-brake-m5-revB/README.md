@@ -1,6 +1,6 @@
 # Drive controller M5: Brake drive, rev B
 
-**Status:** rev B laid out 15 December 2026, not yet milled. It replaces rev A (`../drive-brake-m5/`), whose traces were destroyed while desoldering the driver (Zeke, 15 December 2026). Zeke ran `tools/build.sh` on the Mac (KiCad 10) on 15 December 2026: ERC 0 errors, DRC with schematic parity 0 unconnected pads and no parity entries, and `check_gaps.py --strict` listed five gaps, which are now moved (see What has and has not been checked). The files here are a cloud build on KiCad 7.0.11 after that fix; run `tools/build.sh` on the Mac once more and mill from what it writes if `docs/gap-check.txt` comes out empty.
+**Status:** rev B laid out 15 December 2026, not yet milled. It replaces rev A (`../drive-brake-m5/`), whose traces were destroyed while desoldering the driver (Zeke, 15 December 2026). Zeke ran `tools/build.sh` on the Mac (KiCad 10) three times on 15 December 2026; the third is clean: ERC 0 errors, DRC with schematic parity 0 unconnected pads and no parity or clearance entries, `check_gaps.py --strict` 0 gaps, net check PASS. The first two found five mill gaps, a test pin too close to PGND and a placement fault in the generator, all fixed (see What has and has not been checked).
 
 **What changed from rev A:** ten test pins (Test pins, below); no wire links, two 0 Ω 2512 resistors (JP1, JP2) carry NEUTRAL and the sense ground over other tracks instead; 1 k in series with BRAKE_PWM and BRAKE_DIR (R14, R15); the override LED (D3, R6) is back; the driver stands on socket strips; C1 is beside U1's supply pin; To actuator pot (J34) moved to the bottom edge; the board is 54 x 66 mm (rev A 60 x 63).
 
@@ -192,7 +192,7 @@ Holes: 0.9 mm (diodes, LEDs, SL headers), 1.0 mm (driver sockets, test pins), 1.
 
 **Second Mac build, same day, after those fixes:** ERC and parity unchanged, the WAGO connectors back at the board edges (eight courtyard overlaps, the same eight as the cloud build). `check_gaps.py` listed four more: R13 and R1 (twice) against tracks that pass between their own pads 0.70 mm from each, and BRAKE_M− (TP10) to PGND at 1.09 mm. The first three were the tool's fault, not the board's: KiCad's DRC reports one clearance entry per track segment unless asked for all, so the 0.70 mm gaps went unreported and the pads were listed for a wider gap further along the same track. `check_gaps.py` now passes `--all-track-errors`. TP10 moved 0.4 mm right. `check_nets.py` failed on the driver's two unused pins because KiCad 10 names their nets differently from the netlist `make_sch.py` writes; it accepts both names now.
 
-**Still to do:** `tools/build.sh` on the Mac a third time, for an empty `docs/gap-check.txt` and a passing `docs/net-check.txt`.
+**Third Mac build, 15 December 2026, 8:15 AM: all clean.** ERC 0 errors; DRC with parity 0 unconnected pads, 0 footprint errors, no clearance or parity entries, the same eight courtyard overlaps; `check_gaps.py --strict` 0 gaps; `check_nets.py` PASS. Zeke mills from that build's `fab/`. The files committed here are the cloud (KiCad 7) build of the same layout unless the Mac's outputs are committed over them.
 
 The labeled board drawings use `paint-order` for their text halos (`control/pcb/tools/make_bottom_labeled.py`, all boards), which Illustrator ignores. Not fixed here.
 
