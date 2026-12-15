@@ -194,6 +194,8 @@ Holes: 0.9 mm (diodes, LEDs, SL headers), 1.0 mm (driver sockets, test pins), 1.
 
 **Third Mac build, 15 December 2026, 8:15 AM: all clean.** ERC 0 errors; DRC with parity 0 unconnected pads, 0 footprint errors, no clearance or parity entries, the same eight courtyard overlaps; `check_gaps.py --strict` 0 gaps; `check_nets.py` PASS. Zeke mills from that build's `fab/`. The files committed here are the cloud (KiCad 7) build of the same layout unless the Mac's outputs are committed over them.
 
+**Fourth Mac build, 15 December 2026, 8:36 AM, with the square surface-mount pads: all clean.** ERC 0 errors (21 library warnings); DRC with parity 0 unconnected pads, 0 footprint errors, no clearance or parity entries, eight courtyard overlaps; `check_gaps.py` lists 0; `check_nets.py` PASS. New and expected: 24 `lib_footprint_mismatch` warnings, one per part whose pads were made rectangles.
+
 The labeled board drawings use `paint-order` for their text halos (`control/pcb/tools/make_bottom_labeled.py`, all boards), which Illustrator ignores. Not fixed here.
 
 ## Bench test
