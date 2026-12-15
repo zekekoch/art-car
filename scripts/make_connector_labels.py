@@ -11,7 +11,7 @@ gets two pieces:
            upright (its left end up) and stick it beside the header.
     name   the connector's name (what it goes to) and its reference.
 
-    uv run --with reportlab scripts/make_connector_labels.py            # M3 one-board; --board m4 or m5
+    uv run --with reportlab scripts/make_connector_labels.py            # M3 one-board; --board m4, m5 or m5b
     uv run --with reportlab --with pymupdf --with pillow \
         scripts/make_connector_labels.py --review                      # + review PNG
 
@@ -84,6 +84,20 @@ BOARDS = {
             ("J33", "Actuator Motor", ["M+", "M-"], "WAGO, 3.5 mm pitch"),
             # J34: pin 1 (+3V3_SENS) at the top
             ("J34", "Actuator Pot", ["3V3S", "WIPER", "GND"], ""),
+        ],
+    },
+    "m5b": {
+        "title": "M5 Brake rev B",
+        "out": "control/pcb/drive-brake-m5-revB/docs",
+        "connectors": [
+            # the same connectors and pin order as rev A, except J34, which lies along the bottom edge
+            ("J32", "Core Power", ["PGND", "VM"], "WAGO, 3.5 mm pitch"),
+            ("J30 1-4", "Core 1-4", ["5V", "CS", "POT", "PWM"], "upper half"),
+            ("J30 5-7", "Core 5-7", ["DIR", "FAULT", "3V3S"], "lower half"),
+            ("J31", "M2 Safety", ["GND", "NEUT", "APPLY"], ""),
+            ("J33", "Actuator Motor", ["M+", "M-"], "WAGO, 3.5 mm pitch"),
+            # J34 runs left to right: pin 1 (+3V3_SENS) at the left. Turn the label a quarter turn clockwise.
+            ("J34", "Actuator Pot", ["3V3S", "WIPER", "GNDS"], "pin 1 at the left"),
         ],
     },
 }

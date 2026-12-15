@@ -44,6 +44,8 @@ OX, OY, W, H = bb.GetLeft() / MM, bb.GetTop() / MM, bb.GetWidth() / MM, bb.GetHe
 GROUPS = CFG.get("groups") or [["GND", "#4a4a4a", ["GND"]], ["Supplies", "#d6332b", ["+*", "VM"]]]
 OTHER = "#3f78c4"
 NAMES, PINS = CFG.get("names", {}), CFG.get("pins", {})
+# parts with a connector's prefix that are not connectors (a 0 ohm resistor called JP1): drawn as plain parts
+PLAIN = set(CFG.get("not_connectors", []))
 EDGE_REACH = 14            # a connector this close to an edge has its pins named outside the board
 
 
@@ -82,7 +84,7 @@ def conn_title(fp):
 
 
 def is_conn(ref):
-    return ref.rstrip("0123456789") in ("J", "JP")
+    return ref.rstrip("0123456789") in ("J", "JP") and ref not in PLAIN
 
 
 # ---- what is on the board, in board mm (not yet mirrored) ---------------------------------------
