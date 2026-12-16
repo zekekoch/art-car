@@ -213,6 +213,7 @@ The bring-up steps, with the expected reading at each point, are on the board's 
 
 ## Test log
 
+- **16 December 2026, steps 0 and 1 passed, as reported.** Step 2 first read +5V (TP2) to GND (TP1) as 2.2 V falling to 0: the step lacked a ground path with the driver out (now on the site page). Then M1 itself made no 5 V: a +5V short on M1, found and fixed (M1 README, Test log). M1's U3 is empty until parts arrive; step 2 resumes with the Teensy out.
 - **15 December 2026, milled.** Zeke replaced the 1/32" end mill with a fresh 1/32" first and reported the board much cleaner than earlier ones. Nothing populated or powered yet.
 
 Rev A's log, including the reversed U1 that killed M1's Teensy, is in `../drive-brake-m5/README.md`.
