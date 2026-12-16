@@ -5,7 +5,7 @@
 One strip of tape for the whole board, cut at the ticks. Each connector gets
 one piece the size of the back of its housing: its name and reference across
 the top, and under it the pin names reading upward, one per pin at the pins'
-real pitch, pin 1 at the left.
+real pitch, pin 1 at the right: the label goes on the flat back of the housing.
 
     uv run --with reportlab scripts/make_connector_labels.py            # M3 one-board; --board m4, m5 or m5b
     uv run --with reportlab --with pymupdf --with pillow \
@@ -111,7 +111,7 @@ def pitch(ref):
 
 # ---- block labels (Zeke, 16 December 2026) ----------------------------------------------------------------
 # One piece per connector, the size of the back of its housing: the name and reference on one line across the
-# top, the pin names below it reading upward, one per pin, pin 1 at the left. The piece is as tall as the tape
+# top, the pin names below it reading upward, one per pin, pin 1 at the right (the label goes on the flat back of the housing). The piece is as tall as the tape
 # (12 mm) and as wide as the housing: a Molex SL housing is about 2 mm wider than its pins (a 4-pin measures
 # about 1/2 in, a 3-pin 3/8 in). The Duo prints 8.5 mm across the tape, so that is all the height there is.
 WALL = 1.0 * mm            # housing wall each side of the pins
@@ -133,6 +133,11 @@ def block_text(b, ref, name):
     return "%s %s" % (b.get("short", {}).get(ref, name), ref.split()[0])
 
 
+def as_stuck(b, ref, pins):
+    """Left to right as read on the flat back of the housing: pin 1 at the right (Zeke, 16 December 2026)."""
+    return pins if ref.split()[0] in b.get("pin1_last", ()) else pins[::-1]
+
+
 def strip(c, b, h):
     """One block per connector, end to end on one length of tape, a cut tick between. Returns the warnings."""
     warn = []
@@ -141,8 +146,7 @@ def strip(c, b, h):
     bottom = (h - PRINT_H) / 2
     P.tape_ticks(c, x, h)
     for ref, name, pins, _ in b["connectors"]:
-        if ref.split()[0] in b.get("pin1_last", ()):
-            pins = pins[::-1]
+        pins = as_stuck(b, ref, pins)
         w = block_w(pins, ref)
         text = block_text(b, ref, name)
         size = P.fit(text, P.BOLD, w - 0.8 * mm, NAME_MAX, 3)
@@ -179,8 +183,7 @@ def render(board, path):
     if "pin1_last" not in b:
         print("  NOTE: which end of each connector is pin 1 is not recorded for this board; pins are in listed order")
     for ref, name, pins, note in conns:
-        if ref.split()[0] in b.get("pin1_last", ()):
-            pins = pins[::-1]
+        pins = as_stuck(b, ref, pins)
         print(f"  {block_text(b, ref, name):<12} {block_w(pins, ref) / mm:5.1f} mm  {' '.join(pins)}")
     for m in warn:
         print("  WARNING", m)
