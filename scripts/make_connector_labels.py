@@ -2,14 +2,10 @@
 """Stick-on connector labels for the drive boards, on 1/2" D1 tape
 (the tape side of the DYMO LabelWriter Duo).
 
-One strip of tape for the whole board, cut at the ticks. Each connector
-gets two pieces:
-
-    pins   the pin names across the tape, one per 2.54 mm of its length,
-           the header's real pitch, in the order the pins run on the board
-           seen from the plain side. Turn the piece so the names read
-           upright (its left end up) and stick it beside the header.
-    name   the connector's name (what it goes to) and its reference.
+One strip of tape for the whole board, cut at the ticks. Each connector gets
+one piece the size of the back of its housing: its name and reference across
+the top, and under it the pin names reading upward, one per pin at the pins'
+real pitch, pin 1 at the left.
 
     uv run --with reportlab scripts/make_connector_labels.py            # M3 one-board; --board m4, m5 or m5b
     uv run --with reportlab --with pymupdf --with pillow \
@@ -99,6 +95,9 @@ BOARDS = {
             # J34 runs left to right: pin 1 (+3V3_SENS) at the left. Turn the label a quarter turn clockwise.
             ("J34", "Actuator Pot", ["3V3S", "WIPER", "GNDS"], "pin 1 at the left"),
         ],
+        # the lists above run top to bottom on the board; these two have pin 1 at the bottom
+        "pin1_last": ["J32", "J31"],
+        "short": {"J32": "Power", "J30 1-4": "Core", "J30 5-7": "Core", "J31": "Safety", "J33": "Motor", "J34": "Pot"},
     },
 }
 
@@ -110,59 +109,81 @@ def pitch(ref):
     return PITCH_OF.get(ref.split()[0], PITCH)
 
 
-def name_size(name):
-    return P.fit(name, P.BOLD, 40 * mm, NAME_PT, 7)
+# ---- block labels (Zeke, 16 December 2026) ----------------------------------------------------------------
+# One piece per connector, the size of the back of its housing: the name and reference on one line across the
+# top, the pin names below it reading upward, one per pin, pin 1 at the left. The piece is as tall as the tape
+# (12 mm) and as wide as the housing: a Molex SL housing is about 2 mm wider than its pins (a 4-pin measures
+# about 1/2 in, a 3-pin 3/8 in). The Duo prints 8.5 mm across the tape, so that is all the height there is.
+WALL = 1.0 * mm            # housing wall each side of the pins
+NAME_ROW = 2.5 * mm        # height kept for the name line
+NAME_MAX, NAME_MIN = 6.5, 5.0
+PIN_MIN = 4.5
 
 
-def name_len(name, ref):
-    return max(P.width(name, P.BOLD, name_size(name)),
-               P.width(ref, P.BOLD, REF_PT)) + 2 * P.TAPE_LEAD
+def wall(ref):
+    # a WAGO block has no housing to match, so its piece gets room for the name
+    return 2.5 * mm if ref.split()[0] in PITCH_OF else WALL
 
 
-def pins_len(pins, ref=""):
-    return len(pins) * pitch(ref) + 2 * P.TAPE_LEAD
+def block_w(pins, ref):
+    return len(pins) * pitch(ref) + 2 * wall(ref)
 
 
-def strip(c, conns, h):
-    """All the pieces end to end on one length of tape, a cut tick between."""
-    x = 0
-    P.tape_ticks(c, P.TAPE_LEAD / 2, h)
-    for ref, name, pins, _ in conns:
-        # pin piece: names read across the tape, first row at the left end,
-        # so with that end turned to the top they read upright
+def block_text(b, ref, name):
+    return "%s %s" % (b.get("short", {}).get(ref, name), ref.split()[0])
+
+
+def strip(c, b, h):
+    """One block per connector, end to end on one length of tape, a cut tick between. Returns the warnings."""
+    warn = []
+    x = P.TAPE_LEAD
+    top = (h + PRINT_H) / 2
+    bottom = (h - PRINT_H) / 2
+    P.tape_ticks(c, x, h)
+    for ref, name, pins, _ in b["connectors"]:
+        if ref.split()[0] in b.get("pin1_last", ()):
+            pins = pins[::-1]
+        w = block_w(pins, ref)
+        text = block_text(b, ref, name)
+        size = P.fit(text, P.BOLD, w - 0.8 * mm, NAME_MAX, 3)
+        if size < NAME_MIN:
+            warn.append("%s: name '%s' is %.1f pt; give it a shorter name in 'short'" % (ref, text, size))
+        P.draw(c, x + w / 2, top - size * 0.74, text, P.BOLD, size, align="centre")
+        room = PRINT_H - NAME_ROW
         for i, pin in enumerate(pins):
-            xc = x + P.TAPE_LEAD + (i + 0.5) * pitch(ref)
-            size = P.fit(pin, P.BOLD, PRINT_H, PIN_PT, 4)
+            xc = x + wall(ref) + (i + 0.5) * pitch(ref)
+            ps = P.fit(pin, P.BOLD, room, PIN_PT, 3)
+            if ps < PIN_MIN:
+                warn.append("%s: pin name '%s' is %.1f pt; shorten it" % (ref, pin, ps))
             c.saveState()
-            c.translate(xc + size * 0.36, (h - PRINT_H) / 2)
+            c.translate(xc + ps * 0.36, bottom)
             c.rotate(90)
-            P.draw(c, 0, 0, pin, P.BOLD, size)
+            P.draw(c, 0, 0, pin, P.BOLD, ps)
             c.restoreState()
-        x += pins_len(pins, ref)
+        x += w
         P.tape_ticks(c, x, h)
-        # name piece, along the tape
-        size = name_size(name)
-        cx = x + name_len(name, ref) / 2
-        y = (h + size * 0.72 + REF_PT + 1.5) / 2 - size * 0.72
-        P.draw(c, cx, y, name, P.BOLD, size, align="centre")
-        P.draw(c, cx, y - REF_PT - 1.5, ref, P.BOLD, REF_PT, align="centre")
-        x += name_len(name, ref)
-        P.tape_ticks(c, x, h)
+    return warn
 
 
 def render(board, path):
     b = BOARDS[board]
     conns = b["connectors"]
-    w = sum(pins_len(p, r) + name_len(n, r) for r, n, p, _ in conns)
+    w = sum(block_w(p, r) for r, n, p, _ in conns) + 2 * P.TAPE_LEAD
     c = canvas.Canvas(path)
     c.setTitle("Connector labels: " + b["title"])
     P.page(c, w, P.TAPE_H)
-    strip(c, conns, P.TAPE_H)
+    warn = strip(c, b, P.TAPE_H)
     c.showPage()
     c.save()
     print(path, len(conns), "connectors on one strip, %.0f mm" % (w / mm))
+    if "pin1_last" not in b:
+        print("  NOTE: which end of each connector is pin 1 is not recorded for this board; pins are in listed order")
     for ref, name, pins, note in conns:
-        print(f"  {ref}  {name:<11} {' '.join(pins)}" + (f"   ({note})" if note else ""))
+        if ref.split()[0] in b.get("pin1_last", ()):
+            pins = pins[::-1]
+        print(f"  {block_text(b, ref, name):<12} {block_w(pins, ref) / mm:5.1f} mm  {' '.join(pins)}")
+    for m in warn:
+        print("  WARNING", m)
 
 
 def review(pdf, path, dpi=300):
