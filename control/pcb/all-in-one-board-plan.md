@@ -78,7 +78,7 @@ Against `control/orders/digikey-parts-owned.md`: ULN2003ADR is owned (10, ordere
 
 `control/pcb/CLAUDE.md` (Sizing) says never to move to a smaller part to save space. These swaps keep 1206 as the smallest passive and SOT-23 or SOD-123 as the smallest active part, all hand-solderable. If Zeke agrees, that rule needs a line saying so, and a row on `project.html`.
 
-## 4. The DAC without the breakout: yes, the bare MCP4725
+## 4. The DAC without the breakout: yes, the bare MCP4725, or no DAC
 
 The MCP4725 itself comes in SOT-23-6: MCP4725A0T-E/CH, about $2 in single quantity on DigiKey with tens of thousands in stock (DigiKey Canada, 19 December 2026). It needs only what the breakout adds: a 0.1 µF and a 10 µF capacitor at VDD, pull-ups on SDA and SCL (M3's R2 and R3 already are, on the isolated side), and A0 tied low.
 
@@ -86,6 +86,14 @@ The MCP4725 itself comes in SOT-23-6: MCP4725A0T-E/CH, about $2 in single quanti
 - **Milling.** SOT-23-6 has 0.95 mm pitch, finer than any part milled so far (SOIC, 1.27 mm). With the library's 0.6 mm pads the gap between them is 0.35 mm, narrower than the 1/64" end mill (0.40 mm), so Bantam would leave them joined. Draw the pads 0.5 mm wide (0.45 mm gap), and mill a test coupon of the footprint first, as was done for M5's Bantam tests.
 - **Fallback if the coupon fails:** an I2C DAC in SOIC-8, for example the MAX517 (8 bit; [DigiKey listing](https://www.digikey.ca/en/products/detail/analog-devices-inc-maxim-integrated/MAX517ACSA/1779900)). 8 bits at a 5 V reference is about 20 mV a step, about 48 steps between today's 0.50 V idle and 1.44 V full throttle. Check it is still an active part, and that its pinout and I2C protocol suit the drive firmware.
 - The EEPROM behaviour is the bare chip's, not the breakout's: it will still wake at whatever code is stored until 0 is written (M3 rev B README).
+
+### Or no DAC at all: PWM across the gap
+
+Added 19 December 2026, after Zeke asked what the MCP4725 does that the Teensy or ATtiny cannot. It makes the throttle voltage on the B− side, which the throttle input (Sevcon pin 19) is referenced to; neither the Teensy 4.1 nor the ATtiny84A has a true DAC anyway. The other way to do that: the Teensy sends PWM, one digital isolator channel carries it across, and a two-stage RC filter on the B− side turns it into DC whose top is the isolated 5 V (U2).
+
+- **It fails to zero.** The MCP4725 holds its last code if the Teensy or the I2C dies (M3 rev B held 2.5 V with the e-stop link pulled) and wakes at its EEPROM code. Filtered PWM falls to 0 V within milliseconds of the pulses stopping, at power-up and on a crash.
+- **Speed.** Teensy 4.1 PWM at about 36.6 kHz has 12-bit resolution (PJRC's table; check). Ripple worst near today's full throttle, about 29 % duty, is about 2.5 V peak at the PWM frequency; two RC stages at about 1.6 kHz each cut that to about 5 mV, 0.5 % of the 0.50 to 1.44 V span. Each stage's time constant is then 0.1 ms, and a step settles in under 1 ms. A filter ten times slower still settles in about 10 ms. The Sevcon's own throttle ramps and a driver's reaction (about 200 ms) are far slower, so nobody would notice.
+- **Costs.** The ISO1540 is replaced by, or joined by, an isolator with a one-way channel; an optocoupler such as a PC817 is too slow for clean 36 kHz edges, so it has to be a digital isolator. The filter's output resistance must be small against Sevcon pin 19's input resistance, still unmeasured (M3 rev A README, Unverified), or the filter needs an op-amp buffer.
 
 ## 5. Double-sided: not needed
 
@@ -117,7 +125,7 @@ The sealed ports on the control box's wall (Deutsch DT, from the connector resea
 1. Two boards, Logic (M1 and M2) and Outputs (M3, M4 and M5)?
 2. Mini-Fit Jr., or WAGO picoMAX, for the power and motor connectors?
 3. Allow SOT-23 and SOD-123 parts (a change to the Sizing rule)?
-4. The bare MCP4725 after a coupon test, or keep a breakout?
+4. Throttle: filtered PWM across a digital isolator (it fails to zero), the bare MCP4725 after a coupon test, or keep a breakout?
 5. The link between the boards: SL or a latched IDC ribbon?
 
 Each answer becomes a row in the Decisions table on `project.html`.
