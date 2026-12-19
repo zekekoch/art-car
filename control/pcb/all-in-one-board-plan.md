@@ -120,12 +120,19 @@ The one many-pin cable left is the link between the Logic and Outputs boards, ab
 
 The sealed ports on the control box's wall (Deutsch DT, from the connector research of 11 November 2026) are outside this question.
 
-## Decisions for Zeke
+## Decisions (Zeke, 18 December 2026)
 
-1. Two boards, Logic (M1 and M2) and Outputs (M3, M4 and M5)?
-2. Mini-Fit Jr., or WAGO picoMAX, for the power and motor connectors?
-3. Allow SOT-23 and SOD-123 parts (a change to the Sizing rule)?
-4. Throttle: filtered PWM across a digital isolator (it fails to zero), the bare MCP4725 after a coupon test, or keep a breakout?
-5. The link between the boards: SL or a latched IDC ribbon?
+1. Two boards, Logic (M1 and M2) and Outputs (M3, M4 and M5): yes.
+2. Mini-Fit Jr. for the power and motor connectors.
+3. SOT-23 and SOD-123 allowed, as long as the 1/64" end mill can cut them. Checked against KiCad's footprints: SOT-23 with three pins leaves about 1.3 mm between pins 1 and 2, SOD-123 about 2.4 mm, a SOIC 0.67 mm; all clear the 0.40 mm tool. SOT-23-5 and -6 leave 0.35 mm and need a coupon first; with the MCP4725 gone, nothing planned uses them.
+4. Throttle: filtered PWM across a digital isolator.
+5. The link between the boards: a latched IDC ribbon, chosen with a question mark; revisit when the link's pin list is drawn.
 
-Each answer becomes a row in the Decisions table on `project.html`.
+Each is a row in the Decisions table on `project.html`; 3 and 2 are also in `control/pcb/CLAUDE.md`.
+
+## Next steps
+
+- Choose the digital isolator (one forward channel for the PWM; the I2C isolator goes, since nothing else on M3 uses I2C), in SOIC-8, and check it against `control/orders/digikey-parts-owned.md`.
+- Measure the Sevcon's throttle input resistance (Sevcon pin 19 to B−, key off) to size the filter and decide on a buffer.
+- Pick the Mini-Fit Jr. headers, housings, terminals and a 16 AWG crimper.
+- Write the pin list for the 2 × 13 link.
