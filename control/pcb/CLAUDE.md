@@ -5,9 +5,10 @@ Read `docs/status.md` for which folder is the current revision of each module be
 ## Parts and connectors
 
 - Check `control/orders/digikey-parts-owned.md` before choosing a part. Say which parts are not in it.
-- Molex SL (2.54 mm) for signal connectors. WAGO 2601 lever blocks only where wire gauge or current needs them.
+- Molex SL (2.54 mm) for signal connectors. WAGO 2601 lever blocks only where wire gauge or current needs them, on the boards built so far; the next boards use Molex Mini-Fit Jr. (4.2 mm) there instead, so a supply cannot go on backwards (decision of 18 December 2026).
 - A connector has exactly as many pins as wires that leave it: no unconnected position, no duplicate of a net as a spare. The boards are built by hand and every connector is crimped by hand, so a cable should be one multi-conductor wire that fills its housing, with no skipped position or loose strand. Where there is a choice, take the one that is simpler to build and to cable (Zeke, 5 December 2026; M3 rev B's J63 pin 4 and J64 pin 3 are the examples).
 - 1206 for surface-mount passives. DIP or through-hole where Zeke has the part or routing needs the room.
+- Surface-mount actives: SOIC (1.27 mm), SOT-23 with three pins and SOD-123 are allowed (decision of 18 December 2026). SOT-23-5 and SOT-23-6 (0.95 mm pitch, 0.35 mm between the library's pads) are under the 1/64" end mill's 0.40 mm and need a milled test coupon before a board uses one. LEDs stay through-hole: on the copper side they would face the mounting plate.
 - Write values as his bins have them: 0.1 µF, not 100 nF.
 - A module's connector to Core runs the same way as its partner on Core, so a flat 1:1 cable between them neither crosses nor twists. Core's module connectors sit on M1's bottom edge with pin 1 at the left. M3 rev B gets it right: its M1 connector (J60) runs up M3's left edge with pin 1 at the bottom, so M3 turned a quarter-turn clockwise sits below M1 with a straight cable. M2 rev A (J40) and M4 rev A (J20) run down the left edge with pin 1 at the top instead, so their cables flip over, and M4's two 5-pin halves also cross (Zeke, 4 December 2026). Do it M3's way, and before laying out a module write down where it sits relative to M1 and check the cable path as well as the pin order.
 - Describe a board from its current README and files. M1 is mostly surface-mount with some through-hole; do not call the boards all through-hole.
@@ -46,7 +47,7 @@ Work out the outline before placing anything, and write the sum in the board's R
 
    Pull in a side that is empty and close up a gap that carries no tracks.
 
-This is "do not waste board", not "make it as small as it will go". Never add a wire link, move to a smaller part, crowd a hand-soldered joint or hide a label to save space. A warning is fine if the board's README says why. The boards built before this rule (M1, M2, M3 rev B) have pairs under 1.5 mm and are not to be changed for it.
+This is "do not waste board", not "make it as small as it will go". Never add a wire link, move to a smaller part than the list under Parts and connectors allows, crowd a hand-soldered joint or hide a label to save space. A warning is fine if the board's README says why. The boards built before this rule (M1, M2, M3 rev B) have pairs under 1.5 mm and are not to be changed for it.
 
 ## Generated files
 
