@@ -1,7 +1,7 @@
 import os, sys
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from place import *
-W,H=118,75
+W,H=110,75
 def placed(mod,prefix,ca,x0,y0,**kw):
     ps=cluster(mod,prefix,0,0,ca=ca,**kw)
     bb=[p.bbox() for p in ps if not p.ref.startswith('H')]
@@ -14,16 +14,16 @@ def placed(mod,prefix,ca,x0,y0,**kw):
     return ps
 OFF={}
 P=[]
-# M3 rotated so its battery-side connectors face the top edge
+# M3 as built (not turned): the isolation gap runs top to bottom, battery side on the right (Zeke, 28 December 2026)
 SL3=PARTS['M5']['J34']['fp']
-m3=placed('M3',300,90,13,0.3,remove={'J60','J61','J62','JP1','R6','U3','A1','R2','R3','H1','H2','H3','H4'},
+m3=placed('M3',300,0,W-51.6,0.3,remove={'J60','J61','J62','JP1','R6','U3','A1','R2','R3','H1','H2','H3','H4'},
     swap={'U4':('SOIC16','ULN2003ADR','B'),'C3':('C1206','10u','B')})
 for p in m3:
     if p.ref=='U301': p.val='ISO7710FDR'
     if p.ref=='J364': p.fp=SL3; p.val='Sevcon throttle'
 P+=m3
 # M4 Steering moved to the Logic board, 28 December 2026
-P+=placed('M5',500,90,12,53,remove={'J30','J31','J32','J34','R11','R12','C4','TP4','H1','H2','H3','H4'},
+P+=placed('M5',500,90,12,53.0,remove={'J30','J31','J32','J34','R11','R12','C4','TP4','H1','H2','H3','H4'},
     swap={'D1':('SOD123','1N4148W','B'),'D2':('SOD123','1N4148W','B'),'J33':('MF2','To actuator motor','F')})
 # power entry, from M1
 P+=[new('J1','MF4','Power in',0,0,0,'F','Mini-Fit Jr. 2 x 2'),
@@ -35,37 +35,36 @@ P+=[new('H1','HOLE','M3',3.5,3.5,0,'F'),new('H2','HOLE','M3',W-3.5,3.5,0,'F'),ne
 # throttle filter and buffer, battery side of M3 (positions refined by hand)
 FILT=[('U307','SOIC8','MCP6002'),('R330','R1206','10k'),('C330','C1206','0.01u'),('R331','R1206','100k'),('C331','C1206','0.001u'),('R332','R1206','330'),('C332','C1206','0.1u')]
 if __name__=='__main__':
-    pos={'U307':(90,26,0),'R330':(85,14,90),'C330':(88.5,14,90),'R331':(92,14,90),'C331':(95.5,14,90),'R332':(87,33,0),'C332':(93.5,33,90)}
+    pos={'U307':(101,68,0),'R330':(78,64,90),'C330':(81.5,64,90),'R331':(85,64,90),'C331':(88.5,64,90),'R332':(80,71,0),'C332':(86.5,71,90)}
     for r,k,v in FILT: x,y,a=pos[r]; P.append(new(r,k,v,x,y,a,'B'))
     for p in P:
         if p.ref=='TP503': p.val='3V3'
     # cable connectors on the edges, latch side out
     for r in ('J363','J366','J364'):
-        q=get(P,r); x1,y1,x2,y2=q.bbox(); to_edge(q,'top',(x1+x2)/2,W,H)
-    # Same height as the Logic board, and To Logic (J2) level with the Logic board's To Outputs (J2), so the cable runs straight (Zeke, 28 December 2026)
+        q=get(P,r); x1,y1,x2,y2=q.bbox(); to_edge(q,'right',(y1+y2)/2,W,H)
     import logic
     to_edge(get(P,'J2'),'left',(get(logic.P,'J2').bbox()[1]+get(logic.P,'J2').bbox()[3])/2,W,H,a=0)
     to_edge(get(P,'J365'),'left',22,W,H,a=0)
-    # power on the right edge, below the gap: Power in (J1) with its diodes and bulk capacitor, then the brake motor
-    to_edge(get(P,'J1'),'right',49,W,H); to_edge(get(P,'J533'),'right',62,W,H)
-    at(get(P,'D1'),100,52,90); at(get(P,'D2'),94,52,90); at(get(P,'C1'),98,67.5,0); at(get(P,'D3'),88,54,90)
-    at(get(P,'C502'),86.5,67.5,0); at(get(P,'JP501'),78,63,90)
-    # M5's small parts, packed by hand to the right of the driver (they were at their old board's spacing)
-    for r,x in (('R514',58),('C501',61.5),('R515',65),('R501',68.5),('R502',72)): at(get(P,r),x,56.5,90)
-    for r,x in (('R503',58),('R504',61.5),('R505',65),('R506',68.5),('R513',72)): at(get(P,r),x,63,90)
-    at(get(P,'D503'),59.5,70.5,180); at(get(P,'D504'),65.5,70.5,180); at(get(P,'R508'),70.5,70.5,90); at(get(P,'R509'),74,70.5,90)
-    for r,(x,y) in {'TP501':(77.5,46),'TP502':(77.5,50),'TP503':(77.5,54),'TP505':(81.5,46),'TP506':(81.5,50),'TP507':(81.5,54),'TP508':(81.5,58)}.items(): at(get(P,r),x,y,0)
-    at(get(P,'U1'),16.5,55.5,0); at(get(P,'C2'),13.5,60.5,90); at(get(P,'C3'),19.5,60.5,90)
-    at(get(P,'D501'),38,46,0); at(get(P,'D502'),38,49.5,0)
+    # power on the top edge, logic side: Power in (J1) with its diodes and bulk capacitor, and the brake motor
+    to_edge(get(P,'J1'),'top',19,W,H); to_edge(get(P,'J533'),'top',50,W,H)
+    at(get(P,'D1'),27,16,0); at(get(P,'D2'),27,22.5,0); at(get(P,'C1'),40,15,0); at(get(P,'D3'),17,17,0)
+    # M5's small parts, packed by hand around the driver (they were at their old board's spacing)
+    for k,r in enumerate(('R514','C501','R515','R501','R502','R503','R504','R505','R506','R513')): at(get(P,r),22+3.5*k,47,90)
+    at(get(P,'JP501'),59,47,0)
+    at(get(P,'D503'),59.5,63.5,180); at(get(P,'D504'),59.5,69.5,180); at(get(P,'R508'),65,63.5,90); at(get(P,'R509'),65,69.5,90); at(get(P,'R507'),65,57,90)
+    for k,r in enumerate(('TP501','TP502','TP503','TP505','TP506','TP507','TP508')): at(get(P,r),14+4*k,41,0)
+    at(get(P,'C502'),40,33,0)
+    at(get(P,'U1'),17,34,0); at(get(P,'C2'),13.5,29.5,90); at(get(P,'C3'),20.5,29.5,90)
+    at(get(P,'D501'),28,31,0); at(get(P,'D502'),28,35,0)
+    for r in ('J363','J366'): get(P,r).y+=5
     for r in ('U501','JP502','C503','R510'): get(P,r).y-=1.2
-    at(get(P,'R507'),77.5,71,90)
     dx,dy,ca=OFF['M3']
     def T(x,y): X,Y=rot(x,y,ca); return X+dx,Y+dy
-    cl=[T(x,y) for x,y in [(90,0+0*1) if False else (90,40),(90,78),(65,78),(65,120)]]
-    cl.append((W, cl[-1][1])); cl.insert(0,(0,cl[0][1]))
+    cl=[T(x,y) for x,y in [(90,40),(90,78),(65,78),(65,120)]]
+    cl[0]=(cl[0][0],0); cl[-1]=(cl[-1][0],H)
     print('  gap centreline', [(round(a,1),round(b,1)) for a,b in cl])
     pts=' '.join(f'{a:.2f},{b:.2f}' for a,b in cl)
-    extra=f'<polyline points="{pts}" fill="none" stroke="#999" stroke-opacity="0.45" stroke-width="4"/><text x="{cl[0][0]+3:.1f}" y="{cl[0][1]-4:.1f}" font-size="1.8" fill="#666">battery side</text>'
+    extra=f'<polyline points="{pts}" fill="none" stroke="#999" stroke-opacity="0.45" stroke-width="4"/><text x="{cl[-1][0]+4:.1f}" y="{H-1.5:.1f}" font-size="1.8" fill="#666">battery side</text>'
     check('Outputs',W,H,P)
     D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','docs')
     render('Outputs board (M3 Sevcon + M5 Brake)',W,H,P,os.path.join(D,'outputs-placement.svg'),extra)
