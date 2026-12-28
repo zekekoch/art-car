@@ -3,20 +3,30 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from place import *
 # Logic board: M1 Core + M2 Safety, plus the two pot inputs moved here from M4 and M5.
 # Cable connectors: all on the top edge, latch side out. The link to Outputs (J2) is on the right edge.
-W,H=121,70
+W,H=121,92
 P=[]
 P+=cluster('M1',0,-40,-40,remove={'J1','J10','J11','J12','J13','J14','J15','D1','D2','D3','C1','H2','H4'},
     swap={'D4':('SMA','SS14','B'),'Q1':('SOT23','MMBT3904','B'),'U3':('SOT23','MCP1700T-3302E/TT','B'),'F1':('1812','MF-MSMF050-2','B')},
     move={'H3':(4,H-4,0)})
 P+=cluster('M2',200,37,98,ca=90,remove={'J40','J41','J42','H1','H2','H3','H4'},
     swap={'F1':('1812','MF-MSMF010-2','B'),'Q1':('SOT23','MMBT3904','B'),'Q2':('SOT23','MMBT3906','B')})
+# M4 Steering (moved here 28 December 2026), as built, less its Core connector and pot input
+m4=cluster('M4',400,0,0,remove={'J20','J4','R10','R11','C4','H1','H2','H3','H4'},swap={'F1':('1812','MF-MSMF050-2','B')})
+bb=[q.bbox() for q in m4 if q.ref!='J403']; mx=min(b[0] for b in bb); my=min(b[1] for b in bb)
+for q in m4: q.x=12+(q.x-mx)*0.85; q.y=59+(q.y-my)*0.85  # M4 rev A was 9 % parts: close it up
+for q in m4:
+    if q.ref in('D401','D402'): q.x+=3
+    if q.ref=='R406': q.x-=0.6; q.y-=0.5
+    if q.ref=='R409': q.x-=0.6; q.y+=0.5
+    if q.ref=='R404': q.x-=0.6
+P+=m4
 # pot inputs, from M4 (angle pot) and M5 (actuator pot), with their filters
 P+=[frompart('M4','J4','J16',0,0),frompart('M4','R10','R16',0,0),frompart('M4','R11','R17',0,0),frompart('M4','C4','C16',0,0),
     frompart('M5','J34','J17',0,0),frompart('M5','R11','R18',0,0),frompart('M5','R12','R19',0,0),frompart('M5','C4','C17',0,0)]
 P+=[new('H2','HOLE','M3',W-4,4,0,'F'),new('H4','HOLE','M3',W-17,H-4,0,'F')]
-P+=[new('J2','BOX20','To Outputs',0,0,0,'F','2 x 10 box header')]
+P+=[new('J2','BOX16','To Outputs',0,0,0,'F','2 x 8 box header')]
 for i,(n,x) in enumerate([('GND',80),('+5V',84),('+3V3',88),('VM',92)]):
-    P.append(Part(f'TP{i+1}',PARTS['M5']['TP1']['fp'],n,x,H-3,0,'F','new'))
+    P.append(Part(f'TP{i+1}',PARTS['M5']['TP1']['fp'],n,x+10,H-12,0,'F','new'))
 
 # top edge, left to right: Control box, Lights link, the two pots, E-stop, Neutral switch, AVR ISP
 to_edge(get(P,'J6'),'top',16,W,H)
@@ -30,9 +40,10 @@ y=13.5
 for r,x in [('R16',39),('R17',42.5),('C16',46),('U3',50.5),('C4',54.5),('C5',58),('R18',61.5),('R19',65),('C17',68.5)]:
     at(get(P,r),x,y,0 if r=='U3' else 90)
 # the link: same orientation as Outputs' J2, so a flat cable runs straight between the boards
-to_edge(get(P,'J2'),'right',H-17.4,W,H,a=0)
+to_edge(get(P,'J2'),'right',H-24,W,H,a=0)
+to_edge(get(P,'J403'),'bottom',78,W,H)
 if __name__=='__main__':
     check('Logic',W,H,P)
     D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','docs')
-    render('Logic board (M1 Core + M2 Safety)',W,H,P,os.path.join(D,'logic-placement.svg'))
+    render('Logic board (M1 Core + M2 Safety + M4 Steering)',W,H,P,os.path.join(D,'logic-placement.svg'))
     dump(P,os.path.join(D,'logic-placement.json'),W,H)

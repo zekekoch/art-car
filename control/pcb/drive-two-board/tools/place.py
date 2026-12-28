@@ -9,7 +9,7 @@ S={'SOT23':('Package_TO_SOT_SMD','SOT-23'),'SMA':('Diode_SMD','D_SMA'),'SOD123':
    '1812':('Fuse','Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder'),'SOIC16':('Package_SO','SOIC-16_3.9x9.9mm_P1.27mm'),
    'SOIC8':('Package_SO','SOIC-8_3.9x4.9mm_P1.27mm'),'R1206':('Resistor_SMD','R_1206_3216Metric'),'C1206':('Capacitor_SMD','C_1206_3216Metric'),
    'MF4':('Connector_Molex','Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical'),'MF2':('Connector_Molex','Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical'),
-   'BOX20':('Connector_IDC','IDC-Header_2x10_P2.54mm_Vertical'),'HOLE':('MountingHole','MountingHole_3.2mm_M3')}
+   'BOX20':('Connector_IDC','IDC-Header_2x10_P2.54mm_Vertical'),'BOX16':('Connector_IDC','IDC-Header_2x08_P2.54mm_Vertical'),'HOLE':('MountingHole','MountingHole_3.2mm_M3')}
 _c={}
 def sfp(k):
     if k not in _c: _c[k]=stock(*S[k])

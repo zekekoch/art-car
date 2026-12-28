@@ -1,13 +1,13 @@
 # Two-board drive controller: placement study
 
-**Status: placement study, 19 December 2026; connectors moved to the edges and the link cut to 2 x 10 on 28 December 2026. Not drawn (no schematic) and not laid out (no routing).** Zeke asked for a layout to look at and a parts order to have at home by about 29 December. The board files get drawn after M5 rev B's bring-up, and after the throttle input (Sevcon pin 19) has been measured.
+**Status: placement study, 19 December 2026; connectors moved to the edges, steering (M4) moved to the Logic board and the link cut to 2 x 8 on 28 December 2026. Not drawn (no schematic) and not laid out (no routing).** Zeke asked for a layout to look at and a parts order to have at home by about 29 December. The board files get drawn after M5 rev B's bring-up, and after the throttle input (Sevcon pin 19) has been measured.
 
 The decisions behind this (two boards, Mini-Fit Jr., SOT-23 and SOD-123, filtered PWM throttle, latched IDC link) are in `../all-in-one-board-plan.md` and in the Decisions table on `project.html`.
 
 | File | What it is |
 |---|---|
-| `docs/logic-placement.svg` (`.png`) | Logic board: M1 Core and M2 Safety, 121 x 70 mm |
-| `docs/outputs-placement.svg` (`.png`) | Outputs board: M3 Sevcon, M4 Steering and M5 Brake, 121 x 97 mm |
+| `docs/logic-placement.svg` (`.png`) | Logic board: M1 Core, M2 Safety and M4 Steering, 121 x 92 mm |
+| `docs/outputs-placement.svg` (`.png`) | Outputs board: M3 Sevcon and M5 Brake, 94 x 97 mm |
 | `docs/*-placement.json` | Every part: reference, value, footprint, position, rotation, side, and which board and reference it came from |
 | `order-digikey.csv` | DigiKey upload: quantity, manufacturer part number, customer reference |
 | `tools/` | `logic.py` and `outputs.py` write the drawings and the JSON (`python3 tools/logic.py`; needs KiCad's stock footprints at `KICAD_FOOTPRINT_DIR`, default `/usr/share/kicad/footprints`). `node tools/png.js <svg>` makes the PNGs. Plain Python: no pcbnew, so it runs on any KiCad version |
@@ -18,16 +18,16 @@ Each module keeps the arrangement it has on its built board, as one block, turne
 
 - the connectors between modules are gone (M1's Safety, Sevcon, Steering, Brake and Brake power connectors, J10 to J15, and their partners on M2 to M5);
 - the parts swapped for surface-mount ones sit where the old part's body was;
-- references are renumbered by module so they stay traceable: M2's parts are 2xx on the Logic board, and M3's, M4's and M5's are 3xx, 4xx and 5xx on the Outputs board. "R507" is M5's R7.
+- references are renumbered by module so they stay traceable: M2's and M4's parts are 2xx and 4xx on the Logic board, and M3's and M5's are 3xx and 5xx on the Outputs board. "R507" is M5's R7.
 
 The blocks still carry their old routing gaps, so both boards will shrink a little when they are routed. M4's block in particular was 9 % parts on its own board.
 
 | Board | Outline | Parts' pad area | Share |
 |---|---|---|---|
-| Logic | 121 x 70 mm | 1,930 mm² | 22.8 % |
-| Outputs | 121 x 97 mm | 2,035 mm² | 17.3 % |
+| Logic | 121 x 92 mm | 2,139 mm² | 19.2 % |
+| Outputs | 94 x 97 mm | 1,782 mm² | 19.5 % |
 
-A 4 x 5 in blank is 101.6 x 127 mm. Both fit. The Outputs board leaves only 2.3 mm a side across the 101.6 mm width, so measure what Bantam and the bracket need (`../four-boards-size-estimate.md` guessed 2 mm) before routing it at this size.
+A 4 x 5 in blank is 101.6 x 127 mm. Both fit: the Logic board with about 3 mm a side across the 101.6 mm width, the Outputs board (turned) with about 2 mm. Measure what Bantam and the bracket need (`../four-boards-size-estimate.md` guessed 2 mm) before routing at these sizes. M4's block is closed up to 85 % of its built spacing, since M4 rev A was only 9 % parts.
 
 ## Connector placement (Zeke, 28 December 2026)
 
@@ -36,32 +36,32 @@ Every cable connector sits on a board edge with its latch side facing out, so a 
 | Board | Edge | Connectors |
 |---|---|---|
 | Logic | Top | Control box (J6), Lights link (J8), To angle pot (J16), To actuator pot (J17), E-stop pole 2 (J209), Neutral switch (J207), and AVR ISP (J243) beside them |
+| Logic | Bottom | To CL86T driver (J403) |
 | Logic | Right | To Outputs (J2) |
 | Logic | Left | The Teensy's USB socket, with nothing tall in front of it |
-| Outputs | Top | Power in (J1) on the logic side of the gap; Sevcon switches (J363), Spare contact (J366) and Sevcon throttle (J364) on the battery side |
-| Outputs | Left | To Logic (J2) |
-| Outputs | Right | To actuator motor (J533) |
-| Outputs | Bottom | To CL86T driver (J403), Spare command (J365) |
+| Outputs | Top | Sevcon switches (J363), Spare contact (J366) and Sevcon throttle (J364), all on the battery side |
+| Outputs | Right | Power in (J1) and To actuator motor (J533), the two Mini-Fit Jr. power connectors |
+| Outputs | Left | To Logic (J2), Spare command (J365) |
 
 The link is the one exception to "latch side out": the two J2 headers have the same orientation (pin 1 at the top, odd pins on the left), so with the Logic board to the left of the Outputs board a flat cable runs straight across without a twist.
 
-## Logic board (M1 and M2)
+## Logic board (M1, M2 and M4)
 
 - M1's block is as built, less its module connectors, the power entry (moved to the Outputs board, below) and its corner holes on the right. M2's block is turned a quarter turn and sits at the right.
-- **New here: both pot inputs.** To angle pot (J16, was M4's J4) and To actuator pot (J17, was M5's J34) move to the top edge with their filters (R16, R17, C16 from M4's R10, R11, C4; R18, R19, C17 from M5's R11, R12, C4). They are fed from the sensor 3.3 V (U3, between them), so +3V3_SENS, STEER_POT and BRAKE_POT no longer cross between the boards. The actuator pot's low end goes to logic ground here, not to M5's sense ground.
+- **M4 Steering, moved here on 28 December 2026 (Zeke's choice):** its block sits under the Teensy, closed up, with To CL86T driver (J403) on the bottom edge. Its parts keep M4's numbers plus 400 (U401 is M4's U1). Its pull-ups and LEDs take the Teensy's +3V3 directly, as on M4 rev A, and its buffer U401 runs from +5V. The Logic board now holds everything at logic level; the Outputs board holds what touches the traction battery or motor current.
+- **Both pot inputs:** To angle pot (J16, was M4's J4) and To actuator pot (J17, was M5's J34) are on the top edge with their filters (R16, R17, C16 from M4's R10, R11, C4; R18, R19, C17 from M5's R11, R12, C4), fed from the sensor 3.3 V (U3, between them). The actuator pot's low end goes to logic ground here, not to M5's sense ground.
 - Lights link (J8) moves to the top edge, with its driver (Q1, R13, R14) beside it.
-- To Outputs (J2), a plain 2 x 10 box header, sits on the right edge.
-- Four test pins along the bottom: GND (TP1), +5V (TP2), +3V3 (TP3), VM (TP4).
-- Swapped: D4 (1N5817 to SS14), Q1 (MMBT3904), U3 (MCP1700T-3302E/TT), F1 (MF-MSMF050-2); M2's Q201 and Q202 (MMBT3904, MMBT3906) and F201 (MF-MSMF010-2).
+- To Outputs (J2), a plain 2 x 8 box header, sits on the right edge.
+- Four test pins: GND (TP1), +5V (TP2), +3V3 (TP3), VM (TP4).
+- Swapped: D4 (1N5817 to SS14), Q1 (MMBT3904), U3 (MCP1700T-3302E/TT), F1 (MF-MSMF050-2); M2's Q201 and Q202 (MMBT3904, MMBT3906) and F201 (MF-MSMF010-2); M4's F401 (MF-MSMF050-2).
 
-## Outputs board (M3, M4 and M5)
+## Outputs board (M3 and M5)
 
-- M3's block is turned a quarter turn, so its battery-side connectors are on the top edge. **The 4 mm isolation gap** is M3's gap carried over (the grey band), plus a new stretch to the right edge that takes in the throttle filter. Everything above and right of it is on the battery side.
-- M4's block is turned so To CL86T (J403) is on the bottom edge. M5's block sits bottom right with To actuator motor (J533), a 2-circuit Mini-Fit Jr., on the right edge.
-- **Its own 3.3 V (U1, MCP1700T-3302E/TT, with C2 and C3, 1 µF):** made from +5V, it feeds what took +3V3 and +3V3_SENS over the cable before: M4's input pull-ups (R401 to R403), the alarm and in-position pull-ups and LEDs, M5's fault pull-up and LED (R508, R509) and sleep pull-up (R513), and U301's side 1. If it fails, U301 turns the throttle off (the F version's output goes low) and the driver alarm inputs read as faults. TP503 is renamed 3V3.
-- **Power in (J1)** is a 2 x 2 Mini-Fit Jr. at the top left, with M1's D1, D2 (MBR1045, still TO-220: they carry the brake current), D3 and C1 beside it. See the proposal below.
-- Removed from M3: the MCP4725 socket (A1), the ISO1050 (U3) and its terminator (JP1, R6), the I2C pull-ups (R2, R3) and the CAN pins of the throttle connector, now 3 pins (J364: THROTTLE, ISO_GND, ISO_GND, as rev B's pins 1 to 3). Removed from M4 and M5: the pot connectors and filters (now on the Logic board) and M5's BRAKE_POT test pin.
-- Swapped: U304 (ULN2003ADR, SOIC-16, owned), C303 (10 µF 1206), F401 (MF-MSMF050-2), D501 and D502 (1N4148W, moved beside the driver), U301 (ISO7710FDR in the ISO1540's place).
+- M3's block is turned a quarter turn, so its battery-side connectors are on the top edge. **The 4 mm isolation gap** is M3's gap carried over (the grey band), run out to both side edges; it takes in the throttle filter at the top right. Everything above it is on the battery side.
+- M5's block sits below M3. **Power** is on the right edge below the gap: Power in (J1, 2 x 2 Mini-Fit Jr.) with M1's D1 and D2 (MBR1045, still TO-220: they carry the brake current), D3 and C1 beside it, then To actuator motor (J533, 2-circuit Mini-Fit Jr.) beside the Pololu driver. See the power-in proposal below.
+- **Its own 3.3 V (U1, MCP1700T-3302E/TT, with C2 and C3, 1 µF):** made from +5V, so +3V3 does not cross the cable. It feeds U301's side 1 and M5's fault pull-up and LED (R508, R509) and sleep pull-up (R513), which took +3V3_SENS before. If it fails, U301 turns the throttle off (the F version's output goes low). TP503 is renamed 3V3.
+- Removed from M3: the MCP4725 socket (A1), the ISO1050 (U3) and its terminator (JP1, R6), the I2C pull-ups (R2, R3) and the CAN pins of the throttle connector, now 3 pins (J364: THROTTLE, ISO_GND, ISO_GND, as rev B's pins 1 to 3). Removed from M5: the pot connector and filter (now on the Logic board) and its BRAKE_POT test pin.
+- Swapped: U304 (ULN2003ADR, SOIC-16, owned), C303 (10 µF 1206), D501 and D502 (1N4148W), U301 (ISO7710FDR in the ISO1540's place).
 
 ### Throttle: filtered PWM (values are first guesses)
 
@@ -71,9 +71,9 @@ A Teensy PWM pin at about 36.6 kHz (12-bit) drives U301 (ISO7710FDR; side 1 on t
 
 The plan file had a brake-supply cable from the Logic board to the Outputs board. This layout puts Power in (J1), the two OR-ing diodes and the bulk capacitor on the Outputs board instead, next to the brake driver, and sends VM to M1's 5 V converter (U2, TSR 1-2450) over one link conductor. The brake current then never crosses between the boards, there is one power connector instead of three, and the converter's few hundred milliamps at most are inside one IDC conductor's 1 A. Zeke to confirm.
 
-## Link between the boards (J2 on each, 2 x 10, pin 1 to pin 1)
+## Link between the boards (J2 on each, 2 x 8, pin 1 to pin 1)
 
-Cut from 26 to 20 conductors on 28 December 2026: the pots moved to the Logic board, the Outputs board makes its own 3.3 V, and VM needs one conductor, not two. The connector is a plain shrouded 2 x 10 box header (3M N2520-6002RB, about 33 x 9 mm) in place of the 2 x 13 with long latches (77 mm with the latches open), with a keyed IDC socket and strain relief on the cable.
+Cut from 26 to 16 conductors on 28 December 2026: the pots and M4 Steering moved to the Logic board, the Outputs board makes its own 3.3 V, and VM needs one conductor, not two. The connector is a plain shrouded 2 x 8 box header (3M N2516-6002RB, about 28 x 9 mm) in place of the 2 x 13 with long latches (77 mm with the latches open), with a keyed IDC socket and strain relief on the cable.
 
 | Pin | Net | Pin | Net |
 |---|---|---|---|
@@ -81,22 +81,16 @@ Cut from 26 to 20 conductors on 28 December 2026: the pots moved to the Logic bo
 | 3 | GND | 4 | FS1 |
 | 5 | REV | 6 | FWD |
 | 7 | +5V_SAFE | 8 | THROTTLE_PWM |
-| 9 | STEP | 10 | DIR |
-| 11 | ENA | 12 | ALARM |
-| 13 | INPOS | 14 | BRAKE_PWM |
-| 15 | BRAKE_DIR | 16 | BRAKE_FAULT |
-| 17 | APPLY | 18 | NEUTRAL |
-| 19 | GND | 20 | BRAKE_CS |
+| 9 | GND | 10 | BRAKE_PWM |
+| 11 | BRAKE_DIR | 12 | BRAKE_FAULT |
+| 13 | APPLY | 14 | NEUTRAL |
+| 15 | GND | 16 | BRAKE_CS |
 
-16 signals, 2 supplies and 2 grounds. On a ribbon the wires run in pin order, so BRAKE_CS, the one analogue line left, is the outside wire with a ground (pin 19) as its only neighbour, and the 36 kHz THROTTLE_PWM (pin 8) is well away from it.
-
-### Option, not taken: steering (M4) on the Logic board
-
-Moving M4 across takes STEP, DIR, ENA, ALARM and INPOS off the cable: 15 conductors, a 2 x 8 header with a third ground. M4 is all logic-level parts, so the split would then read "logic level" and "battery or motor current". The Logic board would grow from 70 mm to about 97 mm tall (M4's block is about 36 x 53 mm; estimated, not placed) and the CL86T cable would come to the Logic board. The split stays as Zeke chose it (18 December 2026) unless he picks this.
+11 signals, 2 supplies and 3 grounds. On a ribbon the wires run in pin order: a ground (pin 9) separates the Sevcon group from the brake group, and BRAKE_CS, the one analogue line, is the outside wire with a ground (pin 15) as its only neighbour, well away from the 36 kHz THROTTLE_PWM (pin 8).
 
 ## Parts order
 
-`order-digikey.csv` holds what is not already owned, against `control/orders/digikey-parts-owned.md`: the throttle isolator and op-amp, the filter capacitors, the surface-mount swaps, Mini-Fit Jr. headers, housings, factory-crimped 16 AWG leads (Zeke, 18 December 2026) and loose 16 AWG pins and sockets in case he crimps his own, the 2 x 10 box headers, IDC sockets, strain reliefs and 20-way ribbon, and 3-pin SL headers and housings. Quantities follow `docs/bench.md`: five of anything over $1, 25 of cheap parts. Lines marked "check" have a part number not confirmed on DigiKey.
+`order-digikey.csv` holds what is not already owned, against `control/orders/digikey-parts-owned.md`: the throttle isolator and op-amp, the filter capacitors, the surface-mount swaps, Mini-Fit Jr. headers, housings, factory-crimped 16 AWG leads (Zeke, 18 December 2026) and loose 16 AWG pins and sockets in case he crimps his own, the 2 x 8 box headers, IDC sockets, strain reliefs and 16-way ribbon, and 3-pin SL headers and housings. Quantities follow `docs/bench.md`: five of anything over $1, 25 of cheap parts. Lines marked "check" have a part number not confirmed on DigiKey.
 
 Owned and reused: everything else on the five boards, including the MBR1045s, ULN2003ADR, AQW210EHA, NME0509SC, LP2950, SN65HVD230, ATtiny84A-SSU, 74AHCT125, 74HCT157, TSR 1-2450, the 1206 resistors and capacitors, LEDs, the 470 µF capacitors, SL headers of 2, 4, 5 and 7 pins, and the Teensy socket strips. The Teensy 4.1 and the Pololu G2 are not DigiKey parts.
 

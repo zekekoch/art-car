@@ -1,7 +1,7 @@
 {
  "outline_mm": [
   121,
-  70
+  92
  ],
  "origin": "top left, x right, y down, seen from the top (plain) side",
  "parts": [
@@ -69,6 +69,39 @@
    "rot": 90,
    "side": "B",
    "origin": "M1 C4",
+   "note": ""
+  },
+  {
+   "ref": "C401",
+   "value": "100n",
+   "footprint": "C_1206_3216Metric",
+   "x": 27.41,
+   "y": 66.5,
+   "rot": 0.0,
+   "side": "B",
+   "origin": "M4 C1",
+   "note": ""
+  },
+  {
+   "ref": "C402",
+   "value": "100n",
+   "footprint": "C_1206_3216Metric",
+   "x": 27.41,
+   "y": 79.76,
+   "rot": -90.0,
+   "side": "B",
+   "origin": "M4 C2",
+   "note": ""
+  },
+  {
+   "ref": "C403",
+   "value": "100n",
+   "footprint": "C_1206_3216Metric",
+   "x": 15.51,
+   "y": 75.52,
+   "rot": -90.0,
+   "side": "B",
+   "origin": "M4 C3",
    "note": ""
   },
   {
@@ -182,6 +215,28 @@
    "note": "was DO-41_P10.16_Milled"
   },
   {
+   "ref": "D401",
+   "value": "red",
+   "footprint": "LED_D3_Milled",
+   "x": 52.0,
+   "y": 80.95,
+   "rot": 180.0,
+   "side": "F",
+   "origin": "M4 D1",
+   "note": ""
+  },
+  {
+   "ref": "D402",
+   "value": "green",
+   "footprint": "LED_D3_Milled",
+   "x": 52.0,
+   "y": 86.47,
+   "rot": 180.0,
+   "side": "F",
+   "origin": "M4 D2",
+   "note": ""
+  },
+  {
    "ref": "F1",
    "value": "MF-MSMF050-2",
    "footprint": "Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder",
@@ -201,6 +256,17 @@
    "rot": 0.0,
    "side": "B",
    "origin": "new: M2 F1",
+   "note": "was Polyfuse_P5_Milled"
+  },
+  {
+   "ref": "F401",
+   "value": "MF-MSMF050-2",
+   "footprint": "Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder",
+   "x": 31.66,
+   "y": 61.65,
+   "rot": 90.0,
+   "side": "B",
+   "origin": "new: M4 F1",
    "note": "was Polyfuse_P5_Milled"
   },
   {
@@ -230,7 +296,7 @@
    "value": "M3",
    "footprint": "MountingHole_3.2mm_M3",
    "x": 4,
-   "y": 66,
+   "y": 88,
    "rot": 0,
    "side": "F",
    "origin": "M1 H3",
@@ -241,7 +307,7 @@
    "value": "M3",
    "footprint": "MountingHole_3.2mm_M3",
    "x": 104,
-   "y": 66,
+   "y": 88,
    "rot": 0,
    "side": "F",
    "origin": "new",
@@ -272,13 +338,13 @@
   {
    "ref": "J2",
    "value": "To Outputs",
-   "footprint": "IDC-Header_2x10_P2.54mm_Vertical",
+   "footprint": "IDC-Header_2x08_P2.54mm_Vertical",
    "x": 114.48,
-   "y": 41.17,
+   "y": 59.11,
    "rot": 0,
    "side": "F",
    "origin": "new",
-   "note": "2 x 10 box header"
+   "note": "2 x 8 box header"
   },
   {
    "ref": "J207",
@@ -311,6 +377,17 @@
    "rot": 0,
    "side": "F",
    "origin": "M2 J43",
+   "note": ""
+  },
+  {
+   "ref": "J403",
+   "value": "To CL86T driver",
+   "footprint": "SL_1x07_Milled",
+   "x": 70.38,
+   "y": 87.15,
+   "rot": 0,
+   "side": "F",
+   "origin": "M4 J3",
    "note": ""
   },
   {
@@ -721,6 +798,105 @@
    "note": ""
   },
   {
+   "ref": "R401",
+   "value": "10k",
+   "footprint": "R_1206_3216Metric",
+   "x": 23.16,
+   "y": 62.89,
+   "rot": 90.0,
+   "side": "B",
+   "origin": "M4 R1",
+   "note": ""
+  },
+  {
+   "ref": "R402",
+   "value": "10k",
+   "footprint": "R_1206_3216Metric",
+   "x": 12.96,
+   "y": 67.31,
+   "rot": 90.0,
+   "side": "B",
+   "origin": "M4 R2",
+   "note": ""
+  },
+  {
+   "ref": "R403",
+   "value": "10k",
+   "footprint": "R_1206_3216Metric",
+   "x": 16.36,
+   "y": 68.72,
+   "rot": -90.0,
+   "side": "B",
+   "origin": "M4 R3",
+   "note": ""
+  },
+  {
+   "ref": "R404",
+   "value": "4.7k",
+   "footprint": "R_1206_3216Metric",
+   "x": 40.84,
+   "y": 80.52,
+   "rot": 90.0,
+   "side": "B",
+   "origin": "M4 R4",
+   "note": ""
+  },
+  {
+   "ref": "R405",
+   "value": "1k",
+   "footprint": "R_1206_3216Metric",
+   "x": 35.91,
+   "y": 78.4,
+   "rot": 180.0,
+   "side": "B",
+   "origin": "M4 R5",
+   "note": ""
+  },
+  {
+   "ref": "R406",
+   "value": "1k",
+   "footprint": "R_1206_3216Metric",
+   "x": 43.98,
+   "y": 81.3,
+   "rot": 90.0,
+   "side": "B",
+   "origin": "M4 R6",
+   "note": ""
+  },
+  {
+   "ref": "R407",
+   "value": "4.7k",
+   "footprint": "R_1206_3216Metric",
+   "x": 41.44,
+   "y": 87.32,
+   "rot": -90.0,
+   "side": "B",
+   "origin": "M4 R7",
+   "note": ""
+  },
+  {
+   "ref": "R408",
+   "value": "1k",
+   "footprint": "R_1206_3216Metric",
+   "x": 32.51,
+   "y": 82.65,
+   "rot": 180.0,
+   "side": "B",
+   "origin": "M4 R8",
+   "note": ""
+  },
+  {
+   "ref": "R409",
+   "value": "1k",
+   "footprint": "R_1206_3216Metric",
+   "x": 43.98,
+   "y": 86.55,
+   "rot": -90.0,
+   "side": "B",
+   "origin": "M4 R9",
+   "note": ""
+  },
+  {
    "ref": "R5",
    "value": "10k",
    "footprint": "R_1206_3216Metric",
@@ -779,8 +955,8 @@
    "ref": "TP1",
    "value": "GND",
    "footprint": "TP_Pin_Milled",
-   "x": 80,
-   "y": 67,
+   "x": 90,
+   "y": 80,
    "rot": 0,
    "side": "F",
    "origin": "new",
@@ -790,8 +966,8 @@
    "ref": "TP2",
    "value": "+5V",
    "footprint": "TP_Pin_Milled",
-   "x": 84,
-   "y": 67,
+   "x": 94,
+   "y": 80,
    "rot": 0,
    "side": "F",
    "origin": "new",
@@ -801,8 +977,8 @@
    "ref": "TP3",
    "value": "+3V3",
    "footprint": "TP_Pin_Milled",
-   "x": 88,
-   "y": 67,
+   "x": 98,
+   "y": 80,
    "rot": 0,
    "side": "F",
    "origin": "new",
@@ -812,8 +988,8 @@
    "ref": "TP4",
    "value": "VM",
    "footprint": "TP_Pin_Milled",
-   "x": 92,
-   "y": 67,
+   "x": 102,
+   "y": 80,
    "rot": 0,
    "side": "F",
    "origin": "new",
@@ -872,6 +1048,17 @@
    "rot": 90.0,
    "side": "B",
    "origin": "M1 U4",
+   "note": ""
+  },
+  {
+   "ref": "U401",
+   "value": "74AHCT125",
+   "footprint": "SOIC-14_3.9x8.7mm_P1.27mm",
+   "x": 30.81,
+   "y": 72.45,
+   "rot": 180.0,
+   "side": "B",
+   "origin": "M4 U1",
    "note": ""
   }
  ]
