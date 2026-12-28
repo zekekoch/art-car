@@ -12,13 +12,15 @@ MOVED.update(_swap("drive-core-m1", "Q1", "Q1", _NPN))
 MOVED.update(_swap("drive-safety-m2-revA", "Q1", "Q201", _NPN))
 MOVED.update(_swap("drive-safety-m2-revA", "Q2", "Q202", _NPN))
 MOVED.update(_swap("drive-core-m1", "U3", "U3", {"1": "1", "2": "3", "3": "2"}))      # GND VIN VOUT -> GND VOUT VIN
-# STEP uses the buffer's fourth gate here, not its first.
-MOVED.update(_swap("drive-steering-m4", "U1", "U401", {"1": "13", "2": "12", "3": "11", "11": "3", "12": "2"}))
+# STEP uses the buffer's fourth gate here, not its first; DIR and ENA have swapped gates and pull-ups.
+MOVED.update(_swap("drive-steering-m4", "U1", "U401", {"1": "13", "2": "12", "3": "11", "11": "3", "12": "2", "4": "10", "5": "9", "6": "8", "10": "4", "9": "5", "8": "6"}))
+for _p in "12":
+    MOVED[("drive-steering-m4", "R2", _p)] = ("R403", _p); MOVED[("drive-steering-m4", "R3", _p)] = ("R402", _p)
 # JOINED: nets of one old board that are one net here on purpose.
 JOINED = set()
 # The Teensy: M1's pin number -> the pad here, by signal. HEARTBEAT now has R20 in series, so pad 39 is HB_T.
-TEENSY = {"FWD": ("4", "23"), "REV": ("5", "25"), "FS1": ("6", "24"), "STEP": ("8", "4"), "DIR": ("9", "5"), "ENA": ("10", "6"),
-          "INPOS": ("12", "13"), "BRAKE_PWM": ("13", "28"), "BRAKE_DIR": ("14", "27"), "BRAKE_FAULT": ("16", "26"),
+TEENSY = {"FWD": ("4", "23"), "REV": ("5", "28"), "FS1": ("6", "24"), "STEP": ("8", "4"), "DIR": ("9", "6"), "ENA": ("10", "5"),
+          "INPOS": ("12", "13"), "BRAKE_PWM": ("13", "25"), "BRAKE_DIR": ("14", "26"), "BRAKE_FAULT": ("16", "27"),
           "STEER_POT": ("19", "41"), "LIGHTS_TX": ("21", "42"), "SAFE_OK_3V3": ("24", "38"), "NEUTRAL_3V3": ("25", "37"),
           "BRAKE_CS": ("36", "30"), "BRAKE_POT": ("37", "40")}
 for _s, (_a, _b) in TEENSY.items():

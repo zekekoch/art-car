@@ -3,6 +3,8 @@
 #   tools/search_routes.sh [rounds] [seconds per round]      (default 8 rounds of 60 s, on 4 cores)
 # Each round starts four searches from the best routing so far with different random seeds (router.c, lns) and keeps
 # the best: fewest open connections first, then the lowest cost (track length plus a charge for every wire link hole).
+# ROUTER_JUMP=1 with ROUTER_TIDY lets router.c try 0 ohm resistors instead of wire links and leave a net open at a cost;
+# each one it finds must then become a JP in tools/jumpers.py. ROUTER_CHECK=1 lists what is wrong with a routing.
 # It starts from tools/routes.txt, or from nothing if that file is missing. Then run tools/tidy_routes.sh and tools/build.sh.
 G="$(cd "$(dirname "$0")" && pwd)"; P="$(cd "$G/.." && pwd)"
 export KICAD_SYMBOL_DIR=${KICAD_SYMBOL_DIR:-/usr/share/kicad/symbols} KICAD_FOOTPRINT_DIR=${KICAD_FOOTPRINT_DIR:-/usr/share/kicad/footprints}

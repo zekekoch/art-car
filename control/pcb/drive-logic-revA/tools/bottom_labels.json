@@ -5,7 +5,9 @@
    "GND",
    "#4a4a4a",
    [
-    "GND"
+    "GND",
+    "GND_T",
+    "GND_B"
    ]
   ],
   [
@@ -13,6 +15,8 @@
    "#e08a00",
    [
     "+5V",
+    "+5V_I",
+    "+5V_M",
     "+5V_L",
     "+5V_F",
     "+5V_CTRL",
@@ -94,7 +98,13 @@
   "JP5": "CAN receive jumper",
   "JP6": "reset jumper",
   "JP7": "ISP MISO jumper",
+  "JP8": "ground jumper",
   "JP9": "actuator wiper jumper",
+  "JP10": "steering ground jumper",
+  "JP11": "ENA_N jumper",
+  "JP12": "alarm LED jumper",
+  "JP13": "5 V watchdog jumper",
+  "JP14": "5 V input jumper",
   "U3": "sensor 3.3 V",
   "U4": "CAN transceiver",
   "U201": "watchdog",
@@ -124,6 +134,12 @@
   "JP5",
   "JP6",
   "JP7",
-  "JP9"
+  "JP8",
+  "JP9",
+  "JP10",
+  "JP11",
+  "JP12",
+  "JP13",
+  "JP14"
  ]
 }

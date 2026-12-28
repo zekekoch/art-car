@@ -51,18 +51,18 @@
 
 <h2>The board and its parts</h2>
 <figure>
-  <a href="../../control/pcb/drive-logic-revA/docs/populate-top.svg"><img src="../../control/pcb/drive-logic-revA/docs/populate-top.svg" alt="Logic board, top side: where each through-hole part, wire link and test pin goes"></a>
-  <figcaption>Top (plain side): connectors, the Teensy on socket strips, the ATtiny in its socket, seven LEDs, three test pins and the numbered wire links. Red marks pin 1, or the side a part marks.</figcaption>
+  <a href="../../control/pcb/drive-logic-revA/docs/populate-top.svg"><img src="../../control/pcb/drive-logic-revA/docs/populate-top.svg" alt="Logic board, top side: where each through-hole part and test pin goes"></a>
+  <figcaption>Top (plain side): connectors, the Teensy on socket strips, the ATtiny in its socket, seven LEDs and three test pins. Red marks pin 1, or the side a part marks.</figcaption>
 </figure>
 <figure>
   <a href="../../control/pcb/drive-logic-revA/docs/populate-bottom.svg"><img src="../../control/pcb/drive-logic-revA/docs/populate-bottom.svg" alt="Logic board, copper side: where each surface-mount part goes"></a>
-  <figcaption>Bottom (copper side), drawn as you see it with the copper facing you: the surface-mount parts and seven 0 Ω jumpers (JP2 to JP7 and JP9). Print-ready: <a href="../../control/pcb/drive-logic-revA/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../control/pcb/drive-logic-revA/docs/assembly-bottom.pdf">assembly-bottom.pdf</a>.</figcaption>
+  <figcaption>Bottom (copper side), drawn as you see it with the copper facing you: the surface-mount parts and thirteen 0 Ω jumpers (JP2 to JP14). Print-ready: <a href="../../control/pcb/drive-logic-revA/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../control/pcb/drive-logic-revA/docs/assembly-bottom.pdf">assembly-bottom.pdf</a>.</figcaption>
 </figure>
 <figure>
   <a href="../../control/pcb/drive-logic-revA/docs/board-bottom-labeled.svg"><img src="../../control/pcb/drive-logic-revA/docs/board-bottom-labeled.svg" alt="Logic board, copper side with tracks, parts and pins named"></a>
   <figcaption>The copper side again, for probing. The same from the part side: <a href="../../control/pcb/drive-logic-revA/docs/board-top-labeled.svg">board-top-labeled.svg</a>.</figcaption>
 </figure>
-<p>Connector pins, Teensy pins, the jumper list and the wire links are in the <a href="../../control/pcb/drive-logic-revA/README.md#connectors">README</a>. The main parts; every part is in <a href="../../control/pcb/drive-logic-revA/docs/bom.csv">bom.csv</a>:</p>
+<p>Connector pins, Teensy pins, and the jumper list are in the <a href="../../control/pcb/drive-logic-revA/README.md#connectors">README</a>. The main parts; every part is in <a href="../../control/pcb/drive-logic-revA/docs/bom.csv">bom.csv</a>:</p>
 <div class="scroll"><table>
 <tr><th>Ref</th><th>Part</th><th>What it is</th></tr>
 <tr><td>U1</td><td>Teensy 4.1</td><td>On two 1 × 24 socket strips</td></tr>
@@ -75,7 +75,7 @@
 <tr><td>F1, F401</td><td>MF-MSMF050-2</td><td>Resettable fuses, 5 V to the control box and to the CL86T</td></tr>
 <tr><td>F201</td><td>MF-MSMF010-2</td><td>Resettable fuse, safety loop</td></tr>
 <tr><td>D4</td><td>SS14</td><td>Keeps USB power off the 5 V rail</td></tr>
-<tr><td>JP2 to JP7, JP9</td><td>0 Ω, 2512, 2010 and 1210</td><td>Carry a net over other tracks. All seven must be fitted</td></tr>
+<tr><td>JP2 to JP14</td><td>0 Ω, 2512, 2010 and 1210</td><td>Carry a net over other tracks. All thirteen must be fitted</td></tr>
 <tr><td>JP1</td><td>2-pin header</td><td>Fit a jumper cap to terminate the control-box CAN</td></tr>
 </table></div>
 
@@ -86,7 +86,7 @@
 <tr><td><a href="../../control/pcb/drive-logic-revA/drive-logic-revA.kicad_sch">drive-logic-revA.kicad_sch</a> · <a href="../../control/pcb/drive-logic-revA/drive-logic-revA.kicad_pcb">drive-logic-revA.kicad_pcb</a></td><td>Schematic and board</td></tr>
 <tr><td><a href="../../control/pcb/drive-logic-revA/fab">fab/</a></td><td>Mill files: copper, outline, drill</td></tr>
 <tr><td><a href="../../control/pcb/drive-logic-revA/docs/circuit.svg">circuit.svg</a></td><td>The circuit redrawn for reading</td></tr>
-<tr><td><a href="../../control/pcb/drive-logic-revA/docs/board.svg">board.svg</a></td><td>Copper, wire links and parts</td></tr>
+<tr><td><a href="../../control/pcb/drive-logic-revA/docs/board.svg">board.svg</a></td><td>Copper and parts</td></tr>
 <tr><td><a href="../../control/pcb/drive-logic-revA/docs/populate-top.svg">populate-top.svg</a> · <a href="../../control/pcb/drive-logic-revA/docs/populate-bottom.svg">populate-bottom.svg</a></td><td>Placement sheets for soldering each side</td></tr>
 <tr><td><a href="../../control/pcb/drive-logic-revA/docs/board-bottom-labeled.svg">board-bottom-labeled.svg</a> · <a href="../../control/pcb/drive-logic-revA/docs/board-top-labeled.svg">board-top-labeled.svg</a></td><td>Each side with every track, part and pin named, for probing</td></tr>
 <tr><td><a href="../../control/pcb/drive-logic-revA/docs/connector-labels.pdf">connector-labels.pdf</a></td><td>Stick-on connector labels for 1/2 in DYMO tape</td></tr>
@@ -102,7 +102,7 @@
 <h3>0. Before power, Teensy and ATtiny out</h3>
 <ol>
 <li>Stick on the connector labels (<a href="../../control/pcb/drive-logic-revA/docs/connector-labels.pdf">connector-labels.pdf</a>).</li>
-<li>Check that every wire link on <a href="../../control/pcb/drive-logic-revA/docs/populate-top.svg">populate-top.svg</a> and all seven 0 Ω jumpers are fitted.</li>
+<li>Check that all thirteen 0 Ω jumpers on <a href="../../control/pcb/drive-logic-revA/docs/populate-bottom.svg">populate-bottom.svg</a> are fitted. The board has no wire links.</li>
 <li><b>Check the direction of U4 and U401</b> against <a href="../../control/pcb/drive-logic-revA/docs/populate-bottom.svg">populate-bottom.svg</a>, and the band on D4.</li>
 <li>Look over the copper side for bridges, above all between the Teensy's socket pins (M1 had one there), at AVR ISP (J243) and between the pins of To Outputs (J2).</li>
 </ol>

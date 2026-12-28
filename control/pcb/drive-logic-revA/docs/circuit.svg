@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1960 1880" width="1960" height="1880" font-family="Helvetica, Arial, sans-serif">
-<rect width="1960" height="1880" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1960 1935" width="1960" height="1935" font-family="Helvetica, Arial, sans-serif">
+<rect width="1960" height="1935" fill="#ffffff"/>
 <text x="30" y="36" font-size="21" fill="#1d1d1f" text-anchor="start" font-weight="bold">Logic board rev A: circuit</text>
-<text x="30" y="57" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">Block by block. A blue name is a net: the same name in two blocks is the same copper. Violet parts are 0 Ω jumpers that carry a net over other tracks. Checked against docs/netlist.net when it is drawn.</text>
+<text x="30" y="57" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">Block by block. A blue name is a net: the same name in two blocks is the same net. Violet parts are 0 Ω jumpers that carry a net over other tracks. Checked against docs/netlist.net when it is drawn.</text>
 <rect x="30" y="75" width="930" height="330" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
 <text x="44" y="97" font-size="14.5" fill="#1d1d1f" text-anchor="start" font-weight="bold">5 V, from the Outputs board</text>
 <text x="44" y="115" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">The converter is on the Outputs board; +5V arrives on To Outputs (J2 pin 4).</text>
@@ -158,10 +158,10 @@
 <text x="1328" y="221" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">STEP</text>
 <line x1="1350" y1="236" x2="1332" y2="236" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="240" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">5 3</text>
-<text x="1328" y="240" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">DIR</text>
+<text x="1328" y="240" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">ENA</text>
 <line x1="1350" y1="255" x2="1332" y2="255" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="259" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">6 4</text>
-<text x="1328" y="259" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">ENA</text>
+<text x="1328" y="259" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">DIR</text>
 <line x1="1350" y1="274" x2="1332" y2="274" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="278" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">7 5</text>
 <text x="1328" y="278" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
@@ -278,16 +278,16 @@
 <text x="1582" y="525" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">not used</text>
 <line x1="1560" y1="540" x2="1578" y2="540" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1555" y="544" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">36 28</text>
-<text x="1582" y="544" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">BRAKE_PWM</text>
+<text x="1582" y="544" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">REV</text>
 <line x1="1560" y1="559" x2="1578" y2="559" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1555" y="563" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">35 27</text>
-<text x="1582" y="563" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">BRAKE_DIR</text>
+<text x="1582" y="563" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">BRAKE_FAULT</text>
 <line x1="1560" y1="578" x2="1578" y2="578" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1555" y="582" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">34 26</text>
-<text x="1582" y="582" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">BRAKE_FAULT</text>
+<text x="1582" y="582" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">BRAKE_DIR</text>
 <line x1="1560" y1="597" x2="1578" y2="597" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1555" y="601" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">33 25</text>
-<text x="1582" y="601" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">REV</text>
+<text x="1582" y="601" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">BRAKE_PWM</text>
 <rect x="30" y="425" width="930" height="460" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
 <text x="44" y="447" font-size="14.5" fill="#1d1d1f" text-anchor="start" font-weight="bold">Safety loop and +5V_SAFE (was M2)</text>
 <text x="44" y="465" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">+5V runs out through the neutral switch and e-stop pole 2 and back as LOOP_C. Q202 passes it on as +5V_SAFE only while U201 holds EN high.</text>
@@ -668,6 +668,15 @@
 <text x="44" y="945" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">10 k over 18 k brings 5 V down to 3.2 V. Each wiper has 1 k and 0.1 µF at the Teensy pin; the 1 M pulls a broken wiper wire to 0 V.</text>
 <circle cx="80" cy="975" r="3.4" fill="#0b5cad"/>
 <text x="80" y="964" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">NEUTRAL_J</text>
+<line x1="80" y1="979" x2="80" y2="984" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="80" y1="1014" x2="80" y2="1019" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="74" y="984" width="12" height="30" fill="#fff" stroke="#1d1d1f" stroke-width="1.8"/>
+<line x1="80" y1="975" x2="80" y2="979" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="91" y="998" font-size="11" fill="#1d1d1f" text-anchor="start" font-weight="bold">R216</text>
+<text x="91" y="1011" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">2.2k</text>
+<line x1="71" y1="1019" x2="89" y2="1019" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="75" y1="1023" x2="85" y2="1023" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="78" y1="1027" x2="82" y2="1027" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <line x1="80" y1="975" x2="125" y2="975" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <line x1="165" y1="975" x2="210" y2="975" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <line x1="125" y1="975" x2="130" y2="975" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
@@ -677,15 +686,6 @@
 <text x="145" y="1007" font-size="10.5" fill="#1d1d1f" text-anchor="middle" font-weight="normal">0R</text>
 <circle cx="210" cy="975" r="3.4" fill="#0b5cad"/>
 <text x="210" y="964" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">NEUTRAL</text>
-<line x1="210" y1="979" x2="210" y2="984" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
-<line x1="210" y1="1014" x2="210" y2="1019" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
-<rect x="204" y="984" width="12" height="30" fill="#fff" stroke="#1d1d1f" stroke-width="1.8"/>
-<line x1="210" y1="975" x2="210" y2="979" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
-<text x="221" y="998" font-size="11" fill="#1d1d1f" text-anchor="start" font-weight="bold">R216</text>
-<text x="221" y="1011" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">2.2k</text>
-<line x1="201" y1="1019" x2="219" y2="1019" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
-<line x1="205" y1="1023" x2="215" y2="1023" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
-<line x1="208" y1="1027" x2="212" y2="1027" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <line x1="210" y1="975" x2="255" y2="975" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <line x1="295" y1="975" x2="340" y2="975" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <line x1="255" y1="975" x2="260" y2="975" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
@@ -961,10 +961,10 @@
 <text x="1118" y="1229" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">GND</text>
 <line x1="1140" y1="1244" x2="1122" y2="1244" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1145" y="1248" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">5 A</text>
-<text x="1118" y="1248" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">DIR</text>
+<text x="1118" y="1248" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">ENA</text>
 <line x1="1140" y1="1263" x2="1122" y2="1263" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1145" y="1267" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">6 Y</text>
-<text x="1118" y="1267" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">DIR_N</text>
+<text x="1118" y="1267" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">ENA_N</text>
 <line x1="1140" y1="1282" x2="1122" y2="1282" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1145" y="1286" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">7 GND</text>
 <text x="1118" y="1286" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">GND</text>
@@ -985,10 +985,10 @@
 <text x="1292" y="1248" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">GND</text>
 <line x1="1270" y1="1263" x2="1288" y2="1263" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1265" y="1267" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">A 9</text>
-<text x="1292" y="1267" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">ENA</text>
+<text x="1292" y="1267" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">DIR</text>
 <line x1="1270" y1="1282" x2="1288" y2="1282" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1265" y="1286" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">Y 8</text>
-<text x="1292" y="1286" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">ENA_N</text>
+<text x="1292" y="1286" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">DIR_N</text>
 <rect x="1560" y="1150" width="120" height="149" fill="#fef9c3" stroke="#1d1d1f" stroke-width="2"/>
 <text x="1620" y="1142" font-size="12.5" fill="#1d1d1f" text-anchor="middle" font-weight="bold">To CL86T driver (J403)</text>
 <line x1="1680" y1="1168" x2="1698" y2="1168" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
@@ -1034,7 +1034,7 @@
 <text x="1051" y="1381" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">10k</text>
 <text x="1040" y="1402" font-size="11" fill="#0b5cad" text-anchor="middle" font-weight="bold">+3V3_B</text>
 <circle cx="1160" cy="1345" r="3.4" fill="#0b5cad"/>
-<text x="1160" y="1334" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">DIR</text>
+<text x="1160" y="1334" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">ENA</text>
 <line x1="1160" y1="1349" x2="1160" y2="1354" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <line x1="1160" y1="1384" x2="1160" y2="1389" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <rect x="1154" y="1354" width="12" height="30" fill="#fff" stroke="#1d1d1f" stroke-width="1.8"/>
@@ -1043,7 +1043,7 @@
 <text x="1171" y="1381" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">10k</text>
 <text x="1160" y="1402" font-size="11" fill="#0b5cad" text-anchor="middle" font-weight="bold">+3V3_B</text>
 <circle cx="1280" cy="1345" r="3.4" fill="#0b5cad"/>
-<text x="1280" y="1334" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">ENA</text>
+<text x="1280" y="1334" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">DIR</text>
 <line x1="1280" y1="1349" x2="1280" y2="1354" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <line x1="1280" y1="1384" x2="1280" y2="1389" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <rect x="1274" y="1354" width="12" height="30" fill="#fff" stroke="#1d1d1f" stroke-width="1.8"/>
@@ -1153,7 +1153,7 @@
 <text x="1235" y="1572" font-size="10.5" fill="#1d1d1f" text-anchor="middle" font-weight="normal">green</text>
 <circle cx="1300" cy="1540" r="3.4" fill="#0b5cad"/>
 <text x="1300" y="1529" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">INPOS_IN</text>
-<rect x="30" y="1605" width="1900" height="250" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="30" y="1605" width="1900" height="305" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
 <text x="44" y="1627" font-size="14.5" fill="#1d1d1f" text-anchor="start" font-weight="bold">The link: To Outputs (J2), 16-way ribbon</text>
 <text x="44" y="1645" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">Odd pins carry the Teensy's signals, even pins the supplies, grounds and safety nets. Both boards' J2 are the same, pin for pin.</text>
 <rect x="600" y="1672" width="150" height="168" fill="#fef9c3" stroke="#1d1d1f" stroke-width="2"/>
@@ -1209,4 +1209,67 @@
 <text x="1000" y="1700" font-size="12.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">+5V and SUPPLY_SENSE come from the Outputs board; so do BRAKE_CS and BRAKE_FAULT.</text>
 <text x="1000" y="1720" font-size="12.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">Everything else goes to it.</text>
 <text x="1000" y="1740" font-size="12.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">Test pins: TP1 on GND, TP2 on +5V, TP3 on +3V3_B (the Teensy's own 3.3 V).</text>
+<text x="1000" y="1768" font-size="12.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">0 Ω jumpers inside a net. Elsewhere in this drawing both sides have the first name.</text>
+<circle cx="1010" cy="1800" r="3.4" fill="#0b5cad"/>
+<text x="1010" y="1789" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">+5V</text>
+<line x1="1010" y1="1800" x2="1055" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1095" y1="1800" x2="1140" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1055" y1="1800" x2="1060" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1090" y1="1800" x2="1095" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="1060" y="1794" width="30" height="12" fill="#ede9fe" stroke="#1d1d1f" stroke-width="1.8"/>
+<text x="1075" y="1820" font-size="11" fill="#1d1d1f" text-anchor="middle" font-weight="bold">JP14</text>
+<text x="1075" y="1832" font-size="10.5" fill="#1d1d1f" text-anchor="middle" font-weight="normal">0R</text>
+<circle cx="1140" cy="1800" r="3.4" fill="#0b5cad"/>
+<text x="1140" y="1789" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">+5V_I</text>
+<line x1="1140" y1="1800" x2="1185" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1225" y1="1800" x2="1270" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1185" y1="1800" x2="1190" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1220" y1="1800" x2="1225" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="1190" y="1794" width="30" height="12" fill="#ede9fe" stroke="#1d1d1f" stroke-width="1.8"/>
+<text x="1205" y="1820" font-size="11" fill="#1d1d1f" text-anchor="middle" font-weight="bold">JP13</text>
+<text x="1205" y="1832" font-size="10.5" fill="#1d1d1f" text-anchor="middle" font-weight="normal">0R</text>
+<circle cx="1270" cy="1800" r="3.4" fill="#0b5cad"/>
+<text x="1270" y="1789" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">+5V_M</text>
+<circle cx="1400" cy="1800" r="3.4" fill="#0b5cad"/>
+<text x="1400" y="1789" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">GND_T</text>
+<line x1="1400" y1="1800" x2="1445" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1485" y1="1800" x2="1530" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1445" y1="1800" x2="1450" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1480" y1="1800" x2="1485" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="1450" y="1794" width="30" height="12" fill="#ede9fe" stroke="#1d1d1f" stroke-width="1.8"/>
+<text x="1465" y="1820" font-size="11" fill="#1d1d1f" text-anchor="middle" font-weight="bold">JP8</text>
+<text x="1465" y="1832" font-size="10.5" fill="#1d1d1f" text-anchor="middle" font-weight="normal">0R</text>
+<circle cx="1530" cy="1800" r="3.4" fill="#0b5cad"/>
+<text x="1530" y="1789" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">GND</text>
+<line x1="1530" y1="1800" x2="1575" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1615" y1="1800" x2="1660" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1575" y1="1800" x2="1580" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1610" y1="1800" x2="1615" y2="1800" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="1580" y="1794" width="30" height="12" fill="#ede9fe" stroke="#1d1d1f" stroke-width="1.8"/>
+<text x="1595" y="1820" font-size="11" fill="#1d1d1f" text-anchor="middle" font-weight="bold">JP10</text>
+<text x="1595" y="1832" font-size="10.5" fill="#1d1d1f" text-anchor="middle" font-weight="normal">0R</text>
+<circle cx="1660" cy="1800" r="3.4" fill="#0b5cad"/>
+<text x="1660" y="1789" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">GND_B</text>
+<circle cx="1010" cy="1866" r="3.4" fill="#0b5cad"/>
+<text x="1010" y="1855" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">ENA_N</text>
+<line x1="1010" y1="1866" x2="1055" y2="1866" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1095" y1="1866" x2="1140" y2="1866" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1055" y1="1866" x2="1060" y2="1866" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1090" y1="1866" x2="1095" y2="1866" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="1060" y="1860" width="30" height="12" fill="#ede9fe" stroke="#1d1d1f" stroke-width="1.8"/>
+<text x="1075" y="1886" font-size="11" fill="#1d1d1f" text-anchor="middle" font-weight="bold">JP11</text>
+<text x="1075" y="1898" font-size="10.5" fill="#1d1d1f" text-anchor="middle" font-weight="normal">0R</text>
+<circle cx="1140" cy="1866" r="3.4" fill="#0b5cad"/>
+<text x="1140" y="1855" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">ENA_NJ</text>
+<circle cx="1400" cy="1866" r="3.4" fill="#0b5cad"/>
+<text x="1400" y="1855" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">ALARM_IN</text>
+<line x1="1400" y1="1866" x2="1445" y2="1866" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1485" y1="1866" x2="1530" y2="1866" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1445" y1="1866" x2="1450" y2="1866" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1480" y1="1866" x2="1485" y2="1866" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="1450" y="1860" width="30" height="12" fill="#ede9fe" stroke="#1d1d1f" stroke-width="1.8"/>
+<text x="1465" y="1886" font-size="11" fill="#1d1d1f" text-anchor="middle" font-weight="bold">JP12</text>
+<text x="1465" y="1898" font-size="10.5" fill="#1d1d1f" text-anchor="middle" font-weight="normal">0R</text>
+<circle cx="1530" cy="1866" r="3.4" fill="#0b5cad"/>
+<text x="1530" y="1855" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">ALARM_INJ</text>
 </svg>

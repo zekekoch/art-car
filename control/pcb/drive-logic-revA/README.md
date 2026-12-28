@@ -4,9 +4,9 @@
 
 One of two boards that replace M1 to M5. It holds everything at logic level: M1 Core (Teensy 4.1, control-box CAN, lights link), M2 Safety (loop and ATtiny watchdog), M4 Steering (CL86T interface) and both pot inputs. The Outputs board (`../drive-outputs-revA/`) sits to its right, joined by one 16-wire ribbon, and supplies this board's 5 V. No 12 or 24 V reaches this board. Why two boards, and how the parts were split: `../drive-two-board/README.md`.
 
-115 x 75 mm, copper on one side, twelve wire links and seven 0 Ω jumpers.
+115 x 75 mm, copper on one side, no wire links and thirteen 0 Ω jumpers.
 
-References: M1's parts keep their numbers, M2's are 2xx and M4's 4xx (R401 is M4's R1). R16 to R19, C16 and C17 are the two pot filters, from M4 and M5. R20 and JP2 to JP9 are new; there is no JP8.
+References: M1's parts keep their numbers, M2's are 2xx and M4's 4xx (R401 is M4's R1). R16 to R19, C16 and C17 are the two pot filters, from M4 and M5. R20 and JP2 to JP14 are new.
 
 ## What changed from M1, M2 and M4
 
@@ -41,7 +41,7 @@ J243's pads leave a 0.15 mm copper ring on the side facing the other row, so tha
 
 | Teensy pin | Signal | M1 rev A's pin | Goes to |
 |---|---|---|---|
-| 2, 3, 4 | STEP, DIR, ENA | 6, 7, 8 | steering buffer (U401), active low |
+| 2, 4, 3 | STEP, DIR, ENA | 6, 7, 8 | steering buffer (U401), active low |
 | 9 | ALARM | 9 | from the CL86T |
 | 11 | INPOS | 10 | from the CL86T |
 | 13 | THROTTLE_PWM | none | To Outputs (J2 pin 1). Also the Teensy's own LED |
@@ -55,10 +55,10 @@ J243's pads leave a 0.15 mm copper ring on the side facing the other row, so tha
 | 22, 23 | CAN_TX, CAN_RX | 22, 23 | CAN1, control box |
 | 31 | FWD | 2 | To Outputs (J2 pin 15) |
 | 32 | FS1 | 4 | To Outputs (J2 pin 13) |
-| 33 | REV | 3 | To Outputs (J2 pin 11) |
-| 34 | BRAKE_FAULT | 24 | To Outputs (J2 pin 9) |
-| 35 | BRAKE_DIR | 12 | To Outputs (J2 pin 7) |
-| 36 | BRAKE_PWM | 11 | To Outputs (J2 pin 5) |
+| 33 | BRAKE_PWM | 11 | To Outputs (J2 pin 5) |
+| 34 | BRAKE_DIR | 12 | To Outputs (J2 pin 7) |
+| 35 | BRAKE_FAULT | 24 | To Outputs (J2 pin 9) |
+| 36 | REV | 3 | To Outputs (J2 pin 11) |
 | 38 (A14) | BRAKE_CS | 14 | To Outputs (J2 pin 3) |
 
 M1's SDA and SCL (its pins 18 and 19) and its Sevcon CAN pins (30 and 31) are gone. **Never run an M1 sketch here unchanged:** M1's STEER_POT, STEP and other pins land on different parts, and M1's FWD, REV and FS1 (2, 3, 4) are now the steering outputs.
@@ -86,44 +86,33 @@ On the copper side, in place of wire links. The board does not work with any of 
 
 | Jumper | Size | Joins | Over |
 |---|---|---|---|
-| JP2 | 2512 | +5V to +5V_L (Teensy, CAN, lights, steering) | GND, +3V3_SENS |
-| JP3 | 2512 | NEUTRAL to NEUTRAL_J | APPLY, +5V_SAFE |
+| JP2 | 2512 | +5V_M to +5V_L (Teensy, CAN, lights, steering) | +3V3_SENS |
+| JP3 | 2010 | NEUTRAL to NEUTRAL_J | APPLY, +5V_SAFE, +5V_F |
 | JP4 | 2512 | +5V to +5V_F (loop fuse F201) | NEUTRAL, APPLY, +5V_SAFE |
 | JP5 | 1210 | CAN_RX to CAN_RXU (U4) | +3V3 |
-| JP6 | 2010 | RESET_N to RESET_J (AVR ISP) | +5V, GND |
+| JP6 | 2010 | RESET_N to RESET_J (AVR ISP) | GND |
 | JP7 | 1210 | ISP_MISO to MISO_J (AVR ISP) | ISP_SCK |
-| JP9 | 2010 | ACT_WIPER to ACT_WIPER_J (To actuator pot) | +5V, GND |
+| JP8 | 2512 | GND (To Outputs, To CL86T driver, the board edge) to GND_T (Teensy, U3, U4) | +5V_L |
+| JP9 | 2010 | ACT_WIPER to ACT_WIPER_J (To actuator pot) | +5V_M, GND |
+| JP10 | 2512 | GND to GND_B (steering buffer U401) | DIR, ENA_N, ALARM_IN, INPOS_IN |
+| JP11 | 1210 | ENA_N to ENA_NJ (To CL86T driver) | DIR |
+| JP12 | 2010 | ALARM_IN to ALARM_INJ (alarm LED D401) | INPOS_IN |
+| JP13 | 2010 | +5V_I to +5V_M (ATtiny, U3, TP2) | HEARTBEAT, APPLY |
+| JP14 | 2010 | +5V (To Outputs) to +5V_I (AVR ISP) | APPLY, SAFE_OK, NEUTRAL |
+
+All of this board's 5 V except the loop fuse's goes through JP14 and JP13, and the Teensy's ground return goes through JP8. If the Teensy is dead, meter those three first.
 
 JP1 is not one of these: it is the two-pin CAN terminator header.
 
-## Wire links
-
-Twelve, against 25 on M1, M2 and M4 together. Each is one straight kit jumper (24 AWG) on the plain side, one wire to a hole (0.9 mm holes, 2 mm pads). None crosses another or passes over a part's pins, and the Teensy sits over none of them. Coordinates are mm from the board's top-left corner, seen from the plain side; the numbers are on `docs/populate-top.svg`.
-
-| Link | Net | From | To | Jumper |
-|---|---|---|---|---|
-| L1 | +5V | 81.6, 14.0 | 81.6, 31.8 | 7 pitches, the 17 mm jumper |
-| L2 | GND | 7.6, 28.0 | 15.2, 28.0 | 3 pitches, the 7 mm jumper |
-| L3 | APPLY | 77.6, 29.6 | 77.6, 50.0 | 8 pitches, the 20 mm jumper |
-| L4 | NEUTRAL | 81.2, 35.6 | 81.2, 50.8 | 6 pitches, the 15 mm jumper |
-| L5 | +5V_SAFE | 98.4, 36.8 | 88.2, 54.4 | 8 pitches, the 20 mm jumper |
-| L6 | GND | 6.4, 43.2 | 11.6, 62.8 | 8 pitches, the 20 mm jumper |
-| L7 | BRAKE_FAULT | 97.2, 52.0 | 92.8, 54.6 | 2 pitches, the 5 mm jumper |
-| L8 | APPLY | 77.6, 53.0 | 77.6, 65.6 | 5 pitches, the 12 mm jumper |
-| L9 | NEUTRAL | 81.2, 53.6 | 81.2, 68.8 | 6 pitches, the 15 mm jumper |
-| L10 | +5V_SAFE | 85.6, 54.4 | 89.6, 69.2 | 6 pitches, the 15 mm jumper |
-| L11 | ALARM_IN | 34.4, 59.6 | 49.6, 59.6 | 6 pitches, the 15 mm jumper |
-| L12 | DIR_N | 11.2, 66.8 | 29.0, 66.8 | 7 pitches, the 17 mm jumper |
-
-Every link pad is at least 0.8 mm from another net's copper and 1 mm from any surface-mount pad (`tools/make_pcb.py` fails the build otherwise). Most of them are at the right because APPLY, NEUTRAL and +5V_SAFE come from the watchdog at the top and leave on the ribbon's even pins, on the far side of the nine Teensy signals.
+There are no wire links. The first layout had twelve, and M1, M2 and M4 had 25 between them. Six more jumpers replaced the twelve (Zeke, 28 December 2026) after three changes that let nets pass without crossing: BRAKE_PWM, BRAKE_DIR, BRAKE_FAULT and REV leave the Teensy in the order of their pins on To Outputs (J2), DIR and ENA swapped their Teensy pins and buffer gates, and R213 and R216 moved.
 
 ## Sizing
 
-- **Parts:** 2,336 mm² of pad area. At 25 % that asks for 9,344 mm²; 115 x 75 is 8,625 mm² (27 %).
+- **Parts:** 2,438 mm² of pad area. At 25 % that asks for 9,754 mm²; 115 x 75 is 8,625 mm² (28 %).
 - **Top edge:** six connectors, 17 pins, and two mounting holes. **Left edge:** the Teensy's USB plug and To CL86T driver (J403). **Height:** 75 mm, to match the Outputs board with both J2 headers level.
 - **Blank:** fits a 4 x 5 in blank (101.6 x 127 mm) with the 115 mm side along the 127 mm side: 6 mm a side that way and 13.3 mm the other.
 - To Outputs (J2) sits 2 mm further in than in the placement study, for the three tracks that run down between it and the edge.
-- **Pads closer than 1.5 mm** (`docs/board-fill.txt`), the worst at 0.8 mm: JP9 beside the loop LED (D201) and the fault LED (D205), R407 to R408, and C203 to the ATtiny. The rest are 0.9 mm or more: the parts packed round the ATtiny (JP6, JP7, J243, R206, R210, Q202, JP3 and R208), the filters under the Teensy's pins (C16, C402, C403), C8 and C4, and +3V3 (TP3). They stay because the tracks between them fix the positions. Solder the surface-mount parts first.
+- **Pads closer than 1.5 mm** (`docs/board-fill.txt`), the worst at 0.8 mm: JP9 beside the loop LED (D201) and the fault LED (D205), R407 to R408, and C203 to the ATtiny. The rest are 0.9 mm or more: the parts packed round the ATtiny (JP6, JP7, J243, R206, R210, R209, R213, Q201, Q202, JP3, JP4 and R208), the filters under the Teensy's pins (C16, C402, C403), C8 and C4, and +3V3 (TP3). They stay because the tracks between them fix the positions. Solder the surface-mount parts first.
 
 ## Files
 
@@ -132,7 +121,7 @@ Every link pad is at least 0.8 mm from another net's copper and 1 mm from any su
 | `drive-logic-revA.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | The board. Generated: change `tools/`, not these |
 | `fab/` | Mill files: copper and outline (`.gbr`), drill (`.xln`, and the same as `.txt`) |
 | `docs/circuit.svg` | The circuit redrawn for reading |
-| `docs/populate-top.svg`, `docs/populate-bottom.svg` | Where each part goes; the wire links are numbered on the top one |
+| `docs/populate-top.svg`, `docs/populate-bottom.svg` | Where each part goes |
 | `docs/board-bottom-labeled.svg`, `docs/board-top-labeled.svg` | Every track, part and pin named, for probing |
 | `docs/board.svg`, `docs/assembly-top.pdf`, `docs/assembly-bottom.pdf` | Copper and parts |
 | `docs/connector-labels.pdf` | Labels for the SL housings, 1/2 in DYMO tape |
@@ -141,7 +130,7 @@ Every link pad is at least 0.8 mm from another net's copper and 1 mm from any su
 | `tools/placement.py`, `tools/jumpers.py` | Where the parts go, and the 0 Ω jumpers |
 | `tools/routes.txt` | The finished routing. After a placement change `tools/search_routes.sh` completes it and `tools/tidy_routes.sh` straightens it |
 
-Holes: 0.9 mm (52), 1.0 mm (75), 1.1 mm (24), 3.2 mm (4).
+Holes: 0.9 mm (28), 1.0 mm (75), 1.1 mm (24), 3.2 mm (4).
 
 **Parts not in `control/orders/digikey-parts-owned.md`** are in `../drive-two-board/order-digikey.csv`, except the Teensy, its socket strips, a 14-pin DIP socket and the header pins.
 
@@ -149,11 +138,11 @@ Holes: 0.9 mm (52), 1.0 mm (75), 1.1 mm (24), 3.2 mm (4).
 
 Done here, KiCad 7.0.11:
 
-- DRC (0.4 mm clearance): 0 unconnected pads, 0 clearance violations. Its 125 entries are 94 library notes, 23 silkscreen notes (a milled board has none), the six thin rings on J243 (Connectors), and two courtyard overlaps: R210 with R209 and with Q202, whose pads are 1.1 mm apart or more.
+- DRC (0.4 mm clearance): 0 unconnected pads, 0 clearance violations. Its 131 entries are 100 library notes, 23 silkscreen notes (a milled board has none), the six thin rings on J243 (Connectors), and two courtyard overlaps: R210 with R209 and with Q202, whose pads are 1.1 mm apart or more.
 - `tools/check_nets.py`: PASS. Every pin shared with M1, M2 and M4 is compared with that board's netlist (`docs/net-check.txt`). The Outputs board's own check compares the two J2 headers: PASS.
 - `../tools/check_gaps7.py`, a stand-in for `check_gaps.py`: 0 gaps.
-- Every track runs horizontally, vertically or at 45°, with rounded corners (Zeke, 28 December 2026: the first routing was "jagged" and seemed "kind of random"). Supply resistance is the same as before the tidy to within 4 %.
-- One tree per net, no loops, no arcs in the copper file, no wire link over another.
+- Every track runs horizontally, vertically or at 45°, with rounded corners (Zeke, 28 December 2026: the first routing was "jagged" and seemed "kind of random"). Calculated resistance: To Outputs (J2 pin 12) to the Teensy's ground 0.23 Ω, and To Outputs (J2 pin 4) to D4 0.21 Ω, counting 0.02 Ω for each jumper. With wire links these were 0.22 and 0.17 Ω.
+- One tree per net, no loops, no arcs in the copper file.
 
 Not done, needs the Mac (KiCad 10): ERC, DRC against the schematic, `check_gaps.py --strict`, `docs/erc-report.txt` and `docs/schematic.pdf`.
 

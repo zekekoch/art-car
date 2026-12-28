@@ -24,13 +24,19 @@ Qty,Refs,Value,Footprint,MPN,Note
 1,J243,AVR ISP,drive_logic:PinHeader_2x03_Channel,2 x 3 breakaway header,
 1,J403,To CL86T driver,drive_logic:SL_1x07_Milled,Molex 70543-0006,
 1,JP1,CAN term,drive_logic:PinHeader_1x02_Milled,2 pins of a breakaway header,Fit a jumper to terminate the bus at this end
-1,JP2,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: +5V over GND and +3V3_SENS"
-1,JP3,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: NEUTRAL over APPLY and +5V_SAFE"
+1,JP2,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: +5V over +3V3_SENS"
+1,JP3,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: NEUTRAL over APPLY, +5V_SAFE and +5V_F"
 1,JP4,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: +5V to F201 over NEUTRAL, APPLY and +5V_SAFE"
 1,JP5,0R,Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder,Yageo AC1210JR-070RL,"0 ohm jumper, 1210: CAN_RX over +3V3"
-1,JP6,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: RESET_N to the ISP header over +5V and GND"
+1,JP6,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: RESET_N to the ISP header over GND"
 1,JP7,0R,Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder,Yageo AC1210JR-070RL,"0 ohm jumper, 1210: ISP_MISO over ISP_SCK"
-1,JP9,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: ACT_WIPER over +5V and GND"
+1,JP8,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: GND from the board edge to the Teensy side, over +5V_L"
+1,JP9,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: ACT_WIPER over +5V_M and GND"
+1,JP10,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: GND to the CL86T buffer over DIR, ENA_N, ALARM_IN and INPOS_IN"
+1,JP11,0R,Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder,Yageo AC1210JR-070RL,"0 ohm jumper, 1210: ENA_N over DIR"
+1,JP12,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: ALARM_IN to its LED over INPOS_IN"
+1,JP13,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: +5V over HEARTBEAT and APPLY"
+1,JP14,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: +5V from To Outputs over APPLY, SAFE_OK and NEUTRAL"
 2,Q1 Q201,MMBT3904,Package_TO_SOT_SMD:SOT-23,MMBT3904,
 1,Q202,MMBT3906,Package_TO_SOT_SMD:SOT-23,MMBT3906,
 13,R5 R7 R11 R201 R202 R204 R205 R206 R210 R214 R401 R402 R403,10k,Resistor_SMD:R_1206_3216Metric,,

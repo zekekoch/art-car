@@ -97,6 +97,7 @@ def step(x, y, d, dist):
     r = math.radians(d)
     return round(x + dist * math.cos(r), 3), round(y - dist * math.sin(r), 3)
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "jumpers.py")).read())
 # ------------------------------------------------------------------ design
 lib_ids = {}
 def need(lib_id):
@@ -122,6 +123,7 @@ def eff(size=1.27, justify=None, hide=False):
 
 def place(ref, lib_id, value, footprint, X, Y, unit=1, rot=0, mirror=False, fields=None, conns=None,
           ref_at=None, val_at=None, hide_value=False):
+    conns = {k: SPLIT.get("%s.%s" % (ref, k), n) for k, n in (conns or {}).items()}      # the far side of a jumper
     sym = need(lib_id)
     pins = pins_of(sym, unit)
     s = ["symbol", ["lib_id", Q(lib_id)], ["at", X, Y, rot]]
@@ -250,11 +252,11 @@ GREEN, RED, YELLOW = "Kingbright WP710A10GD", "Kingbright WP710A10ID", "Kingbrig
 # The Teensy joins its two 3V3 pins and its three GND pins itself; the lower 3V3 pin is its own net here
 # (+3V3_B, as on Core) and feeds the steering parts.
 TEENSY = {  # pin name -> net (None = no connect)
-    "0": None, "1": None, "2": "STEP", "3": "DIR", "4": "ENA", "5": None, "6": None, "7": None,
+    "0": None, "1": None, "2": "STEP", "3": "ENA", "4": "DIR", "5": None, "6": None, "7": None,
     "8": None, "9": "ALARM", "10": None, "11": "INPOS", "12": None,
     "24": None, "25": None, "26": None, "27": None, "28": None, "29": None,
     "30": None, "31": "FWD", "32": "FS1",
-    "33": "REV", "34": "BRAKE_FAULT", "35": "BRAKE_DIR", "36": "BRAKE_PWM", "37": None,
+    "33": "BRAKE_PWM", "34": "BRAKE_DIR", "35": "BRAKE_FAULT", "36": "REV", "37": None,
     "38": "BRAKE_CS", "39": None, "40": None, "41": None,
     "13": "THROTTLE_PWM", "14/A0": "SUPPLY_SENSE", "15/A1": "NEUTRAL_3V3", "16/A2": "SAFE_OK_3V3", "17/A3": "HB_T",
     "18/SDA": "BRAKE_POT", "19/SCL": "STEER_POT", "20/A6": "LIGHTS_TX", "21/A7": None,
@@ -288,7 +290,7 @@ place("Q202", "Transistor_BJT:MMBT3906", "MMBT3906", FP_SOT, 370.84, 243.84, fie
 # ---- U401: 74AHCT125, three gates sink the CL86T opto inputs ----------------------------
 # unit -> (net on A, net on Y). STEP is on the fourth gate, whose output faces To CL86T driver (J403); the first is
 # unused, its input and its enable on GND
-GATES = {1: ("GND", None), 2: ("DIR", "DIR_N"), 3: ("ENA", "ENA_N"), 4: ("STEP", "STEP_N")}
+GATES = {1: ("GND", None), 2: ("ENA", "ENA_N"), 3: ("DIR", "DIR_N"), 4: ("STEP", "STEP_N")}
 PINS = {1: ("1", "2", "3"), 2: ("4", "5", "6"), 3: ("10", "9", "8"), 4: ("13", "12", "11")}
 for unit, (a, y) in GATES.items():
     oe, pa, py = PINS[unit]
@@ -340,8 +342,8 @@ R("R13", "1k", "LIGHTS_TX", "LIGHTS_B")
 R("R14", "330", "+5V_L", "LIGHTS_TX_P")
 gap("Steering outputs: pull-ups hold the buffer off while the Teensy resets")
 R("R401", "10k", "+3V3_B", "STEP")
-R("R402", "10k", "+3V3_B", "DIR")
-R("R403", "10k", "+3V3_B", "ENA")
+R("R402", "10k", "+3V3_B", "ENA")
+R("R403", "10k", "+3V3_B", "DIR")
 C("C401", "0.1uF", "+5V_L", "GND")
 two("F401", "Device:Polyfuse", "0.5A", FP_F, "+5V_L", "+5V_DRV", MPN="Bourns MF-MSMF050-2", Note="Protects the 5 V feed to the CL86T")
 gap("Steering alarm and in-position (driver outputs pull low)")
@@ -362,7 +364,7 @@ R("R201", "10k", "LOOP_B", "GND")
 R("R202", "10k", "LOOP_C", "GND")
 R("R203", "1k", "LOOP_C", "LOOP_LED")
 LED("D201", "green", "GND", "LOOP_LED", "Lit while the neutral switch and e-stop are both closed", GREEN)
-R("R216", "2.2k", "NEUTRAL", "GND")
+R("R216", "2.2k", "NEUTRAL_J", "GND")
 gap("Inputs to U201")
 R("R20", "1k", "HB_T", "HEARTBEAT", Note="Between a 3.3 V pin and a 5 V chip: protects the Teensy")
 R("R204", "10k", "HEARTBEAT", "GND")
@@ -391,7 +393,6 @@ R("R217", "1k", "HB_DRV", "HB_LED")
 LED("D202", "green", "GND", "HB_LED", "Lit while the heartbeat is inside its window", GREEN)
 R("R218", "1k", "FLT_DRV", "FLT_LED")
 LED("D205", "red", "GND", "FLT_LED", "On: latched fault. Blinking: self-test failed", RED)
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "jumpers.py")).read())
 if JUMPERS:
     gap("0 ohm jumpers on the copper side, in place of wire links")
     for ref, a, b, size, note in JUMPERS:
@@ -426,7 +427,7 @@ for i, (ref, n_) in enumerate(TPS):
     place(ref, "Connector:TestPoint", n_.lstrip("+").replace("_B", ""), LIB + ":TP_Pin_Milled", 25.4 + i * 15.24, 228.6,
           fields={"MPN": "one pin of a 0.1 in breakaway header", "Note": "Test pin"}, conns={"1": n_},
           ref_at=(25.4 + i * 15.24, 222.25), val_at=(25.4 + i * 15.24, 224.79))
-for i, net in enumerate(["GND", "+5V", "TEENSY_VIN", "+5V_L", "+3V3"]):
+for i, net in enumerate(["GND", "+5V", "TEENSY_VIN", "+5V_L", "+3V3", "GND_T", "GND_B", "+5V_M"]):
     flag(net, 25.4 + i * 15.24, 256.54)
 for i in range(4):
     place("H%d" % (i + 1), "Mechanical:MountingHole", "M3", FP_MH, 25.4 + i * 10.16, 281.94,

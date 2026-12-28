@@ -1,5 +1,5 @@
 Logic board netlist checks (tools/check_nets.py)
-94 parts, 100 nets
+100 parts, 106 nets
 
 1. Footprints
 
@@ -8,7 +8,7 @@ Logic board netlist checks (tools/check_nets.py)
   unused pins on U4: 5
   unused pins on U401: 3
 
-3. Power inputs driven (flags on: +3V3, +5V, +5V_L, GND, TEENSY_VIN)
+3. Power inputs driven (flags on: +3V3, +5V, +5V_L, +5V_M, GND, GND_B, GND_T, TEENSY_VIN)
 
 4. Output conflicts
 

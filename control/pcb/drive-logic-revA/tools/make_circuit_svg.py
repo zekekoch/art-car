@@ -14,9 +14,13 @@ DOCS = os.path.join(HERE, "..", "docs")
 nl = parse(open(os.path.join(DOCS, "netlist.net")).read())[0]
 VAL = {find(c, "ref")[1]: find(c, "value")[1] for c in findall(find(nl, "components"), "comp")}
 PINS = {}
+# The halves of a net that a 0 ohm jumper joins again have one name in the drawing, except beside that jumper.
+SAME = {"GND_T": "GND", "GND_B": "GND", "+5V_I": "+5V", "+5V_M": "+5V", "ENA_NJ": "ENA_N", "ALARM_INJ": "ALARM_IN"}
+SPLITS = ("JP8", "JP10", "JP11", "JP12", "JP13", "JP14")
 for n in findall(find(nl, "nets"), "net"):
     for x in findall(n, "node"):
-        PINS.setdefault(find(x, "ref")[1], {})[find(x, "pin")[1]] = find(n, "name")[1].lstrip("/")
+        ref, nm = find(x, "ref")[1], find(n, "name")[1].lstrip("/")
+        PINS.setdefault(ref, {})[find(x, "pin")[1]] = nm if ref in SPLITS else SAME.get(nm, nm)
 NAMES = {"J6": "Control box", "J8": "Lights link", "J16": "To angle pot", "J17": "To actuator pot", "J209": "E-stop pole 2",
          "J207": "Neutral switch", "J403": "To CL86T driver", "J2": "To Outputs", "J243": "AVR ISP"}
 INK, GREY, NET = "#1d1d1f", "#6b7280", "#0b5cad"
@@ -121,7 +125,7 @@ W, H = 1960, 2010
 o.append('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="Helvetica, Arial, sans-serif">' % (W, H, W, H))
 o.append('<rect width="%d" height="%d" fill="#ffffff"/>' % (W, H))
 text(30, 36, "Logic board rev A: circuit", 21, INK, "start", "bold")
-text(30, 57, "Block by block. A blue name is a net: the same name in two blocks is the same copper. Violet parts are 0 Ω jumpers that carry a net over other tracks. Checked against docs/netlist.net when it is drawn.", 12, GREY)
+text(30, 57, "Block by block. A blue name is a net: the same name in two blocks is the same net. Violet parts are 0 Ω jumpers that carry a net over other tracks. Checked against docs/netlist.net when it is drawn.", 12, GREY)
 
 # ---- 5 V
 block(30, 75, 930, 330, "5 V, from the Outputs board", "The converter is on the Outputs board; +5V arrives on To Outputs (J2 pin 4).")
@@ -173,7 +177,7 @@ row(1040, 1010, ["HB_DRV", "R217", "HB_LED", "D202", "GND"]); row(1480, 1010, ["
 
 # ---- neutral, pots
 block(30, 905, 930, 345, "NEUTRAL and SAFE_OK to the Teensy, and the two pots", "10 k over 18 k brings 5 V down to 3.2 V. Each wiper has 1 k and 0.1 µF at the Teensy pin; the 1 M pulls a broken wiper wire to 0 V.")
-row(80, 975, ["NEUTRAL_J", "JP3", ("NEUTRAL", ["R216"], "GND"), "R7", ("NEUTRAL_3V3", ["R8"], "GND")])
+row(80, 975, [("NEUTRAL_J", ["R216"], "GND"), "JP3", "NEUTRAL", "R7", ("NEUTRAL_3V3", ["R8"], "GND")])
 row(560, 975, ["SAFE_OK", "R5", ("SAFE_OK_3V3", ["R6"], "GND")])
 conn("J16", 70, 1070); conn("J17", 70, 1175)
 row(330, 1080, [("STEER_WIPER", ["R17"], "GND"), "R16", ("STEER_POT", ["C16"], "GND")])
@@ -196,24 +200,27 @@ BUF.update({"7": "GND", "14": "VCC"})
 chip("U401", 1140, 1150, 130, [(str(i), BUF[str(i)]) for i in range(1, 8)], [(str(i), BUF[str(i)]) for i in range(14, 7, -1)])
 conn("J403", 1560, 1150)
 row(1400, 1170, [("+5V_L", ["C401"], "GND")])
-row(1040, 1345, [("STEP", ["R401"], "+3V3_B")]); row(1160, 1345, [("DIR", ["R402"], "+3V3_B")]); row(1280, 1345, [("ENA", ["R403"], "+3V3_B")])
+row(1040, 1345, [("STEP", ["R401"], "+3V3_B")]); row(1160, 1345, [("ENA", ["R402"], "+3V3_B")]); row(1280, 1345, [("DIR", ["R403"], "+3V3_B")])
 row(1480, 1345, ["ALARM_IN", "R405", ("ALARM", ["C402"], "GND")]); row(1720, 1345, [("ALARM_IN", ["R404"], "+3V3_B")])
 row(1480, 1440, ["+3V3_B", "R406", "ALARM_LED", "D401", "ALARM_IN"])
 row(1040, 1440, ["INPOS_IN", "R408", ("INPOS", ["C403"], "GND")]); row(1280, 1440, [("INPOS_IN", ["R407"], "+3V3_B")])
 row(1040, 1540, ["+3V3_B", "R409", "INPOS_LED", "D402", "INPOS_IN"])
 
 # ---- link
-block(30, 1605, 1900, 250, "The link: To Outputs (J2), 16-way ribbon", "Odd pins carry the Teensy's signals, even pins the supplies, grounds and safety nets. Both boards' J2 are the same, pin for pin.")
+block(30, 1605, 1900, 305, "The link: To Outputs (J2), 16-way ribbon", "Odd pins carry the Teensy's signals, even pins the supplies, grounds and safety nets. Both boards' J2 are the same, pin for pin.")
 allpins("J2", [str(i) for i in range(1, 17)])
 chip("J2", 600, 1672, 150, [(str(i), "") for i in range(1, 17, 2)], [(str(i), "") for i in range(2, 17, 2)])
 for i, s in enumerate(["+5V and SUPPLY_SENSE come from the Outputs board; so do BRAKE_CS and BRAKE_FAULT.", "Everything else goes to it.",
                        "Test pins: TP1 on GND, TP2 on +5V, TP3 on +3V3_B (the Teensy's own 3.3 V)."]):
     text(1000, 1700 + i * 20, s, 12.5)
+text(1000, 1768, "0 Ω jumpers inside a net. Elsewhere in this drawing both sides have the first name.", 12.5)
+row(1010, 1800, ["+5V", "JP14", "+5V_I", "JP13", "+5V_M"]); row(1400, 1800, ["GND_T", "JP8", "GND", "JP10", "GND_B"])
+row(1010, 1866, ["ENA_N", "JP11", "ENA_NJ"]); row(1400, 1866, ["ALARM_IN", "JP12", "ALARM_INJ"])
 for r in ("TP1", "TP2", "TP3"):
     drawn[r] = 1
 missing = [r for r in VAL if r not in drawn and not r.startswith("H")]
 assert not missing, "not drawn: %s" % missing
-H2 = 1880
+H2 = 1935
 o.append("</svg>")
 s = "\n".join(o).replace('viewBox="0 0 %d %d" width="%d" height="%d"' % (W, H, W, H), 'viewBox="0 0 %d %d" width="%d" height="%d"' % (W, H2, W, H2), 1).replace('<rect width="%d" height="%d"' % (W, H), '<rect width="%d" height="%d"' % (W, H2), 1)
 open(os.path.join(DOCS, "circuit.svg"), "w", encoding="utf-8").write(s + "\n")

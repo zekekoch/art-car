@@ -696,7 +696,7 @@
 				)
 				(field
 					(name "Note")
-					"0 ohm jumper, 2512: +5V over GND and +3V3_SENS"
+					"0 ohm jumper, 2512: +5V over +3V3_SENS"
 				)
 			)
 			(tstamps "54bc863f-25ab-509b-9ad1-cca6a23d8760")
@@ -704,15 +704,15 @@
 		(comp
 			(ref "JP3")
 			(value "0R")
-			(footprint "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder")
+			(footprint "Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder")
 			(fields
 				(field
 					(name "MPN")
-					"Yageo RC2512JK-070RL"
+					"Yageo RC2010JK-070RL"
 				)
 				(field
 					(name "Note")
-					"0 ohm jumper, 2512: NEUTRAL over APPLY and +5V_SAFE"
+					"0 ohm jumper, 2010: NEUTRAL over APPLY, +5V_SAFE and +5V_F"
 				)
 			)
 			(tstamps "6841032e-652c-5272-8cae-16008c6827ec")
@@ -760,7 +760,7 @@
 				)
 				(field
 					(name "Note")
-					"0 ohm jumper, 2010: RESET_N to the ISP header over +5V and GND"
+					"0 ohm jumper, 2010: RESET_N to the ISP header over GND"
 				)
 			)
 			(tstamps "081b197c-407f-5991-90d7-1ffc936dbe46")
@@ -782,6 +782,22 @@
 			(tstamps "33632e3e-5fee-5664-a755-17cae1f52a8a")
 		)
 		(comp
+			(ref "JP8")
+			(value "0R")
+			(footprint "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo RC2512JK-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 2512: GND from the board edge to the Teensy side, over +5V_L"
+				)
+			)
+			(tstamps "bb926268-cc21-5263-ab8c-5f351695af53")
+		)
+		(comp
 			(ref "JP9")
 			(value "0R")
 			(footprint "Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder")
@@ -792,10 +808,90 @@
 				)
 				(field
 					(name "Note")
-					"0 ohm jumper, 2010: ACT_WIPER over +5V and GND"
+					"0 ohm jumper, 2010: ACT_WIPER over +5V_M and GND"
 				)
 			)
 			(tstamps "f2205e96-7f97-5827-963d-6ac4d005829f")
+		)
+		(comp
+			(ref "JP10")
+			(value "0R")
+			(footprint "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo RC2512JK-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 2512: GND to the CL86T buffer over DIR, ENA_N, ALARM_IN and INPOS_IN"
+				)
+			)
+			(tstamps "75b4c629-588e-5b3e-9858-077a1d02d82d")
+		)
+		(comp
+			(ref "JP11")
+			(value "0R")
+			(footprint "Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo AC1210JR-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 1210: ENA_N over DIR"
+				)
+			)
+			(tstamps "f45a0103-e230-51f1-b1f9-d7a5c7a75782")
+		)
+		(comp
+			(ref "JP12")
+			(value "0R")
+			(footprint "Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo RC2010JK-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 2010: ALARM_IN to its LED over INPOS_IN"
+				)
+			)
+			(tstamps "b34c593d-73d9-58d6-ba03-dcdadc92100c")
+		)
+		(comp
+			(ref "JP13")
+			(value "0R")
+			(footprint "Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo RC2010JK-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 2010: +5V over HEARTBEAT and APPLY"
+				)
+			)
+			(tstamps "bce13df4-3b08-5362-a01b-de16ed2b2c2e")
+		)
+		(comp
+			(ref "JP14")
+			(value "0R")
+			(footprint "Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo RC2010JK-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 2010: +5V from To Outputs over APPLY, SAFE_OK and NEUTRAL"
+				)
+			)
+			(tstamps "a7a1cbcc-6266-580d-81a9-abdf6acb8db4")
 		)
 		(comp
 			(ref "J6")
@@ -1087,55 +1183,13 @@
 			(code "4")
 			(name "/+5V")
 			(node
-				(ref "U201")
-				(pin "1")
-				(pinfunction "VCC")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U3")
-				(pin "3")
-				(pinfunction "VI")
-				(pintype "power_in")
-			)
-			(node
-				(ref "J243")
-				(pin "2")
-				(pinfunction "Pin_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C9")
-				(pin "1")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "C4")
-				(pin "1")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "R214")
-				(pin "1")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "C203")
-				(pin "1")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "JP2")
-				(pin "1")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
 				(ref "JP4")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP14")
 				(pin "1")
 				(pinfunction "~")
 				(pintype "passive")
@@ -1144,12 +1198,6 @@
 				(ref "J2")
 				(pin "4")
 				(pinfunction "Pin_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "TP2")
-				(pin "1")
-				(pinfunction "1")
 				(pintype "passive")
 			)
 		)
@@ -1203,6 +1251,28 @@
 		)
 		(net
 			(code "8")
+			(name "/+5V_I")
+			(node
+				(ref "J243")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP13")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP14")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
 			(name "/+5V_L")
 			(node
 				(ref "U401")
@@ -1248,7 +1318,65 @@
 			)
 		)
 		(net
-			(code "9")
+			(code "10")
+			(name "/+5V_M")
+			(node
+				(ref "U201")
+				(pin "1")
+				(pinfunction "VCC")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "VI")
+				(pintype "power_in")
+			)
+			(node
+				(ref "C9")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R214")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C203")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP2")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP13")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP2")
+				(pin "1")
+				(pinfunction "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
 			(name "/+5V_SAFE")
 			(node
 				(ref "U201")
@@ -1288,7 +1416,7 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "12")
 			(name "/ACT_WIPER")
 			(node
 				(ref "R18")
@@ -1304,7 +1432,7 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "13")
 			(name "/ACT_WIPER_J")
 			(node
 				(ref "R19")
@@ -1326,7 +1454,7 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "14")
 			(name "/ALARM")
 			(node
 				(ref "U1")
@@ -1348,7 +1476,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "15")
 			(name "/ALARM_IN")
 			(node
 				(ref "R404")
@@ -1363,9 +1491,9 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "D401")
+				(ref "JP12")
 				(pin "1")
-				(pinfunction "K")
+				(pinfunction "~")
 				(pintype "passive")
 			)
 			(node
@@ -1376,7 +1504,23 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "16")
+			(name "/ALARM_INJ")
+			(node
+				(ref "D401")
+				(pin "1")
+				(pinfunction "K")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP12")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
 			(name "/ALARM_LED")
 			(node
 				(ref "R406")
@@ -1392,7 +1536,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "18")
 			(name "/APPLY")
 			(node
 				(ref "U201")
@@ -1414,7 +1558,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "19")
 			(name "/APPLY_LED")
 			(node
 				(ref "R215")
@@ -1430,7 +1574,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "20")
 			(name "/BRAKE_CS")
 			(node
 				(ref "U1")
@@ -1446,12 +1590,12 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "21")
 			(name "/BRAKE_DIR")
 			(node
 				(ref "U1")
-				(pin "27")
-				(pinfunction "35")
+				(pin "26")
+				(pinfunction "34")
 				(pintype "bidirectional")
 			)
 			(node
@@ -1462,12 +1606,12 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "22")
 			(name "/BRAKE_FAULT")
 			(node
 				(ref "U1")
-				(pin "26")
-				(pinfunction "34")
+				(pin "27")
+				(pinfunction "35")
 				(pintype "bidirectional")
 			)
 			(node
@@ -1478,7 +1622,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "23")
 			(name "/BRAKE_POT")
 			(node
 				(ref "U1")
@@ -1500,12 +1644,12 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "24")
 			(name "/BRAKE_PWM")
 			(node
 				(ref "U1")
-				(pin "28")
-				(pinfunction "36")
+				(pin "25")
+				(pinfunction "33")
 				(pintype "bidirectional")
 			)
 			(node
@@ -1516,7 +1660,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "25")
 			(name "/CAN_RS")
 			(node
 				(ref "U4")
@@ -1532,7 +1676,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "26")
 			(name "/CAN_RX")
 			(node
 				(ref "U1")
@@ -1548,7 +1692,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "27")
 			(name "/CAN_RXU")
 			(node
 				(ref "U4")
@@ -1564,7 +1708,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "28")
 			(name "/CAN_TERM")
 			(node
 				(ref "R12")
@@ -1580,7 +1724,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "29")
 			(name "/CAN_TX")
 			(node
 				(ref "U1")
@@ -1596,7 +1740,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "30")
 			(name "/CTRL_CANH")
 			(node
 				(ref "U4")
@@ -1618,7 +1762,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "31")
 			(name "/CTRL_CANL")
 			(node
 				(ref "U4")
@@ -1640,62 +1784,8 @@
 			)
 		)
 		(net
-			(code "29")
-			(name "/DIR")
-			(node
-				(ref "U1")
-				(pin "5")
-				(pinfunction "3")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U401")
-				(pin "5")
-				(pinfunction "~")
-				(pintype "input")
-			)
-			(node
-				(ref "R402")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "30")
-			(name "/DIR_N")
-			(node
-				(ref "U401")
-				(pin "6")
-				(pinfunction "~")
-				(pintype "tri_state")
-			)
-			(node
-				(ref "J403")
-				(pin "3")
-				(pinfunction "Pin_3")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "31")
-			(name "/EN")
-			(node
-				(ref "U201")
-				(pin "10")
-				(pinfunction "PA3")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "R207")
-				(pin "1")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-		)
-		(net
 			(code "32")
-			(name "/ENA")
+			(name "/DIR")
 			(node
 				(ref "U1")
 				(pin "6")
@@ -1717,12 +1807,82 @@
 		)
 		(net
 			(code "33")
-			(name "/ENA_N")
+			(name "/DIR_N")
 			(node
 				(ref "U401")
 				(pin "8")
 				(pinfunction "~")
 				(pintype "tri_state")
+			)
+			(node
+				(ref "J403")
+				(pin "3")
+				(pinfunction "Pin_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "/EN")
+			(node
+				(ref "U201")
+				(pin "10")
+				(pinfunction "PA3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R207")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "/ENA")
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U401")
+				(pin "5")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "R402")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "/ENA_N")
+			(node
+				(ref "U401")
+				(pin "6")
+				(pinfunction "~")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "JP11")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "/ENA_NJ")
+			(node
+				(ref "JP11")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
 			)
 			(node
 				(ref "J403")
@@ -1732,7 +1892,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "38")
 			(name "/FLT_DRV")
 			(node
 				(ref "U201")
@@ -1748,7 +1908,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "39")
 			(name "/FLT_LED")
 			(node
 				(ref "R218")
@@ -1764,7 +1924,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "40")
 			(name "/FS1")
 			(node
 				(ref "U1")
@@ -1780,7 +1940,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "41")
 			(name "/FWD")
 			(node
 				(ref "U1")
@@ -1796,7 +1956,207 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "42")
+			(name "/GND_B")
+			(node
+				(ref "U401")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "U401")
+				(pin "10")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "U401")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "U401")
+				(pin "4")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "U401")
+				(pin "7")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "C401")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP10")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "/GND_T")
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "34")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "47")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U401")
+				(pin "13")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "E")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "C9")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C402")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C403")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R204")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D202")
+				(pin "1")
+				(pinfunction "K")
+				(pintype "passive")
+			)
+			(node
+				(ref "D205")
+				(pin "1")
+				(pinfunction "K")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP8")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J16")
+				(pin "3")
+				(pinfunction "Pin_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
 			(name "/HB_DRV")
 			(node
 				(ref "U201")
@@ -1812,7 +2172,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "45")
 			(name "/HB_LED")
 			(node
 				(ref "R217")
@@ -1828,7 +2188,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "46")
 			(name "/HB_T")
 			(node
 				(ref "U1")
@@ -1844,7 +2204,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "47")
 			(name "/HEARTBEAT")
 			(node
 				(ref "U201")
@@ -1866,7 +2226,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "48")
 			(name "/INPOS")
 			(node
 				(ref "U1")
@@ -1888,7 +2248,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "49")
 			(name "/INPOS_IN")
 			(node
 				(ref "R407")
@@ -1916,7 +2276,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "50")
 			(name "/INPOS_LED")
 			(node
 				(ref "R409")
@@ -1932,7 +2292,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "51")
 			(name "/ISP_MISO")
 			(node
 				(ref "U201")
@@ -1948,7 +2308,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "52")
 			(name "/ISP_MOSI")
 			(node
 				(ref "U201")
@@ -1964,7 +2324,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "53")
 			(name "/ISP_SCK")
 			(node
 				(ref "U201")
@@ -1980,7 +2340,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "54")
 			(name "/LIGHTS_B")
 			(node
 				(ref "Q1")
@@ -1996,7 +2356,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "55")
 			(name "/LIGHTS_TX")
 			(node
 				(ref "U1")
@@ -2012,7 +2372,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "56")
 			(name "/LIGHTS_TX_N")
 			(node
 				(ref "Q1")
@@ -2028,7 +2388,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "57")
 			(name "/LIGHTS_TX_P")
 			(node
 				(ref "R14")
@@ -2044,7 +2404,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "58")
 			(name "/LOOPB_IN")
 			(node
 				(ref "U201")
@@ -2060,7 +2420,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "59")
 			(name "/LOOPC_IN")
 			(node
 				(ref "U201")
@@ -2076,7 +2436,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "60")
 			(name "/LOOP_A")
 			(node
 				(ref "F201")
@@ -2092,7 +2452,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "61")
 			(name "/LOOP_B")
 			(node
 				(ref "R201")
@@ -2120,7 +2480,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "62")
 			(name "/LOOP_C")
 			(node
 				(ref "Q202")
@@ -2160,7 +2520,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "63")
 			(name "/LOOP_LED")
 			(node
 				(ref "R203")
@@ -2176,7 +2536,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "64")
 			(name "/MISO_J")
 			(node
 				(ref "J243")
@@ -2192,14 +2552,8 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "65")
 			(name "/NEUTRAL")
-			(node
-				(ref "R216")
-				(pin "1")
-				(pinfunction "~")
-				(pintype "passive")
-			)
 			(node
 				(ref "R7")
 				(pin "1")
@@ -2220,7 +2574,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "66")
 			(name "/NEUTRAL_3V3")
 			(node
 				(ref "U1")
@@ -2242,8 +2596,14 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "67")
 			(name "/NEUTRAL_J")
+			(node
+				(ref "R216")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
 			(node
 				(ref "JP3")
 				(pin "2")
@@ -2258,7 +2618,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "68")
 			(name "/Q1_B")
 			(node
 				(ref "Q201")
@@ -2280,7 +2640,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "69")
 			(name "/Q1_C")
 			(node
 				(ref "Q201")
@@ -2296,7 +2656,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "70")
 			(name "/Q2_B")
 			(node
 				(ref "Q202")
@@ -2318,7 +2678,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "71")
 			(name "/RESET_J")
 			(node
 				(ref "J243")
@@ -2334,7 +2694,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "72")
 			(name "/RESET_N")
 			(node
 				(ref "U201")
@@ -2356,12 +2716,12 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "73")
 			(name "/REV")
 			(node
 				(ref "U1")
-				(pin "25")
-				(pinfunction "33")
+				(pin "28")
+				(pinfunction "36")
 				(pintype "bidirectional")
 			)
 			(node
@@ -2372,7 +2732,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "74")
 			(name "/SAFE_LED")
 			(node
 				(ref "R212")
@@ -2388,7 +2748,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "75")
 			(name "/SAFE_OK")
 			(node
 				(ref "R213")
@@ -2404,7 +2764,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "76")
 			(name "/SAFE_OK_3V3")
 			(node
 				(ref "U1")
@@ -2426,7 +2786,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "77")
 			(name "/STEER_POT")
 			(node
 				(ref "U1")
@@ -2448,7 +2808,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "78")
 			(name "/STEER_WIPER")
 			(node
 				(ref "R16")
@@ -2470,7 +2830,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "79")
 			(name "/STEP")
 			(node
 				(ref "U1")
@@ -2492,7 +2852,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "80")
 			(name "/STEP_N")
 			(node
 				(ref "U401")
@@ -2508,7 +2868,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "81")
 			(name "/SUPPLY_SENSE")
 			(node
 				(ref "U1")
@@ -2530,7 +2890,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "82")
 			(name "/TEENSY_VIN")
 			(node
 				(ref "U1")
@@ -2546,7 +2906,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "83")
 			(name "/THROTTLE_PWM")
 			(node
 				(ref "U1")
@@ -2562,26 +2922,8 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "84")
 			(name "GND")
-			(node
-				(ref "U1")
-				(pin "1")
-				(pinfunction "GND")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U1")
-				(pin "34")
-				(pinfunction "GND")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U1")
-				(pin "47")
-				(pinfunction "GND")
-				(pintype "power_in")
-			)
 			(node
 				(ref "U201")
 				(pin "14")
@@ -2595,75 +2937,9 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U401")
-				(pin "1")
-				(pinfunction "~")
-				(pintype "input")
-			)
-			(node
-				(ref "U401")
-				(pin "10")
-				(pinfunction "~")
-				(pintype "input")
-			)
-			(node
-				(ref "U401")
-				(pin "13")
-				(pinfunction "~")
-				(pintype "input")
-			)
-			(node
-				(ref "U401")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "input")
-			)
-			(node
-				(ref "U401")
-				(pin "4")
-				(pinfunction "~")
-				(pintype "input")
-			)
-			(node
-				(ref "U401")
-				(pin "7")
-				(pinfunction "GND")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U3")
-				(pin "1")
-				(pinfunction "GND")
-				(pintype "power_in")
-			)
-			(node
-				(ref "Q1")
-				(pin "2")
-				(pinfunction "E")
-				(pintype "passive")
-			)
-			(node
-				(ref "U4")
-				(pin "2")
-				(pinfunction "GND")
-				(pintype "power_in")
-			)
-			(node
 				(ref "J243")
 				(pin "6")
 				(pinfunction "Pin_6")
-				(pintype "passive")
-			)
-			(node
-				(ref "C9")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "C6")
-				(pin "2")
-				(pinfunction "~")
 				(pintype "passive")
 			)
 			(node
@@ -2673,61 +2949,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C5")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "R17")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "C16")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
 				(ref "R19")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "C17")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "R11")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "C8")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "C401")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "C402")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "C403")
 				(pin "2")
 				(pinfunction "~")
 				(pintype "passive")
@@ -2757,12 +2979,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R204")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
 				(ref "C203")
 				(pin "2")
 				(pinfunction "~")
@@ -2787,45 +3003,21 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R6")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "R8")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
 				(ref "D204")
 				(pin "1")
 				(pinfunction "K")
 				(pintype "passive")
 			)
 			(node
-				(ref "D202")
+				(ref "JP8")
 				(pin "1")
-				(pinfunction "K")
+				(pinfunction "~")
 				(pintype "passive")
 			)
 			(node
-				(ref "D205")
+				(ref "JP10")
 				(pin "1")
-				(pinfunction "K")
-				(pintype "passive")
-			)
-			(node
-				(ref "J6")
-				(pin "2")
-				(pinfunction "Pin_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J16")
-				(pin "3")
-				(pinfunction "Pin_3")
+				(pinfunction "~")
 				(pintype "passive")
 			)
 			(node
@@ -2866,7 +3058,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "85")
 			(name "unconnected-(U1-0-Pad2)")
 			(node
 				(ref "U1")
@@ -2876,7 +3068,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "86")
 			(name "unconnected-(U1-1-Pad3)")
 			(node
 				(ref "U1")
@@ -2886,7 +3078,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "87")
 			(name "unconnected-(U1-10-Pad12)")
 			(node
 				(ref "U1")
@@ -2896,7 +3088,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "88")
 			(name "unconnected-(U1-12-Pad14)")
 			(node
 				(ref "U1")
@@ -2906,7 +3098,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "89")
 			(name "unconnected-(U1-21/A7-Pad43)")
 			(node
 				(ref "U1")
@@ -2916,7 +3108,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "90")
 			(name "unconnected-(U1-24-Pad16)")
 			(node
 				(ref "U1")
@@ -2926,7 +3118,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "91")
 			(name "unconnected-(U1-25-Pad17)")
 			(node
 				(ref "U1")
@@ -2936,7 +3128,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "92")
 			(name "unconnected-(U1-26-Pad18)")
 			(node
 				(ref "U1")
@@ -2946,7 +3138,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "93")
 			(name "unconnected-(U1-27-Pad19)")
 			(node
 				(ref "U1")
@@ -2956,7 +3148,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "94")
 			(name "unconnected-(U1-28-Pad20)")
 			(node
 				(ref "U1")
@@ -2966,7 +3158,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "95")
 			(name "unconnected-(U1-29-Pad21)")
 			(node
 				(ref "U1")
@@ -2976,7 +3168,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "96")
 			(name "unconnected-(U1-30-Pad22)")
 			(node
 				(ref "U1")
@@ -2986,7 +3178,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "97")
 			(name "unconnected-(U1-37-Pad29)")
 			(node
 				(ref "U1")
@@ -2996,7 +3188,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "98")
 			(name "unconnected-(U1-39-Pad31)")
 			(node
 				(ref "U1")
@@ -3006,7 +3198,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "99")
 			(name "unconnected-(U1-40-Pad32)")
 			(node
 				(ref "U1")
@@ -3016,7 +3208,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "100")
 			(name "unconnected-(U1-41-Pad33)")
 			(node
 				(ref "U1")
@@ -3026,7 +3218,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "101")
 			(name "unconnected-(U1-5-Pad7)")
 			(node
 				(ref "U1")
@@ -3036,7 +3228,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "102")
 			(name "unconnected-(U1-6-Pad8)")
 			(node
 				(ref "U1")
@@ -3046,7 +3238,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "103")
 			(name "unconnected-(U1-7-Pad9)")
 			(node
 				(ref "U1")
@@ -3056,7 +3248,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "104")
 			(name "unconnected-(U1-8-Pad10)")
 			(node
 				(ref "U1")
@@ -3066,7 +3258,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "105")
 			(name "unconnected-(U4-Vref-Pad5)")
 			(node
 				(ref "U4")
@@ -3076,7 +3268,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "106")
 			(name "unconnected-(U401-~-Pad3)")
 			(node
 				(ref "U401")

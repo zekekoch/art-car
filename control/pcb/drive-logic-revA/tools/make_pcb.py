@@ -185,7 +185,7 @@ LINK_LENGTHS = [2.54 * k for k in LINK_PITCHES]
 BENDY = set()                           # nets whose links are hand-cut insulated wire of any length and shape
 EDGE = 0.6
 # GND and +5V are searched at 0.4 mm, so they fit between pads, and then widened to WIDEN wherever there is room (below).
-WIDEN = {"GND": 0.8, "/+5V": 0.8}
+WIDEN = {"GND": 0.8, "/GND_T": 0.8, "/GND_B": 0.8, "/+5V": 0.8, "/+5V_I": 0.8, "/+5V_M": 0.8}
 NETW = {"/+5V_L": 0.8, "/+5V_F": 0.8}
 NETW.update(eval(os.environ.get("LOGIC_NETW", "{}")))
 
@@ -202,13 +202,20 @@ bot = {w: array("i", [0]) * (NX * NY) for w in WIDTHS}     # who may put a w-wid
 top = array("i", [0]) * (NX * NY)
 novia = bytearray(NX * NY)
 
-def stamp(m, n, x0, y0, x1, y1):
-    """Mark the rectangle (mm) as belonging to net n."""
+def stamp(m, n, x0, y0, x1, y1, r=0):
+    """Mark the rectangle (mm), grown by r with round corners, as belonging to net n."""
+    X0, Y0, X1, Y1 = x0, y0, x1, y1
+    x0, y0, x1, y1 = x0 - r, y0 - r, x1 + r, y1 + r
     ix0, ix1 = max(0, int(math.ceil(x0 / G - 1e-6))), min(NX - 1, int(math.floor(x1 / G + 1e-6)))
     iy0, iy1 = max(0, int(math.ceil(y0 / G - 1e-6))), min(NY - 1, int(math.floor(y1 / G + 1e-6)))
     for iy in range(iy0, iy1 + 1):
         base = iy * NX
+        dy = max(Y0 - iy * G, iy * G - Y1, 0)
         for i in range(base + ix0, base + ix1 + 1):
+            if r and dy:
+                dx = max(X0 - (i - base) * G, (i - base) * G - X1, 0)
+                if dx * dx + dy * dy > r * r + 1e-9:
+                    continue
             v = m[i]
             if v == 0:
                 m[i] = n
@@ -242,7 +249,7 @@ def stamp_seg(m, n, ax, ay, bx, by, r):
 def add_rect(n, x0, y0, x1, y1, on_top):
     for w, m in bot.items():
         r = CLR + w / 2 + EPS
-        stamp(m, n, x0 - r, y0 - r, x1 + r, y1 + r)
+        stamp(m, n, x0, y0, x1, y1, r)
     if on_top:
         r = CLR + WIRE / 2 + EPS
         stamp(top, n, x0 - r, y0 - r, x1 + r, y1 + r)
@@ -269,8 +276,12 @@ for ref, fp in fps.items():
         x0, y0, x1, y1 = (ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY)
         tht = pad.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH)
         if ref in HOLES:
-            x0, y0, x1, y1 = x - 3.3, y - 3.3, x + 3.3, y + 3.3       # room for an M3 screw head
-        add_rect(nid(pad.GetNetname()) if ref not in HOLES else -1, x0, y0, x1, y1, tht)
+            x0, y0, x1, y1 = x - 3.3, y - 3.3, x + 3.3, y + 3.3       # room for an M3 screw head (jrects.txt)
+        if ref in HOLES:                      # the head is round
+            for w, m in bot.items():
+                stamp(m, -1, x, y, x, y, 3.3 + CLR + w / 2)
+        else:
+            add_rect(nid(pad.GetNetname()), x0, y0, x1, y1, tht)
         padcell.setdefault((ref, pad.GetNumber()), (x, y))      # a WAGO pole has three pads; the first is its rear pin
     # wire links and their holes stay clear of parts
     bb = KC.bbox(fp)
@@ -417,6 +428,18 @@ for fp in fps.values():
                     v_ = mill_[iy * NX + ix]
                     mill_[iy * NX + ix] = n_ if v_ in (0, n_) else -1
 mill_.tofile(open(os.path.join(work, "mill.bin"), "wb"))
+with open(os.path.join(work, "jrects.txt"), "w") as f_:        # what a 0 ohm jumper has to keep clear of (router.c, jload)
+    for ref, fp in fps.items():
+        bb = KC.bbox(fp)
+        box = lambda b_: "%.3f %.3f %.3f %.3f" % (ToMM(b_.GetLeft()) - OX, ToMM(b_.GetTop()) - OY, ToMM(b_.GetRight()) - OX, ToMM(b_.GetBottom()) - OY)
+        if ref in HOLES:
+            x_, y_ = HOLES[ref]
+            f_.write("3 -1 %.3f %.3f %.3f %.3f\n" % (x_ - 3.3, y_ - 3.3, x_ + 3.3, y_ + 3.3))
+            continue
+        if fp.IsFlipped():
+            f_.write("2 -1 %s\n" % box(bb))
+        for pad in fp.Pads():
+            f_.write("%d %d %s\n" % (0 if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD else 1, nid(pad.GetNetname()), box(pad.GetBoundingBox())))
 with open(os.path.join(work, "pads.txt"), "w") as f_:          # every pad to be joined, for the router's rip-up pass
     for n_ in nets:
         for q_ in nets[n_]:
