@@ -1,5 +1,7 @@
 # Two-board drive controller: placement study
 
+**The Outputs board has since been laid out: `../drive-outputs-revA/README.md` is right wherever this study differs** (104 x 75 mm, the converter added, Sevcon throttle (J364) 2 pins, Spare command (J365) on the bottom edge, C303 electrolytic).
+
 **Status: placement study, 19 December 2026; connectors moved to the edges, steering (M4) moved to the Logic board and the link cut to 2 x 8 on 28 December 2026. Not drawn (no schematic) and not laid out (no routing).** Zeke asked for a layout to look at and a parts order to have at home by about 29 December. The board files get drawn after M5 rev B's bring-up, and after the throttle input (Sevcon pin 19) has been measured.
 
 The decisions behind this (two boards, Mini-Fit Jr., SOT-23 and SOD-123, filtered PWM throttle, latched IDC link) are in `../all-in-one-board-plan.md` and in the Decisions table on `project.html`.
@@ -57,7 +59,7 @@ The link is the one exception to "latch side out": the two J2 headers have the s
 ## Outputs board (M3 and M5)
 
 - **The split runs left to right** (Zeke, 28 December 2026): M3's block is as built, not turned, at the right, so its battery-side connectors are on the right edge. **The 4 mm isolation gap is straight**, top to bottom (the grey band): the two PhotoMOS relays (U305, U306) move onto the line of the isolator (U301) and its converter (PS301), which straddle it, with the ULN2003 and the LED resistors moved left with them. Everything right of the gap is the battery side, packed into one column with the throttle filter at its foot. The earlier versions turned M3 and ran the gap across the board, then used M3's stepped gap; both left battery-side board empty.
-- M5's driver sits bottom left, with M5's small parts packed by hand in a row above it and a column to its right. **Power** is on the top edge, logic side: Power in (J1, 2 x 2 Mini-Fit Jr.) with M1's D1 and D2 (MBR1045, still TO-220: they carry the brake current), D3 and C1 beside it, and To actuator motor (J533, 2-circuit Mini-Fit Jr.). See the power-in proposal below.
+- M5's driver sits bottom left, with M5's small parts packed by hand in a row above it and a column to its right. **Power** is on the top edge, logic side: Power in (J1, 2 x 2 Mini-Fit Jr.) with M1's D1 and D2 (MBR1045, still TO-220: they carry the brake current), D3 and C1 beside it, and To actuator motor (J533, 2-circuit Mini-Fit Jr.).
 - **Its own 3.3 V (U1, MCP1700T-3302E/TT, with C2 and C3, 1 µF):** made from +5V, so +3V3 does not cross the cable. It feeds U301's side 1 and M5's fault pull-up and LED (R508, R509) and sleep pull-up (R513), which took +3V3_SENS before. If it fails, U301 turns the throttle off (the F version's output goes low). TP503 is renamed 3V3.
 - Removed from M3: the MCP4725 socket (A1), the ISO1050 (U3) and its terminator (JP1, R6), the I2C pull-ups (R2, R3) and the CAN pins of the throttle connector, now 3 pins (J364: THROTTLE, ISO_GND, ISO_GND, as rev B's pins 1 to 3). Removed from M5: the pot connector and filter (now on the Logic board) and its BRAKE_POT test pin.
 - Swapped: U304 (ULN2003ADR, SOIC-16, owned), C303 (10 µF 1206), D501 and D502 (1N4148W), U301 (ISO7710FDR in the ISO1540's place).
@@ -66,26 +68,15 @@ The link is the one exception to "latch side out": the two J2 headers have the s
 
 A Teensy PWM pin at about 36.6 kHz (12-bit) drives U301 (ISO7710FDR; side 1 on the Outputs board's 3.3 V from U1, side 2 on ISO_5V). Its F version holds its output low when the input or side 1's power is lost. On the battery side: R330 10 k and C330 0.01 µF, then R331 100 k and C331 0.001 µF, about 1.6 kHz per stage; U307 (MCP6002, on ISO_5V, C332 0.1 µF) buffers it, and R332 330 Ω feeds THROTTLE (J364 pin 1). U307's second half is wired as a follower with its input to ISO_GND. Today's 0.50 V idle and 1.44 V full throttle are 10 % and 29 % duty at 5.00 V. With the buffer, the Sevcon's input resistance only matters if it is under a few hundred ohms; measure it anyway (Sevcon pin 19 to B−, key off).
 
-## Proposal, not yet decided: power in on the Outputs board
+## Power in and the 5 V converter: on the Outputs board (Zeke, 28 December 2026)
 
-The plan file had a brake-supply cable from the Logic board to the Outputs board. This layout puts Power in (J1), the two OR-ing diodes and the bulk capacitor on the Outputs board instead, next to the brake driver, and sends VM to M1's 5 V converter (U2, TSR 1-2450) over one link conductor. The brake current then never crosses between the boards, there is one power connector instead of three, and the converter's few hundred milliamps at most are inside one IDC conductor's 1 A. Zeke to confirm.
+Power in (J1), the two OR-ing diodes, the bulk capacitor and M1's 5 V converter (U2, TSR 1-2450) are on the Outputs board. The brake current never crosses between the boards, there is one power connector instead of three, and no 12 or 24 V reaches the Teensy's board. The Logic board gets +5V over the link, and a supply reading divided on the Outputs board.
 
 ## Link between the boards (J2 on each, 2 x 8, pin 1 to pin 1)
 
-Cut from 26 to 16 conductors on 28 December 2026: the pots and M4 Steering moved to the Logic board, the Outputs board makes its own 3.3 V, and VM needs one conductor, not two. The connector is a plain shrouded 2 x 8 box header (3M N2516-6002RB, about 28 x 9 mm) in place of the 2 x 13 with long latches (77 mm with the latches open), with a keyed IDC socket and strain relief on the cable.
+Cut from 26 to 16 conductors on 28 December 2026: the pots and M4 Steering moved to the Logic board and the Outputs board makes its own 3.3 V. The connector is a plain shrouded 2 x 8 box header (3M N2516-6002RB, about 28 x 9 mm) in place of the 2 x 13 with long latches (77 mm with the latches open), with a keyed IDC socket and strain relief on the cable.
 
-| Pin | Net | Pin | Net |
-|---|---|---|---|
-| 1 | VM | 2 | +5V |
-| 3 | GND | 4 | FS1 |
-| 5 | REV | 6 | FWD |
-| 7 | +5V_SAFE | 8 | THROTTLE_PWM |
-| 9 | GND | 10 | BRAKE_PWM |
-| 11 | BRAKE_DIR | 12 | BRAKE_FAULT |
-| 13 | APPLY | 14 | NEUTRAL |
-| 15 | GND | 16 | BRAKE_CS |
-
-11 signals, 2 supplies and 3 grounds. On a ribbon the wires run in pin order: a ground (pin 9) separates the Sevcon group from the brake group, and BRAKE_CS, the one analogue line, is the outside wire with a ground (pin 15) as its only neighbour, well away from the 36 kHz THROTTLE_PWM (pin 8).
+The pin table is in the Outputs board's README, [To Logic (J2)](../drive-outputs-revA/README.md#to-logic-j2). Its order was settled between the two layouts and replaces the one first proposed here.
 
 ## Parts order
 
@@ -95,8 +86,7 @@ Owned and reused: everything else on the five boards, including the MBR1045s, UL
 
 ## Still to do
 
-- Schematics for both boards, then routing; the placement here is a starting point for the generators.
-- Confirm or drop the power-in proposal.
+- The Logic board's schematic and routing.
 - Measure the throttle input's resistance (Sevcon pin 19 to B−, key off).
 - Measure the Bantam margin before routing (both boards leave about 13 mm a side on the blank, so this is no longer tight).
 - Count connector lengths per edge (Sizing, step 1, `../CLAUDE.md`) once the schematic fixes each connector.

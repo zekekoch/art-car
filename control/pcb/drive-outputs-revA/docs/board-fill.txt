@@ -1,0 +1,7 @@
+drive-outputs-revA.kicad_pcb: 104 x 75 mm, parts 2045 mm2, parts' share 26 %
+  empty margin: left 4.7, top 2.5, right 3.5, bottom 2.6 mm
+  at 25 % the parts would need 8181 mm2
+  share inside the parts' extent: 30 %
+  nearest neighbour: median 1.1 mm, widest 5.9 mm
+  note: further than 5 mm from any other part: J363 (5.9 to J366), J366 (5.2 to D301)
+  WARNING: closer than 1.5 mm: R501-R517 (0.7), JP504-R516 (0.7), R508-R509 (0.7), R513-U501 (0.9), JP501-R516 (0.9), R517-U501 (0.9), R510-U502 (1.0), D504-JP507 (1.0), U305-U306 (1.0), R502-R514 (1.1), R502-U501 (1.1), D504-R508 (1.1), R515-TP505 (1.1), R305-R332 (1.1), R503-R515 (1.1), D502-R514 (1.1), R508-R513 (1.1), R507-U502 (1.2), JP501-R502 (1.2), D503-JP507 (1.2), D501-R503 (1.3), JP509-U3 (1.4), JP510-R323 (1.4), C503-U502 (1.4), C5-C503 (1.5), C501-U501 (1.5), R513-U502 (1.5), R517-U502 (1.5)

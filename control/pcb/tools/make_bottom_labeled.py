@@ -113,12 +113,21 @@ def pin_text(fp, p):
     return "%s  %s" % (p.GetNumber(), pin_name(fp, p))
 
 
+def in_rows(pads, side):
+    """A connector with two rows of pins has pins behind one another as seen from the edge: group them."""
+    rows = {}
+    for p in pads:
+        q = p.GetPosition()
+        rows.setdefault(round((q.y if side in "LR" else q.x) / MM), {})[p.GetNumber()] = p
+    return [list(r.values()) for r in rows.values()]
+
+
 need = {"L": 0, "R": 0, "T": 0, "B": 0}
 for fp, pads in parts:
     if is_conn(fp.GetReference()) and pads:
         side = edge_of(pads)
         if side:
-            need[side] = max(need[side], max(len(pin_text(fp, p)) for p in pads) * 0.75 + 4)
+            need[side] = max(need[side], max(sum(len(pin_text(fp, p)) + 2 for p in row) - 2 for row in in_rows(pads, side)) * 0.75 + 4)
 ML, MR = max(8, need["L"] + 3), max(8, need["R"] + 3)
 MT, MB = max(13, need["T"] + 12), max(6, need["B"] + 6)
 for fp, pads in parts:                                 # room for connector titles on the left and right
@@ -314,22 +323,27 @@ for fp, pads in parts:
             text(*first_clear([(cx, min(q[1] for q in pbx) - 1.0, title, 1.4, "middle", 0),
                                (cx, max(q[3] for q in pbx) + 2.2, title, 1.4, "middle", 0)]))
             continue
+        used, longest = {}, 0                         # text already written on each row, for a connector with two rows of pins
         for x, y, p in uniq:
             col, s = colour(p.GetNetname()), pin_text(fp, p)
+            row = round(y if side in "LR" else x)
+            off = used.get(row, 0)                    # the pin behind is named further out, on the same line
+            used[row] = off + len(s) * 0.75 + 1.5
+            longest = max(longest, off + len(s) * 0.75)
             if side in "LR":
                 ex = ML - 1.5 if side == "L" else ML + W + 1.5
                 labels.append('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="0.15"/>' % (x, y, ex, y, col))
-                text(ex + (-0.6 if side == "L" else 0.6), y + 0.45, s, 1.3, anchor="end" if side == "L" else "start", fill=col)
+                text(ex + (-0.6 - off if side == "L" else 0.6 + off), y + 0.45, s, 1.3, anchor="end" if side == "L" else "start", fill=col)
             else:
                 ey = MT - 1.5 if side == "T" else MT + H + 1.5
                 labels.append('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="0.15"/>' % (x, y, x, ey, col))
-                text(x + 0.45, ey + (-0.6 if side == "T" else 0.6), s, 1.3, anchor="start" if side == "T" else "end", rot=-90, fill=col)
+                text(x + 0.45, ey + (-0.6 - off if side == "T" else 0.6 + off), s, 1.3, anchor="start" if side == "T" else "end", rot=-90, fill=col)
         if side in "LR":
             tx, anchor = (ML - 2.1, "end") if side == "L" else (ML + W + 2.1, "start")
             ys = [q[1] for q in uniq]
             text(*first_clear([(tx, min(ys) - 2.2, title, 1.5, anchor, 0), (tx, max(ys) + 3.4, title, 1.5, anchor, 0)]))
         else:
-            far = max(len(pin_text(fp, q[2])) for q in uniq) * 0.75 + 3.6
+            far = longest + 3.6
             base = MT - far if side == "T" else MT + H + far + 1.2
             step = -2.4 if side == "T" else 2.4
             text(*first_clear([(cx, base + step * k, title, 1.5, "middle", 0) for k in range(4)]))
