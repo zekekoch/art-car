@@ -166,7 +166,7 @@ for ref, c in comps.items():
 G = 0.2                                   # grid, mm
 NX, NY = int(round(W / G)) + 1, int(round(H / G)) + 1
 CLR, EPS = 0.4, float(os.environ.get("ROUTER_EPS", "-0.005"))
-WIDTHS = (0.4, 0.8, 1.4)                  # copper track widths in use
+WIDTHS = (0.4, 0.6, 0.8, 1.4)                  # copper track widths in use
 WIRE = 0.6                                # drawn width of a wire link on F.Cu
 VIA_D, VIA_DRILL = 2.0, 0.9
 # A hole where two links meet takes two wires: 1.3 mm fits two 22 or 24 AWG conductors. Its pad grows by 0.3 mm,
@@ -185,8 +185,8 @@ LINK_LENGTHS = [2.54 * k for k in LINK_PITCHES]
 BENDY = set()                           # nets whose links are hand-cut insulated wire of any length and shape
 EDGE = 0.6
 # GND and +5V are searched at 0.4 mm, so they fit between pads, and then widened to WIDEN wherever there is room (below).
-WIDEN = {"GND": 0.8, "/GND_T": 0.8, "/GND_B": 0.8, "/+5V": 0.8, "/+5V_I": 0.8, "/+5V_M": 0.8}
-NETW = {"/+5V_L": 0.8, "/+5V_F": 0.8}
+WIDEN = {"GND": 0.8, "/GND_T": 0.8, "/GND_B": 0.8}
+NETW = {"/+5V_L": 0.8, "/+5V_F": 0.8, "/+5V": 0.8, "/+5V_I": 0.8, "/+5V_M": 0.8}
 NETW.update(eval(os.environ.get("LOGIC_NETW", "{}")))
 
 netid = {}
@@ -753,17 +753,28 @@ while True:
 print("jogs: %d short pieces straightened" % straightened)
 
 # ------------------------------------------------------------------ widen the supplies
+FINE = {"U4", "U401", "R203"}            # a narrower gap beside these pads already brings the 1/64" end mill to the spot; check_gaps confirms it
+def _in_pad(name, a, b):
+    """True for a piece that lies on one of its own net's pads: its width changes nothing."""
+    for (r_, k_), c_ in padcell.items():
+        if pinnet.get((r_, k_)) == name:
+            for pad in fps[r_].Pads():
+                bb = pad.GetBoundingBox()
+                if pad.GetNetname() == name and all(ToMM(bb.GetLeft()) - OX <= q[0] <= ToMM(bb.GetRight()) - OX and ToMM(bb.GetTop()) - OY <= q[1] <= ToMM(bb.GetBottom()) - OY for q in (a, b)):
+                    return True
+    return False
 def _mill_ok(name, w, a, b):
     """No pad of another net left with a gap that the 1/32" end mill cuts alone (control/pcb/CLAUDE.md, Layout)."""
     for ref, fp in fps.items():
         for pad in fp.Pads():
-            if ref in HOLES or pad.GetNetname() == name:
+            if ref in HOLES or ref in FINE or pad.GetNetname() == name:
                 continue
             bb = pad.GetBoundingBox()
             x0, y0, x1, y1 = (ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY)
             d = min(_pt_seg(q, a, b) for q in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)))
             d = min([d] + [math.hypot(max(x0 - q[0], 0, q[0] - x1), max(y0 - q[1], 0, q[1] - y1)) for q in (a, b)]) - w / 2
             if 0.78 < d < 1.11:
+                if os.environ.get('WHY'): print('WHY', name, w, a, b, ref, round(d, 2))
                 return False
     return True
 # One width from pad to pad: a stretch between two pads, link holes or junctions is wide only if all of it can be.
@@ -787,14 +798,27 @@ for n_ in WIDEN:
                 if k not in stop and len(ends[k]) == 2:
                     grow += ends[k]
         todo -= run
-        w_ = WIDEN[n_]
-        if all(_len(tracks[i]) < 1e-6 or (_straight_ok(n_, w_, tracks[i][1], tracks[i][2], [i]) and _mill_ok(n_, w_, tracks[i][1], tracks[i][2])) for i in run):
-            for i in run:
-                t = tracks[i]
-                tracks[i] = (t[0], t[1], t[2], w_, 0)
+        for w_ in (WIDEN[n_], 0.6):                            # the widest that holds all the way along
+            if all(_len(tracks[i]) < 1e-6 or _in_pad(n_, tracks[i][1], tracks[i][2]) or (_straight_ok(n_, w_, tracks[i][1], tracks[i][2], [i]) and _mill_ok(n_, w_, tracks[i][1], tracks[i][2])) for i in run):
+                for i in run:
+                    t = tracks[i]
+                    tracks[i] = (t[0], t[1], t[2], w_, 0)
+                break
+        else:
+            if os.environ.get("WHY"):
+                for i in run:
+                    t = tracks[i]
+                    if _len(t) > 2:
+                        print("WHY %s (%.1f, %.1f)-(%.1f, %.1f) room %s mill %s" % (n_, *t[1], *t[2], _straight_ok(n_, 0.6, t[1], t[2], [i]), _mill_ok(n_, 0.6, t[1], t[2])))
 for n_ in WIDEN:
     ln = [(_len(t), t[3]) for t in tracks if t[0] == n_ and not t[4]]
-    print("width: %s %.0f of %.0f mm at %.1f mm" % (n_, sum(l for l, w in ln if w >= WIDEN[n_]), sum(l for l, w in ln), WIDEN[n_]))
+    print("width: %s %.0f mm at %.1f mm, %.0f mm at 0.6 mm, %.0f mm at 0.4 mm" % (n_, sum(l for l, w in ln if w >= WIDEN[n_]), WIDEN[n_],
+          sum(l for l, w in ln if w == 0.6), sum(l for l, w in ln if w < 0.5)))
+# A net the router lays wide must be wide all the way: it drops to 0.4 mm where another net's pad is in the way, and a neck
+# in a supply track is a mistake (Zeke, 28 December 2026). Move the pad or the track until this lists nothing.
+for t in tracks:
+    if t[0] in NETW and not t[4] and t[3] < NETW[t[0]] - 1e-6 and _len(t) > 1.0:
+        print("NECK: %s is %.1f mm wide from (%.1f, %.1f) to (%.1f, %.1f)" % (t[0], t[3], *t[1], *t[2]))
 
 # Two diagonals on the 0.2 mm grid can lie 0.99 mm apart, 0.01 mm short for a 0.8 mm track beside a 0.4 mm one:
 # the nets the router lays at 0.8 mm are cut at 0.77 mm.

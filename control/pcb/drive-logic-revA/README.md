@@ -78,7 +78,7 @@ The drawing is `docs/circuit.svg`. Each block is as on the board it came from, a
 
 ## Is one ribbon wire enough for the 5 V?
 
-An estimate; measure it at bring-up. The Teensy, CAN, LEDs and logic take a few hundred milliamps. The two 5 V feeds that leave the board, Control box (J6 pin 1) and To CL86T driver (J403 pin 1), each have a 0.5 A fuse, but the CL86T's inputs take tens of milliamps, and the control box is not designed yet. At a total of 0.7 A, about 200 mm of 28 AWG ribbon and the three ground wires drop about 0.1 V and this board's own 0.4 mm tracks about as much again. After D4 the Teensy then sees about 4.4 V, against the 3.6 V it needs. One IDC contact is rated 1 A. **If the control box needs more than about 0.3 A, give it its own 5 V.**
+An estimate; measure it at bring-up. The Teensy, CAN, LEDs and logic take a few hundred milliamps. The two 5 V feeds that leave the board, Control box (J6 pin 1) and To CL86T driver (J403 pin 1), each have a 0.5 A fuse, but the CL86T's inputs take tens of milliamps, and the control box is not designed yet. At a total of 0.7 A, about 200 mm of 28 AWG ribbon and the three ground wires drop about 0.1 V and this board's own tracks and jumpers about as much again. After D4 the Teensy then sees about 4.4 V, against the 3.6 V it needs. One IDC contact is rated 1 A. **If the control box needs more than about 0.3 A, give it its own 5 V.**
 
 ## 0 Ω jumpers
 
@@ -112,7 +112,7 @@ There are no wire links. The first layout had twelve, and M1, M2 and M4 had 25 b
 - **Top edge:** six connectors, 17 pins, and two mounting holes. **Left edge:** the Teensy's USB plug and To CL86T driver (J403). **Height:** 75 mm, to match the Outputs board with both J2 headers level.
 - **Blank:** fits a 4 x 5 in blank (101.6 x 127 mm) with the 115 mm side along the 127 mm side: 6 mm a side that way and 13.3 mm the other.
 - To Outputs (J2) sits 2 mm further in than in the placement study, for the three tracks that run down between it and the edge.
-- **Pads closer than 1.5 mm** (`docs/board-fill.txt`), the worst at 0.8 mm: JP9 beside the loop LED (D201) and the fault LED (D205), R407 to R408, and C203 to the ATtiny. The rest are 0.9 mm or more: the parts packed round the ATtiny (JP6, JP7, J243, R206, R210, R209, R213, Q201, Q202, JP3, JP4 and R208), the filters under the Teensy's pins (C16, C402, C403), C8 and C4, and +3V3 (TP3). They stay because the tracks between them fix the positions. Solder the surface-mount parts first.
+- **Pads closer than 1.5 mm** (`docs/board-fill.txt`), the worst at 0.7 to 0.8 mm: C16 to C17, R6 to R8 and R8 to C6 under the Teensy, JP9 beside the loop LED (D201) and the fault LED (D205), R407 to R408, and C203 to the ATtiny. The five under the Teensy stand side by side because each sits straight below its Teensy pin, and those are 2.54 mm apart (Zeke, 28 December 2026). The resistors above the Teensy (R13, R16, R18, R20, R5, R7) do the same but stand in two staggered rows, which keeps 1.5 mm. The rest are 0.9 mm or more: the parts packed round the ATtiny (JP6, JP7, J243, R206, R210, R209, R213, Q201, Q202, JP3, JP4 and R208), the filters under the Teensy's pins (C402, C403), C8, C4 and +3V3 (TP3). They stay because the tracks between them fix the positions. Solder the surface-mount parts first.
 
 ## Files
 
@@ -141,7 +141,7 @@ Done here, KiCad 7.0.11:
 - DRC (0.4 mm clearance): 0 unconnected pads, 0 clearance violations. Its 131 entries are 100 library notes, 23 silkscreen notes (a milled board has none), the six thin rings on J243 (Connectors), and two courtyard overlaps: R210 with R209 and with Q202, whose pads are 1.1 mm apart or more.
 - `tools/check_nets.py`: PASS. Every pin shared with M1, M2 and M4 is compared with that board's netlist (`docs/net-check.txt`). The Outputs board's own check compares the two J2 headers: PASS.
 - `../tools/check_gaps7.py`, a stand-in for `check_gaps.py`: 0 gaps.
-- Every track runs horizontally, vertically or at 45°, with rounded corners (Zeke, 28 December 2026: the first routing was "jagged" and seemed "kind of random"). Calculated resistance: To Outputs (J2 pin 12) to the Teensy's ground 0.23 Ω, and To Outputs (J2 pin 4) to D4 0.21 Ω, counting 0.02 Ω for each jumper. With wire links these were 0.22 and 0.17 Ω.
+- Every track runs horizontally, vertically or at 45°, with rounded corners (Zeke, 28 December 2026: the first routing was "jagged" and seemed "kind of random"). Calculated resistance: To Outputs (J2 pin 12) to the Teensy's ground 0.17 Ω, and To Outputs (J2 pin 4) to D4 0.17 Ω, counting 0.02 Ω for each jumper. The 5 V path is about 0.8 mm wide all the way, and its ground path 0.6 to 0.8 mm: an earlier version went down to 0.4 mm in places (Zeke, 28 December 2026: "seems like a mistake").
 - One tree per net, no loops, no arcs in the copper file.
 
 Not done, needs the Mac (KiCad 10): ERC, DRC against the schematic, `check_gaps.py --strict`, `docs/erc-report.txt` and `docs/schematic.pdf`.
