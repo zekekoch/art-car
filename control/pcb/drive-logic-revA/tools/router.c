@@ -433,6 +433,179 @@ static int lns(int *ids, int ni, Net *proto, double secs, int open) {
     if (open == 0) { for (int l = 0; l < MAXW + 3; l++) memset(mask[l], 0, sizeof(M128) * SZ); for (int i = 0; i < ni; i++) rstamp(&rn[ids[i]], 1); }
     DEAR = 0; fprintf(stderr, "lns done: %d open, %d tries, %d kept\n", open, tries, kept); return open;
 }
+/* ---- tidy: a finished board laid again for looks, the way a person would draw it: horizontal, vertical and 45 degree
+   runs, few bends, no short jogs, wire links square to the board. The search carries the direction it is going in, so a
+   bend has a price. One try takes up the copper of one to four nets near an untidy spot and lays it again; the result
+   stays if the board got tidier, or a little worse while the walk is still warm. Nothing is ever left open. ---- */
+static const int ANG[8] = {0, 4, 2, 6, 1, 7, 3, 5};
+static double BEND = 350, bendx = 1, dirw[8]; static int32_t *mill;      /* mill: cells where a track leaves the end mill a gap it cuts alone */
+static double *bd; static int *bp, *bg, bcur;
+static int turn(int a, int b) { int d = abs(ANG[a] - ANG[b]); return d > 4 ? 8 - d : d; }        /* in steps of 45 degrees */
+static const double TURN[5] = {0, 1, 2.2, 1e9, 1e9};
+static int *tg, ntg;
+static int wx, wy, wr = -1;                       /* the window of this try; -1: the whole board */
+#define NEARW(c_, m_) (abs((c_) % NX - wx) <= wr + (m_) && abs((c_) / NX - wy) <= wr + (m_))
+/* how far each cell is from the target, bends left out: a lower bound that makes the search go straight there. Settled
+   outwards from the target until the source is met; everything further counts as that far. With wire links allowed the
+   copper in the way does not bound anything, so only the plain distance is used. */
+static double *hd, hfar; static int *hg, hcur, *sg, scur; static uint8_t *hs;
+#define HV(c_) (hs[c_] && hg[c_] == hcur ? hd[c_] : hfar)
+static int reach(Net *n, int *src, int nsrc, int hardmode, int links) {
+    M128 bit = (M128)1 << n->id; hcur++; scur++; hn = 0; hfar = 1e18;
+    for (int k = 0; k < nsrc; k++) sg[src[k]] = scur;
+    for (int k = 0; k < ntg; k++) { int c = tg[k]; if (hg[c] == hcur || (wr >= 0 && !NEARW(c, 1))) continue; hg[c] = hcur; hd[c] = 0; hs[c] = 0; hpush(0, c); }
+    while (hn) {
+        HN h = hpop(); int c = h.u; if (hs[c] || h.f > hd[c] + 1e-9) continue; if (h.f > hfar) break; hs[c] = 1;
+        if (sg[c] == scur && hfar > 1e17) hfar = h.f + 120;
+        int ux = c % NX, uy = c / NX; double here = links ? 1 : (1 + PRES * others(n->wc, c, bit)) * (mill[c] && mill[c] != n->id ? 3 : 1);
+        for (int k = 0; k < 8; k++) { int x = ux + DX[k], y = uy + DY[k]; if (x < 0 || y < 0 || x >= NX || y >= NY) continue; int j = y * NX + x;
+            if ((hg[j] == hcur && hs[j]) || (wr >= 0 && !NEARW(j, 1))) continue;
+            if (!links && (!hard_ok(n, 0, j) || (hardmode && others(n->wc, j, bit)))) continue;
+            double nd = h.f + (k < 4 ? 10.0 : 14.1) * here; if (hg[j] != hcur || nd < hd[j] - 1e-9) { hg[j] = hcur; hs[j] = 0; hd[j] = nd; hpush(nd, j); } }
+    }
+    if (hfar > 1e17) return 0; hfar -= 120; hn = 0; return 1;      /* never met: there is no way */
+}
+/* tracks that run together sit at one pitch: a cell right beside another net's clearance is a little cheaper */
+static double HUG = 0.9;
+static inline double hug(Net *n, int c, M128 bit) {
+    M128 *m = mask[n->wc]; int y = c / NX; if (y < 1 || y >= NY - 1) return 1;
+    return ((m[c - 1] | m[c + 1] | m[c - NX] | m[c + NX]) & ~bit) && !(m[c] & ~bit) ? HUG : 1; }
+static int bstar(Net *n, int *src, int nsrc, int *out, int *nout, int hardmode, int links, double limit) {
+    if (!reach(n, src, nsrc, hardmode, links)) return 0;
+    M128 bit = (M128)1 << n->id; bcur++; hn = 0;                /* states: 0-7 copper going that way, 8 copper just begun, 9 first hole, 10 far hole */
+    for (int k = 0; k < nsrc; k++) { int u = src[k] + 8 * SZ; if (bg[u] == bcur || (wr >= 0 && !NEARW(src[k], 1))) continue; bg[u] = bcur; bd[u] = 0; bp[u] = -1; hpush(1.15 * HV(src[k]), u); }
+    #define RELAX(v_, nd_, c_) { int v__ = (v_); double nd__ = (nd_); if (bg[v__] != bcur || nd__ < bd[v__] - 1e-9) { bg[v__] = bcur; bd[v__] = nd__; bp[v__] = u; hpush(nd__ + 1.15 * HV(c_), v__); } }
+    while (hn) {
+        HN h = hpop(); if (h.f > limit) return 0; int u = h.u, st = u / SZ, c = u % SZ; double d = bd[u];
+        if (h.f > d + 1.15 * HV(c) + 1e-6) continue;
+        if (st < 9 && tgtgen[c] == tgtcur) { int k = 0; for (int v = u; v >= 0; v = bp[v]) { int s = v / SZ; out[k++] = v % SZ + (s >= 9 ? SZ : 0); } *nout = k; return 1; }
+        int ux = c % NX, uy = c / NX;
+        if (st == 9) {
+            for (int k = 0; k < NDIR; k++) { int li = 0, wk = 0;
+                for (int s = 1; li < NLEN; s++) {
+                    int x = ux + (int)lround(s * rux[k]), y = uy + (int)lround(s * ruy[k]); if (x < 0 || y < 0 || x >= NX || y >= NY) break;
+                    int j = y * NX + x; if (!hard_ok(n, 1, j)) break;
+                    if (others(MT, j, bit)) { if (hardmode) break; wk = 1; }
+                    while (li < NLEN && jstep[li] < s) li++;
+                    if (li < NLEN && jstep[li] == s) { int tx = ux + jdx[k][li], ty = uy + jdy[k][li];
+                        if (jok[k][li] && tx >= 0 && ty >= 0 && tx < NX && ty < NY) { int t = ty * NX + tx, pv;
+                            if (via_ok(n, t) && hard_ok(n, 0, t) && hard_ok(n, 1, t) && (!(pv = probe_v(t, bit)) || !hardmode))
+                                RELAX(t + 10 * SZ, d + 10.0 * TOP_MULT * LEN[li] / G + (k * 4 % NDIR ? 8 * BEND : 0) + 80.0 * PRES * (pv + wk), t) } } } }
+            continue;
+        }
+        if (st == 10) { RELAX(c + 8 * SZ, d + VIA_COST, c) continue; }
+        for (int k = 0; k < 8; k++) {
+            int tn = st == 8 ? 0 : turn(st, k); if (tn > 2) continue;
+            int x = ux + DX[k], y = uy + DY[k]; if (x < 0 || y < 0 || x >= NX || y >= NY) continue;
+            int j = y * NX + x, ok; if (wr >= 0 && !NEARW(j, 1)) continue; ok = hard_ok(n, 0, j); if (!ok) continue;
+            if (k >= 4 && (!hard_ok(n, 0, uy * NX + x) || !hard_ok(n, 0, y * NX + ux))) continue;
+            int K = others(n->wc, j, bit); if (hardmode && K) continue;
+            double step = (k < 4 ? 10.0 : 14.1) * dirw[k] * (mill[j] && mill[j] != n->id ? 3 : 1) * hug(n, j, bit);
+            RELAX(j + k * SZ, d + step * (1 + PRES * K) + (ok == 2 ? NECK : 0) + TURN[tn] * BEND * bendx, j)
+        }
+        if (links && !((ux | uy) & 1) && via_ok(n, c) && hard_ok(n, 1, c)) { int K = probe_v(c, bit); if (!(hardmode && K)) RELAX(c + 9 * SZ, d + VIA_COST + 80.0 * PRES * K, c) }
+    }
+    return 0;
+}
+static uint8_t *arm, *isv; static int *touchc, untidy[4096], nun;
+/* what a net costs to look at: length, bends, jogs, acute joints, crooked links. where = 1 notes the untidy cells. */
+static double tcost(RNet *r, int where) {
+    double c = 0; int nt = 0, ho[512], nh = 0; Net hn_ = as_net(r); M128 hb = (M128)1 << r->id;
+    #define T_(q) { if (!arm[q] && !isv[q]) touchc[nt++] = q; }
+    for (int p = 0; p < r->npad; p++) { T_(r->pad[p]) isv[r->pad[p]] |= 1; }
+    for (int i = 0; i + 1 < r->np; i++) { int a = r->path[i], b = r->path[i + 1]; if (a < 0 || b < 0) continue; int ca = a % SZ, cb = b % SZ;
+        if (a / SZ != b / SZ) { c += VIA_COST; T_(ca) isv[ca] |= 2; if (nh < 512) ho[nh++] = ca; continue; }
+        int dx = cb % NX - ca % NX, dy = cb / NX - ca / NX;
+        if (a >= SZ) { double L = hypot(dx, dy); c += 10 * TOP_MULT * L; int ax = abs(dx), ay = abs(dy), mn = ax < ay ? ax : ay; if (mn) { c += abs(ax - ay) <= 1 ? 8 * BEND : 16 * BEND; if (where && nun < 4096) untidy[nun++] = ca; } continue; }
+        int k, sx = (dx > 0) - (dx < 0), sy = (dy > 0) - (dy < 0), m = abs(dx) > abs(dy) ? abs(dx) : abs(dy); if (!m) continue;
+        for (k = 0; k < 8; k++) if (DX[k] == sx && DY[k] == sy) break;
+        int op; for (op = 0; op < 8; op++) if (DX[op] == -sx && DY[op] == -sy) break;
+        for (int s = 0; s < m; s++) { int q = ca + s * (sx + sy * NX), z = q + sx + sy * NX; T_(q) if (!(arm[q] >> k & 1)) { c += (k < 4 ? 10.0 : 14.1) * (mill[q] && mill[q] != r->id ? 3 : 1) * hug(&hn_, z, hb); if (hard_ok(&nets[0], 0, q) == 0 && r->wc && hard[r->wc][q] && hard[r->wc][q] != r->id) c += NECK; }
+            arm[q] |= 1 << k; T_(z) arm[z] |= 1 << op; } }
+    for (int i = 0; i < nh; i++) for (int j = 0; j < i; j++) { double x = (ho[i] % NX - ho[j] % NX) * G, y = (ho[i] / NX - ho[j] / NX) * G; if (x * x + y * y < 2.4 * 2.4 - 1e-6) c += 3 * VIA_COST; }
+    for (int i = 0; i < nt; i++) { int q = touchc[i], m = arm[q], na = __builtin_popcount(m); double add = 0; if (isv[q] || na < 2) continue;
+        int a[8], n = 0; for (int k = 0; k < 8; k++) if (m >> k & 1) a[n++] = k;
+        if (na == 2) { int t = turn(a[0], a[1]); if (t == 4) continue; add = t == 3 ? BEND : t == 2 ? 2.2 * BEND : 6 * BEND;
+            for (int s = 0; s < 2; s++) { int z = q, k = a[s]; for (int l = 1; l < 7; l++) { z += DX[k] + DY[k] * NX; if (isv[z]) break; int mz = arm[z], n2 = __builtin_popcount(mz); if (n2 > 2) break; if (!(mz >> k & 1)) { add += 0.9 * BEND * (7 - l) / 6; break; } } } }
+        else { int opp = 0, ac = 0; for (int x = 0; x < n; x++) for (int y = 0; y < x; y++) { int t = turn(a[x], a[y]); opp |= t == 4; ac += t == 1; } add = (opp ? 0.2 : 1.5) * BEND + ac * 0.7 * BEND; }
+        c += add; if (where && add > 0.5 * BEND && nun < 4096) untidy[nun++] = q; }
+    for (int i = 0; i < nt; i++) arm[touchc[i]] = isv[touchc[i]] = 0;
+    return c;
+}
+static int tjoin(RNet *r, Net *proto, int hardmode, int pick, int links, double limit) {
+    static int st[12000], en[12000]; int ns, g = groups(r, st, en, &ns); if (g < 2) return 1;
+    int root = fnd(pick % r->npad), nsrc = 0; tgtcur++; bx0 = by0 = 1 << 20; bx1 = by1 = -1; ntg = 0;
+    for (int p = 0; p < r->npad; p++) if (fnd(p) == root) srcbuf[nsrc++] = r->pad[p]; else tg[ntg++] = r->pad[p];
+    for (int s = 0; s < ns; s++) { int in = fnd(r->npad + s) == root; for (int i = st[s]; i < en[s]; i++) if (r->path[i] < SZ) { if (in) srcbuf[nsrc++] = r->path[i]; else tg[ntg++] = r->path[i]; } }
+    for (int k = 0; k < ntg; k++) tgtgen[tg[k]] = tgtcur;
+    int cnt = 0; multi = 1; int ok = bstar(proto, srcbuf, nsrc, tmp, &cnt, hardmode, links, limit); multi = 0; if (!ok) return 0;
+    if (r->np + cnt + 2 > r->cap) { r->cap = 2 * (r->np + cnt + 2); r->path = realloc(r->path, sizeof(int) * r->cap); }
+    for (int k = cnt - 1; k >= 0; k--) r->path[r->np++] = tmp[k]; r->path[r->np++] = -1; return 1;
+}
+/* take up the copper of r inside the window and leave the rest. Where a track is cut, its end stands as a pad for the
+   length of the try, so the old copper outside is what the new copper has to meet. */
+/* mark or clear a net's copper. In a window only the copper there changes: clear that, and mark again everything whose
+   marks can reach into what was cleared. */
+static void wstamp(RNet *r, int set) {
+    if (wr < 0) { rstamp(r, set); return; }
+    Net n = as_net(r); M128 bit = (M128)1 << n.id; int buf[2];
+    for (int k = 0; k < n.np; k++) { int u = n.path[k]; if (u < 0) continue; int l = u / SZ, c = u % SZ, t = k + 1 < n.np ? n.path[k + 1] : -1;
+        if (t >= 0 && (l || t / SZ != l)) { if (set) { Net m = n; buf[0] = u; buf[1] = t; m.path = buf; m.np = 2; stamp_net(&m, 1); } }
+        else if (!l && NEARW(c, set ? 34 : 2)) stamp_cell(&n, 0, c, bit, set); }
+}
+static void window(RNet *r, int ax, int ay, int R) {
+    static int *o_, ocap; int o = 0; if (ocap < 4 * r->np + 16) o_ = realloc(o_, sizeof(int) * (ocap = 8 * r->np + 16));
+    #define INW(i_) (r->path[i_] < SZ && abs(r->path[i_] % NX - ax) <= R && abs(r->path[i_] / NX - ay) <= R && !(i_ && r->path[i_ - 1] >= SZ) && !(i_ + 1 < r->np && r->path[i_ + 1] >= SZ))
+    int was = 0, n0 = r->npad;                    /* was: 0 nothing before, 1 kept, 2 taken up */
+    for (int i = 0; i < r->np; i++) { int v = r->path[i]; if (v < 0) { if (was == 1) o_[o++] = -1; was = 0; continue; }
+        if (INW(i)) { if (was == 1) { if (r->npad < 64) r->pad[r->npad++] = r->path[i - 1] % SZ; o_[o++] = -1; } was = 2; }
+        else { if (was == 2 && r->npad < 64) r->pad[r->npad++] = v % SZ; o_[o++] = v; was = 1; } }
+    if (r->npad == 64) { r->npad = n0; return; }  /* too many ends: leave this net be */
+    if (o > r->cap) { r->cap = o + 4096; r->path = realloc(r->path, 4 * r->cap); } memcpy(r->path, o_, 4 * o); r->np = o;
+}
+static void tidy(int *ids, int ni, Net *proto, double secs, const char *dir) {
+    double t0 = clock() / (double)CLOCKS_PER_SEC; int tries = 0, kept = 0; static RNet back[128], top_[128]; double cn[128], cost = 0, via0 = VIA_COST;
+    bd = malloc(sizeof(double) * 11 * SZ); bp = malloc(sizeof(int) * 11 * SZ); bg = calloc(11 * SZ, sizeof(int)); arm = calloc(SZ, 1); isv = calloc(SZ, 1); touchc = malloc(sizeof(int) * SZ);
+    hd = malloc(sizeof(double) * SZ); hg = calloc(SZ, sizeof(int)); sg = calloc(SZ, sizeof(int)); hs = calloc(SZ, 1); tg = malloc(sizeof(int) * 6 * SZ);
+    mill = readi32(dir, "mill.bin"); if (getenv("ROUTER_BEND")) BEND = atof(getenv("ROUTER_BEND")); if (getenv("ROUTER_HUG")) HUG = atof(getenv("ROUTER_HUG")); PRES = 0; DEAR = 0;
+    for (int i = 0; i < ni; i++) { if (ngr(&rn[ids[i]]) > 1) { fprintf(stderr, "tidy: %s is not finished\n", rn[ids[i]].name); return; } cost += cn[i] = tcost(&rn[ids[i]], 0); }
+    double ctop, start = cost, warm = getenv("ROUTER_TEMP") ? atof(getenv("ROUTER_TEMP")) : 1.0; KEEP_TOP()
+    int slot[128]; for (int i = 0; i < ni; i++) slot[ids[i]] = i;
+    for (;;) {
+        double f = (clock() / (double)CLOCKS_PER_SEC - t0) / secs; if (f >= 1) break; double T = BEND * warm * pow(1 - f, 2) + 1; tries++;
+        M128 touched = 0; bendx = 0.4 * pow(6, frnd()); for (int k = 0; k < 8; k++) dirw[k] = 1 + 0.02 * frnd();
+        nun = 0; int p = rand() % ni, tr = 0, lkm = rand() % (getenv("ROUTER_LINKS") ? 4 : 40) == 0, slant = frnd() < 0.8; do { p = rand() % ni; if (lkm) { int l = 0; for (int k = 0; k < rn[ids[p]].np; k++) { int a = rn[ids[p]].path[k], b = k + 1 < rn[ids[p]].np ? rn[ids[p]].path[k + 1] : -1; if (a >= SZ && b >= SZ && (!slant || (a % NX != b % NX && a / NX != b / NX))) l = 1; } if (!l) { tr--; continue; } } tcost(&rn[ids[p]], 1); } while (!nun && ++tr < 20 && tr > -2000); if (!nun) break;
+        int at = untidy[rand() % nun], ax = at % NX, ay = at / NX, R = 6 + rand() % 50, want = rand() % 4; int lkmove = lkm, win = !lkmove && frnd() < 0.99, links = lkmove, npad0[128]; for (int i = 0; i < ni; i++) npad0[i] = rn[ids[i]].npad; if (!win) R = 4 + rand() % 20; VIA_COST = via0;
+        wx = ax; wy = ay; wr = win ? R : -1; int pick[128], np_ = 0; pick[np_++] = ids[p];
+        for (int t = 0; t < 12 && np_ <= want; t++) { int x = ax + rand() % (2 * R + 1) - R, y = ay + rand() % (2 * R + 1) - R; if (x < 0 || y < 0 || x >= NX || y >= NY) continue;
+            M128 m = mask[0][y * NX + x]; int w[128], nw = 0; for (int j = 0; j < 128; j++) if (m >> j & 1 && rn[j].id) w[nw++] = j; if (!nw) continue; int j = w[rand() % nw], dup = 0; for (int i = 0; i < np_; i++) dup |= pick[i] == j; if (!dup) pick[np_++] = j; }
+        for (int i = 0; i < np_; i++) { RNet *r = &rn[pick[i]]; TOUCH(r) wstamp(r, 0); if (win) { window(r, ax, ay, R); ngr(r); wstamp(r, 1); continue; }
+            static char drop[12000]; int ns = segs(r, st_, en_), all = frnd() < 0.15;
+            for (int s = 0; s < ns; s++) { int lk = 0, nr = 0; for (int k = st_[s]; k < en_[s]; k++) { int q = r->path[k] % SZ; if (r->path[k] >= SZ) lk = 1; if (abs(q % NX - ax) <= R && abs(q / NX - ay) <= R) nr = 1; } drop[s] = all || nr || (lkm && lk && r->id == ids[p]) || frnd() < 0.1; }
+            rkeep(r, st_, en_, ns, drop); ngr(r); wstamp(r, 1); }
+        double lim = win ? 80.0 * R + 8 * BEND * bendx : 3 * via0 + 20000, pen = 3 * pow(10, frnd()); int bad = 0;
+        for (int i = np_ - 1; i > 0; i--) { int j = rand() % (i + 1), t = pick[i]; pick[i] = pick[j]; pick[j] = t; }
+        for (int lev = 0; lev < 40 && !bad; lev++) {              /* join one open net; whatever it has to push aside is laid again after it */
+            int cand[128], nc = 0; for (int i = 0; i < ni; i++) if ((touched >> ids[i] & 1) && ngr(&rn[ids[i]]) > 1) cand[nc++] = ids[i]; if (!nc) break;
+            if (nc > 7 || lev == 39) { bad = 1; break; }
+            RNet *r = &rn[cand[rand() % nc]]; wstamp(r, 0); int soft = win ? 0 : lev < 14 && frnd() < 0.5; PRES = soft ? pen * (1 + lev * 0.3) : 0;
+            if (!tjoin(r, &proto[r->id], !soft, rand(), links, lim) && (soft || win || !(PRES = pen, soft = 1, tjoin(r, &proto[r->id], 0, rand(), links || lev > 3, 2 * lim)))) { wstamp(r, 1); bad = 1; break; }
+            M128 hit = soft ? crossed(r) : 0; wstamp(r, 1); PRES = 0;
+            for (int j = 0; j < 128; j++) if (hit >> j & 1) { TOUCH(&rn[j]) cut_by(&rn[j], (M128)1 << r->id); }
+        }
+        for (int i = 0; i < ni; i++) if (rn[ids[i]].npad != npad0[i]) { RNet *r = &rn[ids[i]]; wstamp(r, 0); r->npad = npad0[i]; if (!bad && ngr(r) > 1) bad = 1; wstamp(r, 1); }
+        double c = cost, nc_[128];
+        if (!bad) for (int i = 0; i < ni; i++) if (touched >> ids[i] & 1) { nc_[i] = tcost(&rn[ids[i]], 0); c += nc_[i] - cn[i]; }
+        if (!bad && (c <= cost || frnd() < exp((cost - c) / T))) { if (c != cost) kept++; cost = c; for (int i = 0; i < ni; i++) if (touched >> ids[i] & 1) cn[i] = nc_[i]; if (cost < ctop - 1) KEEP_TOP() }
+        else { for (int i = 0; i < ni; i++) { RNet *r = &rn[ids[i]]; if (touched >> r->id & 1) wstamp(r, 0); }
+            for (int i = 0; i < ni; i++) { RNet *r = &rn[ids[i]]; if (touched >> r->id & 1) { RNet *b = &back[r->id]; if (b->np > r->cap) { r->cap = b->np + 4096; r->path = realloc(r->path, 4 * r->cap); } memcpy(r->path, b->path, 4 * b->np); r->np = b->np; wstamp(r, 1); } } }
+    }
+    for (int i = 0; i < ni; i++) { RNet *r = &rn[ids[i]], *b = &top_[ids[i]]; if (b->np > r->cap) { r->cap = b->np + 4096; r->path = realloc(r->path, 4 * r->cap); } memcpy(r->path, b->path, 4 * b->np); r->np = b->np; }
+    wr = -1;
+    for (int l = 0; l < MAXW + 3; l++) memset(mask[l], 0, sizeof(M128) * SZ); for (int i = 0; i < ni; i++) rstamp(&rn[ids[i]], 1);
+    VIA_COST = via0; nun = 0; double chk = 0; for (int i = 0; i < ni; i++) chk += tcost(&rn[ids[i]], 1);
+    fprintf(stderr, "tidy: %.0f to %.0f (%.0f), %d untidy spots, %d tries, %d kept\n", start, ctop, chk, nun, tries, kept);
+}
 static void ripup(double secs, const char *dir) {
     static int ids[128], q[1 << 20], inq[128]; int ni = 0, qh = 0, qt = 0; static Net proto[128]; static int st[12000], en[12000]; int ns;
     char p[1024]; snprintf(p, sizeof p, "%s/pads.txt", dir); FILE *f = fopen(p, "r"); int id, wc, c; char nm[64];
@@ -519,6 +692,7 @@ static void ripup(double secs, const char *dir) {
     for (int l = 0; l < MAXW + 3; l++) memset(mask[l], 0, sizeof(M128) * SZ);
     for (int i = 0; i < ni; i++) { RNet *r = &rn[ids[i]], *b = &keepn[ids[i]]; r->path = realloc(r->path, 4 * (b->np + 4096)); r->cap = b->np + 4096; memcpy(r->path, b->path, 4 * b->np); r->np = b->np; rstamp(r, 1); }
     if (getenv("ROUTER_LNS")) lns(ids, ni, proto, atof(getenv("ROUTER_LNS")), gbest);
+    if (getenv("ROUTER_TIDY")) tidy(ids, ni, proto, atof(getenv("ROUTER_TIDY")), dir);
     for (int l = 0; l < 2; l++) memset(hist[l], 0, sizeof(float) * SZ);
     double before = 0, after = 0; for (int i = 0; i < ni; i++) before += rcost(&rn[ids[i]]);
     for (int pass = 0; pass < (getenv("ROUTER_POLISH") ? atoi(getenv("ROUTER_POLISH")) : 3); pass++) for (int i = 0; i < ni; i++) {

@@ -3,7 +3,7 @@
 #   tools/search_routes.sh [rounds] [seconds per round]      (default 8 rounds of 60 s, on 4 cores)
 # Each round starts four searches from the best routing so far with different random seeds (router.c, lns) and keeps
 # the best: fewest open connections first, then the lowest cost (track length plus a charge for every wire link hole).
-# It starts from tools/routes.txt, or from nothing if that file is missing. Then run tools/build.sh.
+# It starts from tools/routes.txt, or from nothing if that file is missing. Then run tools/tidy_routes.sh and tools/build.sh.
 G="$(cd "$(dirname "$0")" && pwd)"; P="$(cd "$G/.." && pwd)"
 export KICAD_SYMBOL_DIR=${KICAD_SYMBOL_DIR:-/usr/share/kicad/symbols} KICAD_FOOTPRINT_DIR=${KICAD_FOOTPRINT_DIR:-/usr/share/kicad/footprints}
 KPY=${KICAD_PYTHON:-/usr/bin/python3}

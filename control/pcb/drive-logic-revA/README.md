@@ -102,20 +102,20 @@ Twelve, against 25 on M1, M2 and M4 together. Each is one straight kit jumper (2
 
 | Link | Net | From | To | Jumper |
 |---|---|---|---|---|
-| L1 | HEARTBEAT | 72.4, 29.2 | 79.0, 25.4 | 3 pitches, the 7 mm jumper |
+| L1 | +5V | 81.6, 14.0 | 81.6, 31.8 | 7 pitches, the 17 mm jumper |
 | L2 | GND | 7.6, 28.0 | 15.2, 28.0 | 3 pitches, the 7 mm jumper |
-| L3 | APPLY | 78.0, 28.8 | 78.0, 49.2 | 8 pitches, the 20 mm jumper |
-| L4 | NEUTRAL | 80.8, 34.4 | 80.8, 52.2 | 7 pitches, the 17 mm jumper |
+| L3 | APPLY | 77.6, 29.6 | 77.6, 50.0 | 8 pitches, the 20 mm jumper |
+| L4 | NEUTRAL | 81.2, 35.6 | 81.2, 50.8 | 6 pitches, the 15 mm jumper |
 | L5 | +5V_SAFE | 98.4, 36.8 | 88.2, 54.4 | 8 pitches, the 20 mm jumper |
 | L6 | GND | 6.4, 43.2 | 11.6, 62.8 | 8 pitches, the 20 mm jumper |
 | L7 | BRAKE_FAULT | 97.2, 52.0 | 92.8, 54.6 | 2 pitches, the 5 mm jumper |
-| L8 | APPLY | 76.8, 52.8 | 76.8, 65.4 | 5 pitches, the 12 mm jumper |
-| L9 | NEUTRAL | 83.2, 53.8 | 80.0, 68.6 | 6 pitches, the 15 mm jumper |
+| L8 | APPLY | 77.6, 53.0 | 77.6, 65.6 | 5 pitches, the 12 mm jumper |
+| L9 | NEUTRAL | 81.2, 53.6 | 81.2, 68.8 | 6 pitches, the 15 mm jumper |
 | L10 | +5V_SAFE | 85.6, 54.4 | 89.6, 69.2 | 6 pitches, the 15 mm jumper |
-| L11 | ALARM_IN | 36.4, 67.2 | 49.6, 59.6 | 6 pitches, the 15 mm jumper |
+| L11 | ALARM_IN | 34.4, 59.6 | 49.6, 59.6 | 6 pitches, the 15 mm jumper |
 | L12 | DIR_N | 11.2, 66.8 | 29.0, 66.8 | 7 pitches, the 17 mm jumper |
 
-Every link pad is at least 0.8 mm from another net's copper and 1 mm from any surface-mount pad (`tools/make_pcb.py` fails the build otherwise). Most of them (L3 to L10) are at the right because APPLY, NEUTRAL and +5V_SAFE come from the watchdog at the top and leave on the ribbon's even pins, on the far side of the nine Teensy signals.
+Every link pad is at least 0.8 mm from another net's copper and 1 mm from any surface-mount pad (`tools/make_pcb.py` fails the build otherwise). Most of them are at the right because APPLY, NEUTRAL and +5V_SAFE come from the watchdog at the top and leave on the ribbon's even pins, on the far side of the nine Teensy signals.
 
 ## Sizing
 
@@ -123,7 +123,7 @@ Every link pad is at least 0.8 mm from another net's copper and 1 mm from any su
 - **Top edge:** six connectors, 17 pins, and two mounting holes. **Left edge:** the Teensy's USB plug and To CL86T driver (J403). **Height:** 75 mm, to match the Outputs board with both J2 headers level.
 - **Blank:** fits a 4 x 5 in blank (101.6 x 127 mm) with the 115 mm side along the 127 mm side: 6 mm a side that way and 13.3 mm the other.
 - To Outputs (J2) sits 2 mm further in than in the placement study, for the three tracks that run down between it and the edge.
-- **Pads closer than 1.5 mm** (`docs/board-fill.txt`), all worst at 0.8 mm: JP9 beside the loop LED (D201) and the fault LED (D205), and R407 to R408. The rest are 0.9 mm or more: the parts packed round the ATtiny (C203, JP6, JP7, J243, R206, R210, Q202, JP3 and R208), the filters under the Teensy's pins (C16, C402, C403), C8, C4 and C5, and +3V3 (TP3). They stay because the tracks between them fix the positions. Solder the surface-mount parts first.
+- **Pads closer than 1.5 mm** (`docs/board-fill.txt`), the worst at 0.8 mm: JP9 beside the loop LED (D201) and the fault LED (D205), R407 to R408, and C203 to the ATtiny. The rest are 0.9 mm or more: the parts packed round the ATtiny (JP6, JP7, J243, R206, R210, Q202, JP3 and R208), the filters under the Teensy's pins (C16, C402, C403), C8 and C4, and +3V3 (TP3). They stay because the tracks between them fix the positions. Solder the surface-mount parts first.
 
 ## Files
 
@@ -139,7 +139,7 @@ Every link pad is at least 0.8 mm from another net's copper and 1 mm from any su
 | `docs/bom.csv`, `docs/netlist.net` | Parts and netlist |
 | `docs/net-check.txt`, `docs/drc-report.txt`, `docs/gap-check.txt`, `docs/board-fill.txt` | Check outputs |
 | `tools/placement.py`, `tools/jumpers.py` | Where the parts go, and the 0 Ω jumpers |
-| `tools/routes.txt` | The finished routing. `tools/search_routes.sh` looks for a better one after a placement change |
+| `tools/routes.txt` | The finished routing. After a placement change `tools/search_routes.sh` completes it and `tools/tidy_routes.sh` straightens it |
 
 Holes: 0.9 mm (52), 1.0 mm (75), 1.1 mm (24), 3.2 mm (4).
 
@@ -152,6 +152,7 @@ Done here, KiCad 7.0.11:
 - DRC (0.4 mm clearance): 0 unconnected pads, 0 clearance violations. Its 125 entries are 94 library notes, 23 silkscreen notes (a milled board has none), the six thin rings on J243 (Connectors), and two courtyard overlaps: R210 with R209 and with Q202, whose pads are 1.1 mm apart or more.
 - `tools/check_nets.py`: PASS. Every pin shared with M1, M2 and M4 is compared with that board's netlist (`docs/net-check.txt`). The Outputs board's own check compares the two J2 headers: PASS.
 - `../tools/check_gaps7.py`, a stand-in for `check_gaps.py`: 0 gaps.
+- Every track runs horizontally, vertically or at 45°, with rounded corners (Zeke, 28 December 2026: the first routing was "jagged" and seemed "kind of random"). Supply resistance is the same as before the tidy to within 4 %.
 - One tree per net, no loops, no arcs in the copper file, no wire link over another.
 
 Not done, needs the Mac (KiCad 10): ERC, DRC against the schematic, `check_gaps.py --strict`, `docs/erc-report.txt` and `docs/schematic.pdf`.
