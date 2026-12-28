@@ -7,7 +7,7 @@ one piece the size of the back of its housing: its name and reference across
 the top, and under it the pin names reading upward, one per pin at the pins'
 real pitch, pin 1 at the right: the label goes on the flat back of the housing.
 
-    uv run --with reportlab scripts/make_connector_labels.py            # M3 one-board; --board m4, m5 or m5b
+    uv run --with reportlab scripts/make_connector_labels.py            # M3 one-board; --board m4, m5, m5b or outputs
     uv run --with reportlab --with pymupdf --with pillow \
         scripts/make_connector_labels.py --review                      # + review PNG
 
@@ -98,6 +98,19 @@ BOARDS = {
         # the lists above run top to bottom on the board; these two have pin 1 at the bottom
         "pin1_last": ["J32", "J31"],
         "short": {"J32": "Power", "J30 1-4": "Core", "J30 5-7": "Core", "J31": "Safety", "J33": "Motor", "J34": "Pot"},
+    },
+    "outputs": {
+        "title": "Outputs board rev A",
+        "out": "control/pcb/drive-outputs-revA/docs",
+        "connectors": [
+            # pin 1 first. Power in (J1) and To actuator motor (J533) are Mini-Fit Jr. with different pin counts and
+            # To Logic (J2) is a ribbon: none of them needs a label
+            ("J363", "SevCon Sw", ["FS1", "FRTN", "REV", "FWD"], ""),
+            ("J364", "SevCon Thr", ["THR", "B-"], ""),
+            ("J366", "Spare Out", ["SPA", "SPB"], "optional"),
+        ],
+        "pin1_last": [],
+        "short": {"J363": "Sevcon", "J364": "Thr", "J366": "SP"},
     },
 }
 

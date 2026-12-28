@@ -1,0 +1,74 @@
+Qty,Refs,Value,Footprint,MPN,Note
+1,C1,470u 50V,outputs:CP_D10_P5_Milled,Panasonic ECA-1HM471,
+1,C2,10u 50V,Capacitor_SMD:C_1206_3216Metric,,U2 input
+1,C3,10u 16V,Capacitor_SMD:C_1206_3216Metric,,U2 output
+1,C4,1u,Capacitor_SMD:C_1206_3216Metric,,U1 input
+1,C5,1u,Capacitor_SMD:C_1206_3216Metric,,U1 output
+1,C6,1u,Capacitor_SMD:C_1206_3216Metric,,U3 input
+1,C7,1u,Capacitor_SMD:C_1206_3216Metric,,U3 output
+1,C301,4.7u,Capacitor_SMD:C_1206_3216Metric,,PS301 input
+1,C302,4.7u,Capacitor_SMD:C_1206_3216Metric,,
+1,C303,10u 50V,outputs:CP_D5_P2_Milled,Panasonic ECE-A1HKA100,Must stay electrolytic: the LP2950 is not stable with a ceramic alone
+1,C304,0.1u,Capacitor_SMD:C_1206_3216Metric,,U301 side 1
+1,C305,0.1u,Capacitor_SMD:C_1206_3216Metric,,U301 side 2
+3,C306 C310 C503,0.1u,Capacitor_SMD:C_1206_3216Metric,,
+1,C330,0.01u,Capacitor_SMD:C_1206_3216Metric,,C0G
+1,C331,0.001u,Capacitor_SMD:C_1206_3216Metric,,C0G
+1,C332,0.1u,Capacitor_SMD:C_1206_3216Metric,,U307 supply
+1,C501,0.1u,Capacitor_SMD:C_1206_3216Metric,,U501 supply
+1,C502,470u 50V,outputs:CP_D10_P5_Milled,Panasonic ECA-1HM471,Beside the driver's supply pins
+2,D1 D2,MBR1045,outputs:TO-220-2_Milled,MBR1045,
+1,D3,SMBJ33A,Diode_SMD:D_SMB,SMBJ33A,"TVS, unidirectional"
+1,D301,green,outputs:LED_D3_Milled,,Isolated supply is up
+2,D501 D502,1N4148W,Diode_SMD:D_SOD-123,1N4148W-TP,
+1,D503,yellow,outputs:LED_D3_Milled,Kingbright WP710A10YD,Lit while Safety holds APPLY or NEUTRAL high
+1,D504,red,outputs:LED_D3_Milled,Kingbright WP710A10ID,Lit while the driver reports a fault
+1,J1,Power in,Connector_Molex:Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical,Molex 0039281043,"Mini-Fit Jr. 2 x 2, 16 AWG. Each feed through its own inline 10 A fuse"
+1,J2,To Logic,outputs:IDC_2x08_Milled,3M N2516-6002RB,"2 x 8 box header, 16-way ribbon"
+1,J363,Sevcon switches,outputs:SL_1x04_Milled,Molex 70543-0003,
+1,J364,Sevcon throttle,outputs:SL_1x02_Milled,Molex 70543-0001,
+1,J365,Spare command,outputs:PinHeader_1x02_Milled,,Optional 0.1 in header for the SPARE channel; leave off if unused
+1,J366,Spare contact (optional),outputs:SL_1x02_Milled,Molex 70543-0001,
+1,J533,To actuator motor,Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical,Molex 0039281023,16 AWG. Pin 1 positive must retract (brake off)
+1,JP501,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: over BRAKE_FAULT, OVERRIDE, PWM_IN and DIR_IN"
+1,JP502,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: over +5V and BRAKE_CS"
+1,JP503,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: the one joint between motor ground and logic ground; VM passes between its pads"
+1,JP504,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: over BRAKE_FAULT and GND"
+2,JP505 JP506,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: over +5V_SAFE_I, FWD, FS1 and REV"
+1,JP507,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: over +5V and GND"
+1,JP508,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: over +5V"
+1,JP509,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: over GND_I, to U3"
+1,JP510,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: over +5V_I, to U304"
+1,PS301,NME0509SC,outputs:SIP-4_DCDC_Milled,Murata NME0509SC,Mornsun B0509S-1WR3 fits the same pads
+1,R1,100k,Resistor_SMD:R_1206_3216Metric,,"VM / 11 at the Teensy: 3.27 V at 36 V, U2's maximum input"
+9,R2 R330 R501 R502 R503 R504 R505 R508 R510,10k,Resistor_SMD:R_1206_3216Metric,,
+1,R301,680,Resistor_SMD:R_1206_3216Metric,,About 10 mA: the converter's minimum load
+1,R305,100k,Resistor_SMD:R_1206_3216Metric,,0 V whenever the isolated side has no power
+5,R320 R321 R322 R323 R332,330,Resistor_SMD:R_1206_3216Metric,,
+1,R331,100k,Resistor_SMD:R_1206_3216Metric,,
+1,R333,1k,Resistor_SMD:R_1206_3216Metric,,Protects the Teensy; also a bridge over the copper between its pads
+1,R334,1k,Resistor_SMD:R_1206_3216Metric,,Input protection; +5V_I passes between its pads
+2,R506 R509,1k,Resistor_SMD:R_1206_3216Metric,,
+1,R507,22k,Resistor_SMD:R_1206_3216Metric,,"Placeholder, about 5 A. Set after the stall-current test"
+1,R513,1k,Resistor_SMD:R_1206_3216Metric,,Holds the driver awake: the first md31a boards pull SLP low
+2,R514 R515,1k,Resistor_SMD:R_1206_3216Metric,,Protects the Teensy if the mux side goes to 5 V
+1,R516,1k,Resistor_SMD:R_1206_3216Metric,,Protects the Teensy; GND passes between its pads
+1,R517,1k,Resistor_SMD:R_1206_3216Metric,,GND passes between its pads
+1,TP501,GND,outputs:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
+1,TP502,5V,outputs:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
+1,TP503,3V3,outputs:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
+1,TP505,APPLY,outputs:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
+1,TP506,NEUTRAL,outputs:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
+1,TP507,VM,outputs:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
+1,TP508,PGND,outputs:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
+1,TP509,BRAKE_M+,outputs:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
+1,TP510,BRAKE_M-,outputs:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
+2,U1 U3,MCP1700T-3302E/TT,Package_TO_SOT_SMD:SOT-23,Microchip MCP1700T-3302E/TT,
+1,U2,TSR 1-2450,outputs:TSR-1_Milled,Traco TSR 1-2450,"36 V max in, 1 A out"
+1,U301,ISO7710FDR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,TI ISO7710FDR,F version: output low if the input side loses power
+1,U302,LP2950-5.0,outputs:TO-92_Wide_Milled,TI LP2950ACZ-5.0,
+1,U304,ULN2003ADR,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,TI ULN2003ADR,
+2,U305 U306,AQW210EHA,outputs:Panasonic_AQW21xEHA_SMD,Panasonic AQW210EHA,
+1,U307,MCP6002T-I/SN,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Microchip MCP6002T-I/SN,
+1,U501,74HCT157,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,TI SN74HCT157DR,
+1,U502,Pololu G2 24v13,outputs:Pololu_G2_md31_Milled,Pololu 2992,

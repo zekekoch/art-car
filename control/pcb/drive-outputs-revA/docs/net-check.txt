@@ -1,0 +1,46 @@
+Outputs board netlist checks (tools/check_nets.py)
+98 parts, 78 nets
+
+1. Footprints
+
+2. Connections
+
+3. Power inputs driven (flags on: +5V_I, +5V_U3, GND, GND_B, GND_I, GND_K, GND_R, GND_S, ISO_GND, PGND, VM)
+
+4. Output conflicts
+
+5. To Logic (J2)
+    pin  1  THROTTLE_PWM
+    pin  2  SUPPLY_SENSE
+    pin  3  BRAKE_CS
+    pin  4  +5V
+    pin  5  BRAKE_PWM
+    pin  6  NEUTRAL
+    pin  7  BRAKE_DIR
+    pin  8  APPLY
+    pin  9  BRAKE_FAULT
+    pin 10  +5V_SAFE
+    pin 11  REV
+    pin 12  GND
+    pin 13  FS1
+    pin 14  GND
+    pin 15  FWD
+    pin 16  GND
+  the Logic board's netlist is not in the repo yet: checked against the agreed list only
+
+6. Jumpers
+    JP501  GND to GND_B
+    JP502  GND_S to GND_B
+    JP503  PGND to GND_S
+    JP504  +5V_SAFE to +5V_SAFE_I
+    JP505  +5V to +5V_I
+    JP506  GND to GND_I
+    JP507  FLT to FLT_J
+    JP508  GND_S to GND_R
+    JP509  +5V_I to +5V_U3
+    JP510  GND_I to GND_K
+
+7. Isolation
+  16 nets on the battery side: FS1_A, FS1_RTN, FWD_A, ISO_5V, ISO_9V, ISO_GND, PWR_LED, REV_A, SPARE_A, SPARE_B, THROTTLE, THR_BUF, THR_F1, THR_F2, THR_RAW, U307_B
+
+Result: PASS, 0 problems

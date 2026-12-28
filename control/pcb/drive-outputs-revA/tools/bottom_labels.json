@@ -1,0 +1,31 @@
+{
+ "title": "Outputs board rev A",
+ "groups": [
+  ["GND (logic)", "#4a4a4a", ["GND", "GND_B", "GND_S", "GND_R", "GND_I", "GND_K"]],
+  ["Supply and motor", "#d6332b", ["+24V_IN", "+12V_IN", "VM", "PGND", "BRAKE_M+", "BRAKE_M-"]],
+  ["+5V, +3V3", "#e08a00", ["+5V", "+5V_I", "+5V_U3", "+3V3", "+3V3_ISO"]],
+  ["+5V_SAFE and relay LEDs", "#2e9a48", ["+5V_SAFE", "+5V_SAFE_I", "A_*", "K_*"]],
+  ["Brake: override", "#0f8b8d", ["APPLY", "NEUTRAL", "NEUTRAL_B", "OVERRIDE", "OVR_LED"]],
+  ["Brake: Teensy and driver", "#8a56c2", ["BRAKE_*", "PWM_IN", "DIR_IN", "PWM_DRV", "DIR_DRV", "CS_RAW", "SLP", "VREF", "FLT", "FLT_J", "FLT_LED"]],
+  ["Sevcon commands, throttle PWM, supply reading", "#3f78c4", ["FWD", "REV", "FS1", "SPARE", "SPARE_IN", "THROTTLE_PWM", "PWM_ISO", "SUPPLY_SENSE"]],
+  ["Battery side: B- (ISO_GND)", "#7a4a1e", ["ISO_GND"]],
+  ["Battery side: supply", "#b0308a", ["ISO_9V", "ISO_5V", "PWR_LED"]],
+  ["Battery side: contacts, throttle", "#8b1a1a", ["*_A", "*_B", "FS1_RTN", "THR_*", "THROTTLE", "U307_B"]]
+ ],
+ "names": {
+  "J1": "Power in", "J2": "To Logic", "J533": "To actuator motor", "J363": "Sevcon switches", "J364": "Sevcon throttle",
+  "J365": "Spare command", "J366": "Spare contact",
+  "D1": "24 V diode", "D2": "12 V diode", "D3": "surge clamp", "D501": "apply diode", "D502": "neutral diode",
+  "D503": "override", "D504": "fault", "D301": "battery side up",
+  "U1": "brake 3.3 V", "U2": "5 V converter", "U3": "isolator 3.3 V", "U301": "throttle isolator", "U302": "battery side 5 V",
+  "U304": "relay driver", "U305": "FWD and FS1 relay", "U306": "REV and spare relay", "U307": "throttle buffer",
+  "U501": "override mux", "U502": "Pololu driver", "PS301": "isolated supply",
+  "JP501": "GND jumper", "JP502": "GND jumper", "JP503": "PGND to GND", "JP504": "5V SAFE jumper", "JP505": "+5V jumper",
+  "JP506": "GND jumper", "JP507": "fault jumper", "JP508": "GND jumper", "JP509": "+5V jumper", "JP510": "GND jumper",
+  "TP501": "GND", "TP502": "+5V", "TP503": "+3V3", "TP505": "APPLY", "TP506": "NEUTRAL", "TP507": "VM", "TP508": "PGND",
+  "TP509": "BRAKE_M+", "TP510": "BRAKE_M-"
+ },
+ "pins": {},
+ "pin_names": {},
+ "not_connectors": ["JP501", "JP502", "JP503", "JP504", "JP505", "JP506", "JP507", "JP508", "JP509", "JP510"]
+}
