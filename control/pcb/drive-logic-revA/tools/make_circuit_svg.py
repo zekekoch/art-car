@@ -22,7 +22,7 @@ for n in findall(find(nl, "nets"), "net"):
         ref, nm = find(x, "ref")[1], find(n, "name")[1].lstrip("/")
         PINS.setdefault(ref, {})[find(x, "pin")[1]] = nm if ref in SPLITS else SAME.get(nm, nm)
 NAMES = {"J6": "Control box", "J8": "Lights link", "J16": "To angle pot", "J17": "To actuator pot", "J209": "E-stop pole 2",
-         "J207": "Neutral switch", "J403": "To CL86T driver", "J2": "To Outputs", "J243": "AVR ISP"}
+         "J207": "Neutral switch", "J403": "To CL86T driver", "J2": "To Outputs", "J243": "AVR ISP", "J21": "Spare Teensy pins"}
 INK, GREY, NET = "#1d1d1f", "#6b7280", "#0b5cad"
 o, drawn = [], {}
 
@@ -150,6 +150,7 @@ for n in findall(find(nl, "nets"), "net"):
 block(980, 75, 950, 547, "Teensy 4.1", "Each pin shows the Teensy's own pin name and, outside, the net. The number is the pad on the board.")
 chip("U1", 1350, 142, 210, [(p, FN[p]) for p in U1L], [(p, FN[p]) for p in U1R])
 
+conn("J21", 1000, 200, 125)
 # ---- safety loop
 block(30, 425, 930, 460, "Safety loop and +5V_SAFE (was M2)", "+5V runs out through the neutral switch and e-stop pole 2 and back as LOOP_C. Q202 passes it on as +5V_SAFE only while U201 holds EN high.")
 conn("J207", 70, 510); conn("J209", 70, 615)
@@ -211,12 +212,12 @@ block(30, 1605, 1900, 305, "The link: To Outputs (J2), 16-way ribbon", "Odd pins
 allpins("J2", [str(i) for i in range(1, 17)])
 chip("J2", 600, 1672, 150, [(str(i), "") for i in range(1, 17, 2)], [(str(i), "") for i in range(2, 17, 2)])
 for i, s in enumerate(["+5V and SUPPLY_SENSE come from the Outputs board; so do BRAKE_CS and BRAKE_FAULT.", "Everything else goes to it.",
-                       "Test pins: TP1 on GND, TP2 on +5V, TP3 on +3V3_B (the Teensy's own 3.3 V)."]):
+                       "Test pins: TP1 on GND, TP2 on +5V. The Teensy's own 3.3 V is on Spare Teensy pins (J21 pin 9)."]):
     text(1000, 1700 + i * 20, s, 12.5)
 text(1000, 1768, "0 Ω jumpers inside a net. Elsewhere in this drawing both sides have the first name.", 12.5)
 row(1010, 1800, ["+5V", "JP14", "+5V_I", "JP13", "+5V_M"]); row(1400, 1800, ["GND_T", "JP8", "GND", "JP10", "GND_B"])
 row(1010, 1866, ["ENA_N", "JP11", "ENA_NJ"]); row(1400, 1866, ["ALARM_IN", "JP12", "ALARM_INJ"])
-for r in ("TP1", "TP2", "TP3"):
+for r in ("TP1", "TP2"):
     drawn[r] = 1
 missing = [r for r in VAL if r not in drawn and not r.startswith("H")]
 assert not missing, "not drawn: %s" % missing

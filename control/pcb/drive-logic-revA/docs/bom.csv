@@ -19,6 +19,7 @@ Qty,Refs,Value,Footprint,MPN,Note
 1,J8,Lights link,drive_logic:SL_1x02_Milled,Molex 70543-0001,
 1,J16,To angle pot,drive_logic:SL_1x03_Milled,Molex 70543-0002,
 1,J17,To actuator pot,drive_logic:SL_1x03_Milled,Molex 70543-0002,
+1,J21,Spare Teensy pins,drive_logic:PinHeader_1x17_Milled,17 pins of a 0.1 in breakaway header,For additions. 3.3 V logic only
 1,J207,Neutral switch,drive_logic:SL_1x03_Milled,Molex 70543-0002,
 1,J209,E-stop pole 2,drive_logic:SL_1x02_Milled,Molex 70543-0001,
 1,J243,AVR ISP,drive_logic:PinHeader_2x03_Channel,2 x 3 breakaway header,
@@ -51,7 +52,6 @@ Qty,Refs,Value,Footprint,MPN,Note
 1,R216,2.2k,Resistor_SMD:R_1206_3216Metric,,
 1,TP1,GND,drive_logic:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
 1,TP2,5V,drive_logic:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
-1,TP3,3V3,drive_logic:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
 1,U1,Teensy 4.1,drive_logic:Teensy41_Sockets_Milled,PJRC TEENSY41,On two 1x24 socket strips
 1,U3,MCP1700T-3302E/TT,Package_TO_SOT_SMD:SOT-23,Microchip MCP1700T-3302E/TT,
 1,U4,SN65HVD230D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,TI SN65HVD230DR,

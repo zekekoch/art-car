@@ -164,52 +164,52 @@
 <text x="1328" y="259" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">DIR</text>
 <line x1="1350" y1="274" x2="1332" y2="274" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="278" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">7 5</text>
-<text x="1328" y="278" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="278" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_5</text>
 <line x1="1350" y1="293" x2="1332" y2="293" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="297" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">8 6</text>
-<text x="1328" y="297" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="297" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_6</text>
 <line x1="1350" y1="312" x2="1332" y2="312" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="316" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">9 7</text>
-<text x="1328" y="316" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="316" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_7</text>
 <line x1="1350" y1="331" x2="1332" y2="331" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="335" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">10 8</text>
-<text x="1328" y="335" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="335" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_8</text>
 <line x1="1350" y1="350" x2="1332" y2="350" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="354" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">11 9</text>
 <text x="1328" y="354" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">ALARM</text>
 <line x1="1350" y1="369" x2="1332" y2="369" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="373" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">12 10</text>
-<text x="1328" y="373" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="373" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_10</text>
 <line x1="1350" y1="388" x2="1332" y2="388" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="392" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">13 11</text>
 <text x="1328" y="392" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">INPOS</text>
 <line x1="1350" y1="407" x2="1332" y2="407" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="411" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">14 12</text>
-<text x="1328" y="411" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="411" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_12</text>
 <line x1="1350" y1="426" x2="1332" y2="426" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="430" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">15 3V3</text>
 <text x="1328" y="430" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">+3V3_B</text>
 <line x1="1350" y1="445" x2="1332" y2="445" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="449" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">16 24</text>
-<text x="1328" y="449" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="449" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_24</text>
 <line x1="1350" y1="464" x2="1332" y2="464" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="468" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">17 25</text>
-<text x="1328" y="468" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="468" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_25</text>
 <line x1="1350" y1="483" x2="1332" y2="483" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="487" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">18 26</text>
-<text x="1328" y="487" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="487" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_26</text>
 <line x1="1350" y1="502" x2="1332" y2="502" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="506" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">19 27</text>
-<text x="1328" y="506" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="506" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_27</text>
 <line x1="1350" y1="521" x2="1332" y2="521" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="525" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">20 28</text>
-<text x="1328" y="525" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="525" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_28</text>
 <line x1="1350" y1="540" x2="1332" y2="540" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="544" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">21 29</text>
-<text x="1328" y="544" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="544" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_29</text>
 <line x1="1350" y1="559" x2="1332" y2="559" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="563" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">22 30</text>
-<text x="1328" y="563" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">not used</text>
+<text x="1328" y="563" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">PIN_30</text>
 <line x1="1350" y1="578" x2="1332" y2="578" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1355" y="582" font-size="10.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">23 31</text>
 <text x="1328" y="582" font-size="11.5" fill="#0b5cad" text-anchor="end" font-weight="bold">FWD</text>
@@ -288,6 +288,59 @@
 <line x1="1560" y1="597" x2="1578" y2="597" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
 <text x="1555" y="601" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">33 25</text>
 <text x="1582" y="601" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">BRAKE_PWM</text>
+<rect x="1000" y="200" width="125" height="339" fill="#fef9c3" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1062.5" y="192" font-size="12.5" fill="#1d1d1f" text-anchor="middle" font-weight="bold">Spare Teensy pins (J21)</text>
+<line x1="1125" y1="218" x2="1143" y2="218" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="222" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">1</text>
+<text x="1147" y="222" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_5</text>
+<line x1="1125" y1="237" x2="1143" y2="237" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="241" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">2</text>
+<text x="1147" y="241" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_6</text>
+<line x1="1125" y1="256" x2="1143" y2="256" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="260" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">3</text>
+<text x="1147" y="260" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_7</text>
+<line x1="1125" y1="275" x2="1143" y2="275" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="279" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">4</text>
+<text x="1147" y="279" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_8</text>
+<line x1="1125" y1="294" x2="1143" y2="294" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="298" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">5</text>
+<text x="1147" y="298" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">ALARM</text>
+<line x1="1125" y1="313" x2="1143" y2="313" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="317" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">6</text>
+<text x="1147" y="317" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_10</text>
+<line x1="1125" y1="332" x2="1143" y2="332" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="336" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">7</text>
+<text x="1147" y="336" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">INPOS</text>
+<line x1="1125" y1="351" x2="1143" y2="351" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="355" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">8</text>
+<text x="1147" y="355" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_12</text>
+<line x1="1125" y1="370" x2="1143" y2="370" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="374" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">9</text>
+<text x="1147" y="374" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">+3V3_B</text>
+<line x1="1125" y1="389" x2="1143" y2="389" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="393" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">10</text>
+<text x="1147" y="393" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_24</text>
+<line x1="1125" y1="408" x2="1143" y2="408" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="412" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">11</text>
+<text x="1147" y="412" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_25</text>
+<line x1="1125" y1="427" x2="1143" y2="427" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="431" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">12</text>
+<text x="1147" y="431" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_26</text>
+<line x1="1125" y1="446" x2="1143" y2="446" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="450" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">13</text>
+<text x="1147" y="450" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_27</text>
+<line x1="1125" y1="465" x2="1143" y2="465" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="469" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">14</text>
+<text x="1147" y="469" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_28</text>
+<line x1="1125" y1="484" x2="1143" y2="484" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="488" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">15</text>
+<text x="1147" y="488" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_29</text>
+<line x1="1125" y1="503" x2="1143" y2="503" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="507" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">16</text>
+<text x="1147" y="507" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">PIN_30</text>
+<line x1="1125" y1="522" x2="1143" y2="522" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"/>
+<text x="1120" y="526" font-size="10.5" fill="#1d1d1f" text-anchor="end" font-weight="normal">17</text>
+<text x="1147" y="526" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">GND</text>
 <rect x="30" y="425" width="930" height="460" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
 <text x="44" y="447" font-size="14.5" fill="#1d1d1f" text-anchor="start" font-weight="bold">Safety loop and +5V_SAFE (was M2)</text>
 <text x="44" y="465" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">+5V runs out through the neutral switch and e-stop pole 2 and back as LOOP_C. Q202 passes it on as +5V_SAFE only while U201 holds EN high.</text>
@@ -1208,7 +1261,7 @@
 <text x="772" y="1827" font-size="11.5" fill="#0b5cad" text-anchor="start" font-weight="bold">GND</text>
 <text x="1000" y="1700" font-size="12.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">+5V and SUPPLY_SENSE come from the Outputs board; so do BRAKE_CS and BRAKE_FAULT.</text>
 <text x="1000" y="1720" font-size="12.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">Everything else goes to it.</text>
-<text x="1000" y="1740" font-size="12.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">Test pins: TP1 on GND, TP2 on +5V, TP3 on +3V3_B (the Teensy's own 3.3 V).</text>
+<text x="1000" y="1740" font-size="12.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">Test pins: TP1 on GND, TP2 on +5V. The Teensy's own 3.3 V is on Spare Teensy pins (J21 pin 9).</text>
 <text x="1000" y="1768" font-size="12.5" fill="#1d1d1f" text-anchor="start" font-weight="normal">0 Ω jumpers inside a net. Elsewhere in this drawing both sides have the first name.</text>
 <circle cx="1010" cy="1800" r="3.4" fill="#0b5cad"/>
 <text x="1010" y="1789" font-size="11.5" fill="#0b5cad" text-anchor="middle" font-weight="bold">+5V</text>

@@ -978,6 +978,22 @@
 			(tstamps "77efdb2f-05e2-5e0a-a650-beefef7341d6")
 		)
 		(comp
+			(ref "J21")
+			(value "Spare Teensy pins")
+			(footprint "drive_logic:PinHeader_1x17_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"17 pins of a 0.1 in breakaway header"
+				)
+				(field
+					(name "Note")
+					"For additions. 3.3 V logic only"
+				)
+			)
+			(tstamps "ea498f57-d335-5fb9-9d18-7ae9aa8486da")
+		)
+		(comp
 			(ref "J2")
 			(value "To Outputs")
 			(footprint "drive_logic:IDC_2x08_Milled")
@@ -1024,22 +1040,6 @@
 				)
 			)
 			(tstamps "e07ae3e3-4cfe-51f8-b58f-6a904b2ff67c")
-		)
-		(comp
-			(ref "TP3")
-			(value "3V3")
-			(footprint "drive_logic:TP_Pin_Milled")
-			(fields
-				(field
-					(name "MPN")
-					"one pin of a 0.1 in breakaway header"
-				)
-				(field
-					(name "Note")
-					"Test pin"
-				)
-			)
-			(tstamps "04acec17-eac1-5016-b800-4ffca7cfc8e3")
 		)
 		(comp
 			(ref "H1")
@@ -1145,9 +1145,9 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "TP3")
-				(pin "1")
-				(pinfunction "1")
+				(ref "J21")
+				(pin "9")
+				(pinfunction "Pin_9")
 				(pintype "passive")
 			)
 		)
@@ -1472,6 +1472,12 @@
 				(ref "C402")
 				(pin "1")
 				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J21")
+				(pin "5")
+				(pinfunction "Pin_5")
 				(pintype "passive")
 			)
 		)
@@ -2246,6 +2252,12 @@
 				(pinfunction "~")
 				(pintype "passive")
 			)
+			(node
+				(ref "J21")
+				(pin "7")
+				(pinfunction "Pin_7")
+				(pintype "passive")
+			)
 		)
 		(net
 			(code "49")
@@ -2619,6 +2631,214 @@
 		)
 		(net
 			(code "68")
+			(name "/PIN_10")
+			(node
+				(ref "U1")
+				(pin "12")
+				(pinfunction "10")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "6")
+				(pinfunction "Pin_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "69")
+			(name "/PIN_12")
+			(node
+				(ref "U1")
+				(pin "14")
+				(pinfunction "12")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "8")
+				(pinfunction "Pin_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "70")
+			(name "/PIN_24")
+			(node
+				(ref "U1")
+				(pin "16")
+				(pinfunction "24")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "10")
+				(pinfunction "Pin_10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "71")
+			(name "/PIN_25")
+			(node
+				(ref "U1")
+				(pin "17")
+				(pinfunction "25")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "11")
+				(pinfunction "Pin_11")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "72")
+			(name "/PIN_26")
+			(node
+				(ref "U1")
+				(pin "18")
+				(pinfunction "26")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "12")
+				(pinfunction "Pin_12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "73")
+			(name "/PIN_27")
+			(node
+				(ref "U1")
+				(pin "19")
+				(pinfunction "27")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "13")
+				(pinfunction "Pin_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "74")
+			(name "/PIN_28")
+			(node
+				(ref "U1")
+				(pin "20")
+				(pinfunction "28")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "14")
+				(pinfunction "Pin_14")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "75")
+			(name "/PIN_29")
+			(node
+				(ref "U1")
+				(pin "21")
+				(pinfunction "29")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "15")
+				(pinfunction "Pin_15")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "76")
+			(name "/PIN_30")
+			(node
+				(ref "U1")
+				(pin "22")
+				(pinfunction "30")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "16")
+				(pinfunction "Pin_16")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "77")
+			(name "/PIN_5")
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "78")
+			(name "/PIN_6")
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "6")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "79")
+			(name "/PIN_7")
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "3")
+				(pinfunction "Pin_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "80")
+			(name "/PIN_8")
+			(node
+				(ref "U1")
+				(pin "10")
+				(pinfunction "8")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J21")
+				(pin "4")
+				(pinfunction "Pin_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "81")
 			(name "/Q1_B")
 			(node
 				(ref "Q201")
@@ -2640,7 +2860,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "82")
 			(name "/Q1_C")
 			(node
 				(ref "Q201")
@@ -2656,7 +2876,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "83")
 			(name "/Q2_B")
 			(node
 				(ref "Q202")
@@ -2678,7 +2898,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "84")
 			(name "/RESET_J")
 			(node
 				(ref "J243")
@@ -2694,7 +2914,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "85")
 			(name "/RESET_N")
 			(node
 				(ref "U201")
@@ -2716,7 +2936,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "86")
 			(name "/REV")
 			(node
 				(ref "U1")
@@ -2732,7 +2952,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "87")
 			(name "/SAFE_LED")
 			(node
 				(ref "R212")
@@ -2748,7 +2968,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "88")
 			(name "/SAFE_OK")
 			(node
 				(ref "R213")
@@ -2764,7 +2984,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "89")
 			(name "/SAFE_OK_3V3")
 			(node
 				(ref "U1")
@@ -2786,7 +3006,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "90")
 			(name "/STEER_POT")
 			(node
 				(ref "U1")
@@ -2808,7 +3028,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "91")
 			(name "/STEER_WIPER")
 			(node
 				(ref "R16")
@@ -2830,7 +3050,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "92")
 			(name "/STEP")
 			(node
 				(ref "U1")
@@ -2852,7 +3072,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "93")
 			(name "/STEP_N")
 			(node
 				(ref "U401")
@@ -2868,7 +3088,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "94")
 			(name "/SUPPLY_SENSE")
 			(node
 				(ref "U1")
@@ -2890,7 +3110,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "95")
 			(name "/TEENSY_VIN")
 			(node
 				(ref "U1")
@@ -2906,7 +3126,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "96")
 			(name "/THROTTLE_PWM")
 			(node
 				(ref "U1")
@@ -2922,7 +3142,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "97")
 			(name "GND")
 			(node
 				(ref "U201")
@@ -3033,6 +3253,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "J21")
+				(pin "17")
+				(pinfunction "Pin_17")
+				(pintype "passive")
+			)
+			(node
 				(ref "J2")
 				(pin "12")
 				(pinfunction "Pin_12")
@@ -3058,7 +3284,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "98")
 			(name "unconnected-(U1-0-Pad2)")
 			(node
 				(ref "U1")
@@ -3068,7 +3294,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "99")
 			(name "unconnected-(U1-1-Pad3)")
 			(node
 				(ref "U1")
@@ -3078,27 +3304,7 @@
 			)
 		)
 		(net
-			(code "87")
-			(name "unconnected-(U1-10-Pad12)")
-			(node
-				(ref "U1")
-				(pin "12")
-				(pinfunction "10")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "88")
-			(name "unconnected-(U1-12-Pad14)")
-			(node
-				(ref "U1")
-				(pin "14")
-				(pinfunction "12")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "89")
+			(code "100")
 			(name "unconnected-(U1-21/A7-Pad43)")
 			(node
 				(ref "U1")
@@ -3108,77 +3314,7 @@
 			)
 		)
 		(net
-			(code "90")
-			(name "unconnected-(U1-24-Pad16)")
-			(node
-				(ref "U1")
-				(pin "16")
-				(pinfunction "24")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "91")
-			(name "unconnected-(U1-25-Pad17)")
-			(node
-				(ref "U1")
-				(pin "17")
-				(pinfunction "25")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "92")
-			(name "unconnected-(U1-26-Pad18)")
-			(node
-				(ref "U1")
-				(pin "18")
-				(pinfunction "26")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "93")
-			(name "unconnected-(U1-27-Pad19)")
-			(node
-				(ref "U1")
-				(pin "19")
-				(pinfunction "27")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "94")
-			(name "unconnected-(U1-28-Pad20)")
-			(node
-				(ref "U1")
-				(pin "20")
-				(pinfunction "28")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "95")
-			(name "unconnected-(U1-29-Pad21)")
-			(node
-				(ref "U1")
-				(pin "21")
-				(pinfunction "29")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "96")
-			(name "unconnected-(U1-30-Pad22)")
-			(node
-				(ref "U1")
-				(pin "22")
-				(pinfunction "30")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "97")
+			(code "101")
 			(name "unconnected-(U1-37-Pad29)")
 			(node
 				(ref "U1")
@@ -3188,7 +3324,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "102")
 			(name "unconnected-(U1-39-Pad31)")
 			(node
 				(ref "U1")
@@ -3198,7 +3334,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "103")
 			(name "unconnected-(U1-40-Pad32)")
 			(node
 				(ref "U1")
@@ -3208,52 +3344,12 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "104")
 			(name "unconnected-(U1-41-Pad33)")
 			(node
 				(ref "U1")
 				(pin "33")
 				(pinfunction "41")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "101")
-			(name "unconnected-(U1-5-Pad7)")
-			(node
-				(ref "U1")
-				(pin "7")
-				(pinfunction "5")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "102")
-			(name "unconnected-(U1-6-Pad8)")
-			(node
-				(ref "U1")
-				(pin "8")
-				(pinfunction "6")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "103")
-			(name "unconnected-(U1-7-Pad9)")
-			(node
-				(ref "U1")
-				(pin "9")
-				(pinfunction "7")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "104")
-			(name "unconnected-(U1-8-Pad10)")
-			(node
-				(ref "U1")
-				(pin "10")
-				(pinfunction "8")
 				(pintype "bidirectional+no_connect")
 			)
 		)

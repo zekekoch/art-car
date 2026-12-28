@@ -66,6 +66,7 @@
 <div class="scroll"><table>
 <tr><th>Ref</th><th>Part</th><th>What it is</th></tr>
 <tr><td>U1</td><td>Teensy 4.1</td><td>On two 1 × 24 socket strips</td></tr>
+<tr><td>J21</td><td>1 × 17 pin header</td><td>Spare Teensy pins, for later additions. 3.3 V only</td></tr>
 <tr><td>U201</td><td>ATtiny84A-PU</td><td>Safety watchdog, in a DIP-14 socket</td></tr>
 <tr><td>U401</td><td>SN74AHCT125DR</td><td>Buffer for the CL86T inputs</td></tr>
 <tr><td>U4</td><td>SN65HVD230DR</td><td>CAN transceiver, control box</td></tr>
@@ -111,7 +112,7 @@
 <div class="scroll"><table>
 <tr><th>Meter between</th><th>Expect</th></tr>
 <tr><td>+5V (TP2) and GND (TP1)</td><td>No short</td></tr>
-<tr><td>+3V3 (TP3) and GND (TP1)</td><td>No short</td></tr>
+<tr><td>+3V3 (Spare Teensy pins, J21 pin 9) and GND (TP1)</td><td>No short</td></tr>
 <tr><td>+3V3_SENS (To angle pot, J16 pin 1) and GND</td><td>No short</td></tr>
 <tr><td>+5V_SAFE (To Outputs, J2 pin 10) and GND</td><td>Several kΩ, no short</td></tr>
 <tr><td>+5V (TP2) and To Outputs (J2 pin 4)</td><td>Short</td></tr>
@@ -154,7 +155,7 @@
 <h3>4. Teensy in</h3>
 <ol>
 <li>Power off. Fit the Teensy with its USB socket at the left edge. Raise the bench supply's limit to 500 mA.</li>
-<li>Plug in USB only. +3V3 (TP3) reads 3.3 V and <b>+5V (TP2) stays near 0 V</b>: D4 is doing its job.</li>
+<li>Plug in USB only. +3V3 (Spare Teensy pins, J21 pin 9) reads 3.3 V and <b>+5V (TP2) stays near 0 V</b>: D4 is doing its job.</li>
 <li>Power on as well. +5V (TP2) reads 5 V.</li>
 <li>Load a sketch that toggles pin 17 (HB_T) every 5 ms from a timer. <a href="../../control/pcb/drive-safety-m2-hct123/docs/heartbeat_test/heartbeat_test.ino">heartbeat_test.ino</a> does it once its pin 28 is changed to 17. Then:</li>
 </ol>
@@ -195,7 +196,7 @@
 
 <h3>8. Cap the test pins</h3>
 <ol>
-<li>Push a 1 × 1 jumper-wire housing onto GND (TP1), +5V (TP2) and +3V3 (TP3).</li>
+<li>Push a 1 × 1 jumper-wire housing onto GND (TP1) and +5V (TP2).</li>
 </ol>
 
 <h2>Firmware</h2>

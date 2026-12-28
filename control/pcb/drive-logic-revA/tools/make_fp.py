@@ -78,4 +78,8 @@ PIN_IN = 0.65
 pads = [(str(k + 1), "rect" if k == 0 else "oval", (k % 2) * 2.54, (k // 2) * 2.54, PIN_IN + 1.5, PIN_W, 1.0, (1 if k % 2 else -1) * (1.5 - PIN_IN) / 2) for k in range(6)]
 write("PinHeader_2x03_Channel", "2x03 pin header, 2.54 mm. Pads enlarged outward for an unplated milled board; a track fits between the rows.",
       pads, box("F.Fab", -1.27, -1.27, 3.81, 6.35) + box("F.CrtYd", -1.77, -1.77, 4.31, 6.85, 0.05))
+# ---- 1 x 17 pin header beside the Teensy's lower row, round 1.8 mm pads (0.4 mm of copper round the hole) -----------
+pads = [(str(k + 1), "circle", k * 2.54, 0, 1.8, 1.8, 1.0, 0) for k in range(17)]
+write("PinHeader_1x17_Milled", "1x17 pin header, 2.54 mm. Pads enlarged for an unplated milled board.",
+      pads, box("F.Fab", -1.27, -1.27, 16 * 2.54 + 1.27, 1.27) + box("F.CrtYd", -1.35, -1.35, 16 * 2.54 + 1.35, 1.35, 0.05))
 print("footprints written:", len(os.listdir(OUT)))

@@ -263,6 +263,12 @@ TEENSY = {  # pin name -> net (None = no connect)
     "22": "CAN_TX", "23": "CAN_RX",
     "GND": "GND", "3V3": "+3V3", "VIN": "TEENSY_VIN",
 }
+# The header beside the Teensy's lower row (J21) sits straight below pads 7 to 23, so every track to it is one short run.
+# Pins 9 and 11 are in use (ALARM, INPOS) and pass through it.
+SPARE = ["5", "6", "7", "8", "9", "10", "11", "12", None, "24", "25", "26", "27", "28", "29", "30", None]
+for name_ in SPARE:
+    if name_ and TEENSY[name_] is None:
+        TEENSY[name_] = "PIN_" + name_
 tsym = need("drive_logic:Teensy4.1")
 tconn = {}
 for sub in findall(tsym, "symbol"):
@@ -412,6 +418,10 @@ conn("J17", "To actuator pot", ["+3V3_SENS", "ACT_WIPER_J", "GND"], 124.46)
 conn("J209", "E-stop pole 2", ["LOOP_B", "LOOP_C"], 149.86)
 conn("J207", "Neutral switch", ["LOOP_A", "LOOP_B", "NEUTRAL_J"], 175.26)
 conn("J403", "To CL86T driver", ["+5V_DRV", "STEP_N", "DIR_N", "ENA_N", "ALARM_IN", "INPOS_IN", "GND"], 208.28)
+place("J21", "Connector_Generic:Conn_01x17", "Spare Teensy pins", LIB + ":PinHeader_1x17_Milled", 523.24, 106.68,
+      fields={"MPN": "17 pins of a 0.1 in breakaway header", "Note": "For additions. 3.3 V logic only"},
+      conns={str(i + 1): ("+3V3_B" if i == 8 else "GND" if i == 16 else TEENSY[n_]) for i, n_ in enumerate(SPARE)},
+      ref_at=(523.24, 81.28), val_at=(523.24, 132.08))
 # The link: Teensy signals on the odd pins, supplies, grounds and the safety nets on the even ones, so no track
 # has to pass between its pads on this board. The Outputs board's J2 is the same, pin for pin.
 LINK = [("THROTTLE_PWM", "SUPPLY_SENSE"), ("BRAKE_CS", "+5V"), ("BRAKE_PWM", "NEUTRAL"), ("BRAKE_DIR", "APPLY"),
@@ -422,7 +432,7 @@ place("J2", "Connector_Generic:Conn_02x08_Odd_Even", "To Outputs", LIB + ":IDC_2
       ref_at=(461.01, 240.03), val_at=(461.01, 269.24))
 
 # ---- test pins, power flags, mounting holes ---------------------------------------------
-TPS = [("TP1", "GND"), ("TP2", "+5V"), ("TP3", "+3V3_B")]
+TPS = [("TP1", "GND"), ("TP2", "+5V")]
 for i, (ref, n_) in enumerate(TPS):
     place(ref, "Connector:TestPoint", n_.lstrip("+").replace("_B", ""), LIB + ":TP_Pin_Milled", 25.4 + i * 15.24, 228.6,
           fields={"MPN": "one pin of a 0.1 in breakaway header", "Note": "Test pin"}, conns={"1": n_},

@@ -4,7 +4,7 @@ Logic board netlist checks (tools/check_nets.py)
 1. Footprints
 
 2. Connections
-  unused pins on U1: 2, 3, 12, 14, 43, 16, 17, 18, 19, 20, 21, 22, 29, 31, 32, 33, 7, 8, 9, 10
+  unused pins on U1: 2, 3, 43, 29, 31, 32, 33
   unused pins on U4: 5
   unused pins on U401: 3
 

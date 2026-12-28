@@ -184,8 +184,9 @@ LINK_PITCHES = list(range(1, int(os.environ.get("MAX_PITCH", "10")) + 1))
 LINK_LENGTHS = [2.54 * k for k in LINK_PITCHES]
 BENDY = set()                           # nets whose links are hand-cut insulated wire of any length and shape
 EDGE = 0.6
-# GND and +5V are searched at 0.4 mm, so they fit between pads, and then widened to WIDEN wherever there is room (below).
-WIDEN = {"GND": 0.8, "/GND_T": 0.8, "/GND_B": 0.8}
+# The grounds are searched at 0.4 mm, so they fit between pads, and then widened to WIDEN wherever there is room (below).
+WIDEN = {"GND": 0.6, "/GND_T": 0.6, "/GND_B": 0.6}
+ROOT_PAD = {"GND": ("J2", "12"), "/GND_T": ("JP8", "2"), "/GND_B": ("JP10", "2")}      # where each ground comes in
 NETW = {"/+5V_L": 0.8, "/+5V_F": 0.8, "/+5V": 0.8, "/+5V_I": 0.8, "/+5V_M": 0.8}
 NETW.update(eval(os.environ.get("LOGIC_NETW", "{}")))
 
@@ -798,7 +799,7 @@ for n_ in WIDEN:
                 if k not in stop and len(ends[k]) == 2:
                     grow += ends[k]
         todo -= run
-        for w_ in (WIDEN[n_], 0.6):                            # the widest that holds all the way along
+        for w_ in (WIDEN[n_],):                            # the widest that holds all the way along
             if all(_len(tracks[i]) < 1e-6 or _in_pad(n_, tracks[i][1], tracks[i][2]) or (_straight_ok(n_, w_, tracks[i][1], tracks[i][2], [i]) and _mill_ok(n_, w_, tracks[i][1], tracks[i][2])) for i in run):
                 for i in run:
                     t = tracks[i]
@@ -810,10 +811,66 @@ for n_ in WIDEN:
                     t = tracks[i]
                     if _len(t) > 2:
                         print("WHY %s (%.1f, %.1f)-(%.1f, %.1f) room %s mill %s" % (n_, *t[1], *t[2], _straight_ok(n_, 0.6, t[1], t[2], [i]), _mill_ok(n_, 0.6, t[1], t[2])))
+# From the pad a ground comes in at, its width may only go down, and only once: a branch that has to start at 0.4 mm stays
+# 0.4 mm to its last part, so no track goes thin and then wide again (Zeke, 28 December 2026: every change of width is
+# to be intentional).
+def _pads_at(name, q):
+    r = []
+    for ref, fp in fps.items():
+        for pad in fp.Pads():
+            bb = pad.GetBoundingBox()
+            if pad.GetNetname() == name and ToMM(bb.GetLeft()) - OX <= q[0] <= ToMM(bb.GetRight()) - OX and ToMM(bb.GetTop()) - OY <= q[1] <= ToMM(bb.GetBottom()) - OY:
+                r.append((ref, pad.GetNumber()))
+    return r
+WIDTH_CHANGES = []
+# A wide track that only feeds thin ones goes thin where it leaves the main track, not halfway along.
+again = True
+while again:
+    again = False
+    for n_ in WIDEN:
+        ends = {}
+        for i, t in enumerate(tracks):
+            if t[0] == n_ and not t[4]:
+                for q in (t[1], t[2]):
+                    ends.setdefault(_k(n_, q), []).append(i)
+        for k, e in ends.items():
+            wide = [i for i in e if tracks[i][3] > 0.5]
+            if len(wide) == 1 and len(e) > 1 and not _pads_at(n_, k[1:]):
+                t = tracks[wide[0]]
+                tracks[wide[0]] = (t[0], t[1], t[2], 0.4, 0)
+                again = True
+for n_ in WIDEN:
+    mine = [i for i, t in enumerate(tracks) if t[0] == n_ and not t[4]]
+    at = {}
+    for i in mine:
+        for q in (tracks[i][1], tracks[i][2]):
+            for k in [_k(n_, q)] + _pads_at(n_, q):
+                at.setdefault(k, []).append(i)
+    done, todo = {}, [(ROOT_PAD[n_], WIDEN[n_])]
+    seen_ = set()
+    while todo:
+        k, w_ = todo.pop()
+        if k in seen_:
+            continue
+        seen_.add(k)
+        for i in at.get(k, []):
+            if i in done:
+                continue
+            t = tracks[i]
+            inside = _in_pad(n_, t[1], t[2])
+            own = w_ if inside else min(w_, t[3])
+            done[i] = own
+            if own < w_ - 1e-6:
+                WIDTH_CHANGES.append((n_, k if len(k) == 2 else (round(k[1], 1), round(k[2], 1)), w_, own))
+            tracks[i] = (t[0], t[1], t[2], 0.4 if inside else own, 0)
+            for q in (t[1], t[2]):
+                todo += [(k2, own) for k2 in [_k(n_, q)] + _pads_at(n_, q)]
+    assert len(done) == len(mine), (n_, len(done), len(mine))
+for c_ in WIDTH_CHANGES:
+    print("width change: %s at %s, %.1f to %.1f mm" % c_)
 for n_ in WIDEN:
     ln = [(_len(t), t[3]) for t in tracks if t[0] == n_ and not t[4]]
-    print("width: %s %.0f mm at %.1f mm, %.0f mm at 0.6 mm, %.0f mm at 0.4 mm" % (n_, sum(l for l, w in ln if w >= WIDEN[n_]), WIDEN[n_],
-          sum(l for l, w in ln if w == 0.6), sum(l for l, w in ln if w < 0.5)))
+    print("width: %s %.0f mm at %.1f mm, %.0f mm at 0.4 mm" % (n_, sum(l for l, w in ln if w > 0.5), WIDEN[n_], sum(l for l, w in ln if w < 0.5)))
 # A net the router lays wide must be wide all the way: it drops to 0.4 mm where another net's pad is in the way, and a neck
 # in a supply track is a mistake (Zeke, 28 December 2026). Move the pad or the track until this lists nothing.
 for t in tracks:

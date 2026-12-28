@@ -19,7 +19,7 @@ References: M1's parts keep their numbers, M2's are 2xx and M4's 4xx (R401 is M4
 
 ## Connectors
 
-Pin 1 is the square pad. Every cable connector is on an edge with its latch side out; seen from outside the board, pin 1 is at the left.
+Pin 1 is the square pad (on Spare Teensy pins (J21) it is the pad nearest To CL86T driver (J403)). Every cable connector is on an edge with its latch side out; seen from outside the board, pin 1 is at the left.
 
 | Connector | Part | Pins, in order | Goes to |
 |---|---|---|---|
@@ -32,6 +32,7 @@ Pin 1 is the square pad. Every cable connector is on an edge with its latch side
 | To CL86T driver (J403), left edge | Molex SL 7 (70543-0006) | 1 +5V_DRV, 2 STEP_N, 3 DIR_N, 4 ENA_N, 5 ALARM_IN, 6 INPOS_IN, 7 GND | CL86T, as M4's; driver settings in `../drive-steering-m4/README.md` |
 | To Outputs (J2), right edge | 2 x 8 box header, 3M N2516-6002RB | [table in the Outputs README](../drive-outputs-revA/README.md#to-logic-j2) | Outputs board's J2, pin 1 to pin 1, 16-wire ribbon |
 | AVR ISP (J243), inboard beside the ATtiny | 0.1 in header, 2 x 3 | 1 MISO, 2 +5V, 3 SCK, 4 MOSI, 5 RESET, 6 GND | USBtinyISP, only to flash the ATtiny |
+| Spare Teensy pins (J21), beside the Teensy's lower row | 0.1 in header, 1 x 17 | see [Spare Teensy pins](#spare-teensy-pins) | nothing yet: for additions |
 
 The Teensy's USB socket faces the left edge with nothing tall in front of it.
 
@@ -63,9 +64,21 @@ J243's pads leave a 0.15 mm copper ring on the side facing the other row, so tha
 
 M1's SDA and SCL (its pins 18 and 19) and its Sevcon CAN pins (30 and 31) are gone. **Never run an M1 sketch here unchanged:** M1's STEER_POT, STEP and other pins land on different parts, and M1's FWD, REV and FS1 (2, 3, 4) are now the steering outputs.
 
+## Spare Teensy pins
+
+Spare Teensy pins (J21) is there so something can be added later (Zeke, 28 December 2026). Each pin sits straight below the Teensy pad it connects to.
+
+| J21 pin | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Teensy pin | 5 | 6 | 7 | 8 | 9 (in use: ALARM) | 10 | 11 (in use: INPOS) | 12 | 3.3 V | 24 | 25 | 26 | 27 | 28 | 29 | 30 | GND |
+
+- **3.3 V only.** The Teensy's pins are not 5 V tolerant, and PJRC gives 250 mA as the most to take from its 3.3 V for everything outside it ([Teensy 4.1](https://www.pjrc.com/store/teensy41.html)). For 5 V use +5V (TP2).
+- **ALARM and INPOS are live.** Leave J21 pins 5 and 7 alone unless you want to read the CL86T's signals. They are there so the row could stay straight.
+- **Not brought out:** Teensy pins 0, 1, 21, 37, 39, 40 and 41. The tracks to To Outputs (J2) and the steering buffer (U401) close them in. Each would need a 0 Ω jumper or a wire; they can still be reached on the Teensy's socket.
+
 ## Test pins
 
-One 0.1 in header pin each, on the top side, with room for a 1 x 1 jumper-wire housing as a cap: GND (TP1), +5V (TP2) and +3V3 (TP3, the Teensy's own 3.3 V). The other signals can be reached on connector pins, the Teensy's header pins and the ATtiny's socket.
+One 0.1 in header pin each, on the top side, with room for a 1 x 1 jumper-wire housing as a cap: GND (TP1) and +5V (TP2). The Teensy's own 3.3 V is on Spare Teensy pins (J21 pin 9). The other signals can be reached on connector pins, the Teensy's header pins and the ATtiny's socket.
 
 ## How it works
 
@@ -108,11 +121,30 @@ There are no wire links. The first layout had twelve, and M1, M2 and M4 had 25 b
 
 ## Sizing
 
-- **Parts:** 2,438 mm² of pad area. At 25 % that asks for 9,754 mm²; 115 x 75 is 8,625 mm² (28 %).
+- **Parts:** 2,511 mm² of pad area. At 25 % that asks for 10,043 mm²; 115 x 75 is 8,625 mm² (29 %).
 - **Top edge:** six connectors, 17 pins, and two mounting holes. **Left edge:** the Teensy's USB plug and To CL86T driver (J403). **Height:** 75 mm, to match the Outputs board with both J2 headers level.
 - **Blank:** fits a 4 x 5 in blank (101.6 x 127 mm) with the 115 mm side along the 127 mm side: 6 mm a side that way and 13.3 mm the other.
 - To Outputs (J2) sits 2 mm further in than in the placement study, for the three tracks that run down between it and the edge.
-- **Pads closer than 1.5 mm** (`docs/board-fill.txt`), the worst at 0.7 to 0.8 mm: C16 to C17, R6 to R8 and R8 to C6 under the Teensy, JP9 beside the loop LED (D201) and the fault LED (D205), R407 to R408, and C203 to the ATtiny. The five under the Teensy stand side by side because each sits straight below its Teensy pin, and those are 2.54 mm apart (Zeke, 28 December 2026). The resistors above the Teensy (R13, R16, R18, R20, R5, R7) do the same but stand in two staggered rows, which keeps 1.5 mm. The rest are 0.9 mm or more: the parts packed round the ATtiny (JP6, JP7, J243, R206, R210, R209, R213, Q201, Q202, JP3, JP4 and R208), the filters under the Teensy's pins (C402, C403), C8, C4 and +3V3 (TP3). They stay because the tracks between them fix the positions. Solder the surface-mount parts first.
+- **Pads closer than 1.5 mm** (`docs/board-fill.txt`), the worst at 0.8 mm: JP9 beside the loop LED (D201) and the fault LED (D205), and C203 to the ATtiny. The rest are 0.9 mm or more: the parts packed round the ATtiny (JP6, JP7, J243, R206, R210, R209, R213, Q201, Q202, JP3, JP4 and R208), Spare Teensy pins (J21) beside the Teensy's own row, the filters under the Teensy's pins (C402, C403), C8 and C4. They stay because the tracks between them fix the positions. Solder the surface-mount parts first.
+- **Even rows at the Teensy.** The six resistors above it (R13, R16, R18, R20, R5, R7) each stand straight above their pin, in two staggered rows. The five parts below it (C16, C17, R6, R8, C6) stand in one row, 3.3 mm apart, because there is no room for a second row; three of them have one short bend. Both keep 1.5 mm between pads (Zeke, 28 December 2026).
+
+## Track widths
+
+Three widths, one per job. `tools/make_pcb.py` prints every place a ground track changes width and `NECK` where a 5 V track does.
+
+- **5 V (+5V, +5V_I, +5V_M, +5V_L, +5V_F): 0.8 mm** all the way (0.77 mm in the file, for clearance). It does not change width.
+- **Ground: 0.6 mm**, and 0.4 mm on branches that have to pass between pads. A branch that has gone thin stays thin to its end.
+- **Everything else: 0.4 mm**, including the 5 V feeds after the fuses F1 and F401.
+
+Ground changes width in these five places, all from 0.6 to 0.4 mm:
+
+| Where | What the thin branch feeds |
+|---|---|
+| Below U4 (CAN transceiver), where the branch leaves the main ground track | R13 to R18's crossing, both pot inputs, U3, and the heartbeat and fault LEDs: a few milliamps |
+| C203, at the ATtiny | Down the middle of the ATtiny to AVR ISP (J243) and Q201 |
+| Loop LED (D201) | To actuator pot (J17), R19 and C4 |
+| Teensy pad 1 | U401 pin 13, an enable input |
+| U401 pin 7 | U401's other ground and enable pins, and C401 |
 
 ## Files
 
@@ -130,7 +162,7 @@ There are no wire links. The first layout had twelve, and M1, M2 and M4 had 25 b
 | `tools/placement.py`, `tools/jumpers.py` | Where the parts go, and the 0 Ω jumpers |
 | `tools/routes.txt` | The finished routing. After a placement change `tools/search_routes.sh` completes it and `tools/tidy_routes.sh` straightens it |
 
-Holes: 0.9 mm (28), 1.0 mm (75), 1.1 mm (24), 3.2 mm (4).
+Holes: 0.9 mm (28), 1.0 mm (91), 1.1 mm (24), 3.2 mm (4).
 
 **Parts not in `control/orders/digikey-parts-owned.md`** are in `../drive-two-board/order-digikey.csv`, except the Teensy, its socket strips, a 14-pin DIP socket and the header pins.
 
@@ -138,10 +170,10 @@ Holes: 0.9 mm (28), 1.0 mm (75), 1.1 mm (24), 3.2 mm (4).
 
 Done here, KiCad 7.0.11:
 
-- DRC (0.4 mm clearance): 0 unconnected pads, 0 clearance violations. Its 131 entries are 100 library notes, 23 silkscreen notes (a milled board has none), the six thin rings on J243 (Connectors), and two courtyard overlaps: R210 with R209 and with Q202, whose pads are 1.1 mm apart or more.
+- DRC (0.4 mm clearance): 0 unconnected pads, 0 clearance violations. Its 132 entries are 100 library notes, 23 silkscreen notes (a milled board has none), the six thin rings on J243 (Connectors), and three courtyard overlaps: R210 with R209 and with Q202, whose pads are 1.1 mm apart or more, and R404 with JP12, whose nearest pads are on the same net.
 - `tools/check_nets.py`: PASS. Every pin shared with M1, M2 and M4 is compared with that board's netlist (`docs/net-check.txt`). The Outputs board's own check compares the two J2 headers: PASS.
 - `../tools/check_gaps7.py`, a stand-in for `check_gaps.py`: 0 gaps.
-- Every track runs horizontally, vertically or at 45°, with rounded corners (Zeke, 28 December 2026: the first routing was "jagged" and seemed "kind of random"). Calculated resistance: To Outputs (J2 pin 12) to the Teensy's ground 0.17 Ω, and To Outputs (J2 pin 4) to D4 0.17 Ω, counting 0.02 Ω for each jumper. The 5 V path is about 0.8 mm wide all the way, and its ground path 0.6 to 0.8 mm: an earlier version went down to 0.4 mm in places (Zeke, 28 December 2026: "seems like a mistake").
+- Every track runs horizontally, vertically or at 45°, with rounded corners (Zeke, 28 December 2026: the first routing was "jagged" and seemed "kind of random"). Calculated resistance: To Outputs (J2 pin 12) to the Teensy's ground 0.18 Ω, and To Outputs (J2 pin 4) to D4 0.17 Ω, counting 0.02 Ω for each jumper. Track widths are below.
 - One tree per net, no loops, no arcs in the copper file.
 
 Not done, needs the Mac (KiCad 10): ERC, DRC against the schematic, `check_gaps.py --strict`, `docs/erc-report.txt` and `docs/schematic.pdf`.
