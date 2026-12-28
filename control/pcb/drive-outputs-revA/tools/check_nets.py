@@ -1,4 +1,4 @@
-"""Netlist checks for M5 Brake, written out to docs/net-check.txt.
+"""Netlist checks for the Outputs board, written out to docs/net-check.txt.
 
 KiCad's own ERC (kicad-cli sch erc, KiCad 8 and up) is the reference; tools/build.sh runs it
 when the CLI has it. This script adds checks ERC doesn't make and covers for a KiCad 7 CLI:
@@ -7,18 +7,26 @@ when the CLI has it. This script adds checks ERC doesn't make and covers for a K
 2. No net has only one connection, and no pin is left unconnected.
 3. Every net with a power input pin has a power output pin or a PWR_FLAG on it.
 4. No net has two outputs.
-5. Each cable runs 1:1: From Core (J30) carries the same net on each pin as Core's To Brake (J13), From Core
-   power (J32) as Core's To Brake power (J15), and From Safety (J31) as Safety's To Brake (J42), read from
-   those boards' docs/netlist.net.
+5. To Logic (J2) carries the agreed net on each pin (LINK below), and the same net as the Logic board's J2 where
+   that board's docs/netlist.net is in the repo.
+6. The 0 ohm jumpers join exactly the pieces of copper that are one net, each piece once (no loop).
+7. Nothing but the isolators joins the battery side to the logic side.
 
 usage: check_nets.py <project dir>
 """
-import sys, os
+import sys, os, glob
 sys.path.insert(0, os.path.dirname(__file__))
 from sexpr import *
 
 P = sys.argv[1]
-NAME = "drive-brake-m5-revB"
+NAME = "drive-outputs-revA"
+# To Logic (J2), settled between the two boards on 28 December 2026
+LINK = ["THROTTLE_PWM", "SUPPLY_SENSE", "BRAKE_CS", "+5V", "BRAKE_PWM", "NEUTRAL", "BRAKE_DIR", "APPLY",
+        "BRAKE_FAULT", "+5V_SAFE", "REV", "GND", "FS1", "GND", "FWD", "GND"]
+# one net in several pieces of copper, joined by the 0 ohm jumpers
+PIECES = [{"GND", "GND_B", "GND_S", "GND_R", "GND_I", "GND_K", "PGND"}, {"+5V", "+5V_I", "+5V_U3"},
+          {"+5V_SAFE", "+5V_SAFE_I"}, {"FLT", "FLT_J"}]
+ISOLATORS = {"U305", "U306", "U301", "PS301"}
 net = parse(open(P + "/docs/netlist.net").read())[0]
 sch = parse(open(P + "/%s.kicad_sch" % NAME).read())[0]
 
@@ -61,11 +69,10 @@ for f in flags:
         if n:
             flagged.add(n)
 
-# The unused mux output (U1 pin 7) and the driver's 3V3 and VM outputs carry no-connect flags in the schematic;
-# nothing else may be unconnected.
-UNUSED = {n for n in nets if (n.startswith("unconnected-(U1") and ("Pad4)" in n or "Pad9)" in n)) or n in ("unconnected-(U2-3V3-Pad3V3)", "unconnected-(U2-VM-PadVM)",
-                       "unconnected-(U2-Pad3V3)", "unconnected-(U2-PadVM)")}   # the second pair: KiCad 10's names
-say("M5 Brake netlist checks (tools/check_nets.py)")
+# Pins that carry no-connect flags in the schematic; nothing else may be unconnected.
+UNUSED = {n for n in nets if n.startswith("unconnected-") and nets[n][0][:2] in
+          {("U301", "7"), ("U304", "2"), ("U304", "4"), ("U304", "6"), ("U501", "4"), ("U501", "7"), ("U502", "3V3"), ("U502", "VM")}}
+say("Outputs board netlist checks (tools/check_nets.py)")
 say("%d parts, %d nets" % (len(comps), len(nets)))
 say()
 say("1. Footprints")
@@ -94,7 +101,7 @@ for n, nodes in sorted(nets.items()):
     if len(drivers) > 1:
         fail("net %s has %d outputs: %s" % (n, len(drivers), drivers))
 say()
-say("5. Cables run 1:1")
+say("5. To Logic (J2)")
 def pins_of(nl, ref):
     out = {}
     for n in findall(find(nl, "nets"), "net"):
@@ -102,22 +109,77 @@ def pins_of(nl, ref):
             if val(x, "ref") == ref:
                 out[val(x, "pin")] = val(n, "name").lstrip("/")
     return out
-def mates(ref, what, folder, their_ref, their_what, same):
-    other = parse(open(os.path.join(P, "..", folder, "docs", "netlist.net")).read())[0]
-    mine, theirs = pins_of(net, ref), pins_of(other, their_ref)
-    say("  %s (%s) with %s (%s)" % (what, ref, their_what, their_ref))
-    if sorted(mine, key=int) != sorted(theirs, key=int):
-        fail("%s has pins %s, %s has %s" % (ref, sorted(mine), their_ref, sorted(theirs)))
-    for p in sorted(theirs, key=int):
-        want = same.get(theirs[p], theirs[p])
-        if mine.get(p) != want:
-            fail("%s pin %s is %s, %s pin %s is %s" % (ref, p, mine.get(p), their_ref, p, theirs[p]))
-        else:
-            say("    pin %2s  %s" % (p, want))
-mates("J30", "From Core", "drive-core-m1", "J13", "Core's To Brake", {})
-# Core's ground arrives on the brake power cable; on M5 that copper is PGND, joined to GND inside the driver
-mates("J32", "From Core power", "drive-core-m1", "J15", "Core's To Brake power", {"GND": "PGND"})
-mates("J31", "From Safety", "drive-safety-m2-revA", "J42", "Safety's To Brake", {})
+mine = pins_of(net, "J2")
+for i, want in enumerate(LINK):
+    p = str(i + 1)
+    if mine.get(p) != want:
+        fail("J2 pin %s is %s, agreed %s" % (p, mine.get(p), want))
+    else:
+        say("    pin %2s  %s" % (p, want))
+others = sorted(glob.glob(os.path.join(P, "..", "drive-logic*", "docs", "netlist.net")))
+for f in others:
+    theirs = pins_of(parse(open(f).read())[0], "J2")
+    for p in sorted(set(mine) | set(theirs), key=int):
+        if mine.get(p) != theirs.get(p):
+            fail("J2 pin %s is %s here and %s in %s" % (p, mine.get(p), theirs.get(p), f))
+    say("  compared with %s" % os.path.relpath(f, P))
+if not others:
+    say("  the Logic board's netlist is not in the repo yet: checked against the agreed list only")
+say()
+say("6. Jumpers")
+two = {}
+for n, nodes in nets.items():
+    for r, p, _ in nodes:
+        two.setdefault(r, {})[p] = n
+group = {}
+def root(x):
+    while group.get(x, x) != x:
+        x = group[x]
+    return x
+for r in sorted(x for x in two if x.startswith("JP")):
+    a_, b_ = two[r]["1"], two[r]["2"]
+    if root(a_) == root(b_):
+        fail("%s joins %s and %s, already joined: a loop" % (r, a_, b_))
+    group[root(a_)] = root(b_)
+    say("    %s  %s to %s" % (r, a_, b_))
+made = {}
+for n in nets:
+    if n in group or n in group.values():
+        made.setdefault(root(n), set()).add(n)
+for m in made.values():
+    if m not in PIECES:
+        fail("jumpers join %s, not one of the expected sets" % sorted(m))
+for m in PIECES:
+    if m not in made.values():
+        fail("%s are not all joined" % sorted(m))
+say()
+say("7. Isolation")
+seen, todo = set(), ["ISO_GND"]
+while todo:                                   # every net reached from ISO_GND through any part but an isolator
+    n = todo.pop()
+    if n in seen:
+        continue
+    seen.add(n)
+    for r, p, _ in nets[n]:
+        if r not in ISOLATORS:
+            todo += two[r].values()
+for r, side in (("U305", "5678"), ("U306", "5678"), ("U301", "5678"), ("PS301", "34")):
+    for p in side:
+        n = two[r].get(p)
+        if n and not n.startswith("unconnected-"):
+            todo += [n]
+while todo:
+    n = todo.pop()
+    if n in seen:
+        continue
+    seen.add(n)
+    for r, p, _ in nets[n]:
+        if r not in ISOLATORS:
+            todo += two[r].values()
+logic = {two[r][p] for r, side in (("U305", "1234"), ("U306", "1234"), ("U301", "1234"), ("PS301", "12")) for p in side} | {"GND", "PGND", "VM", "+5V"}
+for n in sorted(seen & logic):
+    fail("net %s is reached from both sides" % n)
+say("  %d nets on the battery side: %s" % (len(seen), ", ".join(sorted(seen))))
 say()
 say("Result: %s" % ("PASS, 0 problems" if not bad[0] else "%d problems" % bad[0]))
 open(P + "/docs/net-check.txt", "w").write("\n".join(out) + "\n")

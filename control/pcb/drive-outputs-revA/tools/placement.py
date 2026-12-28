@@ -1,3 +1,11 @@
+"""Where everything on the Outputs board goes. make_pcb.py runs this file; positions are mm from the board's top left
+corner, seen from the part side.
+
+THT, SMD, TPS and HOLES give a part's centre and which way it lies: for a through-hole part the side its pin row runs
+towards, for a surface-mount part "H" or "V" and the net of its left or upper pad. CHIPS give the corner pin 1 is at
+and which way the pin rows run. Left to right: To Logic (J2), power along the top, the Pololu driver with the brake
+logic below it, the Sevcon group, the 4 mm isolation gap, the battery side.
+"""
 W, H = 104.0, 75.0
 XG, GAP = 77.8, 4.0           # the isolation gap: a straight band, top to bottom, centred on XG
 PX, PY = 47.6, 44.94          # U502's VM pin, the right-hand end of its logic row; the power row is 27.94 mm above
@@ -21,7 +29,7 @@ THT = {
     "PS301": (XG - 3.81, 38.5, "R"),
     "U302": (91.7, 38.5, "L"),
     "C303": (95.1, 40.5, "R"),
-    "D301": (92.0, 33.0, "L"),
+    "D301": (91.7, 32.8, "L"),
 }
 MODS = {"U502": (PX, PY, 180)}
 SMD = {
@@ -37,12 +45,12 @@ SMD = {
     "R510": (39.5, 41.8, "H", "/BRAKE_CS"),
     # 3.3 V for the brake side, under the driver, between +5V and the driver's logic row
     "C4": (41.2, 33.0, "V", "/+5V"),
-    "C5": (38.0, 37.4, "H", "/+3V3"),
+    "C5": (38.0, 37.2, "H", "/+3V3"),
     "JP508": (44.5, 31.6, "V", "/GND_S"),
     # brake logic, left to right as the signals leave To Logic (J2)
-    "R515": (14.2, 51.0, "H", "/BRAKE_DIR"),
+    "R515": (13.6, 51.0, "H", "/BRAKE_DIR"),
     "R503": (17.6, 51.3, "V", "/APPLY"),
-    "R516": (17.0, 56.0, "H", "/BRAKE_FAULT"),
+    "R516": (16.8, 56.0, "H", "/BRAKE_FAULT"),
     "D501": (20.4, 51.8, "V", "/APPLY"),
     "D502": (23.2, 50.1, "V", "/NEUTRAL"),
     "R504": (25.5, 46.3, "V", "/GND_B"),
@@ -58,7 +66,7 @@ SMD = {
     "JP507": (47.2, 57.2, "V", "/FLT"),
     "R508": (48.2, 49.2, "H", "/FLT"),
     "R509": (51.8, 49.4, "V", "/+3V3"),
-    "JP504": (12.6, 57.4, "V", "/+5V_SAFE"),
+    "JP504": (12.4, 57.4, "V", "/+5V_SAFE"),
     "JP505": (50.0, 68.1, "V", "/+5V"),
     "JP506": (44.0, 68.1, "V", "GND"),
     # Sevcon switches
@@ -92,7 +100,7 @@ SMD = {
 
 CHIPS = {
     "U501": (36.0, 53.8, "BR", "H"),
-    "U1": (38.0, 34.2, "BR", "H"),
+    "U1": (38.0, 34.0, "BR", "H"),
     "U3": (70.2, 55.2, "TR", "V"),
     "U304": (61.8, 19.5, "BL", "V"),
     "U305": (XG, 16.9, "BL", "V"),
@@ -103,7 +111,7 @@ CHIPS = {
 HOLES = {"H1": (3.7, 3.7), "H2": (W - 3.7, 3.7), "H3": (3.6, H - 3.6), "H4": (W - 3.7, H - 3.7)}
 TPS = {
     "TP501": (17.0, 60.8), "TP502": (52.0, 60.6), "TP503": (51.2, 44.0), "TP505": (17.0, 48.1), "TP506": (14.8, 44.6),
-    "TP507": (24.0, 27.5), "TP508": (32.4, 7.0), "TP509": (44.5, 10.8), "TP510": (34.0, 10.4),
+    "TP507": (24.0, 27.5), "TP508": (31.8, 7.0), "TP509": (44.5, 10.8), "TP510": (33.7, 10.6),
 }
 LINKS_UNDER = set()
 LINKS = []

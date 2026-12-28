@@ -1,5 +1,5 @@
 #!/bin/bash
-# Regenerate M5 Brake from the scripts in this folder: footprints, schematic, netlist and its checks, then
+# Regenerate the Outputs board from the scripts in this folder: footprints, schematic, netlist and its checks, then
 # the board (placed and routed), rules, DRC, and the fab and assembly outputs.
 # This overwrites the schematic and the board, so only use it until they have been edited in KiCad.
 # --sch stops after the schematic.
@@ -9,12 +9,12 @@
 #
 # KiCad 8 and up: ERC, the schematic PDF, KiCad's own netlist, DRC with schematic parity, and the mill-gap check.
 # KiCad 7 (cloud sessions): none of those exist or it cannot read the schematic. The netlist then comes from
-# make_sch.py itself and DRC from pcbnew's WriteDRCReport; docs/erc-report.txt and docs/gap-check.txt are not
-# rewritten. Rev A and rev B were first built this way (10 and 15 December 2026); run this on a Mac before relying on either.
+# make_sch.py itself and DRC from pcbnew's WriteDRCReport; docs/erc-report.txt is not
+# written and docs/gap-check.txt comes from the stand-in tools/check_gaps7.py. Rev A was first built this way (28 December 2026); run this on a Mac before milling.
 set -e
 G="$(cd "$(dirname "$0")" && pwd)"
 P="$(cd "$G/.." && pwd)"
-N=drive-brake-m5-revB
+N=drive-outputs-revA
 if [ -n "$KICAD_APP" ] || [ -d /Applications/KiCad/KiCad.app ]; then
   APP=${KICAD_APP:-/Applications/KiCad/KiCad.app}
   CLI=${KICAD_CLI:-$APP/Contents/MacOS/kicad-cli}
@@ -45,8 +45,9 @@ fi
 python3 "$G/make_bom.py" docs/netlist.net docs/bom.csv
 python3 "$G/check_nets.py" "$P" >/dev/null || echo "check_nets.py found problems: see docs/net-check.txt" >&2
 [ "$1" = "--sch" ] && exit 0
+# (one routing order, from route_order.txt, and wire links priced out: the board has none)
 # board: place and route, rules, DRC, then fab and assembly outputs
-"$KPY" "$G/make_pcb.py" "$P" 2>&1 | q
+ROUTER_NDIR=${ROUTER_NDIR:-1} ROUTER_VIA=${ROUTER_VIA:-1e9} "$KPY" "$G/make_pcb.py" "$P" 2>&1 | q
 "$KPY" "$G/set_rules.py" $N.kicad_pcb 2>&1 | q
 if [ $NEW = 1 ]; then
   "$CLI" pcb drc --schematic-parity --severity-all -o docs/drc-report.txt $N.kicad_pcb || true
@@ -54,6 +55,7 @@ if [ $NEW = 1 ]; then
   python3 "$G/../../tools/check_gaps.py" --strict $N.kicad_pcb docs/gap-check.txt >/dev/null
 else
   "$KPY" "$G/drc7.py" $N.kicad_pcb docs/drc-report.txt 2>&1 | q
+  "$KPY" "$G/../../tools/check_gaps7.py" $N.kicad_pcb docs/gap-check.txt 2>&1 | grep -v -E 'create wxApp|Debug: Adding duplicate'
 fi
 mkdir -p fab
 "$CLI" pcb export gerbers -l B.Cu,Edge.Cuts --no-protel-ext -o fab/ $N.kicad_pcb >/dev/null
@@ -65,7 +67,6 @@ cp fab/$N.drl fab/$N.xln && mv fab/$N.drl fab/$N.txt
 "$CLI" pcb export svg -l B.Cu,F.Cu,F.Fab,B.Fab,Edge.Cuts $MS --page-size-mode 2 --exclude-drawing-sheet -o docs/board.svg $N.kicad_pcb >/dev/null
 "$KPY" "$G/make_assembly.py" $N.kicad_pcb docs 2>&1 | q
 python3 "$G/make_circuit_svg.py" | q
-python3 "$G/make_driver_pinout_svg.py" | q
 "$KPY" "$G/../../tools/make_bottom_labeled.py" $N.kicad_pcb docs/board-bottom-labeled.svg "$G/bottom_labels.json" 2>&1 | q
 "$KPY" "$G/../../tools/make_bottom_labeled.py" $N.kicad_pcb docs/board-top-labeled.svg "$G/bottom_labels.json" --top 2>&1 | q
 # copper and parts against the outline (control/pcb/CLAUDE.md, Sizing)
