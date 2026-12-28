@@ -3,7 +3,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from place import *
 # Logic board: M1 Core + M2 Safety, plus the two pot inputs moved here from M4 and M5.
 # Cable connectors: all on the top edge, latch side out. The link to Outputs (J2) is on the right edge.
-W,H=121,92
+W,H=121,79
 P=[]
 P+=cluster('M1',0,-40,-40,remove={'J1','J10','J11','J12','J13','J14','J15','D1','D2','D3','C1','H2','H4'},
     swap={'D4':('SMA','SS14','B'),'Q1':('SOT23','MMBT3904','B'),'U3':('SOT23','MCP1700T-3302E/TT','B'),'F1':('1812','MF-MSMF050-2','B')},
@@ -13,12 +13,13 @@ P+=cluster('M2',200,37,98,ca=90,remove={'J40','J41','J42','H1','H2','H3','H4'},
 # M4 Steering (moved here 28 December 2026), as built, less its Core connector and pot input
 m4=cluster('M4',400,0,0,remove={'J20','J4','R10','R11','C4','H1','H2','H3','H4'},swap={'F1':('1812','MF-MSMF050-2','B')})
 bb=[q.bbox() for q in m4 if q.ref!='J403']; mx=min(b[0] for b in bb); my=min(b[1] for b in bb)
-for q in m4: q.x=12+(q.x-mx)*0.85; q.y=59+(q.y-my)*0.85  # M4 rev A was 9 % parts: close it up
+for q in m4: q.x+=12-mx; q.y+=59-my
+# packed by hand in two rows under the Teensy: inputs and buffer at the left, the alarm and in-position chains beside To CL86T driver (J403)
+M4AT={'R401':(14,62.5,90),'R402':(17.5,62.5,90),'R403':(21,62.5,90),'C401':(24.5,62.5,90),'U401':(31.5,66,180),'F401':(38.5,66,90),
+      'R404':(44,62.5,90),'R405':(47.5,62.5,90),'C402':(51,62.5,90),'R406':(54.5,62.5,90),'D401':(59.5,62.5,180),
+      'R407':(44,69,90),'R408':(47.5,69,90),'C403':(51,69,90),'R409':(54.5,69,90),'D402':(59.5,69,180)}
 for q in m4:
-    if q.ref in('D401','D402'): q.x+=3
-    if q.ref=='R406': q.x-=0.6; q.y-=0.5
-    if q.ref=='R409': q.x-=0.6; q.y+=0.5
-    if q.ref=='R404': q.x-=0.6
+    if q.ref in M4AT: x,y,a=M4AT[q.ref]; at(q,x,y,a)
 P+=m4
 # pot inputs, from M4 (angle pot) and M5 (actuator pot), with their filters
 P+=[frompart('M4','J4','J16',0,0),frompart('M4','R10','R16',0,0),frompart('M4','R11','R17',0,0),frompart('M4','C4','C16',0,0),
