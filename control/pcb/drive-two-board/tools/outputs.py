@@ -1,7 +1,7 @@
 import os, sys
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from place import *
-W,H=110,75
+W,H=96,75
 def placed(mod,prefix,ca,x0,y0,**kw):
     ps=cluster(mod,prefix,0,0,ca=ca,**kw)
     bb=[p.bbox() for p in ps if not p.ref.startswith('H')]
@@ -16,7 +16,7 @@ OFF={}
 P=[]
 # M3 as built (not turned): the isolation gap runs top to bottom, battery side on the right (Zeke, 28 December 2026)
 SL3=PARTS['M5']['J34']['fp']
-m3=placed('M3',300,0,W-51.6,0.3,remove={'J60','J61','J62','JP1','R6','U3','A1','R2','R3','H1','H2','H3','H4'},
+m3=placed('M3',300,0,58.4,0.3,remove={'J60','J61','J62','JP1','R6','U3','A1','R2','R3','H1','H2','H3','H4'},
     swap={'U4':('SOIC16','ULN2003ADR','B'),'C3':('C1206','10u','B')})
 for p in m3:
     if p.ref=='U301': p.val='ISO7710FDR'
@@ -41,12 +41,12 @@ if __name__=='__main__':
         if p.ref=='TP503': p.val='3V3'
     # cable connectors on the edges, latch side out
     for r in ('J363','J366','J364'):
-        q=get(P,r); x1,y1,x2,y2=q.bbox(); to_edge(q,'right',(y1+y2)/2,W,H)
+        q=get(P,r); x1,y1,x2,y2=q.bbox(); to_edge(q,'right',(y1+y2)/2 if r!='J364' else 57.5,W,H)
     import logic
     to_edge(get(P,'J2'),'left',(get(logic.P,'J2').bbox()[1]+get(logic.P,'J2').bbox()[3])/2,W,H,a=0)
     to_edge(get(P,'J365'),'left',22,W,H,a=0)
     # power on the top edge, logic side: Power in (J1) with its diodes and bulk capacitor, and the brake motor
-    to_edge(get(P,'J1'),'top',19,W,H); to_edge(get(P,'J533'),'top',50,W,H)
+    to_edge(get(P,'J1'),'top',19,W,H); to_edge(get(P,'J533'),'top',29,W,H)
     at(get(P,'D1'),27,16,0); at(get(P,'D2'),27,22.5,0); at(get(P,'C1'),40,15,0); at(get(P,'D3'),17,17,0)
     # M5's small parts, packed by hand around the driver (they were at their old board's spacing)
     for k,r in enumerate(('R514','C501','R515','R501','R502','R503','R504','R505','R506','R513')): at(get(P,r),22+3.5*k,47,90)
@@ -57,11 +57,22 @@ if __name__=='__main__':
     at(get(P,'U1'),17,34,0); at(get(P,'C2'),13.5,29.5,90); at(get(P,'C3'),20.5,29.5,90)
     at(get(P,'D501'),28,31,0); at(get(P,'D502'),28,35,0)
     for r in ('J363','J366'): get(P,r).y+=5
+    # Straight gap at x = 69.7 (Zeke, 28 December 2026): the PhotoMOS relays move onto the isolator's line, the ULN2003 and LED resistors with them
+    G=69.7
+    for r in ('U305','U306'): q=get(P,r); x1,y1,x2,y2=q.bbox(); q.x+=G-(x1+x2)/2
+    for r in ('R320','R321','R322','R323'): q=get(P,r); x1,y1,x2,y2=q.bbox(); at(q,58.8,(y1+y2)/2,0)
+    at(get(P,'U304'),51.2,15.5,0); at(get(P,'C310'),51.2,1.6,180)
+    # battery side, packed into the column right of the gap
+    at(get(P,'C305'),75.5,33,90); at(get(P,'C302'),79,33,90)
+    at(get(P,'U302'),80,44.5,180); at(get(P,'C303'),85.5,40,90); at(get(P,'C308'),85.5,46,90)
+    at(get(P,'R301'),75.5,51,90); at(get(P,'D301'),80.5,51.5,180)
+    for r,x in (('R330',74.5),('C330',78),('R331',81.5),('C331',85)): at(get(P,r),x,58,90)
+    at(get(P,'U307'),79,65,0); at(get(P,'C332'),85,65,90); at(get(P,'R332'),79,71,0)
+    at(get(P,'C306'),90.5,38,90); at(get(P,'R305'),94,38,90); at(get(P,'R304'),92.2,46,0)
     for r in ('U501','JP502','C503','R510'): get(P,r).y-=1.2
     dx,dy,ca=OFF['M3']
     def T(x,y): X,Y=rot(x,y,ca); return X+dx,Y+dy
-    cl=[T(x,y) for x,y in [(90,40),(90,78),(65,78),(65,120)]]
-    cl[0]=(cl[0][0],0); cl[-1]=(cl[-1][0],H)
+    cl=[(69.7,0),(69.7,H)]
     print('  gap centreline', [(round(a,1),round(b,1)) for a,b in cl])
     pts=' '.join(f'{a:.2f},{b:.2f}' for a,b in cl)
     extra=f'<polyline points="{pts}" fill="none" stroke="#999" stroke-opacity="0.45" stroke-width="4"/><text x="{cl[-1][0]+4:.1f}" y="{H-1.5:.1f}" font-size="1.8" fill="#666">battery side</text>'

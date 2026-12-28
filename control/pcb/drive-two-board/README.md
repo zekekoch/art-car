@@ -7,7 +7,7 @@ The decisions behind this (two boards, Mini-Fit Jr., SOT-23 and SOD-123, filtere
 | File | What it is |
 |---|---|
 | `docs/logic-placement.svg` (`.png`) | Logic board: M1 Core, M2 Safety and M4 Steering, 115 x 75 mm |
-| `docs/outputs-placement.svg` (`.png`) | Outputs board: M3 Sevcon and M5 Brake, 110 x 75 mm |
+| `docs/outputs-placement.svg` (`.png`) | Outputs board: M3 Sevcon and M5 Brake, 96 x 75 mm |
 | `docs/*-placement.json` | Every part: reference, value, footprint, position, rotation, side, and which board and reference it came from |
 | `order-digikey.csv` | DigiKey upload: quantity, manufacturer part number, customer reference |
 | `tools/` | `logic.py` and `outputs.py` write the drawings and the JSON (`python3 tools/logic.py`; needs KiCad's stock footprints at `KICAD_FOOTPRINT_DIR`, default `/usr/share/kicad/footprints`). `node tools/png.js <svg>` makes the PNGs. Plain Python: no pcbnew, so it runs on any KiCad version |
@@ -25,7 +25,7 @@ The blocks still carry their old routing gaps, so both boards will shrink a litt
 | Board | Outline | Parts' pad area | Share |
 |---|---|---|---|
 | Logic | 115 x 75 mm | 2,139 mm² | 24.8 % |
-| Outputs | 110 x 75 mm | 1,782 mm² | 21.6 % |
+| Outputs | 96 x 75 mm | 1,782 mm² | 24.8 % |
 
 A 4 x 5 in blank is 101.6 x 127 mm. Both are 75 mm tall and fit with about 13 mm a side across the 101.6 mm width. The two link headers sit at the same height on their boards' facing edges, so with the boards side by side the cable runs straight (Zeke, 28 December 2026). Measure what Bantam and the bracket need (`../four-boards-size-estimate.md` guessed 2 mm) before routing at these sizes.
 
@@ -56,7 +56,7 @@ The link is the one exception to "latch side out": the two J2 headers have the s
 
 ## Outputs board (M3 and M5)
 
-- **The split runs left to right** (Zeke, 28 December 2026): M3's block is as built, not turned, at the right, so its battery-side connectors are on the right edge. **The 4 mm isolation gap** is M3's own gap (the grey band), run out to the top and bottom edges: everything right of it is on the battery side, and the throttle filter sits in the battery side's lower corner. The earlier version turned M3 and ran the gap across the board, which left the battery side's top-right corner empty.
+- **The split runs left to right** (Zeke, 28 December 2026): M3's block is as built, not turned, at the right, so its battery-side connectors are on the right edge. **The 4 mm isolation gap is straight**, top to bottom (the grey band): the two PhotoMOS relays (U305, U306) move onto the line of the isolator (U301) and its converter (PS301), which straddle it, with the ULN2003 and the LED resistors moved left with them. Everything right of the gap is the battery side, packed into one column with the throttle filter at its foot. The earlier versions turned M3 and ran the gap across the board, then used M3's stepped gap; both left battery-side board empty.
 - M5's driver sits bottom left, with M5's small parts packed by hand in a row above it and a column to its right. **Power** is on the top edge, logic side: Power in (J1, 2 x 2 Mini-Fit Jr.) with M1's D1 and D2 (MBR1045, still TO-220: they carry the brake current), D3 and C1 beside it, and To actuator motor (J533, 2-circuit Mini-Fit Jr.). See the power-in proposal below.
 - **Its own 3.3 V (U1, MCP1700T-3302E/TT, with C2 and C3, 1 µF):** made from +5V, so +3V3 does not cross the cable. It feeds U301's side 1 and M5's fault pull-up and LED (R508, R509) and sleep pull-up (R513), which took +3V3_SENS before. If it fails, U301 turns the throttle off (the F version's output goes low). TP503 is renamed 3V3.
 - Removed from M3: the MCP4725 socket (A1), the ISO1050 (U3) and its terminator (JP1, R6), the I2C pull-ups (R2, R3) and the CAN pins of the throttle connector, now 3 pins (J364: THROTTLE, ISO_GND, ISO_GND, as rev B's pins 1 to 3). Removed from M5: the pot connector and filter (now on the Logic board) and its BRAKE_POT test pin.
