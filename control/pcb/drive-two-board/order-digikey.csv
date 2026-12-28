@@ -24,5 +24,5 @@ Quantity,Manufacturer Part Number,Customer Reference,Note
 10,89116-0101,LINK IDC SOCKET 16,"3M 16-position IDC socket, 891 series; check"
 10,3448-89116,LINK STRAIN RELIEF,"3M strain relief clip for the 16-position 891 socket; check"
 10,3365/16-100,LINK RIBBON 16 (FT),"3M 16-conductor 0.050 in grey ribbon, sold by the foot; check the DigiKey line before upload"
-10,0705430002,SL HDR 3,"Molex SL vertical 3-pin header: four per set (Neutral switch, Sevcon throttle, angle pot, actuator pot). Not in the DigiKey owned list, though docs/bench.md says 3-pin SL is owned; skip if the bin has them"
+10,0705430002,SL HDR 3,"Molex SL vertical 3-pin header: three per set (Neutral switch, angle pot, actuator pot). Not in the DigiKey owned list, though docs/bench.md says 3-pin SL is owned; skip if the bin has them"
 10,0050579403,SL HSG 3,"Molex SL 3-position latching housing for the 3-pin headers; same caveat"
