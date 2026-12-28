@@ -9,7 +9,7 @@ S={'SOT23':('Package_TO_SOT_SMD','SOT-23'),'SMA':('Diode_SMD','D_SMA'),'SOD123':
    '1812':('Fuse','Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder'),'SOIC16':('Package_SO','SOIC-16_3.9x9.9mm_P1.27mm'),
    'SOIC8':('Package_SO','SOIC-8_3.9x4.9mm_P1.27mm'),'R1206':('Resistor_SMD','R_1206_3216Metric'),'C1206':('Capacitor_SMD','C_1206_3216Metric'),
    'MF4':('Connector_Molex','Molex_Mini-Fit_Jr_5566-04A_2x02_P4.20mm_Vertical'),'MF2':('Connector_Molex','Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical'),
-   'IDC26':('Connector_IDC','IDC-Header_2x13_P2.54mm_Latch12.0mm_Vertical'),'HOLE':('MountingHole','MountingHole_3.2mm_M3')}
+   'BOX20':('Connector_IDC','IDC-Header_2x10_P2.54mm_Vertical'),'HOLE':('MountingHole','MountingHole_3.2mm_M3')}
 _c={}
 def sfp(k):
     if k not in _c: _c[k]=stock(*S[k])
@@ -50,7 +50,7 @@ def render(name,W,H,parts,path,extra=''):
        f'<rect x="-5" y="-12" width="{W+10}" height="{H+22}" fill="white"/>',
        f'<text x="0" y="-7" font-size="2.4" font-weight="bold">{name}: {W:g} x {H:g} mm, seen from the top (plain) side</text>',
        f'<text x="0" y="-4" font-size="1.7">Black: through-hole parts on top. Blue, dashed: surface-mount parts on the copper side. Orange: changed or new.</text>',
-       f'<text x="0" y="-1.5" font-size="1.7">Grey band: 4 mm isolation gap. Placement study only, not routed; the J2 outline includes its latches swung open.</text>',
+       f'<text x="0" y="-1.5" font-size="1.7">Grey band: 4 mm isolation gap. Placement study only, not routed. Every cable connector sits on an edge with its latch side facing out.</text>',
        f'<rect x="0" y="0" width="{W}" height="{H}" fill="#f6f1e4" stroke="black" stroke-width="0.3"/>', extra]
     for p in parts:
         col = '#d2691e' if p.origin.startswith('new') else ('#1f4e9c' if p.side=='B' else '#222')
@@ -90,7 +90,7 @@ def check(name,W,H,parts):
     for p in parts:
         x1,y1,x2,y2=p.bbox()
         if x1< -0.01 or y1< -0.01 or x2>W+0.01 or y2>H+0.01:
-            if not p.ref.startswith('J2'): bad.append(f'off board: {p.ref} {x1:.1f},{y1:.1f},{x2:.1f},{y2:.1f}')
+            bad.append(f'off board: {p.ref} {x1:.1f},{y1:.1f},{x2:.1f},{y2:.1f}')
     for i,a in enumerate(parts):
         for b in parts[i+1:]:
             th = lambda p: any(q['type']=='thru_hole' for q in p.fp.pads) or p.ref.startswith('H')
@@ -126,3 +126,20 @@ def check(name,W,H,parts):
 def dump(parts,path,W,H):
     rows=[dict(ref=p.ref,value=p.val,footprint=p.fp.name,x=round(p.x,2),y=round(p.y,2),rot=round(p.a,1),side=p.side,origin=p.origin,note=p.note) for p in parts]
     json.dump(dict(outline_mm=[W,H],origin='top left, x right, y down, seen from the top (plain) side',parts=sorted(rows,key=lambda r:r['ref'])),open(path,'w'),indent=1)
+
+EDGE_A={'top':180,'right':90,'bottom':0,'left':-90}
+def to_edge(p,side,t,W,H,m=0.3,a=None):
+    """Put a connector on an edge, latch side (footprint +y) facing out. t = centre along the edge.
+    Seen from outside the board, pin 1 is then at the left end on every edge."""
+    p.a=EDGE_A[side] if a is None else a
+    p.x=p.y=0; x1,y1,x2,y2=p.bbox()
+    if side=='top': p.y=m-y1; p.x=t-(x1+x2)/2
+    if side=='bottom': p.y=H-m-y2; p.x=t-(x1+x2)/2
+    if side=='left': p.x=m-x1; p.y=t-(y1+y2)/2
+    if side=='right': p.x=W-m-x2; p.y=t-(y1+y2)/2
+    return p
+def at(p,x,y,a=None):
+    """Move a part so its bbox centre is at x,y."""
+    if a is not None: p.a=a
+    p.x=p.y=0; x1,y1,x2,y2=p.bbox(); p.x=x-(x1+x2)/2; p.y=y-(y1+y2)/2; return p
+def get(P,ref): return next(p for p in P if p.ref==ref)

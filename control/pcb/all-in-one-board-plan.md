@@ -116,7 +116,7 @@ Go double-sided only if the layout of either board needs more than about ten cro
 The one many-pin cable left is the link between the Logic and Outputs boards, about 20 to 25 signals. Two choices:
 
 - **SL, as today**, split across two or three housings. Proven on the car, crimped with the tools Zeke has.
-- **One shrouded 2 x 13 box header with latching ejectors and an IDC ribbon.** Keyed, latched, no crimping, and the two rows route on one side if each row's tracks leave on its own side. A ribbon must be clamped down near each end against vibration.
+- **One shrouded 2 x 13 box header with latching ejectors and an IDC ribbon.** (Superseded 28 December 2026: a plain 2 x 10 box header with 20 conductors; see `drive-two-board/README.md`.) Keyed, latched, no crimping, and the two rows route on one side if each row's tracks leave on its own side. A ribbon must be clamped down near each end against vibration.
 
 The sealed ports on the control box's wall (Deutsch DT, from the connector research of 11 November 2026) are outside this question.
 

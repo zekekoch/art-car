@@ -16,31 +16,39 @@ OFF={}
 P=[]
 # M3 rotated so its battery-side connectors face the top edge
 SL3=PARTS['M5']['J34']['fp']
-m3=placed('M3',300,90,44,1.5,remove={'J60','J61','J62','JP1','R6','U3','A1','R2','R3','H1','H2','H3','H4'},
+m3=placed('M3',300,90,44,0.3,remove={'J60','J61','J62','JP1','R6','U3','A1','R2','R3','H1','H2','H3','H4'},
     swap={'U4':('SOIC16','ULN2003ADR','B'),'C3':('C1206','10u','B')})
 for p in m3:
     if p.ref=='U301': p.val='ISO7710FDR'
     if p.ref=='J364': p.fp=SL3; p.val='Sevcon throttle'
 P+=m3
-P+=placed('M4',400,-90,12,42.5,remove={'J20','H1','H2','H3','H4'},swap={'F1':('1812','MF-MSMF050-2','B')})
-P+=placed('M5',500,90,60,50,remove={'J30','J31','J32','H1','H2','H3','H4'},
+P+=placed('M4',400,-90,12,42.5,remove={'J20','J4','R10','R11','C4','H1','H2','H3','H4'},swap={'F1':('1812','MF-MSMF050-2','B')})
+P+=placed('M5',500,90,60,50,remove={'J30','J31','J32','J34','R11','R12','C4','TP4','H1','H2','H3','H4'},
     swap={'D1':('SOD123','1N4148W','B'),'D2':('SOD123','1N4148W','B'),'J33':('MF2','To actuator motor','F')})
 # power entry, from M1
-P+=[new('J1','MF4','Power in',22,4,0,'F','Mini-Fit Jr. 2 x 2'),
+P+=[new('J1','MF4','Power in',0,0,0,'F','Mini-Fit Jr. 2 x 2'),
     frompart('M1','D1','D1',27,22,180),frompart('M1','D2','D2',27,29,180),frompart('M1','C1','C1',30,38.5,0),frompart('M1','D3','D3',38,24)]
-P+=[new('J2','IDC26','To Logic',5,25,0,'F','2 x 13 latched')]
-P+=[new('H1','HOLE','M3',15.5,3.5,0,'F'),new('H2','HOLE','M3',W-3.5,3.5,0,'F'),new('H3','HOLE','M3',3.5,H-3.5,0,'F'),new('H4','HOLE','M3',W-3.5,H-3.5,0,'F')]
+P+=[new('J2','BOX20','To Logic',0,0,0,'F','2 x 10 box header')]
+# 3.3 V for the Outputs board's pull-ups, LEDs, isolator input side and the steering pot... (was +3V3 and +3V3_SENS over the cable)
+P+=[new('U1','SOT23','MCP1700T-3302E/TT',0,0,0,'B','3.3 V for this board'),new('C2','C1206','1u',0,0,90,'B'),new('C3','C1206','1u',0,0,90,'B')]
+P+=[new('H1','HOLE','M3',3.5,3.5,0,'F'),new('H2','HOLE','M3',W-3.5,3.5,0,'F'),new('H3','HOLE','M3',3.5,H-3.5,0,'F'),new('H4','HOLE','M3',W-3.5,H-3.5,0,'F')]
 # throttle filter and buffer, battery side of M3 (positions refined by hand)
 FILT=[('U307','SOIC8','MCP6002'),('R330','R1206','10k'),('C330','C1206','0.01u'),('R331','R1206','100k'),('C331','C1206','0.001u'),('R332','R1206','330'),('C332','C1206','0.1u')]
 if __name__=='__main__':
     pos={'U307':(113,24,0),'R330':(108,14,90),'C330':(111,14,90),'R331':(114,14,90),'C331':(117,14,90),'R332':(110,32,0),'C332':(116,31,90)}
     for r,k,v in FILT: x,y,a=pos[r]; P.append(new(r,k,v,x,y,a,'B'))
     for p in P:
-        if p.ref=='J533': p.x,p.y,p.a=110,48,90
-        if p.ref=='D501': p.x,p.y,p.a=106,66,0
-        if p.ref=='D502': p.x,p.y,p.a=106,70.5,0
-        if p.ref=='J365': p.y-=1.2
-
+        if p.ref=='TP503': p.val='3V3'
+    # cable connectors on the edges, latch side out
+    to_edge(get(P,'J1'),'top',15,W,H)
+    for r in ('J363','J366','J364'):
+        q=get(P,r); x1,y1,x2,y2=q.bbox(); to_edge(q,'top',(x1+x2)/2,W,H)
+    to_edge(get(P,'J533'),'right',62,W,H)
+    q=get(P,'J403'); x1,y1,x2,y2=q.bbox(); to_edge(q,'bottom',(x1+x2)/2,W,H)
+    to_edge(get(P,'J365'),'bottom',72,W,H,a=90)
+    to_edge(get(P,'J2'),'left',47,W,H,a=0)
+    at(get(P,'U1'),18,34,0); at(get(P,'C2'),14.5,34,90); at(get(P,'C3'),21.5,34,90)
+    at(get(P,'D501'),114.5,71,0); at(get(P,'D502'),114.5,75.5,0)
     dx,dy,ca=OFF['M3']
     def T(x,y): X,Y=rot(x,y,ca); return X+dx,Y+dy
     cl=[T(x,y) for x,y in [(90,0+0*1) if False else (90,40),(90,78),(65,78),(65,120)]]
