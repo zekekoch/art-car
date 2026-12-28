@@ -1,0 +1,119 @@
+(footprint "TP_Pin_Milled"
+	(version 20260206)
+	(generator "make_fp")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Test pin: one pin of a 0.1 in breakaway header, capped with a 1x1 jumper-wire housing. Pad enlarged for an unplated milled board.")
+	(property "Reference" "REF**"
+		(at 0 -3 0)
+		(layer "F.Fab")
+		(uuid "4958b30a-3560-5ab0-b20c-b75b9842dad0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TP_Pin_Milled"
+		(at 0 3 0)
+		(layer "F.Fab")
+		(uuid "b8dc6472-bfdc-585f-9a5e-8fe70985ac95")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -1.27 -1.27)
+		(end 1.27 -1.27)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "95d06cc8-8bcb-5db2-81b9-dbdf2563696c")
+	)
+	(fp_line
+		(start 1.27 -1.27)
+		(end 1.27 1.27)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4b9c357b-21dd-563d-a689-10297566eeed")
+	)
+	(fp_line
+		(start 1.27 1.27)
+		(end -1.27 1.27)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "fc2ca8d1-3a6d-5eea-a8ac-6b0e11309251")
+	)
+	(fp_line
+		(start -1.27 1.27)
+		(end -1.27 -1.27)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c25b57ce-88d0-588a-8b52-bc116696f029")
+	)
+	(fp_line
+		(start -1.3 -1.3)
+		(end 1.3 -1.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "53c6205c-13e1-5166-affc-3346f478d5ef")
+	)
+	(fp_line
+		(start 1.3 -1.3)
+		(end 1.3 1.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d7a3703f-1790-5641-bc78-6ea79ccdc9b1")
+	)
+	(fp_line
+		(start 1.3 1.3)
+		(end -1.3 1.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b56f4af9-1a0f-5ae3-a542-6e1f28679532")
+	)
+	(fp_line
+		(start -1.3 1.3)
+		(end -1.3 -1.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "db8e7f28-0f49-574c-b51e-c631b94e4ab5")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c8a1cbb5-9720-5253-8dc3-aa3bdff4c324")
+	)
+	(embedded_fonts no)
+)

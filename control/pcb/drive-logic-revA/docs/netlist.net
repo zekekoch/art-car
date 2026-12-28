@@ -1,0 +1,3089 @@
+(export
+	(version "E")
+	(design
+		(source "drive-logic-revA.kicad_sch")
+		(tool "tools/make_sch.py --netlist")
+	)
+	(components
+		(comp
+			(ref "U1")
+			(value "Teensy 4.1")
+			(footprint "drive_logic:Teensy41_Sockets_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"PJRC TEENSY41"
+				)
+				(field
+					(name "Note")
+					"On two 1x24 socket strips"
+				)
+			)
+			(tstamps "6c96a047-850e-53cb-aa67-0171d94f8085")
+		)
+		(comp
+			(ref "U201")
+			(value "ATtiny84A-PU")
+			(footprint "drive_logic:DIP-14_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Microchip ATTINY84A-PU"
+				)
+				(field
+					(name "Note")
+					"In a DIP-14 socket"
+				)
+			)
+			(tstamps "2954943a-efbf-5bfe-a1f1-d37371b7838d")
+		)
+		(comp
+			(ref "Q201")
+			(value "MMBT3904")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "MPN")
+					"MMBT3904"
+				)
+			)
+			(tstamps "130b26d3-94f6-50ce-8da4-370139272363")
+		)
+		(comp
+			(ref "Q202")
+			(value "MMBT3906")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "MPN")
+					"MMBT3906"
+				)
+			)
+			(tstamps "497d1e17-f8c4-53dd-947f-a653597c1c51")
+		)
+		(comp
+			(ref "U401")
+			(value "74AHCT125")
+			(footprint "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm")
+			(fields
+				(field
+					(name "MPN")
+					"TI SN74AHCT125DR"
+				)
+			)
+			(tstamps "4f99b585-344c-5e06-ac2a-628125c9fa49")
+		)
+		(comp
+			(ref "U3")
+			(value "MCP1700T-3302E/TT")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "MPN")
+					"Microchip MCP1700T-3302E/TT"
+				)
+			)
+			(tstamps "4c157e30-4b25-5af7-ac4e-7fcfccad881d")
+		)
+		(comp
+			(ref "Q1")
+			(value "MMBT3904")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "MPN")
+					"MMBT3904"
+				)
+			)
+			(tstamps "7e3eb96a-4081-5b12-8836-1ba6b8c8e5c8")
+		)
+		(comp
+			(ref "U4")
+			(value "SN65HVD230D")
+			(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+			(fields
+				(field
+					(name "MPN")
+					"TI SN65HVD230DR"
+				)
+			)
+			(tstamps "8d34f253-59a6-57d3-99bc-68b64130b132")
+		)
+		(comp
+			(ref "J243")
+			(value "AVR ISP")
+			(footprint "drive_logic:PinHeader_2x03_Channel")
+			(fields
+				(field
+					(name "MPN")
+					"2 x 3 breakaway header"
+				)
+			)
+			(tstamps "6c47814d-2e3d-5db5-a707-01d98e2e65e5")
+		)
+		(comp
+			(ref "C9")
+			(value "10uF 16V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "Note")
+					"Beside To Outputs (J2), where +5V arrives"
+				)
+			)
+			(tstamps "4e6c9509-c032-5445-91a9-ac564e07b21f")
+		)
+		(comp
+			(ref "D4")
+			(value "SS14")
+			(footprint "Diode_SMD:D_SMA")
+			(fields
+				(field
+					(name "MPN")
+					"SS14"
+				)
+				(field
+					(name "Note")
+					"Stops USB power feeding the 5 V rail"
+				)
+			)
+			(tstamps "2ff7d835-0931-51a6-8db6-34fddc5bffc8")
+		)
+		(comp
+			(ref "C6")
+			(value "0.1uF")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "Note")
+					"The divider (VM / 11) is on the Outputs board"
+				)
+			)
+			(tstamps "392f49ea-8d31-52b3-9e3b-08c92d3487c0")
+		)
+		(comp
+			(ref "C4")
+			(value "1uF")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields)
+			(tstamps "786f1915-791e-555a-b360-47b451b70db0")
+		)
+		(comp
+			(ref "C5")
+			(value "1uF")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields)
+			(tstamps "9262a091-57cb-5c27-bbb2-23cc2442df53")
+		)
+		(comp
+			(ref "R16")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "9fc6c885-00f0-5bef-a75f-62bfd5034e9a")
+		)
+		(comp
+			(ref "R17")
+			(value "1M")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "f9dbe1a4-e7ca-5e82-ae90-11579081b093")
+		)
+		(comp
+			(ref "C16")
+			(value "0.1uF")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields)
+			(tstamps "e3ac1573-cec5-5b5f-962d-e689772bcf4c")
+		)
+		(comp
+			(ref "R18")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "a455f7db-84a5-543b-968b-c2bae9a49c09")
+		)
+		(comp
+			(ref "R19")
+			(value "1M")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "3ffc064a-5bbc-5024-9ece-24b48c3c87b9")
+		)
+		(comp
+			(ref "C17")
+			(value "0.1uF")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields)
+			(tstamps "9fef5b8e-9d9d-5918-a7ca-6e15977d974e")
+		)
+		(comp
+			(ref "R11")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "361f6688-5163-5a23-bd88-ce9d86c335a4")
+		)
+		(comp
+			(ref "C8")
+			(value "0.1uF")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields)
+			(tstamps "5d7a46db-8990-561a-8e61-37e7809a6b6a")
+		)
+		(comp
+			(ref "R12")
+			(value "120")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "0add6083-f6f3-58ca-aba8-9cbfe0328b98")
+		)
+		(comp
+			(ref "JP1")
+			(value "CAN term")
+			(footprint "drive_logic:PinHeader_1x02_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"2 pins of a breakaway header"
+				)
+				(field
+					(name "Note")
+					"Fit a jumper to terminate the bus at this end"
+				)
+			)
+			(tstamps "ca43a6fa-569e-5257-875c-c4515a4e2f0e")
+		)
+		(comp
+			(ref "F1")
+			(value "0.5A")
+			(footprint "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Bourns MF-MSMF050-2"
+				)
+				(field
+					(name "Note")
+					"Protects the 5 V feed to the control box"
+				)
+			)
+			(tstamps "44ce732d-5bfe-5015-9baf-b891f640d391")
+		)
+		(comp
+			(ref "R13")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "5703a071-e5ff-560e-a939-2c2a0476446e")
+		)
+		(comp
+			(ref "R14")
+			(value "330")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "162e7138-6be2-5254-8bbd-2eccf168e0de")
+		)
+		(comp
+			(ref "R401")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "d588b474-db84-50fd-a66e-c285d8517d64")
+		)
+		(comp
+			(ref "R402")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "ba352516-1db3-5090-be62-ec2e803fd475")
+		)
+		(comp
+			(ref "R403")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "c096b32d-f691-5618-bd6a-581d5a46959d")
+		)
+		(comp
+			(ref "C401")
+			(value "0.1uF")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields)
+			(tstamps "08ee7efb-d68f-5636-9df2-59bae4a3c577")
+		)
+		(comp
+			(ref "F401")
+			(value "0.5A")
+			(footprint "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Bourns MF-MSMF050-2"
+				)
+				(field
+					(name "Note")
+					"Protects the 5 V feed to the CL86T"
+				)
+			)
+			(tstamps "6145d59d-b27b-53d3-8cf4-4a1e5986b241")
+		)
+		(comp
+			(ref "R404")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "2083fa84-428e-58cb-a509-29a851d256c1")
+		)
+		(comp
+			(ref "R405")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "5e5c4e62-8416-59d1-8bb9-8655bc4ae3de")
+		)
+		(comp
+			(ref "C402")
+			(value "0.1uF")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields)
+			(tstamps "e71d3652-b185-5804-a7f3-d61391b380ff")
+		)
+		(comp
+			(ref "R406")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "0730953b-2bfe-5121-b72c-c9bfe72b7e5b")
+		)
+		(comp
+			(ref "D401")
+			(value "red")
+			(footprint "drive_logic:LED_D3_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Kingbright WP710A10ID"
+				)
+				(field
+					(name "Note")
+					"Lit while the alarm output is low"
+				)
+			)
+			(tstamps "0e85fab1-e412-598c-80b9-78dbe7d9ca3f")
+		)
+		(comp
+			(ref "R407")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "fd3b06d4-ccb8-5f63-805e-02aea67976e1")
+		)
+		(comp
+			(ref "R408")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "932c8810-8450-55ff-bb3e-40d37b8509eb")
+		)
+		(comp
+			(ref "C403")
+			(value "0.1uF")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields)
+			(tstamps "54aa2b9d-53f6-5a4a-88b1-8fe656eed1bb")
+		)
+		(comp
+			(ref "R409")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "72bad82c-b968-5597-b41f-a97e87a0caa5")
+		)
+		(comp
+			(ref "D402")
+			(value "green")
+			(footprint "drive_logic:LED_D3_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Kingbright WP710A10GD"
+				)
+				(field
+					(name "Note")
+					"Lit while the in-position output is low"
+				)
+			)
+			(tstamps "fb8e3a9a-e72e-5673-9068-ace9da8b7318")
+		)
+		(comp
+			(ref "F201")
+			(value "0.1A")
+			(footprint "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Bourns MF-MSMF010-2"
+				)
+				(field
+					(name "Note")
+					"A shorted loop wire trips this"
+				)
+			)
+			(tstamps "4c931d61-6fe8-5ec5-9941-ff85af79d305")
+		)
+		(comp
+			(ref "R201")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "b3da556e-5efa-5909-928c-08e172f7255a")
+		)
+		(comp
+			(ref "R202")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "846245ab-4c5b-5ed9-84f9-9c2828999fb9")
+		)
+		(comp
+			(ref "R203")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "014790ef-9912-5762-91e4-f3abad3a400e")
+		)
+		(comp
+			(ref "D201")
+			(value "green")
+			(footprint "drive_logic:LED_D3_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Kingbright WP710A10GD"
+				)
+				(field
+					(name "Note")
+					"Lit while the neutral switch and e-stop are both closed"
+				)
+			)
+			(tstamps "ea9a5373-8472-5ad4-8bf7-ad463b70d5a6")
+		)
+		(comp
+			(ref "R216")
+			(value "2.2k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "2fd515f5-12e7-58e9-b001-516ddd67158b")
+		)
+		(comp
+			(ref "R20")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Note")
+					"Between a 3.3 V pin and a 5 V chip: protects the Teensy"
+				)
+			)
+			(tstamps "b5f050e8-04c0-55a0-8c39-c8b5d10a70c5")
+		)
+		(comp
+			(ref "R204")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "79a20582-b5b0-59c1-b1c5-3662c4842d54")
+		)
+		(comp
+			(ref "R205")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "62097e51-a5d6-5897-96c6-98d6c16686af")
+		)
+		(comp
+			(ref "R206")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "e01741e2-3627-5488-8ff4-5b56c32e3389")
+		)
+		(comp
+			(ref "R214")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "20a3ab2b-1456-52bf-9d6e-23bbc319fdb8")
+		)
+		(comp
+			(ref "C203")
+			(value "0.1uF")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields)
+			(tstamps "8803e6b4-1ee7-5b0c-b870-0e452d3ddb87")
+		)
+		(comp
+			(ref "R207")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "3d3cac31-7ee0-5b15-aa82-7fa7ef200599")
+		)
+		(comp
+			(ref "R208")
+			(value "100k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "e50661b9-75c5-5e7a-afd8-27781ec5f05a")
+		)
+		(comp
+			(ref "R209")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "efa713b4-3ee8-51a5-87f9-e81d31e6605d")
+		)
+		(comp
+			(ref "R210")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "aa11f8a9-38a5-5cce-97bf-954d4eb15315")
+		)
+		(comp
+			(ref "R211")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "06f9af27-6207-594f-8c73-04caf075bf1d")
+		)
+		(comp
+			(ref "R212")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "02a5f52c-db41-5c7f-803c-6a1f76383b47")
+		)
+		(comp
+			(ref "D203")
+			(value "green")
+			(footprint "drive_logic:LED_D3_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Kingbright WP710A10GD"
+				)
+				(field
+					(name "Note")
+					"Lit while +5V_SAFE is up"
+				)
+			)
+			(tstamps "e1ce9ff6-cbcc-5628-a260-16e6ccd0c7b1")
+		)
+		(comp
+			(ref "R213")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "883adbb8-53a2-5aa2-a1ea-fe1c93581c41")
+		)
+		(comp
+			(ref "R5")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "c2f32e9e-d2c5-584a-b2db-62c2c5f5a458")
+		)
+		(comp
+			(ref "R6")
+			(value "18k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "ea022f6c-3b33-5d61-af55-690c3096718d")
+		)
+		(comp
+			(ref "R7")
+			(value "10k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "1f0f87d0-803e-5bf3-99e9-489a5ea9ec5e")
+		)
+		(comp
+			(ref "R8")
+			(value "18k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "4a3655d0-0b09-5f53-a6bc-aaaeda2a7e3c")
+		)
+		(comp
+			(ref "R215")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "bce266f8-e1b7-5bdb-8d49-63e823139b4b")
+		)
+		(comp
+			(ref "D204")
+			(value "yellow")
+			(footprint "drive_logic:LED_D3_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Kingbright WP710A10YD"
+				)
+				(field
+					(name "Note")
+					"Lit during the auto-apply pulse"
+				)
+			)
+			(tstamps "b90fd7f7-ac98-5c13-8efe-518d792f33d0")
+		)
+		(comp
+			(ref "R217")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "2daad69c-368d-5b0d-a372-27b35db5d7d5")
+		)
+		(comp
+			(ref "D202")
+			(value "green")
+			(footprint "drive_logic:LED_D3_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Kingbright WP710A10GD"
+				)
+				(field
+					(name "Note")
+					"Lit while the heartbeat is inside its window"
+				)
+			)
+			(tstamps "8d7ccf44-5963-5b23-9fad-521629c37dcf")
+		)
+		(comp
+			(ref "R218")
+			(value "1k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields)
+			(tstamps "aa5f94f0-2007-5762-bd42-355463548a46")
+		)
+		(comp
+			(ref "D205")
+			(value "red")
+			(footprint "drive_logic:LED_D3_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Kingbright WP710A10ID"
+				)
+				(field
+					(name "Note")
+					"On: latched fault. Blinking: self-test failed"
+				)
+			)
+			(tstamps "ebe8e17a-4e24-5d93-a8bd-41f167bba30a")
+		)
+		(comp
+			(ref "JP2")
+			(value "0R")
+			(footprint "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo RC2512JK-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 2512: +5V over GND and +3V3_SENS"
+				)
+			)
+			(tstamps "54bc863f-25ab-509b-9ad1-cca6a23d8760")
+		)
+		(comp
+			(ref "JP3")
+			(value "0R")
+			(footprint "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo RC2512JK-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 2512: NEUTRAL over APPLY and +5V_SAFE"
+				)
+			)
+			(tstamps "6841032e-652c-5272-8cae-16008c6827ec")
+		)
+		(comp
+			(ref "JP4")
+			(value "0R")
+			(footprint "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo RC2512JK-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 2512: +5V to F201 over NEUTRAL, APPLY and +5V_SAFE"
+				)
+			)
+			(tstamps "20d145f6-a026-5678-9b2e-95bf83b89c0e")
+		)
+		(comp
+			(ref "JP5")
+			(value "0R")
+			(footprint "Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo AC1210JR-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 1210: CAN_RX over +3V3"
+				)
+			)
+			(tstamps "c7b04abc-6653-50dd-918d-cff2caf1570b")
+		)
+		(comp
+			(ref "JP6")
+			(value "0R")
+			(footprint "Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo RC2010JK-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 2010: RESET_N to the ISP header over +5V and GND"
+				)
+			)
+			(tstamps "081b197c-407f-5991-90d7-1ffc936dbe46")
+		)
+		(comp
+			(ref "JP7")
+			(value "0R")
+			(footprint "Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo AC1210JR-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 1210: ISP_MISO over ISP_SCK"
+				)
+			)
+			(tstamps "33632e3e-5fee-5664-a755-17cae1f52a8a")
+		)
+		(comp
+			(ref "JP9")
+			(value "0R")
+			(footprint "Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo RC2010JK-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 2010: ACT_WIPER over +5V and GND"
+				)
+			)
+			(tstamps "f2205e96-7f97-5827-963d-6ac4d005829f")
+		)
+		(comp
+			(ref "J6")
+			(value "Control box")
+			(footprint "drive_logic:SL_1x04_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Molex 70543-0003"
+				)
+			)
+			(tstamps "25de041f-29e7-5917-93fe-ded7dcfbf475")
+		)
+		(comp
+			(ref "J8")
+			(value "Lights link")
+			(footprint "drive_logic:SL_1x02_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Molex 70543-0001"
+				)
+			)
+			(tstamps "f431bfb1-bd92-5458-952d-c7b6eedb42df")
+		)
+		(comp
+			(ref "J16")
+			(value "To angle pot")
+			(footprint "drive_logic:SL_1x03_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Molex 70543-0002"
+				)
+			)
+			(tstamps "3db0e36a-38f7-5d2a-b8ec-9c0e69256d68")
+		)
+		(comp
+			(ref "J17")
+			(value "To actuator pot")
+			(footprint "drive_logic:SL_1x03_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Molex 70543-0002"
+				)
+			)
+			(tstamps "abdce7a8-581f-55b0-b109-4fc3f0bbfce3")
+		)
+		(comp
+			(ref "J209")
+			(value "E-stop pole 2")
+			(footprint "drive_logic:SL_1x02_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Molex 70543-0001"
+				)
+			)
+			(tstamps "333a0aef-f1d6-5453-99b6-8bfbbca3b93b")
+		)
+		(comp
+			(ref "J207")
+			(value "Neutral switch")
+			(footprint "drive_logic:SL_1x03_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Molex 70543-0002"
+				)
+			)
+			(tstamps "e78b35ee-546e-54ad-a7a0-0b92aa8e04b8")
+		)
+		(comp
+			(ref "J403")
+			(value "To CL86T driver")
+			(footprint "drive_logic:SL_1x07_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"Molex 70543-0006"
+				)
+			)
+			(tstamps "77efdb2f-05e2-5e0a-a650-beefef7341d6")
+		)
+		(comp
+			(ref "J2")
+			(value "To Outputs")
+			(footprint "drive_logic:IDC_2x08_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"3M N2516-6002RB"
+				)
+				(field
+					(name "Note")
+					"2 x 8 shrouded box header"
+				)
+			)
+			(tstamps "a94e0555-9023-53a2-9e08-a5184fa8f255")
+		)
+		(comp
+			(ref "TP1")
+			(value "GND")
+			(footprint "drive_logic:TP_Pin_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"one pin of a 0.1 in breakaway header"
+				)
+				(field
+					(name "Note")
+					"Test pin"
+				)
+			)
+			(tstamps "1388d141-6c44-5717-b3be-e96f67424207")
+		)
+		(comp
+			(ref "TP2")
+			(value "5V")
+			(footprint "drive_logic:TP_Pin_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"one pin of a 0.1 in breakaway header"
+				)
+				(field
+					(name "Note")
+					"Test pin"
+				)
+			)
+			(tstamps "e07ae3e3-4cfe-51f8-b58f-6a904b2ff67c")
+		)
+		(comp
+			(ref "TP3")
+			(value "3V3")
+			(footprint "drive_logic:TP_Pin_Milled")
+			(fields
+				(field
+					(name "MPN")
+					"one pin of a 0.1 in breakaway header"
+				)
+				(field
+					(name "Note")
+					"Test pin"
+				)
+			)
+			(tstamps "04acec17-eac1-5016-b800-4ffca7cfc8e3")
+		)
+		(comp
+			(ref "H1")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(fields)
+			(tstamps "36fb737e-990f-5525-894f-d8c4da921ef8")
+		)
+		(comp
+			(ref "H2")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(fields)
+			(tstamps "f2507f0d-fff0-50fc-9ccb-665456c5c3f7")
+		)
+		(comp
+			(ref "H3")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(fields)
+			(tstamps "ccf3fe67-84b7-5546-9569-06bcd34561b5")
+		)
+		(comp
+			(ref "H4")
+			(value "M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(fields)
+			(tstamps "12a23c08-4ad7-5e17-bc64-6f091cade005")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "/+3V3")
+			(node
+				(ref "U1")
+				(pin "46")
+				(pinfunction "3V3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "VCC")
+				(pintype "power_in")
+			)
+			(node
+				(ref "C8")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/+3V3_B")
+			(node
+				(ref "U1")
+				(pin "15")
+				(pinfunction "3V3")
+				(pintype "power_out")
+			)
+			(node
+				(ref "R401")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R402")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R403")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R404")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R406")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R407")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R409")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP3")
+				(pin "1")
+				(pinfunction "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/+3V3_SENS")
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "VO")
+				(pintype "power_out")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J16")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J17")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/+5V")
+			(node
+				(ref "U201")
+				(pin "1")
+				(pinfunction "VCC")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "VI")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J243")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R214")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C203")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP2")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP4")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "Pin_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP2")
+				(pin "1")
+				(pinfunction "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/+5V_CTRL")
+			(node
+				(ref "F1")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/+5V_DRV")
+			(node
+				(ref "F401")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J403")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/+5V_F")
+			(node
+				(ref "F201")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP4")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/+5V_L")
+			(node
+				(ref "U401")
+				(pin "14")
+				(pinfunction "VCC")
+				(pintype "power_in")
+			)
+			(node
+				(ref "D4")
+				(pin "2")
+				(pinfunction "A")
+				(pintype "passive")
+			)
+			(node
+				(ref "F1")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C401")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "F401")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP2")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/+5V_SAFE")
+			(node
+				(ref "U201")
+				(pin "11")
+				(pinfunction "PA2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "Q202")
+				(pin "3")
+				(pinfunction "C")
+				(pintype "passive")
+			)
+			(node
+				(ref "R211")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R212")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R213")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "10")
+				(pinfunction "Pin_10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/ACT_WIPER")
+			(node
+				(ref "R18")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP9")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/ACT_WIPER_J")
+			(node
+				(ref "R19")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP9")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J17")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "/ALARM")
+			(node
+				(ref "U1")
+				(pin "11")
+				(pinfunction "9")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R405")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C402")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/ALARM_IN")
+			(node
+				(ref "R404")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R405")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D401")
+				(pin "1")
+				(pinfunction "K")
+				(pintype "passive")
+			)
+			(node
+				(ref "J403")
+				(pin "5")
+				(pinfunction "Pin_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/ALARM_LED")
+			(node
+				(ref "R406")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D401")
+				(pin "2")
+				(pinfunction "A")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/APPLY")
+			(node
+				(ref "U201")
+				(pin "6")
+				(pinfunction "PA7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R215")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "8")
+				(pinfunction "Pin_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "/APPLY_LED")
+			(node
+				(ref "R215")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D204")
+				(pin "2")
+				(pinfunction "A")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/BRAKE_CS")
+			(node
+				(ref "U1")
+				(pin "30")
+				(pinfunction "38")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "Pin_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/BRAKE_DIR")
+			(node
+				(ref "U1")
+				(pin "27")
+				(pinfunction "35")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J2")
+				(pin "7")
+				(pinfunction "Pin_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "/BRAKE_FAULT")
+			(node
+				(ref "U1")
+				(pin "26")
+				(pinfunction "34")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J2")
+				(pin "9")
+				(pinfunction "Pin_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "/BRAKE_POT")
+			(node
+				(ref "U1")
+				(pin "40")
+				(pinfunction "18/SDA")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R18")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/BRAKE_PWM")
+			(node
+				(ref "U1")
+				(pin "28")
+				(pinfunction "36")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J2")
+				(pin "5")
+				(pinfunction "Pin_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "/CAN_RS")
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "Rs")
+				(pintype "input")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "/CAN_RX")
+			(node
+				(ref "U1")
+				(pin "45")
+				(pinfunction "23")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "JP5")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "/CAN_RXU")
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "R")
+				(pintype "output")
+			)
+			(node
+				(ref "JP5")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "/CAN_TERM")
+			(node
+				(ref "R12")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP1")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "/CAN_TX")
+			(node
+				(ref "U1")
+				(pin "44")
+				(pinfunction "22")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "D")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "27")
+			(name "/CTRL_CANH")
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "CANH")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "3")
+				(pinfunction "Pin_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
+			(name "/CTRL_CANL")
+			(node
+				(ref "U4")
+				(pin "6")
+				(pinfunction "CANL")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "JP1")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "4")
+				(pinfunction "Pin_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "/DIR")
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U401")
+				(pin "5")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "R402")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "/DIR_N")
+			(node
+				(ref "U401")
+				(pin "6")
+				(pinfunction "~")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "J403")
+				(pin "3")
+				(pinfunction "Pin_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "/EN")
+			(node
+				(ref "U201")
+				(pin "10")
+				(pinfunction "PA3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R207")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "/ENA")
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "4")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U401")
+				(pin "9")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "R403")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "/ENA_N")
+			(node
+				(ref "U401")
+				(pin "8")
+				(pinfunction "~")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "J403")
+				(pin "4")
+				(pinfunction "Pin_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "/FLT_DRV")
+			(node
+				(ref "U201")
+				(pin "2")
+				(pinfunction "XTAL1/PB0")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R218")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "/FLT_LED")
+			(node
+				(ref "R218")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D205")
+				(pin "2")
+				(pinfunction "A")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "/FS1")
+			(node
+				(ref "U1")
+				(pin "24")
+				(pinfunction "32")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J2")
+				(pin "13")
+				(pinfunction "Pin_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "/FWD")
+			(node
+				(ref "U1")
+				(pin "23")
+				(pinfunction "31")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J2")
+				(pin "15")
+				(pinfunction "Pin_15")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "/HB_DRV")
+			(node
+				(ref "U201")
+				(pin "3")
+				(pinfunction "XTAL2/PB1")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R217")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "/HB_LED")
+			(node
+				(ref "R217")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D202")
+				(pin "2")
+				(pinfunction "A")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "/HB_T")
+			(node
+				(ref "U1")
+				(pin "39")
+				(pinfunction "17/A3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R20")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "/HEARTBEAT")
+			(node
+				(ref "U201")
+				(pin "5")
+				(pinfunction "PB2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R20")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R204")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "/INPOS")
+			(node
+				(ref "U1")
+				(pin "13")
+				(pinfunction "11")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R408")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C403")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "/INPOS_IN")
+			(node
+				(ref "R407")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R408")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D402")
+				(pin "1")
+				(pinfunction "K")
+				(pintype "passive")
+			)
+			(node
+				(ref "J403")
+				(pin "6")
+				(pinfunction "Pin_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
+			(name "/INPOS_LED")
+			(node
+				(ref "R409")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D402")
+				(pin "2")
+				(pinfunction "A")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "/ISP_MISO")
+			(node
+				(ref "U201")
+				(pin "8")
+				(pinfunction "PA5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "JP7")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "46")
+			(name "/ISP_MOSI")
+			(node
+				(ref "U201")
+				(pin "7")
+				(pinfunction "PA6")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J243")
+				(pin "4")
+				(pinfunction "Pin_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "47")
+			(name "/ISP_SCK")
+			(node
+				(ref "U201")
+				(pin "9")
+				(pinfunction "PA4")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J243")
+				(pin "3")
+				(pinfunction "Pin_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "48")
+			(name "/LIGHTS_B")
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pinfunction "B")
+				(pintype "input")
+			)
+			(node
+				(ref "R13")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "/LIGHTS_TX")
+			(node
+				(ref "U1")
+				(pin "42")
+				(pinfunction "20/A6")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R13")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "50")
+			(name "/LIGHTS_TX_N")
+			(node
+				(ref "Q1")
+				(pin "3")
+				(pinfunction "C")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "/LIGHTS_TX_P")
+			(node
+				(ref "R14")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "/LOOPB_IN")
+			(node
+				(ref "U201")
+				(pin "12")
+				(pinfunction "PA1")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R206")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "/LOOPC_IN")
+			(node
+				(ref "U201")
+				(pin "13")
+				(pinfunction "AREF/PA0")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R205")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "54")
+			(name "/LOOP_A")
+			(node
+				(ref "F201")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J207")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "55")
+			(name "/LOOP_B")
+			(node
+				(ref "R201")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R206")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J209")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J207")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "56")
+			(name "/LOOP_C")
+			(node
+				(ref "Q202")
+				(pin "2")
+				(pinfunction "E")
+				(pintype "passive")
+			)
+			(node
+				(ref "R202")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R203")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R205")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R210")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J209")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "57")
+			(name "/LOOP_LED")
+			(node
+				(ref "R203")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D201")
+				(pin "2")
+				(pinfunction "A")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "58")
+			(name "/MISO_J")
+			(node
+				(ref "J243")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP7")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "59")
+			(name "/NEUTRAL")
+			(node
+				(ref "R216")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP3")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "6")
+				(pinfunction "Pin_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "60")
+			(name "/NEUTRAL_3V3")
+			(node
+				(ref "U1")
+				(pin "37")
+				(pinfunction "15/A1")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "61")
+			(name "/NEUTRAL_J")
+			(node
+				(ref "JP3")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J207")
+				(pin "3")
+				(pinfunction "Pin_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "62")
+			(name "/Q1_B")
+			(node
+				(ref "Q201")
+				(pin "1")
+				(pinfunction "B")
+				(pintype "input")
+			)
+			(node
+				(ref "R207")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R208")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "63")
+			(name "/Q1_C")
+			(node
+				(ref "Q201")
+				(pin "3")
+				(pinfunction "C")
+				(pintype "passive")
+			)
+			(node
+				(ref "R209")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "64")
+			(name "/Q2_B")
+			(node
+				(ref "Q202")
+				(pin "1")
+				(pinfunction "B")
+				(pintype "input")
+			)
+			(node
+				(ref "R209")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R210")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "65")
+			(name "/RESET_J")
+			(node
+				(ref "J243")
+				(pin "5")
+				(pinfunction "Pin_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP6")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "66")
+			(name "/RESET_N")
+			(node
+				(ref "U201")
+				(pin "4")
+				(pinfunction "~{RESET}/PB3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R214")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP6")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "67")
+			(name "/REV")
+			(node
+				(ref "U1")
+				(pin "25")
+				(pinfunction "33")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J2")
+				(pin "11")
+				(pinfunction "Pin_11")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "68")
+			(name "/SAFE_LED")
+			(node
+				(ref "R212")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D203")
+				(pin "2")
+				(pinfunction "A")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "69")
+			(name "/SAFE_OK")
+			(node
+				(ref "R213")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "70")
+			(name "/SAFE_OK_3V3")
+			(node
+				(ref "U1")
+				(pin "38")
+				(pinfunction "16/A2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "71")
+			(name "/STEER_POT")
+			(node
+				(ref "U1")
+				(pin "41")
+				(pinfunction "19/SCL")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R16")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "72")
+			(name "/STEER_WIPER")
+			(node
+				(ref "R16")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J16")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "73")
+			(name "/STEP")
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U401")
+				(pin "12")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "R401")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "74")
+			(name "/STEP_N")
+			(node
+				(ref "U401")
+				(pin "11")
+				(pinfunction "~")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "J403")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "75")
+			(name "/SUPPLY_SENSE")
+			(node
+				(ref "U1")
+				(pin "36")
+				(pinfunction "14/A0")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "C6")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "76")
+			(name "/TEENSY_VIN")
+			(node
+				(ref "U1")
+				(pin "48")
+				(pinfunction "VIN")
+				(pintype "power_in")
+			)
+			(node
+				(ref "D4")
+				(pin "1")
+				(pinfunction "K")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "77")
+			(name "/THROTTLE_PWM")
+			(node
+				(ref "U1")
+				(pin "35")
+				(pinfunction "13")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "78")
+			(name "GND")
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "34")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "47")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U201")
+				(pin "14")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "Q201")
+				(pin "2")
+				(pinfunction "E")
+				(pintype "passive")
+			)
+			(node
+				(ref "U401")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "U401")
+				(pin "10")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "U401")
+				(pin "13")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "U401")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "U401")
+				(pin "4")
+				(pinfunction "~")
+				(pintype "input")
+			)
+			(node
+				(ref "U401")
+				(pin "7")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "E")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J243")
+				(pin "6")
+				(pinfunction "Pin_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C401")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C402")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C403")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R201")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R202")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D201")
+				(pin "1")
+				(pinfunction "K")
+				(pintype "passive")
+			)
+			(node
+				(ref "R216")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R204")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "C203")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R208")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R211")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D203")
+				(pin "1")
+				(pinfunction "K")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "D204")
+				(pin "1")
+				(pinfunction "K")
+				(pintype "passive")
+			)
+			(node
+				(ref "D202")
+				(pin "1")
+				(pinfunction "K")
+				(pintype "passive")
+			)
+			(node
+				(ref "D205")
+				(pin "1")
+				(pinfunction "K")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J16")
+				(pin "3")
+				(pinfunction "Pin_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J17")
+				(pin "3")
+				(pinfunction "Pin_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J403")
+				(pin "7")
+				(pinfunction "Pin_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "12")
+				(pinfunction "Pin_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "14")
+				(pinfunction "Pin_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "16")
+				(pinfunction "Pin_16")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "79")
+			(name "unconnected-(U1-0-Pad2)")
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "0")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "80")
+			(name "unconnected-(U1-1-Pad3)")
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "1")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "81")
+			(name "unconnected-(U1-10-Pad12)")
+			(node
+				(ref "U1")
+				(pin "12")
+				(pinfunction "10")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "82")
+			(name "unconnected-(U1-12-Pad14)")
+			(node
+				(ref "U1")
+				(pin "14")
+				(pinfunction "12")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "83")
+			(name "unconnected-(U1-21/A7-Pad43)")
+			(node
+				(ref "U1")
+				(pin "43")
+				(pinfunction "21/A7")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "84")
+			(name "unconnected-(U1-24-Pad16)")
+			(node
+				(ref "U1")
+				(pin "16")
+				(pinfunction "24")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "85")
+			(name "unconnected-(U1-25-Pad17)")
+			(node
+				(ref "U1")
+				(pin "17")
+				(pinfunction "25")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "86")
+			(name "unconnected-(U1-26-Pad18)")
+			(node
+				(ref "U1")
+				(pin "18")
+				(pinfunction "26")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "87")
+			(name "unconnected-(U1-27-Pad19)")
+			(node
+				(ref "U1")
+				(pin "19")
+				(pinfunction "27")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "88")
+			(name "unconnected-(U1-28-Pad20)")
+			(node
+				(ref "U1")
+				(pin "20")
+				(pinfunction "28")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "89")
+			(name "unconnected-(U1-29-Pad21)")
+			(node
+				(ref "U1")
+				(pin "21")
+				(pinfunction "29")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "90")
+			(name "unconnected-(U1-30-Pad22)")
+			(node
+				(ref "U1")
+				(pin "22")
+				(pinfunction "30")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "91")
+			(name "unconnected-(U1-37-Pad29)")
+			(node
+				(ref "U1")
+				(pin "29")
+				(pinfunction "37")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "92")
+			(name "unconnected-(U1-39-Pad31)")
+			(node
+				(ref "U1")
+				(pin "31")
+				(pinfunction "39")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "93")
+			(name "unconnected-(U1-40-Pad32)")
+			(node
+				(ref "U1")
+				(pin "32")
+				(pinfunction "40")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "94")
+			(name "unconnected-(U1-41-Pad33)")
+			(node
+				(ref "U1")
+				(pin "33")
+				(pinfunction "41")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "95")
+			(name "unconnected-(U1-5-Pad7)")
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "5")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "96")
+			(name "unconnected-(U1-6-Pad8)")
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "6")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "97")
+			(name "unconnected-(U1-7-Pad9)")
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "7")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "98")
+			(name "unconnected-(U1-8-Pad10)")
+			(node
+				(ref "U1")
+				(pin "10")
+				(pinfunction "8")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "99")
+			(name "unconnected-(U4-Vref-Pad5)")
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "Vref")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "100")
+			(name "unconnected-(U401-~-Pad3)")
+			(node
+				(ref "U401")
+				(pin "3")
+				(pinfunction "~")
+				(pintype "tri_state+no_connect")
+			)
+		)
+	)
+)

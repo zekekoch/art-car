@@ -26,7 +26,7 @@ Outputs board netlist checks (tools/check_nets.py)
     pin 14  GND
     pin 15  FWD
     pin 16  GND
-  the Logic board's netlist is not in the repo yet: checked against the agreed list only
+  compared with ../drive-logic-revA/docs/netlist.net
 
 6. Jumpers
     JP501  GND to GND_B

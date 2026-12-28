@@ -1,0 +1,129 @@
+{
+ "title": "Logic rev A",
+ "groups": [
+  [
+   "GND",
+   "#4a4a4a",
+   [
+    "GND"
+   ]
+  ],
+  [
+   "+5V and +3.3 V",
+   "#e08a00",
+   [
+    "+5V",
+    "+5V_L",
+    "+5V_F",
+    "+5V_CTRL",
+    "+5V_DRV",
+    "TEENSY_VIN",
+    "+3V3",
+    "+3V3_B",
+    "+3V3_SENS"
+   ]
+  ],
+  [
+   "Safety loop and +5V_SAFE",
+   "#d6332b",
+   [
+    "LOOP*",
+    "+5V_SAFE",
+    "SAFE_*",
+    "Q1_*",
+    "Q2_*",
+    "EN",
+    "NEUTRAL*",
+    "APPLY*"
+   ]
+  ],
+  [
+   "Watchdog (ATtiny)",
+   "#2e9a48",
+   [
+    "HB_*",
+    "HEARTBEAT",
+    "FLT_*",
+    "RESET_*",
+    "ISP_*",
+    "MISO_J"
+   ]
+  ],
+  [
+   "Steering",
+   "#8a56c2",
+   [
+    "STEP*",
+    "DIR*",
+    "ENA*",
+    "ALARM*",
+    "INPOS*",
+    "STEER_*"
+   ]
+  ],
+  [
+   "CAN, lights, link and brake signals",
+   "#1f77b4",
+   [
+    "C*",
+    "LIGHTS_*",
+    "BRAKE_*",
+    "ACT_WIPER*",
+    "FWD",
+    "REV",
+    "FS1",
+    "THROTTLE_PWM",
+    "SUPPLY_SENSE"
+   ]
+  ]
+ ],
+ "names": {
+  "J2": "To Outputs",
+  "J6": "Control box",
+  "J8": "Lights link",
+  "J16": "To angle pot",
+  "J17": "To actuator pot",
+  "J209": "E-stop pole 2",
+  "J207": "Neutral switch",
+  "J403": "To CL86T driver",
+  "J243": "AVR ISP",
+  "JP1": "CAN terminator",
+  "JP2": "5 V logic jumper",
+  "JP3": "neutral jumper",
+  "JP4": "5 V loop jumper",
+  "JP5": "CAN receive jumper",
+  "JP6": "reset jumper",
+  "JP7": "ISP MISO jumper",
+  "JP9": "actuator wiper jumper",
+  "U3": "sensor 3.3 V",
+  "U4": "CAN transceiver",
+  "U201": "watchdog",
+  "U401": "steering buffer",
+  "D4": "Teensy supply diode",
+  "D201": "loop",
+  "D202": "heartbeat",
+  "D203": "safe",
+  "D204": "apply",
+  "D205": "fault",
+  "D401": "alarm",
+  "D402": "in position",
+  "TP1": "GND",
+  "TP2": "+5V",
+  "TP3": "+3V3",
+  "F1": "control box fuse",
+  "F201": "loop fuse",
+  "F401": "CL86T fuse"
+ },
+ "pins": {},
+ "pin_names": {},
+ "not_connectors": [
+  "JP1",
+  "JP2",
+  "JP3",
+  "JP4",
+  "JP5",
+  "JP6",
+  "JP7",
+  "JP9"
+ ]
+}

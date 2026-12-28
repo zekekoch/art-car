@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logic board — Art car v2</title>
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../../index.html">Art car v2</a>
+  <nav>
+    <a href="../../plan/base-vehicle.html">Base Vehicle</a>
+    <a href="../../plan/power.html">Power</a>
+    <a class="here" href="../../plan/control.html">Control</a>
+    <a href="../../plan/pods.html">Pods</a>
+    <a href="../../plan/roof.html">Roof</a>
+    <a href="../../plan/lighting.html">Lighting</a>
+    <a href="../../plan/specification.html">Specification</a>
+    <a href="../../plan/bom.html">BOM</a>
+    <a href="../../plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a href="../../project.html">Project</a>
+    <a href="../../history.html">History</a>
+    <a href="../../notebook/art-car-design-notebook.html">Notebook</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow"><a href="../control.html">Control</a> · two-board controller · rev A</p>
+<h1>Logic board</h1>
+<p class="lede">Everything at logic level, on one board: the Teensy, the control-box CAN and the lights link (M1), the safety loop and its watchdog (M2), the steering driver interface (M4), and both position pots. The Outputs board plugs into its right edge with one 16-wire ribbon and supplies its 5 V.</p>
+<p><b>Status:</b> laid out 28 December 2026, not milled. The full checks in KiCad 10 come first; see <a href="#unverified">Not yet verified</a>.</p>
+
+<h2>What it does</h2>
+<p>The board is 115 × 75 mm with copper on one side. No 12 or 24 V reaches it. The circuits are those of M1, M2 and M4, joined by copper instead of cables. The Teensy's pins changed, so sketches written for M1 need the <a href="../../control/pcb/drive-logic-revA/README.md#teensy-pins">new pin table</a>.</p>
+
+<h2>The circuit, stage by stage</h2>
+<figure>
+  <a href="../../control/pcb/drive-logic-revA/docs/circuit.svg"><img src="../../control/pcb/drive-logic-revA/docs/circuit.svg" alt="Logic board circuit diagram"></a>
+  <figcaption>The board redrawn for reading, with a note on each block.</figcaption>
+</figure>
+<ol>
+<li><b>Supply.</b> 5 V comes over the ribbon. D4 passes it to the Teensy and stops a USB cable from powering the rest. U3 makes a separate 3.3 V for the two pots, so a shorted pot cable cannot pull the Teensy down.</li>
+<li><b>Safety loop.</b> 5 V runs through a fuse (F201), the neutral switch and the second e-stop contact, then through a transistor (Q202) that conducts only while the watchdog (U201) hears the Teensy's heartbeat. What comes out is <code>+5V_SAFE</code>, the only supply that can close the Sevcon's inputs on the Outputs board.</li>
+<li><b>Watchdog.</b> U201 is M2's ATtiny84A with M2's firmware. When it shuts off outside neutral it also raises APPLY for 3 seconds, which puts the brake on without the Teensy.</li>
+<li><b>Steering.</b> U401 drives the CL86T's step, direction and enable inputs. Alarm and in-position come back filtered, each with an LED.</li>
+<li><b>Pots.</b> The wheel-angle pot and the brake actuator's pot are filtered here. A broken wiper wire reads 0 V.</li>
+<li><b>CAN and lights.</b> U4 talks to the control box. Q1 drives an optocoupler on the lights board, so the two share no ground.</li>
+</ol>
+
+<h2>The board and its parts</h2>
+<figure>
+  <a href="../../control/pcb/drive-logic-revA/docs/populate-top.svg"><img src="../../control/pcb/drive-logic-revA/docs/populate-top.svg" alt="Logic board, top side: where each through-hole part, wire link and test pin goes"></a>
+  <figcaption>Top (plain side): connectors, the Teensy on socket strips, the ATtiny in its socket, seven LEDs, three test pins and the numbered wire links. Red marks pin 1, or the side a part marks.</figcaption>
+</figure>
+<figure>
+  <a href="../../control/pcb/drive-logic-revA/docs/populate-bottom.svg"><img src="../../control/pcb/drive-logic-revA/docs/populate-bottom.svg" alt="Logic board, copper side: where each surface-mount part goes"></a>
+  <figcaption>Bottom (copper side), drawn as you see it with the copper facing you: the surface-mount parts and seven 0 Ω jumpers (JP2 to JP7 and JP9). Print-ready: <a href="../../control/pcb/drive-logic-revA/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../control/pcb/drive-logic-revA/docs/assembly-bottom.pdf">assembly-bottom.pdf</a>.</figcaption>
+</figure>
+<figure>
+  <a href="../../control/pcb/drive-logic-revA/docs/board-bottom-labeled.svg"><img src="../../control/pcb/drive-logic-revA/docs/board-bottom-labeled.svg" alt="Logic board, copper side with tracks, parts and pins named"></a>
+  <figcaption>The copper side again, for probing. The same from the part side: <a href="../../control/pcb/drive-logic-revA/docs/board-top-labeled.svg">board-top-labeled.svg</a>.</figcaption>
+</figure>
+<p>Connector pins, Teensy pins, the jumper list and the wire links are in the <a href="../../control/pcb/drive-logic-revA/README.md#connectors">README</a>. The main parts; every part is in <a href="../../control/pcb/drive-logic-revA/docs/bom.csv">bom.csv</a>:</p>
+<div class="scroll"><table>
+<tr><th>Ref</th><th>Part</th><th>What it is</th></tr>
+<tr><td>U1</td><td>Teensy 4.1</td><td>On two 1 × 24 socket strips</td></tr>
+<tr><td>U201</td><td>ATtiny84A-PU</td><td>Safety watchdog, in a DIP-14 socket</td></tr>
+<tr><td>U401</td><td>SN74AHCT125DR</td><td>Buffer for the CL86T inputs</td></tr>
+<tr><td>U4</td><td>SN65HVD230DR</td><td>CAN transceiver, control box</td></tr>
+<tr><td>U3</td><td>MCP1700T-3302E/TT</td><td>3.3 V for the two pots</td></tr>
+<tr><td>Q201, Q202</td><td>MMBT3904, MMBT3906</td><td>Switch +5V_SAFE</td></tr>
+<tr><td>Q1</td><td>MMBT3904</td><td>Drives the lights link</td></tr>
+<tr><td>F1, F401</td><td>MF-MSMF050-2</td><td>Resettable fuses, 5 V to the control box and to the CL86T</td></tr>
+<tr><td>F201</td><td>MF-MSMF010-2</td><td>Resettable fuse, safety loop</td></tr>
+<tr><td>D4</td><td>SS14</td><td>Keeps USB power off the 5 V rail</td></tr>
+<tr><td>JP2 to JP7, JP9</td><td>0 Ω, 2512, 2010 and 1210</td><td>Carry a net over other tracks. All seven must be fitted</td></tr>
+<tr><td>JP1</td><td>2-pin header</td><td>Fit a jumper cap to terminate the control-box CAN</td></tr>
+</table></div>
+
+<h2>Files</h2>
+<div class="scroll"><table>
+<tr><th>File</th><th>What</th></tr>
+<tr><td><a href="../../control/pcb/drive-logic-revA/drive-logic-revA.kicad_pro">drive-logic-revA.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
+<tr><td><a href="../../control/pcb/drive-logic-revA/drive-logic-revA.kicad_sch">drive-logic-revA.kicad_sch</a> · <a href="../../control/pcb/drive-logic-revA/drive-logic-revA.kicad_pcb">drive-logic-revA.kicad_pcb</a></td><td>Schematic and board</td></tr>
+<tr><td><a href="../../control/pcb/drive-logic-revA/fab">fab/</a></td><td>Mill files: copper, outline, drill</td></tr>
+<tr><td><a href="../../control/pcb/drive-logic-revA/docs/circuit.svg">circuit.svg</a></td><td>The circuit redrawn for reading</td></tr>
+<tr><td><a href="../../control/pcb/drive-logic-revA/docs/board.svg">board.svg</a></td><td>Copper, wire links and parts</td></tr>
+<tr><td><a href="../../control/pcb/drive-logic-revA/docs/populate-top.svg">populate-top.svg</a> · <a href="../../control/pcb/drive-logic-revA/docs/populate-bottom.svg">populate-bottom.svg</a></td><td>Placement sheets for soldering each side</td></tr>
+<tr><td><a href="../../control/pcb/drive-logic-revA/docs/board-bottom-labeled.svg">board-bottom-labeled.svg</a> · <a href="../../control/pcb/drive-logic-revA/docs/board-top-labeled.svg">board-top-labeled.svg</a></td><td>Each side with every track, part and pin named, for probing</td></tr>
+<tr><td><a href="../../control/pcb/drive-logic-revA/docs/connector-labels.pdf">connector-labels.pdf</a></td><td>Stick-on connector labels for 1/2 in DYMO tape</td></tr>
+<tr><td><a href="../../control/pcb/drive-logic-revA/docs/bom.csv">bom.csv</a> · <a href="../../control/pcb/drive-logic-revA/docs/netlist.net">netlist.net</a></td><td>Parts and netlist</td></tr>
+<tr><td><a href="../../control/pcb/drive-logic-revA/README.md">README.md</a></td><td>Design notes, pin tables, test log</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-logic-revA">whole folder</a></td><td>Everything, on GitHub</td></tr>
+</table></div>
+
+<h2 id="bring-up">Bring-up</h2>
+<p>Do the steps in order and stop at the first reading that is off. Stages 0 to 6 need no Outputs board and nothing on the car. Needs: a bench supply set to 5 V, a meter with clip leads, jumper wires, a USBtinyISP, any potentiometer of 5 k or more, and a USB cable. Every track is named on <a href="../../control/pcb/drive-logic-revA/docs/board-bottom-labeled.svg">board-bottom-labeled.svg</a>. Write each reading in the README's Test log.</p>
+<p>Clip the black lead on GND (TP1) and leave it there.</p>
+
+<h3>0. Before power, Teensy and ATtiny out</h3>
+<ol>
+<li>Stick on the connector labels (<a href="../../control/pcb/drive-logic-revA/docs/connector-labels.pdf">connector-labels.pdf</a>).</li>
+<li>Check that every wire link on <a href="../../control/pcb/drive-logic-revA/docs/populate-top.svg">populate-top.svg</a> and all seven 0 Ω jumpers are fitted.</li>
+<li><b>Check the direction of U4 and U401</b> against <a href="../../control/pcb/drive-logic-revA/docs/populate-bottom.svg">populate-bottom.svg</a>, and the band on D4.</li>
+<li>Look over the copper side for bridges, above all between the Teensy's socket pins (M1 had one there), at AVR ISP (J243) and between the pins of To Outputs (J2).</li>
+</ol>
+
+<h3>1. Shorts, nothing connected</h3>
+<div class="scroll"><table>
+<tr><th>Meter between</th><th>Expect</th></tr>
+<tr><td>+5V (TP2) and GND (TP1)</td><td>No short</td></tr>
+<tr><td>+3V3 (TP3) and GND (TP1)</td><td>No short</td></tr>
+<tr><td>+3V3_SENS (To angle pot, J16 pin 1) and GND</td><td>No short</td></tr>
+<tr><td>+5V_SAFE (To Outputs, J2 pin 10) and GND</td><td>Several kΩ, no short</td></tr>
+<tr><td>+5V (TP2) and To Outputs (J2 pin 4)</td><td>Short</td></tr>
+<tr><td>+5V (TP2) and the end of D4 without the band</td><td>Short: that is JP2</td></tr>
+<tr><td>+5V (TP2) and LOOP_A (Neutral switch, J207 pin 1)</td><td>A few ohms: JP4 and the loop fuse (F201)</td></tr>
+<tr><td>NEUTRAL_J (J207 pin 3) and To Outputs (J2 pin 6)</td><td>Short: that is JP3</td></tr>
+<tr><td>Socket pin 4 of U201 and RESET (AVR ISP, J243 pin 5)</td><td>Short: that is JP6</td></tr>
+<tr><td>Socket pin 8 of U201 and MISO (J243 pin 1)</td><td>Short: that is JP7</td></tr>
+<tr><td>Each pin of To Outputs (J2) and its neighbours</td><td>No short, except the three grounds, pins 12, 14 and 16</td></tr>
+<tr><td>Each Teensy socket pin and its neighbours</td><td>No short</td></tr>
+</table></div>
+
+<h3>2. 5 V only, Teensy and ATtiny still out</h3>
+<ol>
+<li>Fit a wire link across LOOP_A and LOOP_B (Neutral switch, J207 pins 1 and 2) and one across E-stop pole 2 (J209 pins 1 and 2).</li>
+<li>Set the bench supply to 5 V, limit 100 mA. Connect + to +5V (TP2) and − to GND (TP1).</li>
+<li>Read:</li>
+</ol>
+<div class="scroll"><table>
+<tr><th>Point</th><th>Expect</th></tr>
+<tr><td>Loop LED (D201)</td><td>On, the other six off</td></tr>
+<tr><td>Teensy socket, VIN</td><td>About 4.8 V, with no load on it</td></tr>
+<tr><td>+3V3_SENS (J16 pin 1, and J17 pin 1)</td><td>3.3 V</td></tr>
+<tr><td>+5V_CTRL (Control box, J6 pin 1)</td><td>5 V</td></tr>
+<tr><td>+5V_DRV (To CL86T driver, J403 pin 1)</td><td>5 V</td></tr>
+<tr><td>U201 socket pins 12 and 13</td><td>5 V. Pin 13 falls to 0 V with the E-stop pole 2 (J209) link pulled</td></tr>
+<tr><td>+5V_SAFE (To Outputs, J2 pin 10)</td><td>0 V</td></tr>
+</table></div>
+<ol start="4">
+<li>Jumper U201 socket pin 1 to socket pin 10 (enable). The safe LED (D203) lights and +5V_SAFE (J2 pin 10) reads about 4.9 V. Take it off: both go off.</li>
+</ol>
+
+<h3>3. ATtiny in</h3>
+<ol>
+<li>Power off. Fit U201, notch as on <a href="../../control/pcb/drive-logic-revA/docs/populate-top.svg">populate-top.svg</a>. Disconnect the USBtinyISP's own 5 V, or turn the bench supply off while it is plugged in.</li>
+<li>Flash it through AVR ISP (J243): in <code>control/pcb/drive-safety-m2-revA</code>, <code>make -C firmware fuses</code>, then <code>make -C firmware flash</code>. A chip from M2 already has the right firmware.</li>
+<li>Power on. Loop LED (D201) on, safe LED (D203) off: there is no heartbeat yet.</li>
+</ol>
+
+<h3>4. Teensy in</h3>
+<ol>
+<li>Power off. Fit the Teensy with its USB socket at the left edge. Raise the bench supply's limit to 500 mA.</li>
+<li>Plug in USB only. +3V3 (TP3) reads 3.3 V and <b>+5V (TP2) stays near 0 V</b>: D4 is doing its job.</li>
+<li>Power on as well. +5V (TP2) reads 5 V.</li>
+<li>Load a sketch that toggles pin 17 (HB_T) every 5 ms from a timer. <a href="../../control/pcb/drive-safety-m2-hct123/docs/heartbeat_test/heartbeat_test.ino">heartbeat_test.ino</a> does it once its pin 28 is changed to 17. Then:</li>
+</ol>
+<div class="scroll"><table>
+<tr><th>Do</th><th>Expect</th></tr>
+<tr><td>Start the heartbeat</td><td>Heartbeat LED (D202) and safe LED (D203) on. SAFE_OK_3V3 (Teensy pin 16) reads about 3.2 V</td></tr>
+<tr><td>Stop it</td><td>Safe LED off at once, apply LED (D204) on for 3 s, fault LED (D205) on</td></tr>
+<tr><td>Start it again</td><td>Safe LED stays off: the fault is latched</td></tr>
+<tr><td>Pull and refit the E-stop pole 2 (J209) link</td><td>Fault clears, safe LED on</td></tr>
+<tr><td>Pull the link</td><td>Loop and safe LEDs off, apply LED on for 3 s. APPLY (To Outputs, J2 pin 8) reads about 5 V while it is lit</td></tr>
+<tr><td>Refit it. Move the Neutral switch (J207) link from pins 1 and 2 to pins 1 and 3</td><td>Loop and safe LEDs off, no apply. NEUTRAL_3V3 (Teensy pin 15) reads about 3.2 V</td></tr>
+<tr><td>Move it back</td><td>Safe LED on, no apply</td></tr>
+</table></div>
+
+<h3>5. Steering interface, driver not connected</h3>
+<ol>
+<li>Put 1 k from +5V (TP2) to STEP_N, DIR_N and ENA_N in turn (To CL86T driver, J403 pins 2, 3 and 4). Each reads 5 V with the Teensy pin high or floating, and near 0 V with it low.</li>
+<li>Short ALARM_IN (J403 pin 5) to GND (J403 pin 7): the alarm LED (D401) lights and Teensy pin 9 reads low.</li>
+<li>Short INPOS_IN (J403 pin 6) to GND: the in-position LED (D402) lights and Teensy pin 11 reads low.</li>
+</ol>
+
+<h3>6. Pots, CAN and lights</h3>
+<ol>
+<li>Put the potentiometer on To angle pot (J16). STEER_POT (Teensy pin 19) follows it from 0 to 3.3 V, and reads 0 V with the wiper unplugged.</li>
+<li>The same on To actuator pot (J17) with BRAKE_POT (Teensy pin 18).</li>
+<li>CAN: the steps for M1 apply unchanged, on Control box (J6) and the same Teensy pins: <a href="m1-core.html#can">Testing CAN</a>.</li>
+<li>Lights: put an LED with its long leg on LIGHTS_TX_P (Lights link, J8 pin 1) and short leg on LIGHTS_TX_N (J8 pin 2). It lights while Teensy pin 20 is high.</li>
+</ol>
+
+<h3>7. With the Outputs board</h3>
+<ol>
+<li>Finish the Outputs board's own stages 0 to 6 first (<a href="outputs-board.html#bring-up">Bring-up</a>). <b>Take the bench supply off +5V (TP2)</b>: from here the 5 V comes over the ribbon.</li>
+<li>With everything off, meter the ribbon end to end, then plug it into To Outputs (J2) here and To Logic (J2) there.</li>
+<li>Power the Outputs board. Write down +5V at both boards and the Teensy's VIN. This board should be within about 0.1 V of the Outputs board, and VIN above 4.2 V.</li>
+<li>Read SUPPLY_SENSE (Teensy pin 14): VM divided by 11, about 1.05 V on 12 V and 2.1 V on 24 V.</li>
+<li>Then stage 7 on the Outputs board's page: contacts, throttle and brake, driven by the Teensy.</li>
+</ol>
+
+<h3>8. Cap the test pins</h3>
+<ol>
+<li>Push a 1 × 1 jumper-wire housing onto GND (TP1), +5V (TP2) and +3V3 (TP3).</li>
+</ol>
+
+<h2>Firmware</h2>
+<ul>
+<li>ATtiny: M2's, unchanged, in <a href="../../control/pcb/drive-safety-m2-revA/firmware">drive-safety-m2-revA/firmware</a>.</li>
+<li>Teensy: every pin except ALARM and the two CAN pins has moved. The table is in the <a href="../../control/pcb/drive-logic-revA/README.md#teensy-pins">README</a>. The throttle is a PWM output, and there is one supply reading instead of two.</li>
+</ul>
+
+<h2 id="unverified">Not yet verified</h2>
+<ul>
+<li><b>In KiCad 10 on the Mac:</b> <code>tools/build.sh</code>, for the electrical rules check, the match between board and schematic, and the strict mill-gap check.</li>
+<li><b>The 5 V drop</b> over one ribbon wire and D4 with the Teensy running.</li>
+<li>The rest is in the <a href="../../control/pcb/drive-logic-revA/README.md#unverified">README</a>.</li>
+</ul>
+
+<footer class="src"><a href="../control.html">All modules</a> · <a href="outputs-board.html">Outputs board →</a></footer>
+</main>
+</body>
+</html>

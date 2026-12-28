@@ -7,7 +7,7 @@ one piece the size of the back of its housing: its name and reference across
 the top, and under it the pin names reading upward, one per pin at the pins'
 real pitch, pin 1 at the right: the label goes on the flat back of the housing.
 
-    uv run --with reportlab scripts/make_connector_labels.py            # M3 one-board; --board m4, m5, m5b or outputs
+    uv run --with reportlab scripts/make_connector_labels.py            # M3 one-board; --board m4, m5, m5b, outputs or logic
     uv run --with reportlab --with pymupdf --with pillow \
         scripts/make_connector_labels.py --review                      # + review PNG
 
@@ -111,6 +111,22 @@ BOARDS = {
         ],
         "pin1_last": [],
         "short": {"J363": "Sevcon", "J364": "Thr", "J366": "SP"},
+    },
+    "logic": {
+        "title": "Logic board rev A",
+        "out": "control/pcb/drive-logic-revA/docs",
+        "connectors": [
+            # pin 1 first. To Outputs (J2) is a ribbon and AVR ISP (J243) takes the programmer's own plug
+            ("J6", "Control Box", ["5V", "GND", "CANH", "CANL"], ""),
+            ("J8", "Lights", ["TX+", "TX-"], ""),
+            ("J16", "Angle Pot", ["3V3S", "WIPER", "GND"], ""),
+            ("J17", "Actuator Pot", ["3V3S", "WIPER", "GND"], ""),
+            ("J209", "E-stop 2", ["LPB", "LPC"], ""),
+            ("J207", "Neutral Sw", ["LPA", "LPB", "NEUT"], ""),
+            ("J403", "CL86T", ["5VD", "PUL-", "DIR-", "ENA-", "ALM", "PEND", "GND"], ""),
+        ],
+        "pin1_last": [],
+        "short": {"J6": "Control", "J8": "Lt", "J16": "Angle", "J17": "Act", "J209": "ES", "J207": "Neut", "J403": "CL86T"},
     },
 }
 
