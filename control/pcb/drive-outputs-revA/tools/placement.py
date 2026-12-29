@@ -48,7 +48,7 @@ SMD = {
     "C5": (38.0, 36.0, "H", "/+3V3"),
     "JP508": (45.0, 31.5, "V", "/GND_S"),
     # brake logic, left to right as the signals leave To Logic (J2)
-    "JP504": (12.4, 56.0, "V", "/+5V_SAFE"),
+    "JP504": (12.35, 56.0, "V", "/+5V_SAFE"),
     "R515": (16.6, 51.2, "H", "/BRAKE_DIR"),
     "R503": (16.6, 54.86, "V", "/APPLY"),
     "R504": (17.3, 45.73, "V", "/GND_B"),
