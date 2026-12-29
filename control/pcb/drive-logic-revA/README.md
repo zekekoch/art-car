@@ -1,6 +1,6 @@
 # Drive controller: Logic board, rev A
 
-**Status:** laid out 28 December 2026 in a cloud session (KiCad 7). Not milled. Before milling: a clean `tools/build.sh` on the Mac (ERC, DRC with schematic parity, `check_gaps.py --strict`). The Teensy's pins changed, so M1's sketches need the pin table below before they can run here.
+**Status:** laid out 28 December 2026 in a cloud session. Not milled. `tools/build.sh` ran clean on the Mac (KiCad 10) on 29 December 2026. The Teensy's pins changed, so M1's sketches need the pin table below before they can run here.
 
 One of two boards that replace M1 to M5. It holds everything at logic level: M1 Core (Teensy 4.1, control-box CAN, lights link), M2 Safety (loop and ATtiny watchdog), M4 Steering (CL86T interface) and both pot inputs. The Outputs board (`../drive-outputs-revA/`) sits to its right, joined by one 16-wire ribbon, and supplies this board's 5 V. No 12 or 24 V reaches this board. Why two boards, and how the parts were split: `../drive-two-board/README.md`.
 
@@ -170,13 +170,13 @@ Holes: 0.9 mm (28), 1.0 mm (91), 1.1 mm (24), 3.2 mm (4).
 
 Done here, KiCad 7.0.11:
 
-- DRC (0.4 mm clearance): 0 unconnected pads, 0 clearance violations. Its 132 entries are 100 library notes, 23 silkscreen notes (a milled board has none), the six thin rings on J243 (Connectors), and three courtyard overlaps: R210 with R209 and with Q202, whose pads are 1.1 mm apart or more, and R404 with JP12, whose nearest pads are on the same net.
+- DRC (0.4 mm clearance): 0 unconnected pads, 0 clearance violations. On the Mac it gives 83 entries: 74 library notes, one for each copper-side part, whose pads are made plain rectangles for Bantam, and nine to know about. (KiCad 7 gives 132, with 100 library notes and 23 on silkscreen, which a milled board has none of.) The nine are the six thin rings on J243 (Connectors), and three courtyard overlaps: R210 with R209 and with Q202, whose pads are 1.1 mm apart or more, and R404 with JP12, whose nearest pads are on the same net.
 - `tools/check_nets.py`: PASS. Every pin shared with M1, M2 and M4 is compared with that board's netlist (`docs/net-check.txt`). The Outputs board's own check compares the two J2 headers: PASS.
-- `../tools/check_gaps7.py`, a stand-in for `check_gaps.py`: 0 gaps.
+- `../tools/check_gaps.py --strict`: 0 gaps.
 - Every track runs horizontally, vertically or at 45°, with rounded corners (Zeke, 28 December 2026: the first routing was "jagged" and seemed "kind of random"). Calculated resistance: To Outputs (J2 pin 12) to the Teensy's ground 0.18 Ω, and To Outputs (J2 pin 4) to D4 0.17 Ω, counting 0.02 Ω for each jumper. Track widths are below.
 - One tree per net, no loops, no arcs in the copper file.
 
-Not done, needs the Mac (KiCad 10): ERC, DRC against the schematic, `check_gaps.py --strict`, `docs/erc-report.txt` and `docs/schematic.pdf`.
+On the Mac (KiCad 10, 29 December 2026): ERC 0 errors and 3 warnings, that the symbols of the transistors Q1, Q201 and Q202 differ from the library's copy, as on M1 and M2; the board matches the schematic (0 parity issues); 0 unconnected; 0 mill gaps. `docs/erc-report.txt` and `docs/schematic.pdf` come from the Mac's build and are not in the repo yet.
 
 ## Bench test
 

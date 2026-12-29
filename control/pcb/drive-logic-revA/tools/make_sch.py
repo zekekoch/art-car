@@ -438,7 +438,7 @@ for i, (ref, n_) in enumerate(TPS):
           fields={"MPN": "one pin of a 0.1 in breakaway header", "Note": "Test pin"}, conns={"1": n_},
           ref_at=(25.4 + i * 15.24, 222.25), val_at=(25.4 + i * 15.24, 224.79))
 for i, net in enumerate(["GND", "+5V", "TEENSY_VIN", "+5V_L", "+3V3", "GND_T", "GND_B", "+5V_M"]):
-    flag(net, 25.4 + i * 15.24, 256.54)
+    flag(net, 25.4 + i * 10.16, 256.54)       # stays left of the two-pin parts' grid, whose wires start at x 100.33
 for i in range(4):
     place("H%d" % (i + 1), "Mechanical:MountingHole", "M3", FP_MH, 25.4 + i * 10.16, 281.94,
           ref_at=(25.4 + i * 10.16, 276.86), val_at=(25.4 + i * 10.16, 287.02))

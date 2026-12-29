@@ -36,12 +36,15 @@ if [ $NEW = 1 ]; then
   python3 "$G/make_sch.py" "$P"
   "$CLI" sch upgrade $N.kicad_sch >/dev/null
   "$CLI" sch erc --severity-all -o docs/erc-report.txt $N.kicad_sch || true
+  echo "ERC entries:"; grep -A2 -E '^\[[a-z_]+\]' docs/erc-report.txt || true
   "$CLI" sch export pdf -o docs/schematic.pdf $N.kicad_sch >/dev/null
   "$CLI" sch export netlist --format kicadsexpr -o docs/netlist.net $N.kicad_sch >/dev/null
 else
   echo "kicad-cli $("$CLI" version) cannot read this schematic: no ERC, no schematic PDF; the netlist comes from make_sch.py" >&2
   python3 "$G/make_sch.py" "$P" --netlist
 fi
+# wires that touch by accident on the sheet: only KiCad 8 and up joins them, so look for them here too
+python3 "$G/../../tools/check_sch_geometry.py" "$P"
 python3 "$G/make_bom.py" docs/netlist.net docs/bom.csv
 python3 "$G/check_nets.py" "$P" >/dev/null || echo "check_nets.py found problems: see docs/net-check.txt" >&2
 [ "$1" = "--sch" ] && exit 0
@@ -51,11 +54,12 @@ python3 "$G/check_nets.py" "$P" >/dev/null || echo "check_nets.py found problems
 if [ $NEW = 1 ]; then
   "$CLI" pcb drc --schematic-parity --severity-all -o docs/drc-report.txt $N.kicad_pcb || true
   # pad-to-track gaps the 1/32" end mill cuts alone: a new board fails until the list is empty (control/pcb/CLAUDE.md, Layout)
-  python3 "$G/../../tools/check_gaps.py" --strict $N.kicad_pcb docs/gap-check.txt >/dev/null
+  python3 "$G/../../tools/check_gaps.py" --strict $N.kicad_pcb docs/gap-check.txt >/dev/null || { echo "mill-gap check failed:" >&2; cat docs/gap-check.txt >&2; exit 1; }
 else
   "$KPY" "$G/drc7.py" $N.kicad_pcb docs/drc-report.txt 2>&1 | q
   "$KPY" "$G/../../tools/check_gaps7.py" $N.kicad_pcb docs/gap-check.txt 2>&1 | q
 fi
+echo "DRC entries by kind:"; grep -oE '^\[[a-z_]+\]' docs/drc-report.txt | sort | uniq -c || true
 # tracks off the 45 degree grid, supplies that go thin and wide again, and every width change (Layout, Track widths)
 "$KPY" "$G/../../tools/check_tracks.py" $N.kicad_pcb docs/track-check.txt 2>&1 | q
 mkdir -p fab

@@ -56,9 +56,25 @@ def netitem(name):
     return netitems[name]
 
 # ------------------------------------------------------------------ placement
+def snap(v):
+    """To 0.5 micrometre. KiCad versions round a turned pad's position differently by a nanometre, and a pad that
+    lies exactly between two grid cells then goes to the other one."""
+    return round(v * 2000) / 2000
+
 def pad_xy(pad):
     p = pad.GetPosition()
-    return ToMM(p.x) - OX, ToMM(p.y) - OY
+    return snap(ToMM(p.x) - OX), snap(ToMM(p.y) - OY)
+
+def pad_box(pad):
+    """(x0, y0, x1, y1) of the pad's copper, from its place and size: GetBoundingBox() is not the same in every
+    KiCad version. Every pad here is square to the board."""
+    x, y = pad_xy(pad)
+    s, a = pad.GetSize(), pad.GetOrientationDegrees() % 180
+    assert min(a, 180 - a, abs(a - 90)) < 0.01, "pad at an angle"
+    o, t = pad.GetOffset(), math.radians(pad.GetOrientationDegrees())       # the copper may sit off its hole
+    x, y = x + ToMM(o.x) * math.cos(t) + ToMM(o.y) * math.sin(t), y - ToMM(o.x) * math.sin(t) + ToMM(o.y) * math.cos(t)
+    w, h = (ToMM(s.x), ToMM(s.y)) if abs(a - 90) > 1 else (ToMM(s.y), ToMM(s.x))
+    return snap(x - w / 2), snap(y - h / 2), snap(x + w / 2), snap(y + h / 2)
 
 def padof(fp, num):
     """The pad of that number. The WAGO blocks have three pads to a number; take the one nearest the footprint's
@@ -165,7 +181,10 @@ for ref, c in comps.items():
 # ------------------------------------------------------------------ router
 G = 0.2                                   # grid, mm
 NX, NY = int(round(W / G)) + 1, int(round(H / G)) + 1
-CLR, EPS = 0.4, float(os.environ.get("ROUTER_EPS", "-0.005"))
+# A finished routing (tools/routes.txt) is laid as it is and KiCad's DRC judges its clearances, so the router's own
+# check gets 0.02 mm of slack then. KiCad versions differ by a few micrometres in a pad's outline, and at 0.005 mm
+# that was enough to drop pieces of the routing (29 December 2026).
+CLR, EPS = 0.4, float(os.environ.get("ROUTER_EPS", "-0.02" if os.path.exists(PROJ + "/tools/routes.txt") and not os.environ.get("EXPLORE") else "-0.005"))
 WIDTHS = (0.4, 0.6, 0.8, 1.4)                  # copper track widths in use
 WIRE = 0.6                                # drawn width of a wire link on F.Cu
 VIA_D, VIA_DRILL = 2.0, 0.9
@@ -273,8 +292,8 @@ padcell = {}                              # (ref, pad) -> (x, y)
 for ref, fp in fps.items():
     for pad in fp.Pads():
         x, y = pad_xy(pad)
-        bb = pad.GetBoundingBox()
-        x0, y0, x1, y1 = (ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY)
+        bb = pad_box(pad)
+        x0, y0, x1, y1 = (bb[0], bb[1], bb[2], bb[3])
         tht = pad.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH)
         if ref in HOLES:
             x0, y0, x1, y1 = x - 3.3, y - 3.3, x + 3.3, y + 3.3       # room for an M3 screw head (jrects.txt)
@@ -305,9 +324,9 @@ for ref, fp in fps.items():
     for pad in fp.Pads():
         if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
             continue
-        bb = pad.GetBoundingBox()
+        bb = pad_box(pad)
         r = LINK_SMD_GAP + VIA2_D / 2
-        x0, y0, x1, y1 = (ToMM(bb.GetLeft()) - OX - r, ToMM(bb.GetTop()) - OY - r, ToMM(bb.GetRight()) - OX + r, ToMM(bb.GetBottom()) - OY + r)
+        x0, y0, x1, y1 = (bb[0] - r, bb[1] - r, bb[2] + r, bb[3] + r)
         for iy in range(max(0, int(math.ceil(y0 / G))), min(NY - 1, int(y1 / G)) + 1):
             for ix in range(max(0, int(math.ceil(x0 / G))), min(NX - 1, int(x1 / G)) + 1):
                 novia[iy * NX + ix] = 1
@@ -316,8 +335,19 @@ def cells(x0, y0, x1, y1):
 FENCES = {k: [cells(*r) for r in v] for k, v in FENCE_RECTS.items()}     # from placement.py: net -> rectangles it may not enter
 
 SZ = NX * NY
-def cell(xy):
-    return int(round(xy[1] / G)) * NX + int(round(xy[0] / G))
+def cell(xy, on=()):
+    """The grid cell of a point. Many pads lie exactly between two cells, where a nanometre of difference between
+    KiCad versions picks the other one: of the cells it could be, take the one the finished routing ends on."""
+    near = lambda v: sorted({int(round(v / G)), int(round(v / G - 0.01)), int(round(v / G + 0.01))}, key=lambda k: k != int(round(v / G)))
+    c = [y * NX + x for y in near(xy[1]) for x in near(xy[0])]
+    return next((k for k in c if k in on), c[0])
+LAID = {}                                  # net -> the cells its finished routing covers
+if os.path.exists(PROJ + "/tools/routes.txt"):
+    v_ = open(PROJ + "/tools/routes.txt").read().split()
+    while v_:
+        n_ = int(v_[1])
+        LAID[v_[0]] = {int(q) % SZ for q in v_[2:2 + n_] if int(q) >= 0}
+        v_ = v_[2 + n_:]
 if os.environ.get("DEBUG_CELLS"):          # "x,y x,y ...": who may route a 0.4 mm track through each point
     inv = {v: k for k, v in netid.items()}
     for q_ in os.environ["DEBUG_CELLS"].split():
@@ -420,8 +450,8 @@ array("i", list(novia)).tofile(open(os.path.join(work, "novia.bin"), "wb"))
 mill_ = array("i", [0]) * (NX * NY)
 for fp in fps.values():
     for pad in fp.Pads():
-        bb = pad.GetBoundingBox(); n_ = nid(pad.GetNetname()) or -1
-        x0, y0, x1, y1 = (ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY)
+        bb = pad_box(pad); n_ = nid(pad.GetNetname()) or -1
+        x0, y0, x1, y1 = (bb[0], bb[1], bb[2], bb[3])
         for iy in range(max(0, int((y0 - 1.5) / G)), min(NY - 1, int((y1 + 1.5) / G)) + 1):
             for ix in range(max(0, int((x0 - 1.5) / G)), min(NX - 1, int((x1 + 1.5) / G)) + 1):
                 d_ = math.hypot(max(x0 - ix * G, 0, ix * G - x1), max(y0 - iy * G, 0, iy * G - y1)) - 0.2
@@ -440,11 +470,11 @@ with open(os.path.join(work, "jrects.txt"), "w") as f_:        # what a 0 ohm ju
         if fp.IsFlipped():
             f_.write("2 -1 %s\n" % box(bb))
         for pad in fp.Pads():
-            f_.write("%d %d %s\n" % (0 if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD else 1, nid(pad.GetNetname()), box(pad.GetBoundingBox())))
+            f_.write("%d %d %s\n" % (0 if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD else 1, nid(pad.GetNetname()), "%.3f %.3f %.3f %.3f" % pad_box(pad)))
 with open(os.path.join(work, "pads.txt"), "w") as f_:          # every pad to be joined, for the router's rip-up pass
     for n_ in nets:
         for q_ in nets[n_]:
-            f_.write("%s %d %d %d\n" % (n_.replace(" ", "_"), nid(n_), WIDTHS.index(NETW.get(n_, 0.4)), cell(padcell[q_])))
+            f_.write("%s %d %d %d\n" % (n_.replace(" ", "_"), nid(n_), WIDTHS.index(NETW.get(n_, 0.4)), cell(padcell[q_], LAID.get(n_.replace(" ", "_"), ()))))
 def write_in(path, entries):
     used = set()
     with open(path, "w") as f:
@@ -459,7 +489,8 @@ def write_in(path, entries):
                 wps = wps + waypoints.get(name, [])
                 used.add(name)
             # with waypoints the copper runs first pad, the points in order, then the other pads
-            terms = [cell(padcell[pl[0]])] + [cell(w) for w in wps] + [-1 if q == ("~",) else cell(padcell[q]) for q in pl[1:]]
+            on_ = LAID.get(name.replace(" ", "_"), ())
+            terms = [cell(padcell[pl[0]], on_)] + [cell(w) for w in wps] + [-1 if q == ("~",) else cell(padcell[q], on_) for q in pl[1:]]
             f.write("%s %d %d %d %d %d %s %d %s\n" % (name.replace(" ", "_"), nid(name), WIDTHS.index(wov or NETW.get(name, 0.4)), 1 if wps else 0, 1 if name in BENDY else 0, len(terms),
                                                 " ".join(str(t) for t in terms), len(fr),
                                                 " ".join(" ".join(str(v) for v in r) for r in fr)))
@@ -592,7 +623,7 @@ for n_, a_, b_ in FORCED:                # the hand-placed links, drawn like the
     links.setdefault(n_, []).append([a_, b_, math.hypot(a_[0] - b_[0], a_[1] - b_[1])])
 for name in nets:                        # short stub from the grid point to the true pad centre
     for p in nets[name]:
-        g, c = xy(cell(padcell[p])), padcell[p]
+        g, c = xy(cell(padcell[p], LAID.get(name.replace(" ", "_"), ()))), padcell[p]
         if abs(g[0] - c[0]) > 1e-4 or abs(g[1] - c[1]) > 1e-4:
             tracks.append((name, g, c, 0.4, 0))
 print("wire links by net: %s" % {k: len(v) for k, v in links.items()})
@@ -760,8 +791,8 @@ def _in_pad(name, a, b):
     for (r_, k_), c_ in padcell.items():
         if pinnet.get((r_, k_)) == name:
             for pad in fps[r_].Pads():
-                bb = pad.GetBoundingBox()
-                if pad.GetNetname() == name and all(ToMM(bb.GetLeft()) - OX <= q[0] <= ToMM(bb.GetRight()) - OX and ToMM(bb.GetTop()) - OY <= q[1] <= ToMM(bb.GetBottom()) - OY for q in (a, b)):
+                bb = pad_box(pad)
+                if pad.GetNetname() == name and all(bb[0] <= q[0] <= bb[2] and bb[1] <= q[1] <= bb[3] for q in (a, b)):
                     return True
     return False
 def _mill_ok(name, w, a, b):
@@ -770,8 +801,8 @@ def _mill_ok(name, w, a, b):
         for pad in fp.Pads():
             if ref in HOLES or ref in FINE or pad.GetNetname() == name:
                 continue
-            bb = pad.GetBoundingBox()
-            x0, y0, x1, y1 = (ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY)
+            bb = pad_box(pad)
+            x0, y0, x1, y1 = (bb[0], bb[1], bb[2], bb[3])
             d = min(_pt_seg(q, a, b) for q in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)))
             d = min([d] + [math.hypot(max(x0 - q[0], 0, q[0] - x1), max(y0 - q[1], 0, q[1] - y1)) for q in (a, b)]) - w / 2
             if 0.78 < d < 1.11:
@@ -818,8 +849,8 @@ def _pads_at(name, q):
     r = []
     for ref, fp in fps.items():
         for pad in fp.Pads():
-            bb = pad.GetBoundingBox()
-            if pad.GetNetname() == name and ToMM(bb.GetLeft()) - OX <= q[0] <= ToMM(bb.GetRight()) - OX and ToMM(bb.GetTop()) - OY <= q[1] <= ToMM(bb.GetBottom()) - OY:
+            bb = pad_box(pad)
+            if pad.GetNetname() == name and bb[0] <= q[0] <= bb[2] and bb[1] <= q[1] <= bb[3]:
                 r.append((ref, pad.GetNumber()))
     return r
 WIDTH_CHANGES = []
@@ -914,8 +945,8 @@ arc_poly = []      # (net, width, points) of the arcs, in the order of arcs
 padrects = []
 for ref, fp in fps.items():
     for pad in fp.Pads():
-        bb = pad.GetBoundingBox()
-        padrects.append((pad.GetNetname() if ref not in HOLES else "", ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY))
+        bb = pad_box(pad)
+        padrects.append((pad.GetNetname() if ref not in HOLES else "", bb[0], bb[1], bb[2], bb[3]))
 corners = []
 for k3, ends in sorted(meet.items()):
     if len(ends) != 2 or k3 in no_round:
@@ -1084,8 +1115,8 @@ def pad_gap(q, r, pad):
         d = KC.pad_outline(pad)
         pts = [(ToMM(d.CPoint(k).x) - OX, ToMM(d.CPoint(k).y) - OY) for k in range(d.PointCount())]
     except Exception:
-        bb = pad.GetBoundingBox()
-        x0, y0, x1, y1 = ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY
+        bb = pad_box(pad)
+        x0, y0, x1, y1 = bb[0], bb[1], bb[2], bb[3]
         pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
     inside = pad.HitTest(P(*q))
     if inside:

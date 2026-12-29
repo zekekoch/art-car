@@ -1,1 +1,1 @@
-0 gaps of 0.79 to 1.10 mm that the 1/32" end mill cuts alone
+drive-logic-revA.kicad_pcb: 0 pad-to-track gap(s) of 0.79 to 1.10 mm that the 1/32" end mill is likely to cut alone
