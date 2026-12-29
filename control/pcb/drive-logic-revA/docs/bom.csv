@@ -1,0 +1,59 @@
+Qty,Refs,Value,Footprint,MPN,Note
+2,C4 C5,1uF,Capacitor_SMD:C_1206_3216Metric,,
+1,C6,0.1uF,Capacitor_SMD:C_1206_3216Metric,,The divider (VM / 11) is on the Outputs board
+7,C8 C16 C17 C203 C401 C402 C403,0.1uF,Capacitor_SMD:C_1206_3216Metric,,
+1,C9,10uF 16V,Capacitor_SMD:C_1206_3216Metric,,"Beside To Outputs (J2), where +5V arrives"
+1,D4,SS14,Diode_SMD:D_SMA,SS14,Stops USB power feeding the 5 V rail
+1,D201,green,drive_logic:LED_D3_Milled,Kingbright WP710A10GD,Lit while the neutral switch and e-stop are both closed
+1,D202,green,drive_logic:LED_D3_Milled,Kingbright WP710A10GD,Lit while the heartbeat is inside its window
+1,D203,green,drive_logic:LED_D3_Milled,Kingbright WP710A10GD,Lit while +5V_SAFE is up
+1,D204,yellow,drive_logic:LED_D3_Milled,Kingbright WP710A10YD,Lit during the auto-apply pulse
+1,D205,red,drive_logic:LED_D3_Milled,Kingbright WP710A10ID,On: latched fault. Blinking: self-test failed
+1,D401,red,drive_logic:LED_D3_Milled,Kingbright WP710A10ID,Lit while the alarm output is low
+1,D402,green,drive_logic:LED_D3_Milled,Kingbright WP710A10GD,Lit while the in-position output is low
+1,F1,0.5A,Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,Bourns MF-MSMF050-2,Protects the 5 V feed to the control box
+1,F201,0.1A,Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,Bourns MF-MSMF010-2,A shorted loop wire trips this
+1,F401,0.5A,Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,Bourns MF-MSMF050-2,Protects the 5 V feed to the CL86T
+1,J2,To Outputs,drive_logic:IDC_2x08_Milled,3M N2516-6002RB,2 x 8 shrouded box header
+1,J6,Control box,drive_logic:SL_1x04_Milled,Molex 70543-0003,
+1,J8,Lights link,drive_logic:SL_1x02_Milled,Molex 70543-0001,
+1,J16,To angle pot,drive_logic:SL_1x03_Milled,Molex 70543-0002,
+1,J17,To actuator pot,drive_logic:SL_1x03_Milled,Molex 70543-0002,
+1,J21,Spare Teensy pins,drive_logic:PinHeader_1x17_Milled,17 pins of a 0.1 in breakaway header,For additions. 3.3 V logic only
+1,J207,Neutral switch,drive_logic:SL_1x03_Milled,Molex 70543-0002,
+1,J209,E-stop pole 2,drive_logic:SL_1x02_Milled,Molex 70543-0001,
+1,J243,AVR ISP,drive_logic:PinHeader_2x03_Channel,2 x 3 breakaway header,
+1,J403,To CL86T driver,drive_logic:SL_1x07_Milled,Molex 70543-0006,
+1,JP1,CAN term,drive_logic:PinHeader_1x02_Milled,2 pins of a breakaway header,Fit a jumper to terminate the bus at this end
+1,JP2,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: +5V over +3V3_SENS"
+1,JP3,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: NEUTRAL over APPLY, +5V_SAFE and +5V_F"
+1,JP4,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: +5V to F201 over NEUTRAL, APPLY and +5V_SAFE"
+1,JP5,0R,Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder,Yageo AC1210JR-070RL,"0 ohm jumper, 1210: CAN_RX over +3V3"
+1,JP6,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: RESET_N to the ISP header over GND"
+1,JP7,0R,Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder,Yageo AC1210JR-070RL,"0 ohm jumper, 1210: ISP_MISO over ISP_SCK"
+1,JP8,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: GND from the board edge to the Teensy side, over +5V_L"
+1,JP9,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: ACT_WIPER over +5V_M and GND"
+1,JP10,0R,Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder,Yageo RC2512JK-070RL,"0 ohm jumper, 2512: GND to the CL86T buffer over DIR, ENA_N, ALARM_IN and INPOS_IN"
+1,JP11,0R,Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder,Yageo AC1210JR-070RL,"0 ohm jumper, 1210: ENA_N over DIR"
+1,JP12,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: ALARM_IN to its LED over INPOS_IN"
+1,JP13,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: +5V over HEARTBEAT and APPLY"
+1,JP14,0R,Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder,Yageo RC2010JK-070RL,"0 ohm jumper, 2010: +5V from To Outputs over APPLY, SAFE_OK and NEUTRAL"
+2,Q1 Q201,MMBT3904,Package_TO_SOT_SMD:SOT-23,MMBT3904,
+1,Q202,MMBT3906,Package_TO_SOT_SMD:SOT-23,MMBT3906,
+13,R5 R7 R11 R201 R202 R204 R205 R206 R210 R214 R401 R402 R403,10k,Resistor_SMD:R_1206_3216Metric,,
+2,R6 R8,18k,Resistor_SMD:R_1206_3216Metric,,
+1,R12,120,Resistor_SMD:R_1206_3216Metric,,
+14,R13 R16 R18 R203 R209 R212 R213 R215 R217 R218 R405 R406 R408 R409,1k,Resistor_SMD:R_1206_3216Metric,,
+1,R14,330,Resistor_SMD:R_1206_3216Metric,,
+2,R17 R19,1M,Resistor_SMD:R_1206_3216Metric,,
+1,R20,1k,Resistor_SMD:R_1206_3216Metric,,Between a 3.3 V pin and a 5 V chip: protects the Teensy
+4,R207 R211 R404 R407,4.7k,Resistor_SMD:R_1206_3216Metric,,
+1,R208,100k,Resistor_SMD:R_1206_3216Metric,,
+1,R216,2.2k,Resistor_SMD:R_1206_3216Metric,,
+1,TP1,GND,drive_logic:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
+1,TP2,5V,drive_logic:TP_Pin_Milled,one pin of a 0.1 in breakaway header,Test pin
+1,U1,Teensy 4.1,drive_logic:Teensy41_Sockets_Milled,PJRC TEENSY41,On two 1x24 socket strips
+1,U3,MCP1700T-3302E/TT,Package_TO_SOT_SMD:SOT-23,Microchip MCP1700T-3302E/TT,
+1,U4,SN65HVD230D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,TI SN65HVD230DR,
+1,U201,ATtiny84A-PU,drive_logic:DIP-14_Milled,Microchip ATTINY84A-PU,In a DIP-14 socket
+1,U401,74AHCT125,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,TI SN74AHCT125DR,

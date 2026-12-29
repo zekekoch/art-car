@@ -1,0 +1,147 @@
+{
+ "title": "Logic rev A",
+ "groups": [
+  [
+   "GND",
+   "#4a4a4a",
+   [
+    "GND",
+    "GND_T",
+    "GND_B"
+   ]
+  ],
+  [
+   "+5V and +3.3 V",
+   "#e08a00",
+   [
+    "+5V",
+    "+5V_I",
+    "+5V_M",
+    "+5V_L",
+    "+5V_F",
+    "+5V_CTRL",
+    "+5V_DRV",
+    "TEENSY_VIN",
+    "+3V3",
+    "+3V3_B",
+    "+3V3_SENS"
+   ]
+  ],
+  [
+   "Safety loop and +5V_SAFE",
+   "#d6332b",
+   [
+    "LOOP*",
+    "+5V_SAFE",
+    "SAFE_*",
+    "Q1_*",
+    "Q2_*",
+    "EN",
+    "NEUTRAL*",
+    "APPLY*"
+   ]
+  ],
+  [
+   "Watchdog (ATtiny)",
+   "#2e9a48",
+   [
+    "HB_*",
+    "HEARTBEAT",
+    "FLT_*",
+    "RESET_*",
+    "ISP_*",
+    "MISO_J"
+   ]
+  ],
+  [
+   "Steering",
+   "#8a56c2",
+   [
+    "STEP*",
+    "DIR*",
+    "ENA*",
+    "ALARM*",
+    "INPOS*",
+    "STEER_*"
+   ]
+  ],
+  [
+   "CAN, lights, link and brake signals",
+   "#1f77b4",
+   [
+    "C*",
+    "LIGHTS_*",
+    "BRAKE_*",
+    "ACT_WIPER*",
+    "FWD",
+    "REV",
+    "FS1",
+    "THROTTLE_PWM",
+    "SUPPLY_SENSE",
+    "PIN_*"
+   ]
+  ]
+ ],
+ "names": {
+  "J2": "To Outputs",
+  "J6": "Control box",
+  "J8": "Lights link",
+  "J16": "To angle pot",
+  "J17": "To actuator pot",
+  "J209": "E-stop pole 2",
+  "J207": "Neutral switch",
+  "J403": "To CL86T driver",
+  "J243": "AVR ISP",
+  "J21": "Spare Teensy pins",
+  "JP1": "CAN terminator",
+  "JP2": "5 V logic jumper",
+  "JP3": "neutral jumper",
+  "JP4": "5 V loop jumper",
+  "JP5": "CAN receive jumper",
+  "JP6": "reset jumper",
+  "JP7": "ISP MISO jumper",
+  "JP8": "ground jumper",
+  "JP9": "actuator wiper jumper",
+  "JP10": "steering ground jumper",
+  "JP11": "ENA_N jumper",
+  "JP12": "alarm LED jumper",
+  "JP13": "5 V watchdog jumper",
+  "JP14": "5 V input jumper",
+  "U3": "sensor 3.3 V",
+  "U4": "CAN transceiver",
+  "U201": "watchdog",
+  "U401": "steering buffer",
+  "D4": "Teensy supply diode",
+  "D201": "loop",
+  "D202": "heartbeat",
+  "D203": "safe",
+  "D204": "apply",
+  "D205": "fault",
+  "D401": "alarm",
+  "D402": "in position",
+  "TP1": "GND",
+  "TP2": "+5V",
+  "F1": "control box fuse",
+  "F201": "loop fuse",
+  "F401": "CL86T fuse"
+ },
+ "pins": {},
+ "pin_names": {},
+ "not_connectors": [
+  "J21",
+  "JP1",
+  "JP2",
+  "JP3",
+  "JP4",
+  "JP5",
+  "JP6",
+  "JP7",
+  "JP8",
+  "JP9",
+  "JP10",
+  "JP11",
+  "JP12",
+  "JP13",
+  "JP14"
+ ]
+}

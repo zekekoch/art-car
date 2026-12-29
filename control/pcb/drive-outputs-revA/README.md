@@ -52,7 +52,7 @@ This is the table for both boards, settled between them on 28 December 2026. Odd
 | 13 | FS1 | from Teensy | 14 | GND | |
 | 15 | FWD | from Teensy | 16 | GND | |
 
-`tools/check_nets.py` checks this board against the table, and against the Logic board's netlist once that is in the repo.
+`tools/check_nets.py` checks this board against the table, and against the Logic board's netlist (`../drive-logic-revA/docs/netlist.net`).
 
 J2's pads are 1.34 mm along the column so that a 0.4 mm track passes between two pins. That leaves a 0.17 mm copper ring above and below each 1.0 mm hole and 0.5 mm at the sides. `tools/set_rules.py` allows it.
 
