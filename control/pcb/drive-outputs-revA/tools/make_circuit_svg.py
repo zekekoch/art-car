@@ -265,8 +265,8 @@ GX = 1290                                   # the isolation gap
 term(LX, SY + 40, "L", "J2.10", "+5V_SAFE", "Safety", note="gone when Safety trips: every contact opens")
 wire((LX, SY + 40), (900, SY + 40)); netlabel(440, SY + 32, "+5V_SAFE"); cap_g(620, SY + 40, 30, "C310 0.1\u00b5F"); marker(780, SY + 40, 10)
 rows = (("FWD", "J2.15", 7, 10, "R320", "U305", "3", "4", "6", "5", "FWD_A", "J363.4", "ISO_GND", None),
-        ("FS1", "J2.13", 5, 12, "R322", "U305", "1", "2", "8", "7", "FS1_A", "J363.1", "FS1_RTN", "J363.2"),
-        ("REV", "J2.11", 3, 14, "R321", "U306", "3", "4", "5", "6", "REV_A", "J363.3", "ISO_GND", None),
+        ("FS1", "J2.13", 5, 12, "R322", "U305", "1", "2", "8", "7", "FS1_A", "J363.2", "FS1_RTN", "J363.3"),
+        ("REV", "J2.11", 3, 14, "R321", "U306", "3", "4", "5", "6", "REV_A", "J363.1", "ISO_GND", None),
         ("SPARE", "J365.1", 1, 16, "R323", "U306", "1", "2", "8", "7", "SPARE_A", "J366.1", "SPARE_B", "J366.2"))
 S0 = SY + 130
 box(560, S0 - 40, 760, S0 + 3 * 95 + 60); text(660, S0 - 20, "U304 ULN2003", 14, INK, "middle", "bold"); text(660, S0 - 5, "pulls each output low", 11, GREY, "middle")
@@ -347,5 +347,5 @@ for i, t in enumerate((
     "13. PS301 and U302 make the battery side's own 5 V. Brown lines and triangles are the battery side: its ground is Sevcon B\u2212 and touches nothing on the logic side.",
 )):
     text(bx, by + i * 19, t, 13 if i else 14, INK, "start", "bold" if i == 0 else "normal")
-text(bx, by + 14 * 19 + 6, "0 \u03a9 jumpers (JP501 to JP510) carry a net over other tracks. They are not drawn: JP501, JP502, JP503, JP506, JP508 and JP510 join one ground (JP503 is where PGND meets it), JP505 and JP509 +5V, JP504 +5V_SAFE, JP507 FLT.", 12, GREY)
+text(bx, by + 14 * 19 + 6, "0 \u03a9 jumpers (JP501 to JP510) carry a net over other tracks. They are not drawn: JP501, JP502, JP503, JP506, JP508, JP509 and JP510 join one ground (JP503 is where PGND meets it), JP505 +5V, JP504 +5V_SAFE, JP507 FLT.", 12, GREY)
 finish()

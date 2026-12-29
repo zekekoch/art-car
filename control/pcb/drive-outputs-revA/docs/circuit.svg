@@ -757,7 +757,7 @@
 <text x="40" y="2679" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">11. The PhotoMOS relays carry the switch contacts across the isolation gap. FWD and REV close to the battery side's ground; FS1 and the spare are floating contacts.</text>
 <text x="40" y="2698" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">12. The Teensy's 36.6 kHz PWM crosses U301, two filter stages turn it into 0 to 5 V, and U307 drives the Sevcon. U301's output goes low if its logic side loses power. Filter values are placeholders.</text>
 <text x="40" y="2717" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">13. PS301 and U302 make the battery side's own 5 V. Brown lines and triangles are the battery side: its ground is Sevcon B− and touches nothing on the logic side.</text>
-<text x="40" y="2742" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">0 Ω jumpers (JP501 to JP510) carry a net over other tracks. They are not drawn: JP501, JP502, JP503, JP506, JP508 and JP510 join one ground (JP503 is where PGND meets it), JP505 and JP509 +5V, JP504 +5V_SAFE, JP507 FLT.</text>
+<text x="40" y="2742" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">0 Ω jumpers (JP501 to JP510) carry a net over other tracks. They are not drawn: JP501, JP502, JP503, JP506, JP508, JP509 and JP510 join one ground (JP503 is where PGND meets it), JP505 +5V, JP504 +5V_SAFE, JP507 FLT.</text>
 <rect x="245" y="175" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
 <text x="237" y="184" font-size="13" fill="#1d1d1f" text-anchor="end">24 V supply &#8594; <tspan font-weight="bold">J1.2</tspan> <tspan font-weight="bold" fill="#0b5cad">+24V_IN</tspan></text>
 <rect x="245" y="245" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
@@ -795,13 +795,13 @@
 <rect x="245" y="1665" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
 <text x="237" y="1674" font-size="13" fill="#1d1d1f" text-anchor="end">Teensy &#8594; <tspan font-weight="bold">J2.13</tspan> <tspan font-weight="bold" fill="#0b5cad">FS1</tspan></text>
 <rect x="1655" y="1619" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
-<text x="1673" y="1628" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.1</tspan> <tspan font-weight="bold" fill="#0b5cad">FS1_A</tspan> &#8594; Sevcon FS1 (seat switch)</text>
+<text x="1673" y="1628" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.2</tspan> <tspan font-weight="bold" fill="#0b5cad">FS1_A</tspan> &#8594; Sevcon FS1 (seat switch)</text>
 <rect x="1655" y="1665" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
-<text x="1673" y="1674" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.2</tspan> <tspan font-weight="bold" fill="#0b5cad">FS1_RTN</tspan> &#8594; return</text>
+<text x="1673" y="1674" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.3</tspan> <tspan font-weight="bold" fill="#0b5cad">FS1_RTN</tspan> &#8594; return</text>
 <rect x="245" y="1760" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
 <text x="237" y="1769" font-size="13" fill="#1d1d1f" text-anchor="end">Teensy &#8594; <tspan font-weight="bold">J2.11</tspan> <tspan font-weight="bold" fill="#0b5cad">REV</tspan></text>
 <rect x="1655" y="1714" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
-<text x="1673" y="1723" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.3</tspan> <tspan font-weight="bold" fill="#0b5cad">REV_A</tspan> &#8594; Sevcon REV input</text>
+<text x="1673" y="1723" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.1</tspan> <tspan font-weight="bold" fill="#0b5cad">REV_A</tspan> &#8594; Sevcon REV input</text>
 <rect x="245" y="1855" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
 <text x="237" y="1864" font-size="13" fill="#1d1d1f" text-anchor="end">spare command &#8594; <tspan font-weight="bold">J365.1</tspan> <tspan font-weight="bold" fill="#0b5cad">SPARE_IN</tspan></text>
 <rect x="1655" y="1809" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>

@@ -1,6 +1,6 @@
-"""Place and route M5 Brake from the schematic netlist. Run with KiCad's Python (see build.sh).
-The router and everything from "router" down are M4's (drive-steering-m4/tools/make_pcb.py), which are M1's.
-Everything on M5 is on the logic side: the brake actuator runs from VM, whose ground is the board's ground.
+"""Place and route the Outputs board from the schematic netlist. Run with KiCad's Python (see build.sh).
+The generator and router are the Logic board's (drive-logic-revA/tools), with the isolation gap and To Logic's (J2)
+hand-laid tracks added.
 The pcbnew calls that differ between KiCad 7 and KiCad 10 go through tools/kicad_compat.py.
 
 Copper is on B.Cu only. SMD parts sit on the copper side; through-hole parts go in from the plain side.
@@ -166,8 +166,8 @@ for ref, c in comps.items():
 # ------------------------------------------------------------------ router
 G = 0.2                                   # grid, mm
 NX, NY = int(round(W / G)) + 1, int(round(H / G)) + 1
-CLR, EPS = 0.4, 0.06
-WIDTHS = (0.4, 0.8, 1.4)                  # copper track widths in use
+CLR, EPS = 0.4, float(os.environ.get("ROUTER_EPS", "-0.005"))
+WIDTHS = (0.4, 0.6, 0.8, 1.4)                 # copper track widths in use
 WIRE = 0.6                                # drawn width of a wire link on F.Cu
 VIA_D, VIA_DRILL = 2.0, 0.9
 # A hole where two links meet takes two wires: 1.3 mm fits two 22 or 24 AWG conductors. Its pad grows by 0.3 mm,
@@ -178,14 +178,17 @@ VIA2_D, VIA2_DRILL = 2.3, 1.3
 # copper edge to copper edge. The router sees a hole as LINK_KEEP_D across, which holds the first gap with margin
 # for 0.8 mm tracks; the finished board is checked against both at the end of this script.
 LINK_TRACK_GAP, LINK_SMD_GAP = 0.8, 1.0
-LINK_KEEP_D = VIA2_D + 2 * (LINK_TRACK_GAP - CLR) + 0.2
+LINK_KEEP_D = VIA2_D + 2 * (LINK_TRACK_GAP - CLR)
 # A wire link is one straight preformed breadboard jumper (24 AWG, 0.51 mm, in a 0.9 mm hole), so its two
 # holes sit a whole number of 0.1 in apart: the kit has 1 to 10 pitches, then 20, 30, 40 and 50.
-LINK_PITCHES = list(range(1, 11)) + [20, 30, 40, 50]
+LINK_PITCHES = list(range(1, int(os.environ.get("MAX_PITCH", "10")) + 1))
 LINK_LENGTHS = [2.54 * k for k in LINK_PITCHES]
 BENDY = set()                           # nets whose links are hand-cut insulated wire of any length and shape
 EDGE = 0.6
-NETW = {n: 1.4 for n in ("/VM", "/PGND", "/+24V_IN", "/+12V_IN", "/BRAKE_M+", "/BRAKE_M-")}     # the brake current path is 1.4 mm, as on Core
+WIDEN, ROOT_PAD = {}, {}
+NETW = {n: 1.4 for n in ("/VM", "/PGND", "/+24V_IN", "/+12V_IN", "/BRAKE_M+", "/BRAKE_M-")}     # the brake current path, as on Core
+NETW.update({n: 0.8 for n in ("/+5V", "/+5V_I")})                      # up to 1 A, U2's limit, on +5V
+NETW.update({n: 0.6 for n in ("GND", "/GND_B", "/GND_S", "/GND_I")})     # the way back for it
 NETW.update(eval(os.environ.get("NETW", "{}")))
 
 netid = {}
@@ -201,13 +204,20 @@ bot = {w: array("i", [0]) * (NX * NY) for w in WIDTHS}     # who may put a w-wid
 top = array("i", [0]) * (NX * NY)
 novia = bytearray(NX * NY)
 
-def stamp(m, n, x0, y0, x1, y1):
-    """Mark the rectangle (mm) as belonging to net n."""
+def stamp(m, n, x0, y0, x1, y1, r=0):
+    """Mark the rectangle (mm), grown by r with round corners, as belonging to net n."""
+    X0, Y0, X1, Y1 = x0, y0, x1, y1
+    x0, y0, x1, y1 = x0 - r, y0 - r, x1 + r, y1 + r
     ix0, ix1 = max(0, int(math.ceil(x0 / G - 1e-6))), min(NX - 1, int(math.floor(x1 / G + 1e-6)))
     iy0, iy1 = max(0, int(math.ceil(y0 / G - 1e-6))), min(NY - 1, int(math.floor(y1 / G + 1e-6)))
     for iy in range(iy0, iy1 + 1):
         base = iy * NX
+        dy = max(Y0 - iy * G, iy * G - Y1, 0)
         for i in range(base + ix0, base + ix1 + 1):
+            if r and dy:
+                dx = max(X0 - (i - base) * G, (i - base) * G - X1, 0)
+                if dx * dx + dy * dy > r * r + 1e-9:
+                    continue
             v = m[i]
             if v == 0:
                 m[i] = n
@@ -241,7 +251,7 @@ def stamp_seg(m, n, ax, ay, bx, by, r):
 def add_rect(n, x0, y0, x1, y1, on_top):
     for w, m in bot.items():
         r = CLR + w / 2 + EPS
-        stamp(m, n, x0 - r, y0 - r, x1 + r, y1 + r)
+        stamp(m, n, x0, y0, x1, y1, r)
     if on_top:
         r = CLR + WIRE / 2 + EPS
         stamp(top, n, x0 - r, y0 - r, x1 + r, y1 + r)
@@ -268,8 +278,12 @@ for ref, fp in fps.items():
         x0, y0, x1, y1 = (ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY)
         tht = pad.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH)
         if ref in HOLES:
-            x0, y0, x1, y1 = x - 3.1, y - 3.1, x + 3.1, y + 3.1       # room for an M3 pan head, 5.6 mm
-        add_rect(nid(pad.GetNetname()) if ref not in HOLES else -1, x0, y0, x1, y1, tht)
+            x0, y0, x1, y1 = x - 3.3, y - 3.3, x + 3.3, y + 3.3       # room for an M3 screw head (jrects.txt)
+        if ref in HOLES:                      # the head is round
+            for w, m in bot.items():
+                stamp(m, -1, x, y, x, y, 3.3 + CLR + w / 2)
+        else:
+            add_rect(nid(pad.GetNetname()), x0, y0, x1, y1, tht)
         padcell.setdefault((ref, pad.GetNumber()), (x, y))      # a WAGO pole has three pads; the first is its rear pin
     # wire links and their holes stay clear of parts
     bb = KC.bbox(fp)
@@ -301,6 +315,8 @@ for ref, fp in fps.items():
 def cells(x0, y0, x1, y1):
     return [int(math.ceil(x0 / G - 1e-6)), int(math.ceil(y0 / G - 1e-6)), int(math.floor(x1 / G + 1e-6)), int(math.floor(y1 / G + 1e-6))]
 FENCES = {k: [cells(*r) for r in v] for k, v in FENCE_RECTS.items()}     # from placement.py: net -> rectangles it may not enter
+
+novia = bytearray(b"\x01") * (NX * NY)       # no wire links on this board: 0 ohm resistors (JP) carry a net over others
 # ------------------------------------------------------------------ the isolation gap
 # A net is on the battery side if any of its pads is right of the gap's centre line. Each side's nets are fenced out of
 # the other side and of the gap. Beside PS301 the gap is only the space between its pins 2 and 3.
@@ -404,7 +420,10 @@ def expand(lines):
             rp = reps.setdefault(name, [])            # one pad from each separately routed piece of the net
             tee = "~" in pads.split()                # "net: REF.PIN ~" ends on the net's existing copper, wherever nearest
             if pads.strip():
-                pl = [tuple(q.split(".")) for q in pads.split() if q != "~"]
+                pl = []
+                for q in pads.split():       # "R5" is every pad of R5 on this net, "J2.4" is one pad
+                    if q != "~":
+                        pl += [tuple(q.split("."))] if "." in q else [k for k in nets[name] if k[0] == q]
                 if pl[0] not in got and not tee:
                     rp.append(pl[0])
             else:
@@ -433,16 +452,46 @@ fences = {}
 import subprocess, tempfile
 work = os.environ.get("ROUTER_WORK") or tempfile.mkdtemp()
 exe = os.path.join(work, "router")
-subprocess.check_call(["cc", "-O3", "-march=native", "-w", "-DNDIR=%s" % os.environ.get("ROUTER_NDIR", "120"), "-o", exe, os.path.join(os.path.dirname(os.path.abspath(__file__)), "router.c"), "-lm"])
+subprocess.check_call(["cc", "-O3", "-w"] + os.environ.get("ROUTER_CFLAGS", "").split() + [ "-o", exe, os.path.join(os.path.dirname(os.path.abspath(__file__)), "router.c"), "-lm"])
 for k, w in enumerate(WIDTHS):
     bot[w].tofile(open(os.path.join(work, "hard%d.bin" % k), "wb"))
 top.tofile(open(os.path.join(work, "hardtop.bin"), "wb"))
 array("i", list(novia)).tofile(open(os.path.join(work, "novia.bin"), "wb"))
+# cells where a 0.4 mm track would run 0.79 to 1.10 mm from another net's pad, a gap the 1/32" end mill cuts alone
+# (control/pcb/CLAUDE.md, Layout): the tidy pass pays extra for them
+mill_ = array("i", [0]) * (NX * NY)
+for fp in fps.values():
+    for pad in fp.Pads():
+        bb = pad.GetBoundingBox(); n_ = nid(pad.GetNetname()) or -1
+        x0, y0, x1, y1 = (ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY)
+        for iy in range(max(0, int((y0 - 1.5) / G)), min(NY - 1, int((y1 + 1.5) / G)) + 1):
+            for ix in range(max(0, int((x0 - 1.5) / G)), min(NX - 1, int((x1 + 1.5) / G)) + 1):
+                d_ = math.hypot(max(x0 - ix * G, 0, ix * G - x1), max(y0 - iy * G, 0, iy * G - y1)) - 0.2
+                if 0.74 < d_ < 1.14:
+                    v_ = mill_[iy * NX + ix]
+                    mill_[iy * NX + ix] = n_ if v_ in (0, n_) else -1
+mill_.tofile(open(os.path.join(work, "mill.bin"), "wb"))
+with open(os.path.join(work, "jrects.txt"), "w") as f_:        # what a 0 ohm jumper has to keep clear of (router.c, jload)
+    for ref, fp in fps.items():
+        bb = KC.bbox(fp)
+        box = lambda b_: "%.3f %.3f %.3f %.3f" % (ToMM(b_.GetLeft()) - OX, ToMM(b_.GetTop()) - OY, ToMM(b_.GetRight()) - OX, ToMM(b_.GetBottom()) - OY)
+        if ref in HOLES:
+            x_, y_ = HOLES[ref]
+            f_.write("3 -1 %.3f %.3f %.3f %.3f\n" % (x_ - 3.3, y_ - 3.3, x_ + 3.3, y_ + 3.3))
+            continue
+        if fp.IsFlipped():
+            f_.write("2 -1 %s\n" % box(bb))
+        for pad in fp.Pads():
+            f_.write("%d %d %s\n" % (0 if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD else 1, nid(pad.GetNetname()), box(pad.GetBoundingBox())))
+with open(os.path.join(work, "pads.txt"), "w") as f_:          # every pad to be joined, for the router's rip-up pass
+    for n_ in nets:
+        for q_ in nets[n_]:
+            f_.write("%s %d %d %d\n" % (n_.replace(" ", "_"), nid(n_), WIDTHS.index(NETW.get(n_, 0.4)), cell(padcell[q_])))
 def write_in(path, entries):
     used = set()
     with open(path, "w") as f:
         f.write("%d %d %g %g %g %g %g %g\n" % (NX, NY, G, CLR, EPS, WIRE, 0.8, LINK_KEEP_D))
-        f.write("%d 0.3 1.15 0.2 %g\n" % (int(os.environ.get("ROUTER_ITERS", "0")), float(os.environ.get("ROUTER_VIA", "6000"))))
+        f.write("%d 0.3 %s %s %g\n" % (int(os.environ.get("ROUTER_ITERS", "0")), os.environ.get("ROUTER_PGROW", "1.15"), os.environ.get("ROUTER_HINC", "0.2"), float(os.environ.get("ROUTER_VIA", "6000"))))
         f.write("%d %s\n" % (len(LINK_LENGTHS), " ".join("%g" % v for v in LINK_LENGTHS)))
         f.write("%d %s\n" % (len(WIDTHS), " ".join("%g" % w for w in WIDTHS)))
         f.write("%d\n" % len(entries))
@@ -456,9 +505,15 @@ def write_in(path, entries):
             f.write("%s %d %d %d %d %d %s %d %s\n" % (name.replace(" ", "_"), nid(name), WIDTHS.index(wov or NETW.get(name, 0.4)), 1 if wps else 0, 1 if name in BENDY else 0, len(terms),
                                                 " ".join(str(t) for t in terms), len(fr),
                                                 " ".join(" ".join(str(v) for v in r) for r in fr)))
+# tools/routes.txt is the finished routing, as tools/search_routes.sh left it: each net's grid cells. The build lays
+# exactly that. Without the file the nets are laid once, in the order file's order, which leaves some open.
+ROUTES = os.path.abspath(PROJ + "/tools/routes.txt")
 def run_router(tag, entries):
     write_in(os.path.join(work, tag + ".in"), entries)
-    r = subprocess.run([exe, work, tag + ".in", tag + ".out"], stderr=subprocess.PIPE, universal_newlines=True)
+    env = dict(os.environ)
+    if os.path.exists(ROUTES):
+        env.update(ROUTER_LOAD=ROUTES, ROUTER_RIPUP="0", ROUTER_ROUNDS="0", ROUTER_POLISH="0", ROUTER_NOSMOOTH="1")
+    r = subprocess.run([exe, work, tag + ".in", tag + ".out"], stderr=subprocess.PIPE, universal_newlines=True, env=env)
     if r.returncode:
         raise SystemExit("router failed:\n" + r.stderr)
     unrouted = sum(int(l.split(":")[1].split()[0]) for l in r.stderr.split("\n") if l.startswith("UNROUTED") and "connections" in l and ":" in l)
@@ -470,6 +525,12 @@ def run_router(tag, entries):
         nl += sum(1 for k in range(len(u) - 1) if u[k] >= SZ and u[k + 1] >= SZ and (k == 0 or u[k - 1] < SZ))
     return unrouted, nl, r.stderr
 
+if os.environ.get("EXPLORE"):              # tools/search_routes.sh: write the router's input and stop
+    import json
+    order = [e[0] for e in expand(HEAD + TAIL)]
+    write_in(os.path.join(work, "router.in"), expand(HEAD + TAIL))
+    json.dump(dict(W=W,H=H,G=G,NX=NX,SZ=SZ,order=order,pads=[(r,p.GetNumber(),p.GetNetname(),pad_xy(p),[ToMM(v) for v in (p.GetBoundingBox().GetLeft(),p.GetBoundingBox().GetTop(),p.GetBoundingBox().GetRight(),p.GetBoundingBox().GetBottom())],p.GetAttribute()==pcbnew.PAD_ATTRIB_SMD) for r,f in fps.items() for p in f.Pads()],bb={r:[ToMM(v) for v in (KC.bbox(f).GetLeft(),KC.bbox(f).GetTop(),KC.bbox(f).GetRight(),KC.bbox(f).GetBottom())]+[f.IsFlipped()] for r,f in fps.items()},netw=NETW),open(os.environ["EXPLORE"],"w"))
+    os._exit(0)
 t0 = time.time()
 NSEARCH = int(os.environ.get("ROUTE_SEARCH", "0"))
 if NSEARCH:
@@ -637,9 +698,10 @@ tracks = split
 # The router works on a 0.2 mm grid at 0 and 45 degrees, so a track that has to run at any other angle comes
 # out as a staircase of short pieces. Rev A's staircases milled rough: the gap beside them was not one clean
 # pass (README, Errata, 11 December 2026). Here every run of two or more short pieces is replaced by one
-# straight track from the run's first point to its last, wherever that keeps full clearance. A single short
+# straight track from the run's first point to its last, wherever that keeps full clearance. Off on this board
+# (JOG_MAX 0): tools/tidy_routes.sh leaves no staircases, and this would put tracks at odd angles. A single short
 # diagonal between two long legs is left alone: that is one bend, and the next step rounds its corners.
-JOG_MAX = float(os.environ.get("JOG_MAX", "1.6"))          # mm: a piece this long or shorter is part of a jog
+JOG_MAX = float(os.environ.get("JOG_MAX", "0"))          # mm: a piece this long or shorter is part of a jog
 def _len(t):
     return math.hypot(t[1][0] - t[2][0], t[1][1] - t[2][1])
 def _pt_seg(q, a, b):
@@ -650,14 +712,19 @@ def _straight_ok(name, w, a, b, skip):
     n = nid(name)
     L = math.hypot(b[0] - a[0], b[1] - a[1])
     m = bot[w if w in bot else 0.4]
+    if any(on != name and _pt_seg(q, a, b) < VIA2_D / 2 + LINK_TRACK_GAP + w / 2 for on, q in vias):
+        return False
+    lo, hi = (min(a[0], b[0]) - 2.5, min(a[1], b[1]) - 2.5), (max(a[0], b[0]) + 2.5, max(a[1], b[1]) + 2.5)
+    near = [t for t in tracks if t[0] != name and not t[4] and max(t[1][0], t[2][0]) > lo[0] and min(t[1][0], t[2][0]) < hi[0]
+            and max(t[1][1], t[2][1]) > lo[1] and min(t[1][1], t[2][1]) < hi[1]]
     for k in range(int(L / 0.1) + 2):
         u = min(1.0, k * 0.1 / L) if L else 0.0
         q = (a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1]))
         v = m[cell(q)]
         if v != 0 and v != n:                                  # too near another net's pad, a hole or the edge
             return False
-        for i, (on, oa, ob, ow, ol) in enumerate(tracks):
-            if on != name and not ol and _pt_seg(q, oa, ob) < w / 2 + ow / 2 + CLR + 0.05:
+        for on, oa, ob, ow, ol in near:
+            if _pt_seg(q, oa, ob) < w / 2 + ow / 2 + CLR + 0.05:
                 return False
     return True
 _fixed = set((pinnet[q], round(padcell[q][0], 3), round(padcell[q][1], 3)) for q in padcell if q in pinnet) | set(STUB_PADS)
@@ -703,6 +770,7 @@ while True:
             break
     if not done:
         break
+_holes = set(_k(v_, q_) for v_, q_ in vias)
 # pieces that now lie in one line become one track, so the corner step sees its true legs
 while True:
     ends = {}
@@ -712,7 +780,7 @@ while True:
             ends.setdefault(_k(t[0], t[2]), []).append(i)
     done = False
     for k, e in ends.items():
-        if len(e) != 2 or k in _fixed:
+        if len(e) != 2 or k in _fixed or k in _holes:           # a link hole on a straight track stays a joint
             continue
         ti, tj = tracks[e[0]], tracks[e[1]]
         if ti[3] != tj[3]:
@@ -728,6 +796,134 @@ while True:
         break
 print("jogs: %d short pieces straightened" % straightened)
 
+# ------------------------------------------------------------------ widen the supplies
+FINE = {"U4", "U401", "R203"}            # a narrower gap beside these pads already brings the 1/64" end mill to the spot; check_gaps confirms it
+def _in_pad(name, a, b):
+    """True for a piece that lies on one of its own net's pads: its width changes nothing."""
+    for (r_, k_), c_ in padcell.items():
+        if pinnet.get((r_, k_)) == name:
+            for pad in fps[r_].Pads():
+                bb = pad.GetBoundingBox()
+                if pad.GetNetname() == name and all(ToMM(bb.GetLeft()) - OX <= q[0] <= ToMM(bb.GetRight()) - OX and ToMM(bb.GetTop()) - OY <= q[1] <= ToMM(bb.GetBottom()) - OY for q in (a, b)):
+                    return True
+    return False
+def _mill_ok(name, w, a, b):
+    """No pad of another net left with a gap that the 1/32" end mill cuts alone (control/pcb/CLAUDE.md, Layout)."""
+    for ref, fp in fps.items():
+        for pad in fp.Pads():
+            if ref in HOLES or ref in FINE or pad.GetNetname() == name:
+                continue
+            bb = pad.GetBoundingBox()
+            x0, y0, x1, y1 = (ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY)
+            d = min(_pt_seg(q, a, b) for q in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)))
+            d = min([d] + [math.hypot(max(x0 - q[0], 0, q[0] - x1), max(y0 - q[1], 0, q[1] - y1)) for q in (a, b)]) - w / 2
+            if 0.78 < d < 1.11:
+                if os.environ.get('WHY'): print('WHY', name, w, a, b, ref, round(d, 2))
+                return False
+    return True
+# One width from pad to pad: a stretch between two pads, link holes or junctions is wide only if all of it can be.
+for n_ in WIDEN:
+    ends = {}
+    for i, t in enumerate(tracks):
+        if t[0] == n_ and not t[4]:
+            for q in (t[1], t[2]):
+                ends.setdefault(_k(n_, q), []).append(i)
+    stop = _fixed | set(_k(v_, q_) for v_, q_ in vias)
+    todo = set(i for e in ends.values() for i in e)
+    while todo:
+        run, grow = set(), [min(todo)]
+        while grow:
+            i = grow.pop()
+            if i in run:
+                continue
+            run.add(i)
+            for q in (tracks[i][1], tracks[i][2]):
+                k = _k(n_, q)
+                if k not in stop and len(ends[k]) == 2:
+                    grow += ends[k]
+        todo -= run
+        for w_ in (WIDEN[n_],):                            # the widest that holds all the way along
+            if all(_len(tracks[i]) < 1e-6 or _in_pad(n_, tracks[i][1], tracks[i][2]) or (_straight_ok(n_, w_, tracks[i][1], tracks[i][2], [i]) and _mill_ok(n_, w_, tracks[i][1], tracks[i][2])) for i in run):
+                for i in run:
+                    t = tracks[i]
+                    tracks[i] = (t[0], t[1], t[2], w_, 0)
+                break
+        else:
+            if os.environ.get("WHY"):
+                for i in run:
+                    t = tracks[i]
+                    if _len(t) > 2:
+                        print("WHY %s (%.1f, %.1f)-(%.1f, %.1f) room %s mill %s" % (n_, *t[1], *t[2], _straight_ok(n_, 0.6, t[1], t[2], [i]), _mill_ok(n_, 0.6, t[1], t[2])))
+# From the pad a ground comes in at, its width may only go down, and only once: a branch that has to start at 0.4 mm stays
+# 0.4 mm to its last part, so no track goes thin and then wide again (Zeke, 28 December 2026: every change of width is
+# to be intentional).
+def _pads_at(name, q):
+    r = []
+    for ref, fp in fps.items():
+        for pad in fp.Pads():
+            bb = pad.GetBoundingBox()
+            if pad.GetNetname() == name and ToMM(bb.GetLeft()) - OX <= q[0] <= ToMM(bb.GetRight()) - OX and ToMM(bb.GetTop()) - OY <= q[1] <= ToMM(bb.GetBottom()) - OY:
+                r.append((ref, pad.GetNumber()))
+    return r
+WIDTH_CHANGES = []
+# A wide track that only feeds thin ones goes thin where it leaves the main track, not halfway along.
+again = True
+while again:
+    again = False
+    for n_ in WIDEN:
+        ends = {}
+        for i, t in enumerate(tracks):
+            if t[0] == n_ and not t[4]:
+                for q in (t[1], t[2]):
+                    ends.setdefault(_k(n_, q), []).append(i)
+        for k, e in ends.items():
+            wide = [i for i in e if tracks[i][3] > 0.5]
+            if len(wide) == 1 and len(e) > 1 and not _pads_at(n_, k[1:]):
+                t = tracks[wide[0]]
+                tracks[wide[0]] = (t[0], t[1], t[2], 0.4, 0)
+                again = True
+for n_ in WIDEN:
+    mine = [i for i, t in enumerate(tracks) if t[0] == n_ and not t[4]]
+    at = {}
+    for i in mine:
+        for q in (tracks[i][1], tracks[i][2]):
+            for k in [_k(n_, q)] + _pads_at(n_, q):
+                at.setdefault(k, []).append(i)
+    done, todo = {}, [(ROOT_PAD[n_], WIDEN[n_])]
+    seen_ = set()
+    while todo:
+        k, w_ = todo.pop()
+        if k in seen_:
+            continue
+        seen_.add(k)
+        for i in at.get(k, []):
+            if i in done:
+                continue
+            t = tracks[i]
+            inside = _in_pad(n_, t[1], t[2])
+            own = w_ if inside else min(w_, t[3])
+            done[i] = own
+            if own < w_ - 1e-6:
+                WIDTH_CHANGES.append((n_, k if len(k) == 2 else (round(k[1], 1), round(k[2], 1)), w_, own))
+            tracks[i] = (t[0], t[1], t[2], 0.4 if inside else own, 0)
+            for q in (t[1], t[2]):
+                todo += [(k2, own) for k2 in [_k(n_, q)] + _pads_at(n_, q)]
+    assert len(done) == len(mine), (n_, len(done), len(mine))
+for c_ in WIDTH_CHANGES:
+    print("width change: %s at %s, %.1f to %.1f mm" % c_)
+for n_ in WIDEN:
+    ln = [(_len(t), t[3]) for t in tracks if t[0] == n_ and not t[4]]
+    print("width: %s %.0f mm at %.1f mm, %.0f mm at 0.4 mm" % (n_, sum(l for l, w in ln if w > 0.5), WIDEN[n_], sum(l for l, w in ln if w < 0.5)))
+# A net the router lays wide must be wide all the way: it drops to 0.4 mm where another net's pad is in the way, and a neck
+# in a supply track is a mistake (Zeke, 28 December 2026). Move the pad or the track until this lists nothing.
+for t in tracks:
+    if t[0] in NETW and not t[4] and t[3] < NETW[t[0]] - 1e-6 and _len(t) > 1.0:
+        print("NECK: %s is %.1f mm wide from (%.1f, %.1f) to (%.1f, %.1f)" % (t[0], t[3], *t[1], *t[2]))
+
+# Two diagonals on the 0.2 mm grid can lie 0.99 mm apart, 0.01 mm short for a 0.8 mm track beside a 0.4 mm one:
+# the nets the router lays at 0.8 mm are cut at 0.77 mm.
+tracks[:] = [(t[0], t[1], t[2], 0.77, t[4]) if t[0] in NETW and not t[4] and abs(t[3] - 0.8) < 1e-6 else t for t in tracks]
+
 # ------------------------------------------------------------------ round the corners
 # Where exactly two copper tracks of one net meet at an angle, the corner is replaced by an arc tangent to
 # both. The radius is CORNER_R where there is room and shrinks, down to CORNER_MIN, where the legs are short
@@ -735,6 +931,7 @@ print("jogs: %d short pieces straightened" % straightened)
 # tracks, pads, link holes and corners that cannot take even the smallest arc stay as they are.
 CORNER_R = float(os.environ.get("CORNER_R", "1.5"))
 CORNER_MIN = 0.3
+CORNER_CHORD = 0.3           # mm, about how long each straight piece of a corner is
 arcs = []          # (net, start, mid, end, width)
 tracks = [list(t) for t in tracks]
 def key3(name, q):
@@ -753,63 +950,92 @@ def arc_points(c, r, p1, p2, n=12):
     a1, a2 = math.atan2(p1[1] - c[1], p1[0] - c[0]), math.atan2(p2[1] - c[1], p2[0] - c[0])
     d = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi          # the short way round
     return [(c[0] + r * math.cos(a1 + d * k / n), c[1] + r * math.sin(a1 + d * k / n)) for k in range(n + 1)]
-arc_poly = []      # (net, width, points) of the arcs made so far, for the clearance test
-def clear_of_others(name, w, pts):
-    n = nid(name)
-    for q in pts:
-        v = bot[0.4][cell(q)]
-        if v != 0 and v != n:                                  # too near another net's pad, a hole or the edge
-            return False
-        for (on, oa, ob, ow, ol) in tracks:
-            if on != name and not ol and seg_dist(q, oa, ob) < w / 2 + ow / 2 + CLR + 0.05:
-                return False
-        for on, ow, opts in arc_poly:
-            if on != name and min(math.hypot(q[0] - o[0], q[1] - o[1]) for o in opts) < w / 2 + ow / 2 + CLR + 0.1:
-                return False
-    for (on, xy_) in vias:
-        if on != name and min(math.hypot(q[0] - xy_[0], q[1] - xy_[1]) for q in pts) < w / 2 + VIA2_D / 2 + CLR + 0.05:
-            return False
-    return True
-rounded = kept = 0
+arc_poly = []      # (net, width, points) of the arcs, in the order of arcs
+# All corners are rounded together, each at the largest radius its legs allow, and then the ones that come too near
+# something shrink until nothing does. Taking them one by one left a bundle of tracks half round and half sharp: a
+# corner could not be rounded while its neighbour still was not.
+padrects = []
+for ref, fp in fps.items():
+    for pad in fp.Pads():
+        bb = pad.GetBoundingBox()
+        padrects.append((pad.GetNetname() if ref not in HOLES else "", ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY))
+corners = []
 for k3, ends in sorted(meet.items()):
     if len(ends) != 2 or k3 in no_round:
         continue
     (i, ei), (j, ej) = ends
     ti, tj = tracks[i], tracks[j]
-    if ti[3] != tj[3]:
-        continue
-    PC = ti[ei]
-    A, B = ti[3 - ei], tj[3 - ej]
+    PC, A, B = ti[ei], ti[3 - ei], tj[3 - ej]
     La, Lb = math.hypot(A[0] - PC[0], A[1] - PC[1]), math.hypot(B[0] - PC[0], B[1] - PC[1])
-    if La < 1e-6 or Lb < 1e-6:
+    if ti[3] != tj[3] or La < 1e-6 or Lb < 1e-6:
         continue
     u = ((A[0] - PC[0]) / La, (A[1] - PC[1]) / La)
     v = ((B[0] - PC[0]) / Lb, (B[1] - PC[1]) / Lb)
-    cosang = max(-1.0, min(1.0, u[0] * v[0] + u[1] * v[1]))
-    theta = math.acos(cosang)                                  # angle between the two legs at the corner
+    theta = math.acos(max(-1.0, min(1.0, u[0] * v[0] + u[1] * v[1])))      # angle between the two legs at the corner
     if math.pi - theta < math.radians(8):                      # as good as straight
         continue
-    tmax = 0.45 * min(La, Lb)
-    r = min(CORNER_R, tmax * math.tan(theta / 2))
-    done = False
-    while r >= CORNER_MIN:
-        t = r / math.tan(theta / 2)
-        P1 = (PC[0] + u[0] * t, PC[1] + u[1] * t)
-        P2 = (PC[0] + v[0] * t, PC[1] + v[1] * t)
-        bl = math.hypot(u[0] + v[0], u[1] + v[1])
-        C = (PC[0] + (u[0] + v[0]) / bl * r / math.sin(theta / 2), PC[1] + (u[1] + v[1]) / bl * r / math.sin(theta / 2))
-        pts = arc_points(C, r, P1, P2)
-        if clear_of_others(k3[0], ti[3], pts):
-            ti[ei], tj[ej] = P1, P2
-            arcs.append((k3[0], P1, pts[len(pts) // 2], P2, ti[3]))
-            arc_poly.append((k3[0], ti[3], pts))
-            done = True
-            break
-        r *= 0.7
-    rounded += done
-    kept += not done
+    corners.append(dict(net=k3[0], w=ti[3], pc=PC, u=u, v=v, th=theta, e=((i, ei), (j, ej)),
+                        r=min(CORNER_R, 0.48 * min(La, Lb) * math.tan(theta / 2))))
+def bend(c):
+    """The rounded corner as the points it is written with; a corner with no radius is its point alone."""
+    if c["r"] < CORNER_MIN:
+        c["r"] = 0
+        return [c["pc"]]
+    r, t, PC, u, v = c["r"], c["r"] / math.tan(c["th"] / 2), c["pc"], c["u"], c["v"]
+    bl = math.hypot(u[0] + v[0], u[1] + v[1])
+    C = (PC[0] + (u[0] + v[0]) / bl * r / math.sin(c["th"] / 2), PC[1] + (u[1] + v[1]) / bl * r / math.sin(c["th"] / 2))
+    return arc_points(C, r, (PC[0] + u[0] * t, PC[1] + u[1] * t), (PC[0] + v[0] * t, PC[1] + v[1] * t), max(2, 2 * math.ceil(r * (math.pi - c["th"]) / CORNER_CHORD / 2)))
+def seg_seg(a, b, c, d):
+    return min(seg_dist(a, c, d), seg_dist(b, c, d), seg_dist(c, a, b), seg_dist(d, a, b))
+def rect_dist(q, x0, y0, x1, y1):
+    return math.hypot(max(x0 - q[0], 0, q[0] - x1), max(y0 - q[1], 0, q[1] - y1))
+for c in corners:
+    x, y = c["pc"]
+    c["r0"] = c["r"]
+    c["pads"] = [k[1:] for k in padrects if k[0] != c["net"] and rect_dist((x, y), *k[1:]) < 3]
+    c["vias"] = [q for n_, q in vias if n_ != c["net"] and math.hypot(q[0] - x, q[1] - y) < 5]
+    c["trk"] = [i for i, t in enumerate(tracks) if t[0] != c["net"] and not t[4] and seg_dist((x, y), t[1], t[2]) < 3.5]
+    c["near"] = [d for d in corners if d["net"] != c["net"] and math.hypot(d["pc"][0] - x, d["pc"][1] - y) < 5]
+while True:
+    leg = [[t[0], t[1], t[2], t[3], t[4]] for t in tracks]
+    for c in corners:
+        c["p"] = bend(c)
+        for (i, e), q in zip(c["e"], (c["p"][0], c["p"][-1])):
+            leg[i][e] = q
+    tight = []
+    for c in corners:
+        if not c["r"]:
+            continue
+        P_, w = c["p"], c["w"]
+        pieces = list(zip(P_, P_[1:]))
+        hit = any(min([rect_dist(a, x0, y0, x1, y1), rect_dist(b, x0, y0, x1, y1)] + [seg_dist(q, a, b) for q in ((x0, y0), (x0, y1), (x1, y0), (x1, y1))])
+                  < w / 2 + CLR - 1e-4 for a, b in pieces for x0, y0, x1, y1 in c["pads"])
+        hit = hit or any(seg_dist(s, a, b) < w / 2 + VIA_D / 2 + LINK_TRACK_GAP - 1e-4 for a, b in pieces for s in c["vias"])
+        hit = hit or any(seg_seg(a, b, leg[i][1], leg[i][2]) < w / 2 + leg[i][3] / 2 + CLR - 1e-4 for i in c["trk"] for a, b in pieces)
+        if hit:
+            tight.append(c)
+        for d in c["near"]:
+            if len(d["p"]) > 1 and any(seg_seg(a, b, e, f) < w / 2 + d["w"] / 2 + CLR - 1e-4 for a, b in pieces for e, f in zip(d["p"], d["p"][1:])):
+                tight += [q for q in (c, d) if q["r"] > 0.99 * max(c["r"], d["r"])]
+    if os.environ.get("CORNER_DEBUG"):
+        for c in tight: print("tight %s %.1f,%.1f r %.2f" % (c["net"], c["pc"][0], c["pc"][1], c["r"]))
+    if not tight:
+        break
+    for c in {id(c): c for c in tight}.values():
+        c["r"] *= 0.8
+tracks = leg
+rounded = kept = 0
+for c in corners:
+    if c["r"]:
+        rounded += 1
+        arcs.append((c["net"], c["p"][0], c["p"][len(c["p"]) // 2], c["p"][-1], c["w"]))
+        arc_poly.append((c["net"], c["w"], c["p"]))
+    else:
+        kept += 1
+        if os.environ.get("CORNER_DEBUG"):
+            print("sharp %s %.1f,%.1f from r %.2f" % (c["net"], c["pc"][0], c["pc"][1], c["r0"]))
 print("tracks: zero-length and repeated ones are dropped when written")
-print("corners: %d rounded (up to %.1f mm radius), %d left sharp for want of room" % (rounded, CORNER_R, kept))
+print("corners: %d rounded (up to %.1f mm radius), %d too short to round (nearly all inside pads)" % (rounded, CORNER_R, kept))
 tracks = [tuple(t) for t in tracks]
 
 # ------------------------------------------------------------------ write tracks
@@ -831,7 +1057,6 @@ for name, a, b, w, layer in tracks:
 # crashes (assert in CutManager::cut_arc) when it loads this board's copper with Gerber arcs in it, and loads
 # the same routing without them (Zeke, 11 December 2026). CORNER_ARCS=1 writes true arcs again.
 CORNER_ARCS = os.environ.get("CORNER_ARCS", "0") == "1"
-CORNER_CHORD = 0.25          # mm, shortest piece of a corner; the chain keeps both end points and the middle
 for (name, p1, pm, p2, w), (_, _, pts) in zip(arcs, arc_poly):
     if CORNER_ARCS:
         t = pcbnew.PCB_ARC(board)
@@ -839,10 +1064,7 @@ for (name, p1, pm, p2, w), (_, _, pts) in zip(arcs, arc_poly):
         t.SetWidth(FromMM(w)); t.SetLayer(pcbnew.B_Cu); t.SetNet(netitem(name))
         board.Add(t)
         continue
-    chord = math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1])
-    step = max(k for k in (1, 2, 3, 6) if k == 1 or k * chord <= CORNER_CHORD * 1.5)
-    chain = pts[::step]
-    for a, b in zip(chain, chain[1:]):
+    for a, b in zip(pts, pts[1:]):
         t = pcbnew.PCB_TRACK(board)
         t.SetStart(P(*a)); t.SetEnd(P(*b))
         t.SetWidth(FromMM(w)); t.SetLayer(pcbnew.B_Cu); t.SetNet(netitem(name))

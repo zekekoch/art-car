@@ -79,7 +79,7 @@
 <tr><td>U307</td><td>MCP6002</td><td>Throttle buffer</td></tr>
 <tr><td>R330, C330, R331, C331</td><td>10 k, 0.01 µF, 100 k, 0.001 µF (first guesses)</td><td>Throttle filter</td></tr>
 <tr><td>PS301, U302</td><td>NME0509SC, LP2950-5.0</td><td>Isolated supply for the battery side</td></tr>
-<tr><td>JP501 to JP510</td><td>0 Ω, 2512</td><td>Carry a net over other tracks. All ten must be fitted</td></tr>
+<tr><td>JP501 to JP510</td><td>0 Ω: 2512, but JP508, JP509 and JP510 are 1210</td><td>Carry a net over other tracks. All ten must be fitted</td></tr>
 </table></div>
 
 <h2>Files</h2>
@@ -119,8 +119,9 @@
 <tr><td>+3V3 (TP503) and GND (TP501)</td><td>No short</td></tr>
 <tr><td>BRAKE_M+ (TP509) and BRAKE_M− (TP510)</td><td>No short</td></tr>
 <tr><td>GND (TP501) and PGND (TP508)</td><td>Short: JP501, JP502 and JP503</td></tr>
-<tr><td>GND (TP501) and GND on Spare command (J365 pin 2)</td><td>Short: JP506</td></tr>
-<tr><td>GND (TP501) and U304 pin 8</td><td>Short: JP506 and JP510</td></tr>
+<tr><td>GND (TP501) and U304 pin 8</td><td>Short: JP506, with JP501 and JP502</td></tr>
+<tr><td>U304 pin 8 and GND on Spare command (J365 pin 2)</td><td>Short: JP510</td></tr>
+<tr><td>U304 pin 8 and U301 pin 4</td><td>Short: JP509</td></tr>
 <tr><td>+5V (TP502) and PS301 pin 2</td><td>Short: JP505</td></tr>
 <tr><td>+5V_SAFE (To Logic, J2 pin 10) and U304 pin 9</td><td>Short: JP504</td></tr>
 <tr><td>ISO_GND (J364 pin 2) and GND (TP501)</td><td><b>Open</b>: the isolation gap</td></tr>
@@ -165,8 +166,8 @@
 <div class="scroll"><table>
 <tr><th>Signal on To Logic (J2)</th><th>Contact that closes</th></tr>
 <tr><td>FWD (J2 pin 15)</td><td>FWD_A (J363 pin 4) to ISO_GND (J364 pin 2)</td></tr>
-<tr><td>REV (J2 pin 11)</td><td>REV_A (J363 pin 3) to ISO_GND (J364 pin 2)</td></tr>
-<tr><td>FS1 (J2 pin 13)</td><td>FS1_A (J363 pin 1) to FS1_RTN (J363 pin 2)</td></tr>
+<tr><td>REV (J2 pin 11)</td><td>REV_A (J363 pin 1) to ISO_GND (J364 pin 2)</td></tr>
+<tr><td>FS1 (J2 pin 13)</td><td>FS1_A (J363 pin 2) to FS1_RTN (J363 pin 3)</td></tr>
 <tr><td>SPARE_IN (Spare command, J365 pin 1)</td><td>SPARE_A (J366 pin 1) to SPARE_B (J366 pin 2)</td></tr>
 </table></div>
 <ol start="3">
