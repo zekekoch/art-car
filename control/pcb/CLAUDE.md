@@ -121,6 +121,10 @@ Each board's `tools/build.sh` rewrites its schematic, board, reports and drawing
 
 A generator must not depend on the order KiCad lists pads in. The WAGO footprint has three pads to a number, and M5 rev B's first Mac build put both WAGO blocks 5 mm from where the cloud build (KiCad 7) had them (15 December 2026). Pick the pad nearest the footprint's anchor. M1's and M5 rev A's `padof` still take the first.
 
+Nor may it depend on the last digit of a pad's position or on `GetBoundingBox()`, which differ between KiCad versions. Pads often lie exactly between two routing grid cells, and a shift of one nanometre there leaves tracks unrouted when a saved routing is laid again (tried on the Logic board, 29 December 2026: 22 of them). `drive-logic-revA/tools/make_pcb.py` rounds positions (`snap`) and works pad outlines out from size and place (`pad_box`).
+
+A netlist written by `make_sch.py --netlist` is what the generator meant, not what is on the sheet. On the Logic board a power flag's wire touched R409's, KiCad 10 joined GND_T to +3V3_B, and the Mac's build stopped while the cloud's had passed (29 December 2026). `tools/check_sch_geometry.py <board folder>` works the connections out from the sheet and compares; run it in every build.
+
 A `build.sh` starts with `set -e -o pipefail`. With plain `set -e`, a `make_pcb.py` that fails inside a pipe does not stop the build, and the DRC then reports 0 unconnected pads on an empty board (Outputs board, 28 December 2026).
 
 `/board-check <folder>` runs the build checks and the doc lint.

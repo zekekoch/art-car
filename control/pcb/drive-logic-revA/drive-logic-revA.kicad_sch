@@ -12362,8 +12362,8 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 256.54)
-			(xy 40.64 259.08)
+			(xy 35.56 256.54)
+			(xy 35.56 259.08)
 		)
 		(stroke
 			(width 0)
@@ -12372,7 +12372,7 @@
 		(uuid "5c501379-61dc-5194-a4e9-d76821a0bd6f")
 	)
 	(label "+5V"
-		(at 40.64 259.08 270)
+		(at 35.56 259.08 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12384,8 +12384,8 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 256.54)
-			(xy 55.88 259.08)
+			(xy 45.72 256.54)
+			(xy 45.72 259.08)
 		)
 		(stroke
 			(width 0)
@@ -12394,7 +12394,7 @@
 		(uuid "cfa14984-728a-5740-81a1-dfcd21d2fa76")
 	)
 	(label "TEENSY_VIN"
-		(at 55.88 259.08 270)
+		(at 45.72 259.08 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12406,8 +12406,8 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 256.54)
-			(xy 71.12 259.08)
+			(xy 55.88 256.54)
+			(xy 55.88 259.08)
 		)
 		(stroke
 			(width 0)
@@ -12416,7 +12416,7 @@
 		(uuid "a2debc50-8995-5d5f-8c37-6aa6dada70b3")
 	)
 	(label "+5V_L"
-		(at 71.12 259.08 270)
+		(at 55.88 259.08 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12428,8 +12428,8 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 256.54)
-			(xy 86.36 259.08)
+			(xy 66.04 256.54)
+			(xy 66.04 259.08)
 		)
 		(stroke
 			(width 0)
@@ -12438,7 +12438,7 @@
 		(uuid "6427fcb6-e765-54c8-b0a9-c2a48cff8464")
 	)
 	(label "+3V3"
-		(at 86.36 259.08 270)
+		(at 66.04 259.08 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12450,8 +12450,8 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 256.54)
-			(xy 101.6 259.08)
+			(xy 76.2 256.54)
+			(xy 76.2 259.08)
 		)
 		(stroke
 			(width 0)
@@ -12460,7 +12460,7 @@
 		(uuid "b3f6f65e-ac8d-53b9-8006-262da5363f68")
 	)
 	(label "GND_T"
-		(at 101.6 259.08 270)
+		(at 76.2 259.08 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12472,8 +12472,8 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 256.54)
-			(xy 116.84 259.08)
+			(xy 86.36 256.54)
+			(xy 86.36 259.08)
 		)
 		(stroke
 			(width 0)
@@ -12482,7 +12482,7 @@
 		(uuid "4bc8a26c-ef68-5072-a3c4-894febc63d9c")
 	)
 	(label "GND_B"
-		(at 116.84 259.08 270)
+		(at 86.36 259.08 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12494,8 +12494,8 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 256.54)
-			(xy 132.08 259.08)
+			(xy 96.52 256.54)
+			(xy 96.52 259.08)
 		)
 		(stroke
 			(width 0)
@@ -12504,7 +12504,7 @@
 		(uuid "7984e889-89db-5064-b1d5-69db30487a7d")
 	)
 	(label "+5V_M"
-		(at 132.08 259.08 270)
+		(at 96.52 259.08 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -21978,7 +21978,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 40.64 256.54 0)
+		(at 35.56 256.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -21986,7 +21986,7 @@
 		(dnp no)
 		(uuid "433c8ea1-995b-5d01-b211-2db156b23632")
 		(property "Reference" "#FLG02"
-			(at 40.64 250.54 0)
+			(at 35.56 250.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21995,7 +21995,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 40.64 262.54 0)
+			(at 35.56 262.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22004,7 +22004,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 40.64 256.54 0)
+			(at 35.56 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22013,7 +22013,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 40.64 256.54 0)
+			(at 35.56 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22022,7 +22022,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 40.64 256.54 0)
+			(at 35.56 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22044,7 +22044,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 55.88 256.54 0)
+		(at 45.72 256.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -22052,6 +22052,72 @@
 		(dnp no)
 		(uuid "d06fb1b6-8cbd-598d-9257-e95a936eb9c4")
 		(property "Reference" "#FLG03"
+			(at 45.72 250.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 45.72 262.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 45.72 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 45.72 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 45.72 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2d08923f-2392-5dd3-a3dd-ea5849177852")
+		)
+		(instances
+			(project "drive-logic-revA"
+				(path "/b33077b4-22eb-537b-845c-1c068cd422b8"
+					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 55.88 256.54 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "a3cec723-2446-55b9-9a57-71e9116b1214")
+		(property "Reference" "#FLG04"
 			(at 55.88 250.54 0)
 			(effects
 				(font
@@ -22097,72 +22163,6 @@
 			)
 		)
 		(pin "1"
-			(uuid "2d08923f-2392-5dd3-a3dd-ea5849177852")
-		)
-		(instances
-			(project "drive-logic-revA"
-				(path "/b33077b4-22eb-537b-845c-1c068cd422b8"
-					(reference "#FLG03")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 71.12 256.54 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "a3cec723-2446-55b9-9a57-71e9116b1214")
-		(property "Reference" "#FLG04"
-			(at 71.12 250.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 71.12 262.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 71.12 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 71.12 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
 			(uuid "f674e328-aaea-5029-97fc-2dca2c202ace")
 		)
 		(instances
@@ -22176,7 +22176,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 86.36 256.54 0)
+		(at 66.04 256.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -22184,6 +22184,138 @@
 		(dnp no)
 		(uuid "4e5304b2-525f-5b28-9dcf-ba6950b2f0ee")
 		(property "Reference" "#FLG05"
+			(at 66.04 250.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 66.04 262.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 66.04 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 66.04 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 66.04 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6117a3bf-bfd9-538d-8871-69d81935e31e")
+		)
+		(instances
+			(project "drive-logic-revA"
+				(path "/b33077b4-22eb-537b-845c-1c068cd422b8"
+					(reference "#FLG05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 76.2 256.54 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "6feb6304-d812-578a-bb19-be7461f4a190")
+		(property "Reference" "#FLG06"
+			(at 76.2 250.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 76.2 262.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 76.2 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 76.2 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 76.2 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5c451bcd-31ff-5f40-a383-07b14eb70bcb")
+		)
+		(instances
+			(project "drive-logic-revA"
+				(path "/b33077b4-22eb-537b-845c-1c068cd422b8"
+					(reference "#FLG06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 86.36 256.54 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "af78de53-d2d8-5627-a209-cdf035a213e6")
+		(property "Reference" "#FLG07"
 			(at 86.36 250.54 0)
 			(effects
 				(font
@@ -22229,138 +22361,6 @@
 			)
 		)
 		(pin "1"
-			(uuid "6117a3bf-bfd9-538d-8871-69d81935e31e")
-		)
-		(instances
-			(project "drive-logic-revA"
-				(path "/b33077b4-22eb-537b-845c-1c068cd422b8"
-					(reference "#FLG05")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 101.6 256.54 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "6feb6304-d812-578a-bb19-be7461f4a190")
-		(property "Reference" "#FLG06"
-			(at 101.6 250.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 101.6 262.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.6 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 101.6 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 101.6 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5c451bcd-31ff-5f40-a383-07b14eb70bcb")
-		)
-		(instances
-			(project "drive-logic-revA"
-				(path "/b33077b4-22eb-537b-845c-1c068cd422b8"
-					(reference "#FLG06")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 116.84 256.54 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "af78de53-d2d8-5627-a209-cdf035a213e6")
-		(property "Reference" "#FLG07"
-			(at 116.84 250.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 116.84 262.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 116.84 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 116.84 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 116.84 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
 			(uuid "886f8968-a10c-547d-862c-441c406113c9")
 		)
 		(instances
@@ -22374,7 +22374,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 132.08 256.54 0)
+		(at 96.52 256.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -22382,7 +22382,7 @@
 		(dnp no)
 		(uuid "3367f9af-5f64-5ca1-89b8-066e9db2eba2")
 		(property "Reference" "#FLG08"
-			(at 132.08 250.54 0)
+			(at 96.52 250.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22391,7 +22391,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 132.08 262.54 0)
+			(at 96.52 262.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22400,7 +22400,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 132.08 256.54 0)
+			(at 96.52 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22409,7 +22409,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 132.08 256.54 0)
+			(at 96.52 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22418,7 +22418,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132.08 256.54 0)
+			(at 96.52 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
