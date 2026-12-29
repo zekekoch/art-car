@@ -127,6 +127,7 @@ Later, on the car, the same transceiver is how the Teensy will read the Sevcon. 
 
 Newest first. A result without a reading was reported as a pass and not written down at the time.
 
+- **16 December 2026, +5V shorted; found and fixed.** M1 made no 5 V: VM 11.84 V at To Brake power (J15), U2 pin 1 11.8 V, pin 3 0 V, and +5V to GND read 1.7 Ω with power off. With M1 alone on 12 V the bench supply sat at 5.8 V in its 200 mA limit. Fed 1 V at 1 A into +5V, Q1 warmed first: a hairline copper bridge joined the +5V track to Q1. Cleared. Then U3 warmed, and was replaced. On 14 December the same board had read +5V 4.98 V and +3V3_SENS 3.328 V with no Teensy, so the fault arose between 14 and 16 December. After the fix: +5V 5 V, Q1 and U3 cool. The replacement U3 was an LP2950ACZ-5.0 from the next bin, not an MCP1700-3302E, and put 4.41 V on +3V3_SENS (Errata); it was removed, and U3 is empty until MCP1700-3302E/TO arrive (Zeke ordering, 16 December 2026). Teensy out throughout.
 - **3 December 2026, as the host for M3's bench test.** The first I2C scan found nothing and SDA read 0.3 Ω to GND at J11 pins 1 and 2 (GND and SDA). Cause: the solder on the lower pad of the 4-pitch GND link (14.2, 52.0) had bridged to the SDA track. Cleared; the scan then found M3's MCP4725 at 0x60. M1 went on to drive FS1, REV, FWD and the heartbeat through M3's and M2's tests (`../drive-sevcon-m3-revB/README.md`, Bench test).
 - **2 December 2026.** Board built and tested; passed, as reported. Wired to M2 on the bench the same day (photo on `plan/control/m2-safety.html`).
 - **1 December 2026.** Bench sketch changed to a 100 Hz heartbeat, the rate M2 expects.
@@ -136,6 +137,8 @@ Newest first. A result without a reading was reported as a pass and not written 
 
 The rev A board as built differs from the drawing, or needs care, in these ways:
 
+- **U3 is empty** (16 December 2026). An LP2950ACZ-5.0 fitted in its place by mistake read 4.41 V on +3V3_SENS: same TO-92 package, but its pins are OUT, GND, IN against the MCP1700's GND, IN, OUT, so in this footprint its ground pin sits on +5V. Until an MCP1700-3302E/TO is fitted, +3V3_SENS is undriven: keep the Teensy, M4 and M5's pot off, or feed J13 pin 7 from a 3.3 V bench supply. Check the marking (1700, 3302) before soldering.
+- **A hairline copper bridge from +5V to Q1** shorted the 5 V rail (16 December 2026), cleared by hand. Look at the +5V track beside Q1 on any board milled from these files.
 - **Link pads close to other nets.** One bridged to SDA (above). The other tight ones are listed under Board, Wire links.
 - **The mill leaves copper between Teensy socket pins** unless the isolation cut is widened (25 November 2026). Check 3.3 V to GND before fitting the Teensy.
 - **Substitutions on the built board** (24 November 2026; the designators were not written down): 12 k in place of 18 k in 1206; C2 needs its 50 V rating, so a 25 V part was not fitted in its place.
@@ -144,6 +147,7 @@ The rev A board as built differs from the drawing, or needs care, in these ways:
 
 ## Next rev
 
+- U3 as an MCP1700T-3302E/MB (SOT-89) on the copper side with the 1206 parts, in place of the TO-92: it cannot be mistaken in the drawer for the LP2950 5 V regulator, whose TO-92 pinout differs (Zeke, 16 December 2026; ordering the parts).
 - Keep every link pad at least 0.8 mm from any other net's track, and add that check to `tools/make_pcb.py`.
 - Widen the isolation cut between the Teensy socket pads.
 - Check the D1 and D2 hole size against the parts.

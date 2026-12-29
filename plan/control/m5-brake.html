@@ -128,7 +128,8 @@
 <h3>2. Logic power, driver still out</h3>
 <p>This step is new on rev B. It proves U1 before the Teensy's signals or the driver depend on it.</p>
 <ol>
-<li>Plug only From Core (J30) into M1's To Brake (J13). Leave everything else empty.</li>
+<li>Plug only From Core (J30) into M1's To Brake (J13). Leave everything else empty, and leave the Teensy out of M1 for this first power-up.</li>
+<li>Clip a jumper from GND (TP1) to M1's ground, for example its To Brake power (J15 pin 2). With the driver out M5's logic ground has no path to M1: From Core (J30) has no ground pin, and GND meets PGND only inside the driver. Without the jumper U1 floats and every reading drifts (rev B, 16 December 2026). Take it off before step 3.</li>
 <li>Power M1 and read, black lead on GND (TP1):</li>
 </ol>
 <div class="scroll"><table>
@@ -139,7 +140,7 @@
 <tr><td>Override LED (D3)</td><td>Off</td></tr>
 <tr><td>PWM and DIR socket positions of the driver</td><td>Near 0 V with the Teensy idle</td></tr>
 </table></div>
-<ol start="3">
+<ol start="4">
 <li>Put the jumper wire from +5V (TP2) to NEUTRAL (TP6). The override LED (D3) lights; the driver's PWM and DIR socket positions both read about 5 V.</li>
 <li>Move it to APPLY (TP5). The LED stays lit; PWM reads about 5 V, DIR near 0 V.</li>
 <li>Take the jumper off. The LED goes out.</li>
