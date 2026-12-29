@@ -105,7 +105,7 @@ BOARDS = {
         "connectors": [
             # pin 1 first. Power in (J1) and To actuator motor (J533) are Mini-Fit Jr. with different pin counts and
             # To Logic (J2) is a ribbon: none of them needs a label
-            ("J363", "SevCon Sw", ["FS1", "FRTN", "REV", "FWD"], ""),
+            ("J363", "SevCon Sw", ["REV", "FS1", "FRTN", "FWD"], ""),
             ("J364", "SevCon Thr", ["THR", "B-"], ""),
             ("J366", "Spare Out", ["SPA", "SPB"], "optional"),
         ],

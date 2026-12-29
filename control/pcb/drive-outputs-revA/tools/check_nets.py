@@ -24,7 +24,7 @@ NAME = "drive-outputs-revA"
 LINK = ["THROTTLE_PWM", "SUPPLY_SENSE", "BRAKE_CS", "+5V", "BRAKE_PWM", "NEUTRAL", "BRAKE_DIR", "APPLY",
         "BRAKE_FAULT", "+5V_SAFE", "REV", "GND", "FS1", "GND", "FWD", "GND"]
 # one net in several pieces of copper, joined by the 0 ohm jumpers
-PIECES = [{"GND", "GND_B", "GND_S", "GND_R", "GND_I", "GND_K", "PGND"}, {"+5V", "+5V_I", "+5V_U3"},
+PIECES = [{"GND", "GND_B", "GND_S", "GND_R", "GND_I", "GND_K", "GND_U3", "PGND"}, {"+5V", "+5V_I"},
           {"+5V_SAFE", "+5V_SAFE_I"}, {"FLT", "FLT_J"}]
 ISOLATORS = {"U305", "U306", "U301", "PS301"}
 net = parse(open(P + "/docs/netlist.net").read())[0]
