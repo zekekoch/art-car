@@ -11,7 +11,7 @@
 | `docs/status.md` | State of every board, firmware and the next step |
 | `docs/vehicle-facts.md` | What has been measured or confirmed on the car, with sources |
 | `docs/bench.md` | Tools, parts on hand, computers, drawing and ordering preferences |
-| `control/pcb/CLAUDE.md` | Board design rules; loads when working in that folder |
+| `control/pcb/CLAUDE.md` | Board design rules, including the PCB layout rules (Layout: split, sizing, placement, routing, track widths, crossings, milling, review). Read it before laying out or reviewing any board; loads when working in that folder |
 | `project.html` | Decisions (with why) and lessons learned |
 | `README.md` | Map of the repo and the site |
 

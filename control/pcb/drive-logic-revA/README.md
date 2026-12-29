@@ -130,7 +130,7 @@ There are no wire links. The first layout had twelve, and M1, M2 and M4 had 25 b
 
 ## Track widths
 
-Three widths, one per job. `tools/make_pcb.py` prints every place a ground track changes width and `NECK` where a 5 V track does.
+Three widths, one per job. `docs/track-check.txt`, from `../tools/check_tracks.py`, lists every place a track changes width and reports a fault for a track that goes thin and then wide again.
 
 - **5 V (+5V, +5V_I, +5V_M, +5V_L, +5V_F): 0.8 mm** all the way (0.77 mm in the file, for clearance). It does not change width.
 - **Ground: 0.6 mm**, and 0.4 mm on branches that have to pass between pads. A branch that has gone thin stays thin to its end.

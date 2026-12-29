@@ -56,6 +56,8 @@ else
   "$KPY" "$G/drc7.py" $N.kicad_pcb docs/drc-report.txt 2>&1 | q
   "$KPY" "$G/../../tools/check_gaps7.py" $N.kicad_pcb docs/gap-check.txt 2>&1 | q
 fi
+# tracks off the 45 degree grid, supplies that go thin and wide again, and every width change (Layout, Track widths)
+"$KPY" "$G/../../tools/check_tracks.py" $N.kicad_pcb docs/track-check.txt 2>&1 | q
 mkdir -p fab
 "$CLI" pcb export gerbers -l B.Cu,Edge.Cuts --no-protel-ext -o fab/ $N.kicad_pcb >/dev/null
 "$CLI" pcb export drill --format excellon --excellon-units mm -o fab/ $N.kicad_pcb >/dev/null
