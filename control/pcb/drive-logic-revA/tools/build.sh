@@ -36,6 +36,7 @@ if [ $NEW = 1 ]; then
   python3 "$G/make_sch.py" "$P"
   "$CLI" sch upgrade $N.kicad_sch >/dev/null
   "$CLI" sch erc --severity-all -o docs/erc-report.txt $N.kicad_sch || true
+  echo "ERC entries:"; grep -A2 -E '^\[[a-z_]+\]' docs/erc-report.txt || true
   "$CLI" sch export pdf -o docs/schematic.pdf $N.kicad_sch >/dev/null
   "$CLI" sch export netlist --format kicadsexpr -o docs/netlist.net $N.kicad_sch >/dev/null
 else
@@ -58,6 +59,7 @@ else
   "$KPY" "$G/drc7.py" $N.kicad_pcb docs/drc-report.txt 2>&1 | q
   "$KPY" "$G/../../tools/check_gaps7.py" $N.kicad_pcb docs/gap-check.txt 2>&1 | q
 fi
+echo "DRC entries by kind:"; grep -oE '^\[[a-z_]+\]' docs/drc-report.txt | sort | uniq -c || true
 # tracks off the 45 degree grid, supplies that go thin and wide again, and every width change (Layout, Track widths)
 "$KPY" "$G/../../tools/check_tracks.py" $N.kicad_pcb docs/track-check.txt 2>&1 | q
 mkdir -p fab
