@@ -729,7 +729,7 @@ static void ripup(double secs, const char *dir) {
                 if (u < SZ) { m = mask[r->wc][c] & ~bit; h = !hard_ok(n, 0, c); } else if (JM && t >= SZ) { m = jhit(c, t % SZ) & ~bit; h = !jstat(r->id, c, t % SZ); }
                 if (h != bad || (m & ~last)) { if (h || m) { fprintf(stderr, "check: %s at %.1f,%.1f%s%s", r->name, c % NX * G, c / NX * G, u >= SZ ? " jumper" : "", h ? " too near a pad or part" : ""); for (int j = 0; j < 128; j++) if (m >> j & 1) fprintf(stderr, " %s", rn[j].name); fprintf(stderr, "\n"); } }
                 bad = h; last = m; } }
-        return 0; }
+        return; }
     srand(getenv("ROUTER_SEED") ? atoi(getenv("ROUTER_SEED")) : 1);
     double pen = getenv("ROUTER_PEN") ? atof(getenv("ROUTER_PEN")) : 5, hinc = getenv("ROUTER_RHINC") ? atof(getenv("ROUTER_RHINC")) : 0.3;
     for (int i = ni - 1; i > 0; i--) { int j = rand() % (i + 1), t = ids[i]; ids[i] = ids[j]; ids[j] = t; }
