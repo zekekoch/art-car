@@ -1,0 +1,3 @@
+# Routing order for the first pass of make_pcb.py, used only when tools/routes.txt (the finished routing) is missing.
+# "*" is every net, shortest first.
+*

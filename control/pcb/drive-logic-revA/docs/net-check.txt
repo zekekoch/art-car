@@ -1,0 +1,38 @@
+Logic board netlist checks (tools/check_nets.py)
+100 parts, 106 nets
+
+1. Footprints
+
+2. Connections
+  unused pins on U1: 2, 3, 43, 29, 31, 32, 33
+  unused pins on U4: 5
+  unused pins on U401: 3
+
+3. Power inputs driven (flags on: +3V3, +5V, +5V_L, +5V_M, GND, GND_B, GND_T, TEENSY_VIN)
+
+4. Output conflicts
+
+5. Against M1, M2 and M4
+  drive-core-m1: 73 pins compared; parts not on this board: C1, C2, C3, C7, D1, D2, D3, J1, J10, J11, J12, J13, J14, J15, R1, R10, R2, R3, R4, R9, U2
+  drive-safety-m2-revA: 81 pins compared; parts not on this board: J40, J41, J42
+  drive-steering-m4: 49 pins compared; parts not on this board: C4, J20, J4, R10, R11
+
+6. To Outputs (J2)
+    pin  1  THROTTLE_PWM
+    pin  2  SUPPLY_SENSE
+    pin  3  BRAKE_CS
+    pin  4  +5V
+    pin  5  BRAKE_PWM
+    pin  6  NEUTRAL
+    pin  7  BRAKE_DIR
+    pin  8  APPLY
+    pin  9  BRAKE_FAULT
+    pin 10  +5V_SAFE
+    pin 11  REV
+    pin 12  GND
+    pin 13  FS1
+    pin 14  GND
+    pin 15  FWD
+    pin 16  GND
+
+Result: PASS, 0 problems

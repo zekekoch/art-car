@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outputs board — Art car v2</title>
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="../../index.html">Art car v2</a>
+  <nav>
+    <a href="../../plan/base-vehicle.html">Base Vehicle</a>
+    <a href="../../plan/power.html">Power</a>
+    <a class="here" href="../../plan/control.html">Control</a>
+    <a href="../../plan/pods.html">Pods</a>
+    <a href="../../plan/roof.html">Roof</a>
+    <a href="../../plan/lighting.html">Lighting</a>
+    <a href="../../plan/specification.html">Specification</a>
+    <a href="../../plan/bom.html">BOM</a>
+    <a href="../../plan/construction.html">Construction</a>
+    <span class="sep">|</span>
+    <a href="../../project.html">Project</a>
+    <a href="../../history.html">History</a>
+    <a href="../../notebook/art-car-design-notebook.html">Notebook</a>
+  </nav>
+</div></header>
+
+<main>
+<p class="eyebrow"><a href="../control.html">Control</a> · two-board controller · rev A</p>
+<h1>Outputs board</h1>
+<p class="lede">Everything that touches the traction battery or motor current, on one board: the Sevcon's switches and throttle (M3), the brake motor driver (M5), the power entry, and the 5 V supply for both boards. The Logic board plugs into its left edge with one 16-wire ribbon.</p>
+<p><b>Status:</b> laid out 28 December 2026, not milled. The full checks in KiCad 10 and the throttle input measurement come first; see <a href="#unverified">Not yet verified</a>.</p>
+
+<h2>What it does</h2>
+<p>The board is 104 × 75 mm with copper on one side. A straight 4 mm gap, top to bottom, separates the logic side on the left from the battery side on the right. The battery side shares its ground with the traction battery's negative (B−); only two relays, one isolator and one small isolated supply cross the gap.</p>
+
+<h2>The circuit, stage by stage</h2>
+<figure>
+  <a href="../../control/pcb/drive-outputs-revA/docs/circuit.svg"><img src="../../control/pcb/drive-outputs-revA/docs/circuit.svg" alt="Outputs board circuit diagram"></a>
+  <figcaption>The board redrawn for reading, with a note on each stage.</figcaption>
+</figure>
+<ol>
+<li><b>Power in.</b> The 24 V and 12 V supplies each pass a diode (D1, D2) into VM, so either can run the board. D3 clamps spikes; C1 and C502 are the reservoir for the motor.</li>
+<li><b>5 V for both boards.</b> U2 turns VM into 5 V. It runs this board and goes to the Logic board over the ribbon, so no 12 or 24 V reaches the Teensy. R1 and R2 send the Teensy a supply reading, VM divided by 11.</li>
+<li><b>Brake override.</b> U501 passes the Teensy's PWM and direction to the Pololu driver (U502) while APPLY and NEUTRAL are both low. APPLY high extends the actuator at the current limit (brake on); NEUTRAL high retracts it (brake off). The yellow override LED (D503) lights during either.</li>
+<li><b>Sevcon switches.</b> U304 lights the LEDs inside two solid-state relays (U305, U306), whose contacts close the Sevcon's FWD, REV and FS1 inputs. The LEDs run from +5V_SAFE, which the safety circuit can remove, so the contacts then open whatever the Teensy does.</li>
+<li><b>Throttle.</b> The Teensy's PWM crosses the gap through U301, two filter stages turn it into a steady voltage, and U307 drives it out to the Sevcon. If the logic side loses power the throttle falls to zero.</li>
+<li><b>Battery-side supply.</b> PS301 makes an isolated 9 V and U302 brings it down to 5 V. The green battery side LED (D301) shows it is up.</li>
+</ol>
+
+<h2>The board and its parts</h2>
+<figure>
+  <a href="../../control/pcb/drive-outputs-revA/docs/populate-top.svg"><img src="../../control/pcb/drive-outputs-revA/docs/populate-top.svg" alt="Outputs board, top side: where each through-hole part and test pin goes"></a>
+  <figcaption>Top (plain side): connectors, the two power diodes, reservoir capacitors, the 5 V converter, the Pololu driver on socket strips, LEDs and nine test pins. Red marks pin 1, or the side a part marks.</figcaption>
+</figure>
+<figure>
+  <a href="../../control/pcb/drive-outputs-revA/docs/populate-bottom.svg"><img src="../../control/pcb/drive-outputs-revA/docs/populate-bottom.svg" alt="Outputs board, copper side: where each surface-mount part goes"></a>
+  <figcaption>Bottom (copper side), drawn as you see it with the copper facing you: the surface-mount parts and ten 0 Ω jumpers (JP501 to JP510). Print-ready: <a href="../../control/pcb/drive-outputs-revA/docs/assembly-top.pdf">assembly-top.pdf</a> · <a href="../../control/pcb/drive-outputs-revA/docs/assembly-bottom.pdf">assembly-bottom.pdf</a>.</figcaption>
+</figure>
+<figure>
+  <a href="../../control/pcb/drive-outputs-revA/docs/board-bottom-labeled.svg"><img src="../../control/pcb/drive-outputs-revA/docs/board-bottom-labeled.svg" alt="Outputs board, copper side with tracks, parts and pins named"></a>
+  <figcaption>The copper side again, for probing. The same from the part side: <a href="../../control/pcb/drive-outputs-revA/docs/board-top-labeled.svg">board-top-labeled.svg</a>.</figcaption>
+</figure>
+<p>Connector pins, test pins and the jumper list are in the <a href="../../control/pcb/drive-outputs-revA/README.md#connectors">README</a>. The main parts; every part is in <a href="../../control/pcb/drive-outputs-revA/docs/bom.csv">bom.csv</a>:</p>
+<div class="scroll"><table>
+<tr><th>Ref</th><th>Part</th><th>What it is</th></tr>
+<tr><td>D1, D2</td><td>MBR1045</td><td>Power diodes, 24 V and 12 V supplies</td></tr>
+<tr><td>D3</td><td>SMBJ33A</td><td>Surge clamp on VM</td></tr>
+<tr><td>C1, C502</td><td>470 µF 50 V</td><td>Reservoir capacitors on VM</td></tr>
+<tr><td>U2</td><td>TSR 1-2450</td><td>5 V converter, 1 A, 36 V maximum input</td></tr>
+<tr><td>U1, U3</td><td>MCP1700, 3.3 V</td><td>Regulators for the brake logic and the throttle isolator</td></tr>
+<tr><td>U501</td><td>74HCT157</td><td>Selector: Teensy or hardware override</td></tr>
+<tr><td>U502</td><td>Pololu G2 24v13</td><td>Brake motor driver, on socket strips</td></tr>
+<tr><td>R507</td><td>22 k (placeholder)</td><td>Sets the motor current limit</td></tr>
+<tr><td>U304</td><td>ULN2003ADR</td><td>Drives the relay LEDs</td></tr>
+<tr><td>U305, U306</td><td>AQW210EHA</td><td>Solid-state relays: FWD and FS1; REV and spare</td></tr>
+<tr><td>U301</td><td>ISO7710FDR</td><td>Isolator for the throttle PWM</td></tr>
+<tr><td>U307</td><td>MCP6002</td><td>Throttle buffer</td></tr>
+<tr><td>R330, C330, R331, C331</td><td>10 k, 0.01 µF, 100 k, 0.001 µF (first guesses)</td><td>Throttle filter</td></tr>
+<tr><td>PS301, U302</td><td>NME0509SC, LP2950-5.0</td><td>Isolated supply for the battery side</td></tr>
+<tr><td>JP501 to JP510</td><td>0 Ω: 2512, but JP508, JP509 and JP510 are 1210</td><td>Carry a net over other tracks. All ten must be fitted</td></tr>
+</table></div>
+
+<h2>Files</h2>
+<div class="scroll"><table>
+<tr><th>File</th><th>What</th></tr>
+<tr><td><a href="../../control/pcb/drive-outputs-revA/drive-outputs-revA.kicad_pro">drive-outputs-revA.kicad_pro</a></td><td>Project file: open this one in KiCad</td></tr>
+<tr><td><a href="../../control/pcb/drive-outputs-revA/drive-outputs-revA.kicad_sch">drive-outputs-revA.kicad_sch</a> · <a href="../../control/pcb/drive-outputs-revA/drive-outputs-revA.kicad_pcb">drive-outputs-revA.kicad_pcb</a></td><td>Schematic and board</td></tr>
+<tr><td><a href="../../control/pcb/drive-outputs-revA/fab">fab/</a></td><td>Mill files: copper, outline, drill</td></tr>
+<tr><td><a href="../../control/pcb/drive-outputs-revA/docs/circuit.svg">circuit.svg</a></td><td>The circuit redrawn for reading</td></tr>
+<tr><td><a href="../../control/pcb/drive-outputs-revA/docs/board.svg">board.svg</a></td><td>Copper and parts</td></tr>
+<tr><td><a href="../../control/pcb/drive-outputs-revA/docs/populate-top.svg">populate-top.svg</a> · <a href="../../control/pcb/drive-outputs-revA/docs/populate-bottom.svg">populate-bottom.svg</a></td><td>Placement sheets for soldering each side</td></tr>
+<tr><td><a href="../../control/pcb/drive-outputs-revA/docs/board-bottom-labeled.svg">board-bottom-labeled.svg</a> · <a href="../../control/pcb/drive-outputs-revA/docs/board-top-labeled.svg">board-top-labeled.svg</a></td><td>Each side with every track, part and pin named</td></tr>
+<tr><td><a href="../../control/pcb/drive-outputs-revA/docs/connector-labels.pdf">connector-labels.pdf</a></td><td>Stick-on connector labels for 1/2 in DYMO tape</td></tr>
+<tr><td><a href="../../control/pcb/drive-outputs-revA/docs/bom.csv">bom.csv</a> · <a href="../../control/pcb/drive-outputs-revA/docs/netlist.net">netlist.net</a></td><td>Parts and netlist</td></tr>
+<tr><td><a href="../../control/pcb/drive-outputs-revA/README.md">README.md</a></td><td>Design notes, pin tables, test log</td></tr>
+<tr><td><a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-outputs-revA">whole folder</a></td><td>Everything, on GitHub</td></tr>
+</table></div>
+
+<h2 id="bring-up">Bring-up</h2>
+<p>Do the steps in order and stop at the first reading that is off. The board makes its own 5 V, so stages 0 to 6 need no Logic board and no Sevcon. Needs: a bench supply, a meter with clip leads, a clamp meter, female-to-female jumper wires, the PA-14P actuator. Write each reading in the <a href="../../control/pcb/drive-outputs-revA/README.md#test-log">README's Test log</a>.</p>
+<p>Clip the black lead on GND (TP501) for logic readings, on PGND (TP508) for VM and the motor, and on ISO_GND (Sevcon throttle, J364 pin 2) for the battery side. <b>Never connect ISO_GND to either of the other two.</b></p>
+
+<h3>0. Before power, driver not plugged in</h3>
+<ol>
+<li>Stick on the connector labels (<a href="../../control/pcb/drive-outputs-revA/docs/connector-labels.pdf">connector-labels.pdf</a>).</li>
+<li>Check that all ten 0 Ω jumpers (JP501 to JP510) are fitted.</li>
+<li><b>Check the direction of every chip</b> against <a href="../../control/pcb/drive-outputs-revA/docs/populate-bottom.svg">populate-bottom.svg</a>: U301, U304, U305, U306, U307 and U501. M5 rev A lost its selector and a Teensy to a reversed chip.</li>
+<li>Check the stripe on C1, C502 and C303, the tab side of D1 and D2, and the band on D3.</li>
+<li>Look over the copper side for bridges, above all between the pins of To Logic (J2), where tracks pass between the pads.</li>
+</ol>
+
+<h3>1. Shorts, nothing connected</h3>
+<div class="scroll"><table>
+<tr><th>Meter between</th><th>Expect</th></tr>
+<tr><td>VM (TP507) and PGND (TP508)</td><td>No short. It may beep while C1 and C502 charge, then the reading climbs</td></tr>
+<tr><td>+5V (TP502) and GND (TP501)</td><td>No short</td></tr>
+<tr><td>+3V3 (TP503) and GND (TP501)</td><td>No short</td></tr>
+<tr><td>BRAKE_M+ (TP509) and BRAKE_M− (TP510)</td><td>No short</td></tr>
+<tr><td>GND (TP501) and PGND (TP508)</td><td>Short: JP501, JP502 and JP503</td></tr>
+<tr><td>GND (TP501) and U304 pin 8</td><td>Short: JP506, with JP501 and JP502</td></tr>
+<tr><td>U304 pin 8 and GND on Spare command (J365 pin 2)</td><td>Short: JP510</td></tr>
+<tr><td>U304 pin 8 and U301 pin 4</td><td>Short: JP509</td></tr>
+<tr><td>+5V (TP502) and PS301 pin 2</td><td>Short: JP505</td></tr>
+<tr><td>+5V_SAFE (To Logic, J2 pin 10) and U304 pin 9</td><td>Short: JP504</td></tr>
+<tr><td>ISO_GND (J364 pin 2) and GND (TP501)</td><td><b>Open</b>: the isolation gap</td></tr>
+<tr><td>Each pin of Sevcon switches (J363) and GND (TP501)</td><td>Open</td></tr>
+<tr><td>Each pin of To Logic (J2) and its neighbours</td><td>No short, except the three grounds, pins 12, 14 and 16</td></tr>
+</table></div>
+
+<h3>2. Power only, driver still out</h3>
+<ol>
+<li>Set the bench supply to 12 V, limit 200 mA. Connect + to +12V_IN (Power in, J1 pin 4) and − to PGND (J1 pin 3). If the supply latches in current limit while the capacitors charge, raise the limit a little.</li>
+<li>Read:</li>
+</ol>
+<div class="scroll"><table>
+<tr><th>Point</th><th>Expect</th></tr>
+<tr><td>VM (TP507), black lead on PGND (TP508)</td><td>About 11.5 V</td></tr>
+<tr><td>+5V (TP502)</td><td>5 V</td></tr>
+<tr><td>+3V3 (TP503)</td><td>3.3 V</td></tr>
+<tr><td>U3's output, at C7</td><td>3.3 V</td></tr>
+<tr><td>SUPPLY_SENSE (To Logic, J2 pin 2)</td><td>VM divided by 11, about 1.05 V</td></tr>
+<tr><td>Battery side LED (D301)</td><td>On</td></tr>
+<tr><td>ISO_5V at U302's output, black lead on ISO_GND (J364 pin 2)</td><td>5 V</td></tr>
+<tr><td>THROTTLE (J364 pin 1), black lead on ISO_GND</td><td>0 V</td></tr>
+<tr><td>Override LED (D503) and fault LED (D504)</td><td>Off</td></tr>
+</table></div>
+<ol start="3">
+<li>Power off. Move + to +24V_IN (J1 pin 2), set 24 V, and read VM (about 23.5 V), +5V (5 V) and SUPPLY_SENSE (about 2.1 V). It must never pass 3.3 V.</li>
+</ol>
+
+<h3>3. Selector, driver still out</h3>
+<ol>
+<li>Jumper +5V (TP502) to NEUTRAL (TP506). The override LED (D503) lights; the driver's PWM and DIR socket positions both read about 5 V.</li>
+<li>Move it to APPLY (TP505). The LED stays lit; PWM reads about 5 V, DIR near 0 V.</li>
+<li>Take it off. The LED goes out and both read near 0 V.</li>
+</ol>
+
+<h3>4. Sevcon switches and throttle, Sevcon not connected</h3>
+<p>Use the pins of To Logic (J2) with the ribbon unplugged. Take 3.3 V from +3V3 (TP503) for the signals.</p>
+<ol>
+<li>Jumper +5V (TP502) to +5V_SAFE (J2 pin 10). All contacts still read open.</li>
+<li>Jumper +3V3 (TP503) to one signal at a time. Only that contact closes, at about 25 Ω:</li>
+</ol>
+<div class="scroll"><table>
+<tr><th>Signal on To Logic (J2)</th><th>Contact that closes</th></tr>
+<tr><td>FWD (J2 pin 15)</td><td>FWD_A (J363 pin 4) to ISO_GND (J364 pin 2)</td></tr>
+<tr><td>REV (J2 pin 11)</td><td>REV_A (J363 pin 1) to ISO_GND (J364 pin 2)</td></tr>
+<tr><td>FS1 (J2 pin 13)</td><td>FS1_A (J363 pin 2) to FS1_RTN (J363 pin 3)</td></tr>
+<tr><td>SPARE_IN (Spare command, J365 pin 1)</td><td>SPARE_A (J366 pin 1) to SPARE_B (J366 pin 2)</td></tr>
+</table></div>
+<ol start="3">
+<li>With a contact closed, pull the jumper off +5V_SAFE (J2 pin 10). The contact opens.</li>
+<li>Jumper +3V3 (TP503) to THROTTLE_PWM (J2 pin 1). THROTTLE (J364 pin 1) rises to about 5 V against ISO_GND. Take it off and it returns to 0 V. <b>The Sevcon must not be connected for this.</b></li>
+</ol>
+
+<h3>5. Driver in, no actuator</h3>
+<ol>
+<li>Power off. Plug the driver into its sockets, power end towards the top edge.</li>
+<li>Power on at 24 V, limit 200 mA, and read:</li>
+</ol>
+<div class="scroll"><table>
+<tr><th>Point</th><th>Expect</th></tr>
+<tr><td>Fault LED (D504)</td><td>Off</td></tr>
+<tr><td>The driver's SLP pin</td><td>About 3.3 V</td></tr>
+<tr><td>The driver's VREF pin (R507)</td><td>Write it down. Limit in amps = (VREF − 0.05 V) / 0.04. M5 rev A read 0.275 V, about 5.6 A</td></tr>
+<tr><td>BRAKE_M+ (TP509) to BRAKE_M− (TP510)</td><td>0 V</td></tr>
+</table></div>
+
+<h3>6. Actuator, by hardware</h3>
+<ol>
+<li>Power off. Connect the motor to To actuator motor (J533) and use a supply that can give the current limit from stage 5.</li>
+<li>Power on. Jumper +5V (TP502) to NEUTRAL (TP506). The actuator must <b>retract</b> and stop at its own limit switch. If it extends, swap the two motor wires.</li>
+<li>Move the jumper to APPLY (TP505). It extends. Stall it with the clamp meter on a motor wire: the current holds near the limit.</li>
+<li>Take the jumper off within a few seconds.</li>
+<li>Feel JP503, the driver and the motor tracks. Nothing should be hot.</li>
+</ol>
+
+<h3>7. With the Logic board</h3>
+<ol>
+<li>Power off. Before plugging the ribbon in, meter it end to end: pin 1 to pin 1, and no shorts between neighbours.</li>
+<li>Plug it into To Logic (J2) on both boards and power on. Read +5V on the Logic board: it should be within about 0.1 V of +5V (TP502).</li>
+<li>From the Teensy, repeat stage 4 with its own outputs and compare SUPPLY_SENSE with VM (TP507) divided by 11.</li>
+<li>Run the throttle PWM at about 36.6 kHz. THROTTLE (J364 pin 1) reads 0.50 V at 10 % duty and 1.44 V at 29 %, against ISO_GND.</li>
+<li>Ramp the brake PWM in each direction. BRAKE_CS, sampled while PWM is high, reads about 40 mV per amp plus 50 mV; BRAKE_FAULT stays high.</li>
+<li>Open the safety loop. FWD, REV and FS1 open and the brake applies.</li>
+</ol>
+
+<h3>8. Cap the test pins</h3>
+<ol>
+<li>Push a 1 × 1 jumper-wire housing onto each test pin, the four motor-path pins (TP507 to TP510) first.</li>
+</ol>
+
+<h2>Firmware</h2>
+<ul>
+<li>None on the board. The Teensy's pins are listed with the <a href="logic-board.html">Logic board</a>.</li>
+<li>The throttle is now a PWM output, not an I2C DAC. DIR low applies the brake. Sample BRAKE_CS while PWM is high.</li>
+</ul>
+
+<h2 id="unverified">Not yet verified</h2>
+<ul>
+<li><b>In KiCad 10 on the Mac:</b> <code>tools/build.sh</code>, for the electrical rules check, the match between board and schematic, and the strict mill-gap check.</li>
+<li><b>The throttle input's resistance</b> (Sevcon pin 19 to B−, key off). Measure it before milling; the filter values are first guesses.</li>
+<li><b>R507.</b> Set it once the actuator's stall current is measured at 24 V and 12 V.</li>
+<li>The rest is in the <a href="../../control/pcb/drive-outputs-revA/README.md#unverified">README</a>.</li>
+</ul>
+
+<footer class="src"><a href="m5-brake.html">← M5 Brake</a> · <a href="../control.html">All modules</a></footer>
+</main>
+</body>
+</html>
