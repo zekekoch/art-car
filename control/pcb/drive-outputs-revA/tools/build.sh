@@ -7,10 +7,10 @@
 # macOS, KiCad installed:  tools/build.sh   (or KICAD_APP=/path/to/KiCad.app tools/build.sh)
 # Linux (kicad-cli on PATH, symbols in /usr/share/kicad/symbols):  tools/build.sh
 #
-# KiCad 8 and up: ERC, the schematic PDF, KiCad's own netlist, DRC with schematic parity, and the mill-gap check.
+# KiCad 8 and up: ERC, the schematic PDF, KiCad's own netlist and DRC with schematic parity.
 # KiCad 7 (cloud sessions): none of those exist or it cannot read the schematic. The netlist then comes from
 # make_sch.py itself and DRC from pcbnew's WriteDRCReport; docs/erc-report.txt is not
-# written and docs/gap-check.txt comes from the stand-in tools/check_gaps7.py. Rev A was first built this way (28 December 2026); run this on a Mac before milling.
+# written. Rev A was first built this way (28 December 2026); run this on a Mac before milling.
 set -e -o pipefail
 G="$(cd "$(dirname "$0")" && pwd)"
 P="$(cd "$G/.." && pwd)"
@@ -51,12 +51,12 @@ python3 "$G/check_nets.py" "$P" >/dev/null || echo "check_nets.py found problems
 "$KPY" "$G/set_rules.py" $N.kicad_pcb 2>&1 | q
 if [ $NEW = 1 ]; then
   "$CLI" pcb drc --schematic-parity --severity-all -o docs/drc-report.txt $N.kicad_pcb || true
-  # pad-to-track gaps the 1/32" end mill cuts alone: a new board fails until the list is empty (control/pcb/CLAUDE.md, Layout)
-  python3 "$G/../../tools/check_gaps.py" --strict $N.kicad_pcb docs/gap-check.txt >/dev/null || { echo "mill-gap check failed:" >&2; cat docs/gap-check.txt >&2; exit 1; }
 else
   "$KPY" "$G/drc7.py" $N.kicad_pcb docs/drc-report.txt 2>&1 | q
-  "$KPY" "$G/../../tools/check_gaps7.py" $N.kicad_pcb docs/gap-check.txt 2>&1 | grep -v -E 'create wxApp|Debug: Adding duplicate'
 fi
+echo "DRC entries by kind:"; grep -oE '^\[[a-z_]+\]' docs/drc-report.txt | sort | uniq -c || true
+# pad-to-track gaps the 1/32" end mill cuts alone: a new board fails until the list is empty (control/pcb/CLAUDE.md, Layout)
+python3 "$G/../../tools/check_gaps.py" --strict $N.kicad_pcb docs/gap-check.txt
 mkdir -p fab
 "$CLI" pcb export gerbers -l B.Cu,Edge.Cuts --no-protel-ext -o fab/ $N.kicad_pcb >/dev/null
 "$CLI" pcb export drill --format excellon --excellon-units mm -o fab/ $N.kicad_pcb >/dev/null
