@@ -61,12 +61,25 @@ def pad_xy(pad):
     p = pad.GetPosition()
     return ToMM(p.x) - OX, ToMM(p.y) - OY
 
+def pads_of(fp):
+    """The footprint's pads in an order of our own: KiCad 7 and KiCad 10 list them differently. Of pads that share a
+    number (three each for the Pololu driver's VIN, OUTA, OUTB, GND and GNDL) the middle one comes first: tracks start
+    there, and tools/routes.txt was laid from there."""
+    at = {}
+    for p in fp.Pads():
+        at.setdefault(p.GetNumber(), []).append(p.GetPosition())
+    def key(p):
+        q, g = p.GetPosition(), at[p.GetNumber()]
+        mx, my = sum(v.x for v in g) / len(g), sum(v.y for v in g) / len(g)
+        return p.GetNumber(), round(math.hypot(q.x - mx, q.y - my), -4), q.x, q.y
+    return sorted(fp.Pads(), key=key)
+
 def padof(fp, num):
     """The pad of that number. The WAGO blocks have three pads to a number; take the one nearest the footprint's
     anchor, so the placement does not depend on the order a KiCad version lists pads in (KiCad 10 put both WAGO
     blocks 5 mm from where KiCad 7 did, 15 December 2026)."""
     o = fp.GetPosition()
-    c = [p for p in fp.Pads() if p.GetNumber() == num]
+    c = [p for p in pads_of(fp) if p.GetNumber() == num]
     key = lambda p: math.hypot(p.GetPosition().x - o.x, p.GetPosition().y - o.y)
     return min(c, key=key) if c else None
 
@@ -92,12 +105,12 @@ for ref, c in comps.items():
     # rectangle the board loads; snapping the 2512's 0.249999 mm corner radius to 0.25 did not help, and nor
     # did leaving the 2512 pads out. Which rounded pad trips it was not found. PAD_ROUND=1 brings them back.
     if os.environ.get("PAD_ROUND", "0") != "1":
-        for p_ in fp.Pads():
+        for p_ in pads_of(fp):
             if p_.GetShape() == pcbnew.PAD_SHAPE_ROUNDRECT:
                 p_.SetShape(pcbnew.PAD_SHAPE_RECT)
     board.Add(fp)
     fp.Reference().SetLayer(pcbnew.F_Fab)         # no silkscreen on a milled board
-    for pad in fp.Pads():
+    for pad in pads_of(fp):
         n = pinnet.get((ref, pad.GetNumber()))
         if n:
             pad.SetNet(netitem(n))
@@ -126,8 +139,8 @@ for ref, c in comps.items():
         for rot in ((0, 180) if hv == "H" else (90, 270)):
             setup(rot, True)
             fp.SetPosition(P(x, y))
-            pf = [p for p in fp.Pads() if p.GetNetname() == first][0]
-            po = [p for p in fp.Pads() if p.GetNetname() != first][0]
+            pf = [p for p in pads_of(fp) if p.GetNetname() == first][0]
+            po = [p for p in pads_of(fp) if p.GetNetname() != first][0]
             k = 0 if hv == "H" else 1
             if pad_xy(pf)[k] < pad_xy(po)[k]:
                 ok = True
@@ -272,7 +285,7 @@ for m in list(bot.values()) + [top]:
 
 padcell = {}                              # (ref, pad) -> (x, y)
 for ref, fp in fps.items():
-    for pad in fp.Pads():
+    for pad in pads_of(fp):
         x, y = pad_xy(pad)
         bb = pad.GetBoundingBox()
         x0, y0, x1, y1 = (ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY)
@@ -303,7 +316,7 @@ for iy in range(NY):
 # ------------------------------------------------------------------ link holes keep clear of surface-mount pads
 # A link hole's pad (VIA2_D across at most) stays LINK_SMD_GAP from every surface-mount pad's copper, edge to edge.
 for ref, fp in fps.items():
-    for pad in fp.Pads():
+    for pad in pads_of(fp):
         if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
             continue
         bb = pad.GetBoundingBox()
@@ -327,7 +340,7 @@ def gap_edges(y):
     return (PS_L, PS_R) if abs(y - PS_Y) <= PS_BAND else (XG - GAP / 2, XG + GAP / 2)
 battery = set()
 for ref, fp in fps.items():
-    for pad in fp.Pads():
+    for pad in pads_of(fp):
         if pad.GetNetname() and pad_xy(pad)[0] > XG:
             battery.add(pad.GetNetname())
 def in_zone(name, x, y, r=0.0):
@@ -461,7 +474,7 @@ array("i", list(novia)).tofile(open(os.path.join(work, "novia.bin"), "wb"))
 # (control/pcb/CLAUDE.md, Layout): the tidy pass pays extra for them
 mill_ = array("i", [0]) * (NX * NY)
 for fp in fps.values():
-    for pad in fp.Pads():
+    for pad in pads_of(fp):
         bb = pad.GetBoundingBox(); n_ = nid(pad.GetNetname()) or -1
         x0, y0, x1, y1 = (ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY)
         for iy in range(max(0, int((y0 - 1.5) / G)), min(NY - 1, int((y1 + 1.5) / G)) + 1):
@@ -481,7 +494,7 @@ with open(os.path.join(work, "jrects.txt"), "w") as f_:        # what a 0 ohm ju
             continue
         if fp.IsFlipped():
             f_.write("2 -1 %s\n" % box(bb))
-        for pad in fp.Pads():
+        for pad in pads_of(fp):
             f_.write("%d %d %s\n" % (0 if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD else 1, nid(pad.GetNetname()), box(pad.GetBoundingBox())))
 with open(os.path.join(work, "pads.txt"), "w") as f_:          # every pad to be joined, for the router's rip-up pass
     for n_ in nets:
@@ -529,7 +542,7 @@ if os.environ.get("EXPLORE"):              # tools/search_routes.sh: write the r
     import json
     order = [e[0] for e in expand(HEAD + TAIL)]
     write_in(os.path.join(work, "router.in"), expand(HEAD + TAIL))
-    json.dump(dict(W=W,H=H,G=G,NX=NX,SZ=SZ,order=order,pads=[(r,p.GetNumber(),p.GetNetname(),pad_xy(p),[ToMM(v) for v in (p.GetBoundingBox().GetLeft(),p.GetBoundingBox().GetTop(),p.GetBoundingBox().GetRight(),p.GetBoundingBox().GetBottom())],p.GetAttribute()==pcbnew.PAD_ATTRIB_SMD) for r,f in fps.items() for p in f.Pads()],bb={r:[ToMM(v) for v in (KC.bbox(f).GetLeft(),KC.bbox(f).GetTop(),KC.bbox(f).GetRight(),KC.bbox(f).GetBottom())]+[f.IsFlipped()] for r,f in fps.items()},netw=NETW),open(os.environ["EXPLORE"],"w"))
+    json.dump(dict(W=W,H=H,G=G,NX=NX,SZ=SZ,order=order,pads=[(r,p.GetNumber(),p.GetNetname(),pad_xy(p),[ToMM(v) for v in (p.GetBoundingBox().GetLeft(),p.GetBoundingBox().GetTop(),p.GetBoundingBox().GetRight(),p.GetBoundingBox().GetBottom())],p.GetAttribute()==pcbnew.PAD_ATTRIB_SMD) for r,f in fps.items() for p in pads_of(f)],bb={r:[ToMM(v) for v in (KC.bbox(f).GetLeft(),KC.bbox(f).GetTop(),KC.bbox(f).GetRight(),KC.bbox(f).GetBottom())]+[f.IsFlipped()] for r,f in fps.items()},netw=NETW),open(os.environ["EXPLORE"],"w"))
     os._exit(0)
 t0 = time.time()
 NSEARCH = int(os.environ.get("ROUTE_SEARCH", "0"))
@@ -802,7 +815,7 @@ def _in_pad(name, a, b):
     """True for a piece that lies on one of its own net's pads: its width changes nothing."""
     for (r_, k_), c_ in padcell.items():
         if pinnet.get((r_, k_)) == name:
-            for pad in fps[r_].Pads():
+            for pad in pads_of(fps[r_]):
                 bb = pad.GetBoundingBox()
                 if pad.GetNetname() == name and all(ToMM(bb.GetLeft()) - OX <= q[0] <= ToMM(bb.GetRight()) - OX and ToMM(bb.GetTop()) - OY <= q[1] <= ToMM(bb.GetBottom()) - OY for q in (a, b)):
                     return True
@@ -810,7 +823,7 @@ def _in_pad(name, a, b):
 def _mill_ok(name, w, a, b):
     """No pad of another net left with a gap that the 1/32" end mill cuts alone (control/pcb/CLAUDE.md, Layout)."""
     for ref, fp in fps.items():
-        for pad in fp.Pads():
+        for pad in pads_of(fp):
             if ref in HOLES or ref in FINE or pad.GetNetname() == name:
                 continue
             bb = pad.GetBoundingBox()
@@ -860,7 +873,7 @@ for n_ in WIDEN:
 def _pads_at(name, q):
     r = []
     for ref, fp in fps.items():
-        for pad in fp.Pads():
+        for pad in pads_of(fp):
             bb = pad.GetBoundingBox()
             if pad.GetNetname() == name and ToMM(bb.GetLeft()) - OX <= q[0] <= ToMM(bb.GetRight()) - OX and ToMM(bb.GetTop()) - OY <= q[1] <= ToMM(bb.GetBottom()) - OY:
                 r.append((ref, pad.GetNumber()))
@@ -956,7 +969,7 @@ arc_poly = []      # (net, width, points) of the arcs, in the order of arcs
 # corner could not be rounded while its neighbour still was not.
 padrects = []
 for ref, fp in fps.items():
-    for pad in fp.Pads():
+    for pad in pads_of(fp):
         bb = pad.GetBoundingBox()
         padrects.append((pad.GetNetname() if ref not in HOLES else "", ToMM(bb.GetLeft()) - OX, ToMM(bb.GetTop()) - OY, ToMM(bb.GetRight()) - OX, ToMM(bb.GetBottom()) - OY))
 corners = []
@@ -1107,7 +1120,7 @@ def txt(s, x, y, layer, size=1.0, just=pcbnew.GR_TEXT_H_ALIGN_CENTER, angle=0):
         t.SetMirrored(True)
     board.Add(t)
 for ref, d in LABEL_SIDE.items():           # pin names on the plain side, beside each connector, from placement.py
-    for pad in fps[ref].Pads():
+    for pad in pads_of(fps[ref]):
         px, py = pad_xy(pad)
         lab = SHORT.get(pad.GetNetname(), pad.GetNetname().lstrip("/"))
         if d == "L":
@@ -1149,7 +1162,7 @@ for name, xy in vias:
             g = min(seg_dist(xy, p1, pm), seg_dist(xy, pm, p2)) - w / 2 - r
             worst_t = min(worst_t, (g, on))
     for ref, fp in fps.items():
-        for pad in fp.Pads():
+        for pad in pads_of(fp):
             if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
                 worst_s = min(worst_s, (pad_gap(xy, r, pad), "%s pad %s" % (ref, pad.GetNumber())))
             elif pad.GetNetname() != name and ref not in HOLES:
@@ -1173,7 +1186,7 @@ if bad:
 loops = 0
 padlist = {}
 for ref, fp in fps.items():
-    for pad in fp.Pads():
+    for pad in pads_of(fp):
         padlist.setdefault(pad.GetNetname(), []).append((ref, pad))
 for name in nets:
     parent = {}
@@ -1205,7 +1218,7 @@ for n_, a, b, w in pieces:
     if not all(in_zone(n_, a[0] + (b[0] - a[0]) * i / k_, a[1] + (b[1] - a[1]) * i / k_, w / 2) for i in range(k_ + 1)):
         iso += 1; print("ISOLATION: %s track %s to %s leaves its side" % (n_, a, b))
 for ref, fp in fps.items():
-    for pad in fp.Pads():
+    for pad in pads_of(fp):
         if ref in BRIDGE or ref in HOLES or not pad.GetNetname():
             continue
         bb = pad.GetBoundingBox()
@@ -1220,3 +1233,5 @@ if loops:
     raise SystemExit("a net's copper has a loop")
 
 print("footprints:", len(fps), "track segments:", len(tracks), "link holes:", len(vias), "of which shared by two links:", shared)
+if unrouted:
+    raise SystemExit("%d connections are not routed: tools/routes.txt does not fit this placement" % unrouted)
