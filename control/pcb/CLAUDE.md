@@ -127,6 +127,8 @@ A netlist written by `make_sch.py --netlist` is what the generator meant, not wh
 
 A `build.sh` starts with `set -e -o pipefail`. With plain `set -e`, a `make_pcb.py` that fails inside a pipe does not stop the build, and the DRC then reports 0 unconnected pads on an empty board (Outputs board, 28 December 2026).
 
+Compile a changed `router.c` with `clang` as well as `gcc` before pushing. The Mac's `cc` is clang, which stops on errors that gcc only warns about; `-w` hides the warning. The Outputs board's first Mac build stopped there (29 December 2026).
+
 `/board-check <folder>` runs the build checks and the doc lint.
 
 ## A board is not finished until it has these
