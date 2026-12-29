@@ -191,7 +191,8 @@ def text(s, x, y, size=1.27):
 LIB = "outputs"                    # milled-board footprints, written by tools/make_fp.py
 FP_R = "Resistor_SMD:R_1206_3216Metric"
 FP_C = "Capacitor_SMD:C_1206_3216Metric"
-FP_JP = "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder"
+FP_JP = {"2512": ("Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder", "Yageo RC2512JK-070RL"),
+         "1210": ("Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder", "Yageo AC1210JR-070RL")}
 FP_LED = LIB + ":LED_D3_Milled"
 FP_CAN = LIB + ":CP_D10_P5_Milled"
 FP_TO220 = LIB + ":TO-220-2_Milled"
@@ -225,7 +226,8 @@ class Grid:
               ref_at=(X, Y - 3.81), val_at=(X, Y + 3.81))
     def R(self, ref, val, a, b, **f): self.two(ref, "Device:R", val, FP_R, a, b, **f)
     def C(self, ref, val, a, b, **f): self.two(ref, "Device:C", val, FP_C, a, b, **f)
-    def JP(self, ref, a, b, note): self.two(ref, "Device:R", "0R", FP_JP, a, b, MPN="Yageo RC2512JK-070RL", Note="0 ohm jumper, 2512: " + note)
+    def JP(self, ref, a, b, note, size="2512"):
+        self.two(ref, "Device:R", "0R", FP_JP[size][0], a, b, MPN=FP_JP[size][1], Note="0 ohm jumper, %s: %s" % (size, note))
 
 def conn(ref, value, fp, X, Y, nets, mirror=False, **fields):
     h = 2.54 * len(nets) / 2
@@ -252,7 +254,7 @@ conn("J533", "To actuator motor", "Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x
      ["BRAKE_M+", "BRAKE_M-"], mirror=True, MPN="Molex 0039281023", Note="16 AWG. Pin 1 positive must retract (brake off)")
 place("J365", "Connector_Generic:Conn_01x02", "Spare command", LIB + ":PinHeader_1x02_Milled", 25.4, 149.86, mirror=True,
       fields={"Note": "Optional 0.1 in header for the SPARE channel; leave off if unused"},
-      conns={"1": "SPARE_IN", "2": "GND_I"}, ref_at=(25.4, 142.24), val_at=(25.4, 157.48))
+      conns={"1": "SPARE_IN", "2": "GND_K"}, ref_at=(25.4, 142.24), val_at=(25.4, 157.48))
 
 A = Grid([104.14, 144.78], 30.48)
 A.heading("Supply: 24 V and 12 V diode-OR into VM")
@@ -273,8 +275,8 @@ A.R("R2", "10k", "SUPPLY_SENSE", "GND_S")
 A.heading("3.3 V for the brake side (U1) and for the throttle isolator's logic side (U3)")
 A.C("C4", "1u", "+5V", "GND_R", Note="U1 input")
 A.C("C5", "1u", "+3V3", "GND_R", Note="U1 output")
-A.C("C6", "1u", "+5V_U3", "GND_I", Note="U3 input")
-A.C("C7", "1u", "+3V3_ISO", "GND_I", Note="U3 output")
+A.C("C6", "1u", "+5V_I", "GND_K", Note="U3 input")
+A.C("C7", "1u", "+3V3_ISO", "GND_U3", Note="U3 output")
 A.heading("Brake: Teensy outputs idle low, 1 k in series with each Teensy line")
 A.R("R501", "10k", "BRAKE_PWM", "GND_B")
 A.R("R502", "10k", "DIR_IN", "GND_B")
@@ -305,7 +307,7 @@ place("U1", "outputs:MCP1700_SOT23", "MCP1700T-3302E/TT", "Package_TO_SOT_SMD:SO
       fields={"MPN": "Microchip MCP1700T-3302E/TT"}, conns={"3": "+5V", "2": "+3V3", "1": "GND_R"},
       ref_at=(66.04, 162.56), val_at=(73.66, 180.34))
 place("U3", "outputs:MCP1700_SOT23", "MCP1700T-3302E/TT", "Package_TO_SOT_SMD:SOT-23", 66.04, 200.66,
-      fields={"MPN": "Microchip MCP1700T-3302E/TT"}, conns={"3": "+5V_U3", "2": "+3V3_ISO", "1": "GND_I"},
+      fields={"MPN": "Microchip MCP1700T-3302E/TT"}, conns={"3": "+5V_I", "2": "+3V3_ISO", "1": "GND_U3"},
       ref_at=(66.04, 193.04), val_at=(73.66, 210.82))
 
 place("U2", "outputs:TSR_1-2450", "TSR 1-2450", LIB + ":TSR-1_Milled", 66.04, 114.3, fields={"MPN": "Traco TSR 1-2450", "Note": "36 V max in, 1 A out"},
@@ -336,7 +338,7 @@ place("U502", "outputs:Pololu_G2_24v13", "Pololu G2 24v13", LIB + ":Pololu_G2_md
 # +5V_SAFE, which on one copper layer puts a +5V_SAFE pad between the cathode pads, next to the LED resistor it feeds.
 # An off output on its own clamp rail carries nothing.
 place("U304", "Transistor_Array:ULN2003A", "ULN2003ADR", FP_SOIC16, 208.28, 190.5, fields={"MPN": "TI ULN2003ADR"},
-      conns={"7": "FWD", "5": "FS1", "3": "REV", "1": "SPARE", "2": None, "4": None, "6": None, "8": "GND_K",
+      conns={"7": "FWD", "5": "FS1", "3": "REV", "1": "SPARE", "2": None, "4": None, "6": None, "8": "GND_I",
              "10": "K_FWD", "12": "K_FS1", "14": "K_REV", "16": "K_SPARE",
              "15": "+5V_SAFE_I", "13": "+5V_SAFE_I", "11": "+5V_SAFE_I", "9": "+5V_SAFE_I"},
       ref_at=(203.2, 172.72), val_at=(213.36, 172.72))
@@ -344,23 +346,23 @@ L = Grid([172.72, 213.36], 220.98)
 L.heading("PhotoMOS LED anodes, from +5V_SAFE")
 for r_, ch in (("R320", "FWD"), ("R321", "REV"), ("R322", "FS1"), ("R323", "SPARE")):
     L.R(r_, "330", "+5V_SAFE_I", "A_" + ch)
-L.C("C310", "0.1u", "+5V_SAFE_I", "GND_K")
+L.C("C310", "0.1u", "+5V_SAFE_I", "GND_I")
 L.C("C301", "4.7u", "+5V_I", "GND_I", Note="PS301 input")
-L.C("C304", "0.1u", "+3V3_ISO", "GND_I", Note="U301 side 1")
+L.C("C304", "0.1u", "+3V3_ISO", "GND_U3", Note="U301 side 1")
 L.R("R334", "1k", "SPARE_IN", "SPARE", Note="Input protection; +5V_I passes between its pads")
 L.R("R333", "1k", "THROTTLE_PWM", "PWM_ISO", Note="Protects the Teensy; also a bridge over the copper between its pads")
 # 0 ohm jumpers: one copper layer, so these carry a net over the tracks between their pads. The far side of each has its
 # own net name, or KiCad would ask for copper between the two pads. GND, GND_B (brake), GND_S (supply), GND_R (U1),
-# GND_I (isolator side) and GND_K (U304) are one ground in six pieces of copper; +5V, +5V_I and +5V_U3, +5V_SAFE and +5V_SAFE_I are the same rail.
-L.JP("JP501", "GND", "GND_B", "over BRAKE_FAULT, OVERRIDE, PWM_IN and DIR_IN")
+# GND_I (Sevcon side), GND_U3 (throttle isolator) and GND_K (C6, J365) are one ground in seven pieces of copper; +5V and +5V_I, +5V_SAFE and +5V_SAFE_I are the same rail.
+L.JP("JP501", "GND", "GND_B", "over DIR_IN, PWM_IN, OVERRIDE and FLT_J")
 L.JP("JP502", "GND_S", "GND_B", "over +5V and BRAKE_CS")
 L.JP("JP504", "+5V_SAFE", "+5V_SAFE_I", "over BRAKE_FAULT and GND")
-L.JP("JP505", "+5V", "+5V_I", "over +5V_SAFE_I, FWD, FS1 and REV")
-L.JP("JP506", "GND", "GND_I", "over +5V_SAFE_I, FWD, FS1 and REV")
+L.JP("JP505", "+5V", "+5V_I", "over +5V_SAFE_I, FWD, FS1, REV and SPARE")
+L.JP("JP506", "GND_S", "GND_I", "over +5V_SAFE_I, FWD, FS1, REV and SPARE")
 L.JP("JP507", "FLT", "FLT_J", "over +5V and GND")
-L.JP("JP509", "+5V_I", "+5V_U3", "over GND_I, to U3")
-L.JP("JP508", "GND_S", "GND_R", "over +5V")
-L.JP("JP510", "GND_I", "GND_K", "over +5V_I, to U304")
+L.JP("JP508", "GND_S", "GND_R", "over +5V, to U1", "1210")
+L.JP("JP509", "GND_I", "GND_U3", "over +5V_I, to U3 and U301", "1210")
+L.JP("JP510", "GND_I", "GND_K", "over +5V_I, to C6 and Spare command (J365)", "1210")
 
 # ====================================================================== the parts that bridge the gap
 # U305 = FWD (unit 2) + FS1 (unit 1); U306 = REV (unit 2) + SPARE (unit 1). LED anode 1/3, cathode 2/4, contacts 8-7 / 6-5.
@@ -377,7 +379,7 @@ place("PS301", "outputs:B0509S-1WR3", "NME0509SC", LIB + ":SIP-4_DCDC_Milled", D
       fields={"MPN": "Murata NME0509SC", "Note": "Mornsun B0509S-1WR3 fits the same pads"},
       conns={"2": "+5V_I", "1": "GND_I", "4": "ISO_9V", "3": ISO}, ref_at=(DIV, 135.89), val_at=(DIV, 153.67))
 place("U301", "outputs:ISO7710F", "ISO7710FDR", FP_SOIC8, DIV, 177.8, fields={"MPN": "TI ISO7710FDR", "Note": "F version: output low if the input side loses power"},
-      conns={"1": "+3V3_ISO", "3": "+3V3_ISO", "2": "PWM_ISO", "4": "GND_I", "5": ISO, "6": "THR_RAW", "7": None, "8": "ISO_5V"},
+      conns={"1": "+3V3_ISO", "3": "+3V3_ISO", "2": "PWM_ISO", "4": "GND_U3", "5": ISO, "6": "THR_RAW", "7": None, "8": "ISO_5V"},
       ref_at=(DIV, 167.64), val_at=(DIV, 187.96))
 
 # ====================================================================== battery side
@@ -408,7 +410,7 @@ B.C("C306", "0.1u", "THROTTLE", ISO)
 B.R("R305", "100k", "THROTTLE", ISO, Note="0 V whenever the isolated side has no power")
 
 SL = LIB + ":SL_1x%02d_Milled"
-conn("J363", "Sevcon switches", SL % 4, 533.4, 53.34, ["FS1_A", "FS1_RTN", "REV_A", "FWD_A"], MPN="Molex 70543-0003")
+conn("J363", "Sevcon switches", SL % 4, 533.4, 53.34, ["REV_A", "FS1_A", "FS1_RTN", "FWD_A"], MPN="Molex 70543-0003")
 conn("J366", "Spare contact (optional)", SL % 2, 533.4, 83.82, ["SPARE_A", "SPARE_B"], MPN="Molex 70543-0001")
 conn("J364", "Sevcon throttle", SL % 2, 533.4, 114.3, ["THROTTLE", ISO], MPN="Molex 70543-0001")
 
@@ -419,7 +421,7 @@ for i, (ref, n_) in enumerate(TPS):
     X_, Y_ = 25.4 + (i % 5) * 12.7, 238.76 + (i // 5) * 20.32
     place(ref, "Connector:TestPoint", n_.lstrip("+"), LIB + ":TP_Pin_Milled", X_, Y_,
           fields={"MPN": "one pin of a 0.1 in breakaway header", "Note": "Test pin"}, conns={"1": n_}, ref_at=(X_, Y_ - 6.35), val_at=(X_, Y_ - 3.81))
-for i, net in enumerate(["GND", "GND_B", "GND_S", "GND_R", "GND_I", "GND_K", "PGND", "VM", "+5V_I", "+5V_U3", ISO]):      # +5V_SAFE_I has none: U304's parked outputs share it
+for i, net in enumerate(["GND", "GND_B", "GND_S", "GND_R", "GND_I", "GND_K", "GND_U3", "PGND", "VM", "+5V_I", ISO]):      # +5V_SAFE_I has none: U304's parked outputs share it
     flag(net, 25.4 + i * 12.7, 287.02)
 for i in range(4):
     place("H%d" % (i + 1), "Mechanical:MountingHole", "M3", FP_MH, 25.4 + i * 10.16, 312.42,
@@ -429,7 +431,7 @@ items.append(["polyline", ["pts", ["xy", DIV, 25.4], ["xy", DIV, 360.68]], ["str
 text("LOGIC AND MOTOR SIDE: GND, PGND", 180.34, 20.32, 2)
 text("BATTERY SIDE: ISO_GND = B1- (traction battery negative)", DIV + 5.08, 20.32, 2)
 text("Only U301, U305, U306 and PS301 cross the line.\n"
-     "Sevcon switches (J363): 1 FS1, Sevcon pin 3. 2 FS1 return, to e-stop pole 1 and then B1-. 3 REV, Sevcon pin 11. 4 FWD, Sevcon pin 18.\n"
+     "Sevcon switches (J363): 1 REV, Sevcon pin 11. 2 FS1, Sevcon pin 3. 3 FS1 return, to e-stop pole 1 and then B1-. 4 FWD, Sevcon pin 18.\n"
      "Sevcon throttle (J364): 1 throttle, Sevcon pin 19. 2 B1-.\n"
      "FWD and REV contacts return to ISO_GND on the board; FS1 returns only through the e-stop.", DIV + 5.08, 238.76)
 text("Brake: U501 select low, the Teensy drives PWM and DIR. Select high (APPLY or NEUTRAL from Safety): PWM is held on and DIR\n"

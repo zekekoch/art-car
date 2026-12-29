@@ -620,7 +620,7 @@
 				)
 				(field
 					(name "Note")
-					"0 ohm jumper, 2512: over BRAKE_FAULT, OVERRIDE, PWM_IN and DIR_IN"
+					"0 ohm jumper, 2512: over DIR_IN, PWM_IN, OVERRIDE and FLT_J"
 				)
 			)
 			(tstamps "e6cc89d8-f738-5341-831e-f230ce958706")
@@ -668,7 +668,7 @@
 				)
 				(field
 					(name "Note")
-					"0 ohm jumper, 2512: over +5V_SAFE_I, FWD, FS1 and REV"
+					"0 ohm jumper, 2512: over +5V_SAFE_I, FWD, FS1, REV and SPARE"
 				)
 			)
 			(tstamps "a23f1223-ffb9-585e-9e36-afd1d3984a77")
@@ -684,7 +684,7 @@
 				)
 				(field
 					(name "Note")
-					"0 ohm jumper, 2512: over +5V_SAFE_I, FWD, FS1 and REV"
+					"0 ohm jumper, 2512: over +5V_SAFE_I, FWD, FS1, REV and SPARE"
 				)
 			)
 			(tstamps "53da2c4d-bc08-5ae9-8566-1fe4211fec15")
@@ -706,49 +706,49 @@
 			(tstamps "9aff12f6-e5c5-5199-9ec7-2780574185ad")
 		)
 		(comp
-			(ref "JP509")
-			(value "0R")
-			(footprint "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder")
-			(fields
-				(field
-					(name "MPN")
-					"Yageo RC2512JK-070RL"
-				)
-				(field
-					(name "Note")
-					"0 ohm jumper, 2512: over GND_I, to U3"
-				)
-			)
-			(tstamps "8ddac77c-eef5-593b-8149-bf5412cf5e9e")
-		)
-		(comp
 			(ref "JP508")
 			(value "0R")
-			(footprint "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder")
+			(footprint "Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder")
 			(fields
 				(field
 					(name "MPN")
-					"Yageo RC2512JK-070RL"
+					"Yageo AC1210JR-070RL"
 				)
 				(field
 					(name "Note")
-					"0 ohm jumper, 2512: over +5V"
+					"0 ohm jumper, 1210: over +5V, to U1"
 				)
 			)
 			(tstamps "3baaf096-8edc-5879-a058-e3d45bb6c6d1")
 		)
 		(comp
-			(ref "JP510")
+			(ref "JP509")
 			(value "0R")
-			(footprint "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder")
+			(footprint "Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder")
 			(fields
 				(field
 					(name "MPN")
-					"Yageo RC2512JK-070RL"
+					"Yageo AC1210JR-070RL"
 				)
 				(field
 					(name "Note")
-					"0 ohm jumper, 2512: over +5V_I, to U304"
+					"0 ohm jumper, 1210: over +5V_I, to U3 and U301"
+				)
+			)
+			(tstamps "8ddac77c-eef5-593b-8149-bf5412cf5e9e")
+		)
+		(comp
+			(ref "JP510")
+			(value "0R")
+			(footprint "Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder")
+			(fields
+				(field
+					(name "MPN")
+					"Yageo AC1210JR-070RL"
+				)
+				(field
+					(name "Note")
+					"0 ohm jumper, 1210: over +5V_I, to C6 and Spare command (J365)"
 				)
 			)
 			(tstamps "0ff0cc77-3cd8-586f-807f-3cc72f87b2f2")
@@ -1352,6 +1352,18 @@
 			(code "6")
 			(name "/+5V_I")
 			(node
+				(ref "C6")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "VIN")
+				(pintype "power_in")
+			)
+			(node
 				(ref "C301")
 				(pin "1")
 				(pinfunction "~")
@@ -1360,12 +1372,6 @@
 			(node
 				(ref "JP505")
 				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "JP509")
-				(pin "1")
 				(pinfunction "~")
 				(pintype "passive")
 			)
@@ -1458,28 +1464,6 @@
 		)
 		(net
 			(code "9")
-			(name "/+5V_U3")
-			(node
-				(ref "C6")
-				(pin "1")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "U3")
-				(pin "3")
-				(pinfunction "VIN")
-				(pintype "power_in")
-			)
-			(node
-				(ref "JP509")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "10")
 			(name "/APPLY")
 			(node
 				(ref "J2")
@@ -1507,7 +1491,7 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "10")
 			(name "/A_FS1")
 			(node
 				(ref "R322")
@@ -1523,7 +1507,7 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "11")
 			(name "/A_FWD")
 			(node
 				(ref "R320")
@@ -1539,7 +1523,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "12")
 			(name "/A_REV")
 			(node
 				(ref "R321")
@@ -1555,7 +1539,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "13")
 			(name "/A_SPARE")
 			(node
 				(ref "R323")
@@ -1571,7 +1555,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "14")
 			(name "/BRAKE_CS")
 			(node
 				(ref "J2")
@@ -1593,7 +1577,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "15")
 			(name "/BRAKE_DIR")
 			(node
 				(ref "J2")
@@ -1609,7 +1593,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "16")
 			(name "/BRAKE_FAULT")
 			(node
 				(ref "J2")
@@ -1625,7 +1609,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "17")
 			(name "/BRAKE_M+")
 			(node
 				(ref "J533")
@@ -1647,7 +1631,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "18")
 			(name "/BRAKE_M-")
 			(node
 				(ref "J533")
@@ -1669,7 +1653,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "19")
 			(name "/BRAKE_PWM")
 			(node
 				(ref "J2")
@@ -1691,7 +1675,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "20")
 			(name "/CS_RAW")
 			(node
 				(ref "R510")
@@ -1707,7 +1691,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "21")
 			(name "/DIR_DRV")
 			(node
 				(ref "U501")
@@ -1723,7 +1707,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "22")
 			(name "/DIR_IN")
 			(node
 				(ref "R502")
@@ -1757,7 +1741,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "23")
 			(name "/FLT")
 			(node
 				(ref "R508")
@@ -1785,7 +1769,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "24")
 			(name "/FLT_J")
 			(node
 				(ref "R516")
@@ -1801,7 +1785,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "25")
 			(name "/FLT_LED")
 			(node
 				(ref "R509")
@@ -1817,7 +1801,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "26")
 			(name "/FS1")
 			(node
 				(ref "J2")
@@ -1833,27 +1817,11 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "27")
 			(name "/FS1_A")
 			(node
 				(ref "U305")
 				(pin "8")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "J363")
-				(pin "1")
-				(pinfunction "Pin_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "29")
-			(name "/FS1_RTN")
-			(node
-				(ref "U305")
-				(pin "7")
 				(pinfunction "~")
 				(pintype "passive")
 			)
@@ -1865,7 +1833,23 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "28")
+			(name "/FS1_RTN")
+			(node
+				(ref "U305")
+				(pin "7")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J363")
+				(pin "3")
+				(pinfunction "Pin_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
 			(name "/FWD")
 			(node
 				(ref "J2")
@@ -1881,7 +1865,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "30")
 			(name "/FWD_A")
 			(node
 				(ref "U305")
@@ -1897,7 +1881,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "31")
 			(name "/GND_B")
 			(node
 				(ref "R501")
@@ -1955,31 +1939,19 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "32")
 			(name "/GND_I")
 			(node
-				(ref "J365")
-				(pin "2")
-				(pinfunction "Pin_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C6")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "C7")
-				(pin "2")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "U3")
-				(pin "1")
+				(ref "U304")
+				(pin "8")
 				(pinfunction "GND")
 				(pintype "power_in")
+			)
+			(node
+				(ref "C310")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
 			)
 			(node
 				(ref "C301")
@@ -1988,14 +1960,14 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C304")
+				(ref "JP506")
 				(pin "2")
 				(pinfunction "~")
 				(pintype "passive")
 			)
 			(node
-				(ref "JP506")
-				(pin "2")
+				(ref "JP509")
+				(pin "1")
 				(pinfunction "~")
 				(pintype "passive")
 			)
@@ -2011,24 +1983,18 @@
 				(pinfunction "GND")
 				(pintype "power_in")
 			)
-			(node
-				(ref "U301")
-				(pin "4")
-				(pinfunction "GND1")
-				(pintype "power_in")
-			)
 		)
 		(net
-			(code "34")
+			(code "33")
 			(name "/GND_K")
 			(node
-				(ref "U304")
-				(pin "8")
-				(pinfunction "GND")
-				(pintype "power_in")
+				(ref "J365")
+				(pin "2")
+				(pinfunction "Pin_2")
+				(pintype "passive")
 			)
 			(node
-				(ref "C310")
+				(ref "C6")
 				(pin "2")
 				(pinfunction "~")
 				(pintype "passive")
@@ -2041,7 +2007,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "34")
 			(name "/GND_R")
 			(node
 				(ref "C4")
@@ -2069,7 +2035,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "35")
 			(name "/GND_S")
 			(node
 				(ref "JP503")
@@ -2108,10 +2074,50 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "JP506")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
 				(ref "JP508")
 				(pin "1")
 				(pinfunction "~")
 				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "/GND_U3")
+			(node
+				(ref "C7")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "C304")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP509")
+				(pin "2")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "U301")
+				(pin "4")
+				(pinfunction "GND1")
+				(pintype "power_in")
 			)
 		)
 		(net
@@ -2607,8 +2613,8 @@
 			)
 			(node
 				(ref "J363")
-				(pin "3")
-				(pinfunction "Pin_3")
+				(pin "1")
+				(pinfunction "Pin_1")
 				(pintype "passive")
 			)
 		)
@@ -2989,12 +2995,6 @@
 			)
 			(node
 				(ref "JP501")
-				(pin "1")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "JP506")
 				(pin "1")
 				(pinfunction "~")
 				(pintype "passive")

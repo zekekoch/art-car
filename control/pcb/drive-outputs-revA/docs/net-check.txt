@@ -5,7 +5,7 @@ Outputs board netlist checks (tools/check_nets.py)
 
 2. Connections
 
-3. Power inputs driven (flags on: +5V_I, +5V_U3, GND, GND_B, GND_I, GND_K, GND_R, GND_S, ISO_GND, PGND, VM)
+3. Power inputs driven (flags on: +5V_I, GND, GND_B, GND_I, GND_K, GND_R, GND_S, GND_U3, ISO_GND, PGND, VM)
 
 4. Output conflicts
 
@@ -34,10 +34,10 @@ Outputs board netlist checks (tools/check_nets.py)
     JP503  PGND to GND_S
     JP504  +5V_SAFE to +5V_SAFE_I
     JP505  +5V to +5V_I
-    JP506  GND to GND_I
+    JP506  GND_S to GND_I
     JP507  FLT to FLT_J
     JP508  GND_S to GND_R
-    JP509  +5V_I to +5V_U3
+    JP509  GND_I to GND_U3
     JP510  GND_I to GND_K
 
 7. Isolation

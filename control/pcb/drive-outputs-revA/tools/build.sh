@@ -11,7 +11,7 @@
 # KiCad 7 (cloud sessions): none of those exist or it cannot read the schematic. The netlist then comes from
 # make_sch.py itself and DRC from pcbnew's WriteDRCReport; docs/erc-report.txt is not
 # written and docs/gap-check.txt comes from the stand-in tools/check_gaps7.py. Rev A was first built this way (28 December 2026); run this on a Mac before milling.
-set -e
+set -e -o pipefail
 G="$(cd "$(dirname "$0")" && pwd)"
 P="$(cd "$G/.." && pwd)"
 N=drive-outputs-revA
@@ -45,9 +45,9 @@ fi
 python3 "$G/make_bom.py" docs/netlist.net docs/bom.csv
 python3 "$G/check_nets.py" "$P" >/dev/null || echo "check_nets.py found problems: see docs/net-check.txt" >&2
 [ "$1" = "--sch" ] && exit 0
-# (one routing order, from route_order.txt, and wire links priced out: the board has none)
+# (the finished routing is tools/routes.txt; the board has no wire links)
 # board: place and route, rules, DRC, then fab and assembly outputs
-ROUTER_NDIR=${ROUTER_NDIR:-1} ROUTER_VIA=${ROUTER_VIA:-1e9} "$KPY" "$G/make_pcb.py" "$P" 2>&1 | q
+"$KPY" "$G/make_pcb.py" "$P" 2>&1 | q
 "$KPY" "$G/set_rules.py" $N.kicad_pcb 2>&1 | q
 if [ $NEW = 1 ]; then
   "$CLI" pcb drc --schematic-parity --severity-all -o docs/drc-report.txt $N.kicad_pcb || true
