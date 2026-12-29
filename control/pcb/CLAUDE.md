@@ -33,7 +33,7 @@ In short:
 | Signal track | 0.4 mm |
 | Logic ground | 0.6 mm; 0.4 mm on a branch to low-current parts |
 | 5 V supply | 0.8 mm |
-| Motor and battery current | worked out from the current, with the sum in the README |
+| Motor and battery current | worked out from the current, with the sum in the README. 1.4 mm in 35 µm copper is calculated to rise about 10 °C at 3 A, 20 °C at 4 A and 40 °C at 5.6 A (IPC-2221, outer layer) |
 | Track past another net's pad in open board | 1.3 mm or more |
 | Pads of two parts on different nets | 1.5 mm or more |
 | Isolation gap | 4 mm |
@@ -45,6 +45,7 @@ In short:
 - Keep the higher voltage off the processor's board. The 5 V converter sits by the power input and only 5 V crosses (Zeke, 28 December 2026).
 - Boards that plug together have the same height along the shared edge, that edge is straight, and the two headers sit at the same place on it with the same orientation, so the cable runs straight (Zeke, 28 December 2026).
 - Choose the link's pin order, the processor's pins and the buffer gates so tracks leave in the order they arrive. This is the cheapest way to remove a crossing. Agree the order with whoever is laying out the other board before routing it.
+- Choose a cable connector's pin order the same way, before anything is wired to it, so its tracks run straight to the parts they serve. On the Outputs board this straightened all four tracks of Sevcon switches (J363). Where the connector mates with something already built, that order stands.
 
 ### 2. Sizing
 
@@ -84,7 +85,7 @@ This is "do not waste board", not "make it as small as it will go". Never add a 
 
 ### 5. Track widths
 
-- One width for one job, from the table above. A net does not change width by accident of where there was room.
+- One width for one job, from the table above. Motor and battery current keeps one width from the connector to the driver and back. A net does not change width by accident of where there was room.
 - **A supply or ground track never goes thin and then wide again.** The Logic board's 5 V did, beside JP1, and it was a mistake (Zeke, 28 December 2026). Make room by moving the pad or the neighbouring track.
 - **Every change of width is intentional** (Zeke, 28 December 2026). The one good reason is a branch to low-current parts that has to pass between pads. It changes at a pad or where the branch leaves the main track, and stays thin to its end. List each one in the README with what it feeds.
 - Widening tracks after routing, wherever there happens to be room, is what makes them neck. Route supply and ground at their full width, or widen a whole run or none of it.
@@ -119,6 +120,8 @@ The boards built before these rules are not to be changed for them.
 Each board's `tools/build.sh` rewrites its schematic, board, reports and drawings. Change the generator, not the output. Before running it, check whether KiCad has the project open (`pgrep -lf eeschema`, `pgrep -lf pcbnew`) and tell Zeke to reopen without saving.
 
 A generator must not depend on the order KiCad lists pads in. The WAGO footprint has three pads to a number, and M5 rev B's first Mac build put both WAGO blocks 5 mm from where the cloud build (KiCad 7) had them (15 December 2026). Pick the pad nearest the footprint's anchor. M1's and M5 rev A's `padof` still take the first.
+
+A `build.sh` starts with `set -e -o pipefail`. With plain `set -e`, a `make_pcb.py` that fails inside a pipe does not stop the build, and the DRC then reports 0 unconnected pads on an empty board (Outputs board, 28 December 2026).
 
 `/board-check <folder>` runs the build checks and the doc lint.
 

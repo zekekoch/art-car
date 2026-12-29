@@ -11,7 +11,7 @@
 # KiCad 7 (cloud sessions): none of those exist or it cannot read the schematic. The netlist then comes from
 # make_sch.py itself and DRC from pcbnew's WriteDRCReport; docs/erc-report.txt is not rewritten and
 # docs/gap-check.txt comes from the stand-in check_gaps7.py. Rev A was first built this way (28 December 2026); run this on a Mac before milling.
-set -e
+set -e -o pipefail
 G="$(cd "$(dirname "$0")" && pwd)"
 P="$(cd "$G/.." && pwd)"
 N=drive-logic-revA
