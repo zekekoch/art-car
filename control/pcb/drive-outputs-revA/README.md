@@ -1,6 +1,6 @@
 # Drive controller: Outputs board, rev A
 
-**Status:** laid out 28 December 2026 in a cloud session (KiCad 7), and laid out again the same day to the layout rules Zeke set on the Logic board. Not milled. Builds clean on the Mac (KiCad 10, 29 December 2026; see the checks below). Before milling: explain the 51.3 V found on the throttle wire on 30 December 2026 (Unverified, below), which decides the throttle output stage.
+**Status:** laid out 28 December 2026 in a cloud session (KiCad 7), and laid out again the same day to the layout rules Zeke set on the Logic board. Not milled. Builds clean on the Mac (KiCad 10, 29 December 2026; see the checks below). Before milling: check the B− wire behind the throttle input's OL reading of 30 December 2026 (Unverified, below), which decides whether the throttle output stays as drawn.
 
 One of two boards that replace M1 to M5. It holds everything that touches the traction battery or motor current: M3 Sevcon and M5 Brake, the power entry, and the 5 V converter for both boards. The Logic board (M1 Core, M2 Safety, M4 Steering) sits to its left, joined by one 16-wire ribbon. Why two boards, and how the parts were split: `../drive-two-board/README.md`.
 
@@ -193,7 +193,7 @@ The steps, with the expected reading at each point, are on the site page: [plan/
 
 ## Unverified
 
-- **Throttle output against 51.3 V.** The throttle wire read 51.3 V to B− with the board unplugged (`docs/vehicle-facts.md`, Throttle input). As drawn, this output does not survive that from a stiff source: about 45 V across R332 (330 Ω) is about 0.14 A and 6 W in a 1/4 W part, and the current goes on into U307 and the 5 V rail. From a weak source it survives, but two values may be wrong. The offset at the pin is about 50 V x 330 Ω / the source resistance: 0.16 V at 100 kΩ, 0.02 V at 1 MΩ. And R305 (100 kΩ) no longer holds the input near 0 V when the board has no power, which matters because full throttle is only 1.5 V. Settle the source first: 100 kΩ, 1/4 W, from THROTTLE to B− on the cable's plug, and read the volts across it.
+- **Throttle input resistance** (Sevcon pin 19 to B−). It read OL on 30 December 2026 with the controller unpowered, but the B− wire (J64 pin 2) used for it still has to be checked back to the Sevcon's B− terminal (`docs/vehicle-facts.md`, Throttle input). If the wire is good, the input barely loads the output and R332 (330 Ω) and R305 (100 kΩ) can stay as drawn.
 - **Throttle filter values.** R330 to R332 and C330, C331, C306 are first guesses. U307's stability with C306 (0.1 µF) behind R332 (330 Ω) has not been measured.
 - **R507**, until the PA-14P's stall current is measured.
 - **1.4 mm tracks at stall current**, as on M5.

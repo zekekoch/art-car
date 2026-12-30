@@ -22,7 +22,16 @@ Pin 19 is "Pot 1 wiper in". Per the Gen4 DC guide it takes either a 3-wire pot (
 
 As commissioned by Byron (still in the controller): voltage input from an MCP4725 DAC, start voltage about 0.7 V, end voltage 1.5 V (`0x2910`, changed from 4.5 V). The DAC idles at about 0.50 V and Triangle sends about 1.45 V, which is near full demand, not 20 %. Measured again on 3 December 2026 with a multimeter, red probe on the DAC breakout's OUT pad, black probe on B− at the 48 V battery pack: 0.50 V idle, 1.44 V with Triangle held. A steady reading against B− shows the DAC's ground is tied to B−, the reference the Sevcon uses for this input. The reading is at the DAC end of the throttle wire. From OUT to the throttle input (Sevcon pin 19) the meter read 30 Ω the same day: not a plain wire (the leads alone read 0.3 Ω), and far too low for a divider. Whether it is a series resistor, a connector or the probe contact on the plug is not known; the voltage at pin 19 itself has not been measured. Into an input of 10 kΩ or more, 30 Ω drops under 5 mV at 1.44 V. Pin 19's input resistance is not confirmed. Not being chased: this cable is replaced when the M-boards go in (Zeke, 3 December 2026). Pin 6 (pot supply) is cut and unused.
 
-**Unexplained: 51.3 V on the throttle wire (Zeke, 30 December 2026).** Asked for with the key off, M3's Sevcon throttle connector (J64) unplugged and the Sevcon plug in, meter from THROTTLE (J64 pin 1) to B− (J64 pin 2) on the cable's plug: 51.3 V, and OL on ohms, which means nothing with voltage present. That is about pack voltage, on an input the guide rates for 10 V at most. The old DAC held the throttle wire at a steady 0.50 V on 3 December, so the input did not then behave as a stiff 50 V source. Not known yet: whether this wire really goes to the throttle input (Sevcon pin 19) and not to another pin, and how much current is behind the voltage. Until both are known, leave J64 unplugged from M3.
+**Readings on the throttle wire (Zeke, 30 December 2026), key off, M3's Sevcon throttle connector (J64) unplugged, Sevcon plug in, on the cable's plug:**
+
+| From | To | Reading |
+|---|---|---|
+| THROTTLE (J64 pin 1) | B− (J64 pin 2) | about 0 V, and OL on ohms |
+| THROTTLE (J64 pin 1) | the battery's own negative | 51.3 V |
+
+So the throttle wire is not 51.3 V above the Sevcon's B−. The likely reading is that the Sevcon was joined to the pack's positive only, with its negative open, so the whole controller sat at pack voltage above battery negative. `plan/power.html` says "Disconnect switch each side", which may mean one in each pole; a BMS that has switched off its negative side would do the same. Neither was checked. Not confirmed yet: volts from the Sevcon's B− terminal to battery negative, and ohms from B− (J64 pin 2) to the Sevcon's B− terminal. If that wire is good, OL says the throttle input is above the meter's range with the controller unpowered. If it is broken, OL says nothing.
+
+Measure throttle voltages against the Sevcon's B− terminal, not the battery's negative.
 
 M3 keeps the voltage-source approach, isolated and referenced to B−.
 
