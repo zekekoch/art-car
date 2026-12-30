@@ -1,6 +1,6 @@
 # Drive controller: Outputs board, rev A
 
-**Status:** laid out 28 December 2026 in a cloud session (KiCad 7), and laid out again the same day to the layout rules Zeke set on the Logic board. Not milled. Builds clean on the Mac (KiCad 10, 29 December 2026; see the checks below). On 30 December B− got its own connector, Sevcon B− (J364), and the throttle joined Sevcon signals (J363). Next: a Mac build of that change, then mill.
+**Status:** laid out 28 December 2026 in a cloud session (KiCad 7), and laid out again the same day to the layout rules Zeke set on the Logic board. Not milled. Builds clean on the Mac (KiCad 10, 30 December 2026; see the checks below). On 30 December B− got its own connector, Sevcon B− (J364), and the throttle joined Sevcon signals (J363). Next: mill it.
 
 One of two boards that replace M1 to M5. It holds everything that touches the traction battery or motor current: M3 Sevcon and M5 Brake, the power entry, and the 5 V converter for both boards. The Logic board (M1 Core, M2 Safety, M4 Steering) sits to its left, joined by one 16-wire ribbon. Why two boards, and how the parts were split: `../drive-two-board/README.md`.
 
@@ -181,13 +181,10 @@ Done here, KiCad 7.0.11:
 - The tracks come out the same whatever order KiCad lists a footprint's pads in, tested with four other orders.
 - Every track runs horizontally, vertically or at 45°, with rounded corners, and no net changes width (`../tools/check_tracks.py`: 0 faults, 0 changes).
 
-The change of 30 December (J363, J364, J366, R332, C306, R305 and the battery side's tracks) has been checked on KiCad 7 only.
-
-On the Mac (KiCad 10), 29 December 2026, before that change: ERC 0 violations, 0 unrouted, 0 unconnected, 0 schematic parity issues, 0 mill gaps. The DRC's 78 entries, none of them about copper:
+On the Mac (KiCad 10), 30 December 2026, with B− on its own connector: ERC 0 violations, 0 unrouted, 0 unconnected, 0 schematic parity issues, 0 mill gaps. The DRC's 77 entries, none of them about copper:
 
 - 68 `lib_footprint_mismatch`: the build changes the library's parts on purpose (square surface-mount pads, reference text off the silkscreen).
 - 9 `silk_over_copper`: there is no silkscreen on a milled board.
-- 1 `courtyards_overlap`: the keep-out outlines of JP504 and R515 overlapped by 0.01 mm at a corner. JP504 has since moved 0.05 mm away; the tracks' routes are the same. That move has only been built on KiCad 7.
 
 An earlier Mac build that day left 7 connections open, because KiCad 10 lists the Pololu driver's (U502) pads in another order than KiCad 7. `make_pcb.py` now sorts them.
 
