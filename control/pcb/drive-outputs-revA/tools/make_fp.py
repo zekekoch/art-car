@@ -17,7 +17,7 @@ shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(OUT)
 
 M1, M3 = "drive-core-m1/drive_core.pretty", "drive-sevcon-m3-revB/m3_oneboard.pretty"
-COPIES = [(M1, "SL_1x02_Milled"), (M1, "SL_1x04_Milled"), (M1, "PinHeader_1x02_Milled"), (M1, "CP_D10_P5_Milled"),
+COPIES = [(M1, "SL_1x02_Milled"), (M1, "SL_1x05_Milled"), (M1, "PinHeader_1x02_Milled"), (M1, "CP_D10_P5_Milled"),
           (M1, "TO-220-2_Milled"), (M1, "TSR-1_Milled"), (M1, "TO-92_Wide_Milled"), (M3, "CP_D5_P2_Milled"), (M3, "LED_D3_Milled"),
           (M3, "SIP-4_DCDC_Milled"), (M3, "Panasonic_AQW21xEHA_SMD")]
 for lib, name in COPIES:

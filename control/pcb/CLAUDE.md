@@ -45,7 +45,7 @@ In short:
 - Keep the higher voltage off the processor's board. The 5 V converter sits by the power input and only 5 V crosses (Zeke, 28 December 2026).
 - Boards that plug together have the same height along the shared edge, that edge is straight, and the two headers sit at the same place on it with the same orientation, so the cable runs straight (Zeke, 28 December 2026).
 - Choose the link's pin order, the processor's pins and the buffer gates so tracks leave in the order they arrive. This is the cheapest way to remove a crossing. Agree the order with whoever is laying out the other board before routing it.
-- Choose a cable connector's pin order the same way, before anything is wired to it, so its tracks run straight to the parts they serve. On the Outputs board this straightened all four tracks of Sevcon switches (J363). Where the connector mates with something already built, that order stands.
+- Choose a cable connector's pin order the same way, before anything is wired to it, so its tracks run straight to the parts they serve. On the Outputs board this straightened all four tracks of Sevcon signals (J363). Where the connector mates with something already built, that order stands.
 
 ### 2. Sizing
 

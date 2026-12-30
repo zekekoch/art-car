@@ -2,7 +2,7 @@
 
 **The Logic board has since been laid out: `../drive-logic-revA/README.md` is right wherever this study differs** (Teensy pins, 0 Ω jumpers, no VM on the board, the ATtiny a DIP in a socket).
 
-**The Outputs board has since been laid out: `../drive-outputs-revA/README.md` is right wherever this study differs** (104 x 75 mm, the converter added, Sevcon throttle (J364) 2 pins, Spare command (J365) on the bottom edge, C303 electrolytic).
+**The Outputs board has since been laid out: `../drive-outputs-revA/README.md` is right wherever this study differs** (104 x 75 mm, the converter added, the throttle in Sevcon signals (J363) and B− on its own connector (J364), Spare command (J365) on the bottom edge, C303 electrolytic).
 
 **Status: placement study, 19 December 2026; connectors moved to the edges, steering (M4) moved to the Logic board and the link cut to 2 x 8 on 28 December 2026. Not drawn (no schematic) and not laid out (no routing).** Zeke asked for a layout to look at and a parts order to have at home by about 29 December. The board files get drawn after M5 rev B's bring-up, and after the throttle input (Sevcon pin 19) has been measured.
 

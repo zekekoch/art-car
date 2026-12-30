@@ -1,7 +1,7 @@
 M48
-; DRILL file {KiCad 7.0.11+dfsg-1build4} date Tue Dec 29 23:34:10 2026
+; DRILL file {KiCad 7.0.11+dfsg-1build4} date Wed Dec 30 19:23:13 2026
 ; FORMAT={-:-/ absolute / metric / decimal}
-; #@! TF.CreationDate,2026-12-29T23:34:10+00:00
+; #@! TF.CreationDate,2026-12-30T19:23:13+00:00
 ; #@! TF.GenerationSoftware,Kicad,Pcbnew,7.0.11+dfsg-1build4
 ; #@! TF.FileFunction,MixedPlating,1,2
 FMAT,2
@@ -98,8 +98,9 @@ X139.15Y-55.64
 X139.15Y-58.18
 X139.15Y-60.72
 X139.15Y-63.26
-X139.15Y-69.42
-X139.15Y-71.96
+X139.15Y-65.8
+X139.15Y-72.06
+X139.15Y-74.6
 X139.15Y-99.91
 X139.15Y-102.45
 T5

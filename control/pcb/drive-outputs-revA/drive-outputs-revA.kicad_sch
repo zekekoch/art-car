@@ -4926,6 +4926,233 @@
 				)
 			)
 		)
+		(symbol "Connector_Generic:Conn_01x05"
+			(pin_names
+				(offset 1.016)
+				hide
+			)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x05"
+				(at 0 -7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					hide
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					hide
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					hide
+				)
+			)
+			(property "ki_description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					hide
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					hide
+				)
+			)
+			(symbol "Conn_01x05_1_1"
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 6.35)
+					(end 1.27 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 		(symbol "Connector:TestPoint"
 			(pin_numbers hide)
 			(pin_names
@@ -10184,7 +10411,7 @@
 		)
 		(uuid "6a970e56-f4eb-5fd6-beda-48254445ef75")
 	)
-	(text "Throttle: 36 kHz PWM, two RC stages of about 1.6 kHz, buffer. Values are placeholders until Sevcon pin 19 is measured"
+	(text "Throttle: 36 kHz PWM, two RC stages of about 1.6 kHz, buffer. Sevcon pin 19 reads 89 k to B-"
 		(exclude_from_sim no)
 		(at 411.48 74.93 0)
 		(effects
@@ -10549,8 +10776,8 @@
 	)
 	(wire
 		(pts
-			(xy 528.32 50.8)
-			(xy 525.78 50.8)
+			(xy 528.32 48.26)
+			(xy 525.78 48.26)
 		)
 		(stroke
 			(width 0)
@@ -10558,8 +10785,8 @@
 		)
 		(uuid "0f2dd9ff-a2bc-523e-9291-8b16d1d25822")
 	)
-	(label "REV_A"
-		(at 525.78 50.8 180)
+	(label "THROTTLE"
+		(at 525.78 48.26 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10571,8 +10798,8 @@
 	)
 	(wire
 		(pts
-			(xy 528.32 53.34)
-			(xy 525.78 53.34)
+			(xy 528.32 50.8)
+			(xy 525.78 50.8)
 		)
 		(stroke
 			(width 0)
@@ -10580,8 +10807,8 @@
 		)
 		(uuid "6af46d52-dcd1-5668-904d-70a8a24f5fce")
 	)
-	(label "FS1_A"
-		(at 525.78 53.34 180)
+	(label "REV_A"
+		(at 525.78 50.8 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10593,8 +10820,8 @@
 	)
 	(wire
 		(pts
-			(xy 528.32 55.88)
-			(xy 525.78 55.88)
+			(xy 528.32 53.34)
+			(xy 525.78 53.34)
 		)
 		(stroke
 			(width 0)
@@ -10602,8 +10829,8 @@
 		)
 		(uuid "cb03af05-b991-5594-be06-4ba71035152b")
 	)
-	(label "FS1_RTN"
-		(at 525.78 55.88 180)
+	(label "FS1_A"
+		(at 525.78 53.34 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10615,8 +10842,8 @@
 	)
 	(wire
 		(pts
-			(xy 528.32 58.42)
-			(xy 525.78 58.42)
+			(xy 528.32 55.88)
+			(xy 525.78 55.88)
 		)
 		(stroke
 			(width 0)
@@ -10624,8 +10851,8 @@
 		)
 		(uuid "cb3a1e0e-d332-5651-bd51-e5f03c8e757d")
 	)
-	(label "FWD_A"
-		(at 525.78 58.42 180)
+	(label "FS1_RTN"
+		(at 525.78 55.88 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10637,6 +10864,28 @@
 	)
 	(wire
 		(pts
+			(xy 528.32 58.42)
+			(xy 525.78 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e15e3f13-3010-52cb-aeb3-b266bd6e41b3")
+	)
+	(label "FWD_A"
+		(at 525.78 58.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a8b99bab-334c-5b2a-b446-346a29eb6f76")
+	)
+	(wire
+		(pts
 			(xy 528.32 83.82)
 			(xy 525.78 83.82)
 		)
@@ -10644,7 +10893,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bb5b6169-2bc2-5045-a2eb-7dbd4104ded0")
+		(uuid "15e4ec3f-7c17-5542-b99d-82008aecfdce")
 	)
 	(label "SPARE_A"
 		(at 525.78 83.82 180)
@@ -10655,7 +10904,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "22b16a7a-40f3-5e99-81d7-d870803fe1a6")
+		(uuid "9ecf5d51-5acc-5abb-ae91-8b91f9d97df0")
 	)
 	(wire
 		(pts
@@ -10666,7 +10915,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a126aa8b-bc5d-51d2-acd0-29639ae16819")
+		(uuid "1bd65a56-c0a8-577d-92cc-a4189cae9fc7")
 	)
 	(label "SPARE_B"
 		(at 525.78 86.36 180)
@@ -10677,7 +10926,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "106eab98-4c62-5ae2-9d28-009503f51755")
+		(uuid "95525354-4a76-5b99-aeed-a6ba10bbbb6e")
 	)
 	(wire
 		(pts
@@ -10688,9 +10937,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5059109e-a8fb-5683-bf14-62f9f8dd33e0")
+		(uuid "0a774e1e-633e-5f96-8a06-cb93504fba05")
 	)
-	(label "THROTTLE"
+	(label "ISO_GND"
 		(at 525.78 114.3 180)
 		(fields_autoplaced yes)
 		(effects
@@ -10699,7 +10948,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4031c35f-9fec-5445-974b-ccb5474440d5")
+		(uuid "2104e587-8837-5252-a851-d83537c06f61")
 	)
 	(wire
 		(pts
@@ -10710,7 +10959,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "87663f87-4b2f-5add-aec0-1ec63eca3113")
+		(uuid "14bf44a2-935d-5576-9b08-04c2252b815c")
 	)
 	(label "ISO_GND"
 		(at 525.78 116.84 180)
@@ -10721,7 +10970,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "8fd984b1-df4e-5184-974c-f0414abd061b")
+		(uuid "a3a2b12a-a2f8-5a7b-8934-16359bf18c47")
 	)
 	(wire
 		(pts
@@ -10732,7 +10981,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d27e52b9-dc3d-571a-ba09-0b1bb7336f95")
+		(uuid "64daf7cc-2cae-5be3-8f19-3bcef4ae7c74")
 	)
 	(wire
 		(pts
@@ -10743,7 +10992,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a6178bcf-7333-562c-adc6-3cc4a8dd6880")
+		(uuid "cc13215e-1557-538b-8a12-dadadeba57ad")
 	)
 	(label "+5V"
 		(at 38.1 241.3 270)
@@ -10754,7 +11003,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a55bb40f-dcc3-55fb-bea4-7d877be34bf4")
+		(uuid "e1a06279-5049-556d-bb7c-741436d06219")
 	)
 	(wire
 		(pts
@@ -10765,7 +11014,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ca8ddce6-d238-52f4-836a-6f76d736b6a4")
+		(uuid "a4b1edab-ca96-592a-ba92-374024330740")
 	)
 	(label "+3V3"
 		(at 50.8 241.3 270)
@@ -10776,7 +11025,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b0da6066-8926-51d4-9f3c-01907e2cfdf6")
+		(uuid "6ae6bdfc-3704-590d-8455-e60849b77ac5")
 	)
 	(wire
 		(pts
@@ -10787,7 +11036,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "27a1f747-5012-592d-b2da-e52967c58e0a")
+		(uuid "ae6f0ac1-3baa-573a-b9c2-e1339f322305")
 	)
 	(label "APPLY"
 		(at 63.5 241.3 270)
@@ -10798,7 +11047,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "96e38a21-c4b9-595a-b21b-30c4c27a4016")
+		(uuid "00adc027-fb54-565f-b38d-7b017f865a4a")
 	)
 	(wire
 		(pts
@@ -10809,7 +11058,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c6cd13ed-e28d-5c3d-a7de-b281b6a0b78e")
+		(uuid "90591fed-c3f3-54d4-bb6e-d9d2b84fc8d2")
 	)
 	(label "NEUTRAL"
 		(at 76.2 241.3 270)
@@ -10820,7 +11069,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7d2bcc3a-0f44-5e02-89cf-a91a2e9c9e5d")
+		(uuid "3e29c93a-d5d9-54e7-880f-b117a017fae8")
 	)
 	(wire
 		(pts
@@ -10831,7 +11080,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d8523add-9e27-5eec-b2d2-d9a46e5cc036")
+		(uuid "ba84f0d4-be0c-5df0-b22a-31cd1759ec05")
 	)
 	(label "VM"
 		(at 25.4 261.62 270)
@@ -10842,7 +11091,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6c8d8d24-678c-5be3-a472-fdb307fd034d")
+		(uuid "6cc72de8-9193-581b-b756-50907428a25b")
 	)
 	(wire
 		(pts
@@ -10853,7 +11102,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ebbff037-e9ba-5a5b-8678-83e0be474566")
+		(uuid "b55e49bd-e385-5cfc-bd1f-45bc5617aca4")
 	)
 	(label "PGND"
 		(at 38.1 261.62 270)
@@ -10864,7 +11113,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "548a763f-f033-5ad7-9d7e-941b9787c5dc")
+		(uuid "0948958c-2352-5fce-9993-6ac08ee13824")
 	)
 	(wire
 		(pts
@@ -10875,7 +11124,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d644cef3-a6df-5df0-b07e-43cc4779d987")
+		(uuid "30d54371-b4b9-5bc7-a16c-00a07776a89c")
 	)
 	(label "BRAKE_M+"
 		(at 50.8 261.62 270)
@@ -10886,7 +11135,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "18ff3351-089a-5498-b446-bf4d9e5b120c")
+		(uuid "ad174f94-60e4-5751-a6fc-f84d1dcac15a")
 	)
 	(wire
 		(pts
@@ -10897,7 +11146,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "795accb6-846a-54ee-91ee-8a79b9fc8b42")
+		(uuid "1d527a30-0119-57e5-b01a-7f0e10ff448b")
 	)
 	(label "BRAKE_M-"
 		(at 63.5 261.62 270)
@@ -10908,7 +11157,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "89d989f5-a60c-5114-8035-f9136f58ecd6")
+		(uuid "c9f4a585-e3c7-5a7c-be1d-b7c34c5ac637")
 	)
 	(wire
 		(pts
@@ -10919,7 +11168,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "049fec2e-a214-50d5-bc44-197f93599283")
+		(uuid "66a702ed-05c7-5a32-b0d6-3c87c52722fc")
 	)
 	(wire
 		(pts
@@ -10930,7 +11179,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "705b3880-1f29-5a25-a9a0-43b1a0dff94a")
+		(uuid "b8fb6c62-da43-5374-b09a-b58471dd3669")
 	)
 	(label "GND_B"
 		(at 38.1 289.56 270)
@@ -10941,7 +11190,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "5f50444c-23d4-56e4-b061-d4c4b99c2b34")
+		(uuid "2317c2f9-3f35-55ba-ad92-4649d2647a08")
 	)
 	(wire
 		(pts
@@ -10952,7 +11201,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b898eee3-d183-5907-aca0-ba49fd5a164f")
+		(uuid "0454d6b5-2917-51ac-94f7-79e40a6f706a")
 	)
 	(label "GND_S"
 		(at 50.8 289.56 270)
@@ -10963,7 +11212,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "25168427-c17f-50eb-8e80-48372eae2286")
+		(uuid "c1705373-e2d9-57c9-8da0-7933ffa96a94")
 	)
 	(wire
 		(pts
@@ -10974,7 +11223,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "abcc7de4-22e9-574f-9f96-ddc9d60549b9")
+		(uuid "13dca160-c338-592b-90ec-828bed13fb9c")
 	)
 	(label "GND_R"
 		(at 63.5 289.56 270)
@@ -10985,7 +11234,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a5d3ac76-64a4-5270-9681-4d43b49a0949")
+		(uuid "357ab2fd-c720-5501-9019-f13744d32f97")
 	)
 	(wire
 		(pts
@@ -10996,7 +11245,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "07122c99-8399-5b2c-9d55-366e28e28de1")
+		(uuid "f2e759f1-8519-5366-a5ce-bb79e5674413")
 	)
 	(label "GND_I"
 		(at 76.2 289.56 270)
@@ -11007,7 +11256,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "589e9ff3-eefe-5517-886b-c4ee5f11793c")
+		(uuid "b63587a3-5bb6-5571-8ef0-16db10ed8199")
 	)
 	(wire
 		(pts
@@ -11018,7 +11267,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4b355608-88a7-5ba2-b7e4-bf135f02e4d7")
+		(uuid "09b35737-fc93-598d-8f59-f252e44e0e52")
 	)
 	(label "GND_K"
 		(at 88.9 289.56 270)
@@ -11029,7 +11278,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c77be0c0-2ab5-5520-894e-99f1ff3e2d90")
+		(uuid "25db1622-a543-5a1c-9722-20bf16def8ae")
 	)
 	(wire
 		(pts
@@ -11040,7 +11289,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "de5eca48-6048-5117-8d74-b907824dedee")
+		(uuid "11d3413d-c9a9-51ac-89a8-5eb0442e676c")
 	)
 	(label "GND_U3"
 		(at 101.6 289.56 270)
@@ -11051,7 +11300,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6bf5d971-5eab-5424-b48b-1a359f11621d")
+		(uuid "20cce27f-9a07-5c4b-a06d-6287ec61102d")
 	)
 	(wire
 		(pts
@@ -11062,7 +11311,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a0859470-2ae2-569a-973c-d0c3200db404")
+		(uuid "cf8d4883-f2df-55a9-9cad-59c1ba738129")
 	)
 	(label "PGND"
 		(at 114.3 289.56 270)
@@ -11073,7 +11322,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7c314a53-b13f-5138-a0d6-054bad06861c")
+		(uuid "eca8a7b5-c5b4-535a-9d9b-02949b3df18b")
 	)
 	(wire
 		(pts
@@ -11084,7 +11333,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2b46167f-06cc-58f4-8660-d843dc7436cd")
+		(uuid "3a62c9e5-f563-5d23-b086-baab2f4c297e")
 	)
 	(label "VM"
 		(at 127 289.56 270)
@@ -11095,7 +11344,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f9546849-180a-533b-8ce3-15ecb8abbf97")
+		(uuid "2f70187d-f0e6-5c08-bdbe-1dd9936ee050")
 	)
 	(wire
 		(pts
@@ -11106,7 +11355,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "78bcf16a-4375-5f8a-bebc-523fa3be7cdd")
+		(uuid "d4ba85e7-863f-579b-851f-1c038d7ca004")
 	)
 	(label "+5V_I"
 		(at 139.7 289.56 270)
@@ -11117,7 +11366,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6d5eb01e-e3d1-51ab-b58d-c548c9eb2d00")
+		(uuid "9342290e-b76d-5b24-b772-897920fef268")
 	)
 	(wire
 		(pts
@@ -11128,7 +11377,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "77212691-9728-560e-82ab-4e7f24a3038e")
+		(uuid "13616b61-0fe2-5fb6-bb8b-7227de0cef85")
 	)
 	(label "ISO_GND"
 		(at 152.4 289.56 270)
@@ -11139,7 +11388,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c8082876-8262-5e20-955c-df04a27f2799")
+		(uuid "3111a080-396d-532f-902a-cffcaf0167b9")
 	)
 	(polyline
 		(pts
@@ -11150,7 +11399,7 @@
 			(width 0.5)
 			(type dash)
 		)
-		(uuid "5bff47cc-754d-5b77-998e-7a681cf8fd1f")
+		(uuid "0c9eed1f-bb26-5084-8080-c675a4b7b11a")
 	)
 	(text "LOGIC AND MOTOR SIDE: GND, PGND"
 		(exclude_from_sim no)
@@ -11161,7 +11410,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "51777669-8c13-54e6-84c8-63b081323457")
+		(uuid "5c1ee3ec-c9fc-562d-acf5-e9abdaeaff95")
 	)
 	(text "BATTERY SIDE: ISO_GND = B1- (traction battery negative)"
 		(exclude_from_sim no)
@@ -11172,9 +11421,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "2f10f9ec-3822-50e0-aa0a-03cea8e00d63")
+		(uuid "e4d6cf23-adc3-50d3-a174-13ce62b89abd")
 	)
-	(text "Only U301, U305, U306 and PS301 cross the line.\nSevcon switches (J363): 1 REV, Sevcon pin 11. 2 FS1, Sevcon pin 3. 3 FS1 return, to e-stop pole 1 and then B1-. 4 FWD, Sevcon pin 18.\nSevcon throttle (J364): 1 throttle, Sevcon pin 19. 2 B1-.\nFWD and REV contacts return to ISO_GND on the board; FS1 returns only through the e-stop."
+	(text "Only U301, U305, U306 and PS301 cross the line.\nSevcon signals (J363): 1 throttle, Sevcon pin 19. 2 REV, Sevcon pin 11. 3 FS1, Sevcon pin 3. 4 FS1 return, to e-stop pole 1. 5 FWD, Sevcon pin 18.\nSevcon B- (J364): 1 to the Sevcon's B- power terminal. 2 from e-stop pole 1, the other end of the FS1 return.\nFWD and REV contacts return to ISO_GND on the board; FS1 returns only through the e-stop, to J364 pin 2."
 		(exclude_from_sim no)
 		(at 297.18 238.76 0)
 		(effects
@@ -11183,7 +11432,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "5c1ee3ec-c9fc-562d-acf5-e9abdaeaff95")
+		(uuid "7e0758ed-f3a2-52ba-8782-2f23836273c5")
 	)
 	(text "Brake: U501 select low, the Teensy drives PWM and DIR. Select high (APPLY or NEUTRAL from Safety): PWM is held on and DIR\nfollows NEUTRAL. DIR high makes J533 pin 1 positive, so wire the actuator so that pin 1 positive RETRACTS (brake off).\nAPPLY alone then extends (brake on) at the current limit set by R507: limit = (VREF - 0.05 V) / 0.04.\nCurrent sense is 40 mV/A + 50 mV and reads zero while PWM is low."
 		(exclude_from_sim no)
@@ -11194,7 +11443,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "e4d6cf23-adc3-50d3-a174-13ce62b89abd")
+		(uuid "f2ee7069-95ec-5a28-bde5-9d82a293c2a9")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_02x08_Odd_Even")
@@ -18561,7 +18810,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
+		(lib_id "Connector_Generic:Conn_01x05")
 		(at 533.4 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -18570,22 +18819,22 @@
 		(dnp no)
 		(uuid "b18f70f6-b4a2-5d7c-9122-68c2118707c0")
 		(property "Reference" "J363"
-			(at 533.4 43.18 0)
+			(at 533.4 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "Sevcon switches"
-			(at 533.4 63.5 0)
+		(property "Value" "Sevcon signals"
+			(at 533.4 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "outputs:SL_1x04_Milled"
+		(property "Footprint" "outputs:SL_1x05_Milled"
 			(at 533.4 53.34 0)
 			(effects
 				(font
@@ -18612,7 +18861,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "Molex 70543-0003"
+		(property "MPN" "Molex 70543-0004"
 			(at 533.4 53.34 0)
 			(effects
 				(font
@@ -18632,6 +18881,9 @@
 		)
 		(pin "4"
 			(uuid "15f20a61-fd42-56dd-88d6-eb4874361dea")
+		)
+		(pin "5"
+			(uuid "6de14618-d0d2-5433-81db-65578048d98b")
 		)
 		(instances
 			(project "drive-outputs-revA"
@@ -18735,7 +18987,7 @@
 				)
 			)
 		)
-		(property "Value" "Sevcon throttle"
+		(property "Value" "Sevcon B-"
 			(at 533.4 121.92 0)
 			(effects
 				(font
@@ -18771,6 +19023,15 @@
 			)
 		)
 		(property "MPN" "Molex 70543-0001"
+			(at 533.4 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "1 to the B- power terminal, 2 from the e-stop"
 			(at 533.4 114.3 0)
 			(effects
 				(font

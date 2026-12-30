@@ -970,12 +970,12 @@
 		)
 		(comp
 			(ref "J363")
-			(value "Sevcon switches")
-			(footprint "outputs:SL_1x04_Milled")
+			(value "Sevcon signals")
+			(footprint "outputs:SL_1x05_Milled")
 			(fields
 				(field
 					(name "MPN")
-					"Molex 70543-0003"
+					"Molex 70543-0004"
 				)
 			)
 			(tstamps "b18f70f6-b4a2-5d7c-9122-68c2118707c0")
@@ -994,12 +994,16 @@
 		)
 		(comp
 			(ref "J364")
-			(value "Sevcon throttle")
+			(value "Sevcon B-")
 			(footprint "outputs:SL_1x02_Milled")
 			(fields
 				(field
 					(name "MPN")
 					"Molex 70543-0001"
+				)
+				(field
+					(name "Note")
+					"1 to the B- power terminal, 2 from the e-stop"
 				)
 			)
 			(tstamps "99aa297a-c103-582f-a847-8e640def7a99")
@@ -1827,8 +1831,8 @@
 			)
 			(node
 				(ref "J363")
-				(pin "2")
-				(pinfunction "Pin_2")
+				(pin "3")
+				(pinfunction "Pin_3")
 				(pintype "passive")
 			)
 		)
@@ -1843,8 +1847,8 @@
 			)
 			(node
 				(ref "J363")
-				(pin "3")
-				(pinfunction "Pin_3")
+				(pin "4")
+				(pinfunction "Pin_4")
 				(pintype "passive")
 			)
 		)
@@ -1875,8 +1879,8 @@
 			)
 			(node
 				(ref "J363")
-				(pin "4")
-				(pinfunction "Pin_4")
+				(pin "5")
+				(pinfunction "Pin_5")
 				(pintype "passive")
 			)
 		)
@@ -2289,6 +2293,12 @@
 			)
 			(node
 				(ref "J364")
+				(pin "1")
+				(pinfunction "Pin_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J364")
 				(pin "2")
 				(pinfunction "Pin_2")
 				(pintype "passive")
@@ -2613,8 +2623,8 @@
 			)
 			(node
 				(ref "J363")
-				(pin "1")
-				(pinfunction "Pin_1")
+				(pin "2")
+				(pinfunction "Pin_2")
 				(pintype "passive")
 			)
 		)
@@ -2742,7 +2752,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J364")
+				(ref "J363")
 				(pin "1")
 				(pinfunction "Pin_1")
 				(pintype "passive")

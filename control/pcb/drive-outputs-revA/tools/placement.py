@@ -16,8 +16,8 @@ THT = {
     "J1": (14.6, 9.55, "L"),
     "J533": (41.25, 9.55, "U"),           # M+ drops straight onto the driver's OUTA pins
     "J365": (59.5, 70.4, "R"),
-    "J363": (RX, 23.26, "U"),             # the four contacts line up with U305 and U306
-    "J366": (RX, 31.96, "U"),
+    "J363": (RX, 25.8, "U"),              # the four contacts line up with U305 and U306; the throttle is the pin below them
+    "J366": (RX, 34.6, "U"),
     "J364": (RX, 62.45, "U"),
     "D1": (15.0, 16.0, "L"),
     "D2": (15.0, 22.6, "L"),
@@ -94,9 +94,10 @@ SMD = {
     "C331": (96.8, 48.82, "V", "/THR_F2"),
     "C305": (85.2, 51.37, "V", "/ISO_5V"),
     "C332": (84.3, 58.0, "V", "/ISO_5V"),
-    "R332": (93.96, 62.45, "H", "/THR_BUF"),
-    "R305": (92.1, 66.8, "V", "/THROTTLE"),
-    "C306": (95.4, 66.8, "V", "/THROTTLE"),
+    # the throttle output, at its connector pin. ISO_GND's rail passes between R332's pads
+    "R332": (101.0, 27.8, "H", "/THROTTLE"),
+    "C306": (95.6, 27.93, "V", "/THROTTLE"),
+    "R305": (92.4, 27.93, "V", "/THROTTLE"),
 }
 
 CHIPS = {

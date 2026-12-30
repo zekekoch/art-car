@@ -678,6 +678,9 @@
 <text x="1632" y="2153" font-size="13" fill="#1d1d1f" text-anchor="start" font-weight="normal">C306 0.1µF</text>
 <circle cx="955" cy="2073" r="11" fill="#f59e0b" stroke="#1d1d1f" stroke-width="1.5"/>
 <text x="955" y="2077.5" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="bold">12</text>
+<line x1="1660" y1="2340" x2="1660" y2="2380" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+<line x1="1620" y1="2360" x2="1660" y2="2360" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+<polygon points="1610,2360 1630,2360 1620,2372" fill="#fff" stroke="#9a3412" stroke-width="2"/>
 <line x1="420" y1="2295" x2="420" y2="2281" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
 <line x1="410" y1="2281" x2="430" y2="2281" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
 <text x="420" y="2275" font-size="12" fill="#1d1d1f" text-anchor="middle" font-weight="normal">+5V</text>
@@ -791,17 +794,17 @@
 <rect x="245" y="1570" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
 <text x="237" y="1579" font-size="13" fill="#1d1d1f" text-anchor="end">Teensy &#8594; <tspan font-weight="bold">J2.15</tspan> <tspan font-weight="bold" fill="#0b5cad">FWD</tspan></text>
 <rect x="1655" y="1524" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
-<text x="1673" y="1533" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.4</tspan> <tspan font-weight="bold" fill="#0b5cad">FWD_A</tspan> &#8594; Sevcon FWD input</text>
+<text x="1673" y="1533" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.5</tspan> <tspan font-weight="bold" fill="#0b5cad">FWD_A</tspan> &#8594; Sevcon FWD input</text>
 <rect x="245" y="1665" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
 <text x="237" y="1674" font-size="13" fill="#1d1d1f" text-anchor="end">Teensy &#8594; <tspan font-weight="bold">J2.13</tspan> <tspan font-weight="bold" fill="#0b5cad">FS1</tspan></text>
 <rect x="1655" y="1619" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
-<text x="1673" y="1628" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.2</tspan> <tspan font-weight="bold" fill="#0b5cad">FS1_A</tspan> &#8594; Sevcon FS1 (seat switch)</text>
+<text x="1673" y="1628" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.3</tspan> <tspan font-weight="bold" fill="#0b5cad">FS1_A</tspan> &#8594; Sevcon FS1 (seat switch)</text>
 <rect x="1655" y="1665" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
-<text x="1673" y="1674" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.3</tspan> <tspan font-weight="bold" fill="#0b5cad">FS1_RTN</tspan> &#8594; return</text>
+<text x="1673" y="1674" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.4</tspan> <tspan font-weight="bold" fill="#0b5cad">FS1_RTN</tspan> &#8594; return</text>
 <rect x="245" y="1760" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
 <text x="237" y="1769" font-size="13" fill="#1d1d1f" text-anchor="end">Teensy &#8594; <tspan font-weight="bold">J2.11</tspan> <tspan font-weight="bold" fill="#0b5cad">REV</tspan></text>
 <rect x="1655" y="1714" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
-<text x="1673" y="1723" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.1</tspan> <tspan font-weight="bold" fill="#0b5cad">REV_A</tspan> &#8594; Sevcon REV input</text>
+<text x="1673" y="1723" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.2</tspan> <tspan font-weight="bold" fill="#0b5cad">REV_A</tspan> &#8594; Sevcon REV input</text>
 <rect x="245" y="1855" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
 <text x="237" y="1864" font-size="13" fill="#1d1d1f" text-anchor="end">spare command &#8594; <tspan font-weight="bold">J365.1</tspan> <tspan font-weight="bold" fill="#0b5cad">SPARE_IN</tspan></text>
 <rect x="1655" y="1809" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
@@ -811,6 +814,9 @@
 <rect x="245" y="2110" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
 <text x="237" y="2119" font-size="13" fill="#1d1d1f" text-anchor="end">Teensy &#8594; <tspan font-weight="bold">J2.1</tspan> <tspan font-weight="bold" fill="#0b5cad">THROTTLE_PWM</tspan></text>
 <rect x="1655" y="2105" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
-<text x="1673" y="2114" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J364.1</tspan> <tspan font-weight="bold" fill="#0b5cad">THROTTLE</tspan> &#8594; Sevcon throttle input</text>
-<text x="1673" y="2129" font-size="11" fill="#6b7280" text-anchor="start">J364.2 is ISO_GND: Sevcon B−</text>
+<text x="1673" y="2114" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J363.1</tspan> <tspan font-weight="bold" fill="#0b5cad">THROTTLE</tspan> &#8594; Sevcon throttle input</text>
+<rect x="1655" y="2335" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1673" y="2344" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J364.1</tspan> <tspan font-weight="bold" fill="#0b5cad">ISO_GND</tspan> &#8594; Sevcon B− power terminal</text>
+<rect x="1655" y="2375" width="10" height="10" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="1673" y="2384" font-size="13" fill="#1d1d1f" text-anchor="start"><tspan font-weight="bold">J364.2</tspan> <tspan font-weight="bold" fill="#0b5cad">ISO_GND</tspan> &#8594; e-stop, other end of FS1_RTN</text>
 </svg>

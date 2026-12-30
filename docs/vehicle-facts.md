@@ -10,17 +10,39 @@ Last checked 3 December 2026.
 |---|---|---|
 | Model | Sevcon (BorgWarner) **Gen4 DC**, sep-ex, for brushed DC motors. Not an AC Gen4 and not a Millipak. | Controller's own parameter file `base vehicle/loha.dcf` (product name "Gen4 DC"); Byron's knowledge-transfer sheet |
 | Part number | 634F75601 | `base vehicle/byron-handover/Commissioning/Knowledge_Transfer_Integrated_2026-10-26.xlsx`, marked "Confirmed" |
-| Voltage class and size | 36/48 V. The Gen4 DC guide lists only Size 4 (400 A or 500 A armature, 50 A field). Which current rating this unit is has not been read off the label. | `manuals/Gen4 DC Product Guide.pdf`, table 4 |
+| Voltage class and size | **60/72 V, 550 A**, read off the label ("Type: Gen4 60/72V 550A"), not the 36/48 V these notes used to give. It suits the 51 V pack: the guide gives this class a working range of 30.4 V to 80 V, and it stops working below 39.1 V. Size 4, 50 A field. | Zeke's photo, 30 December 2026, `base vehicle/sevcon_power_terminals.jpg`; `manuals/Gen4 DC Product Guide.pdf`, tables 2 and 4 |
+| Power terminals | On the signal-connector side: B+ (red cable; a dummy post that only holds the fuse), F2 (fuse and green field wire on one bolt, which is how the guide draws it), B− (black braided sleeve). On the other side: A1 (white), F1 (yellow), A2 (blue). The B−, B+ and A2 labels are hidden in the photo; their places come from the guide's figure 10, and red shows through the braid on the B− cable, so read its label before relying on it. The fuse fitted is 500 A. | Same photo and guide |
 | Bought from | Electric Motorsports (Raul Aguilar), San Leandro, new | Knowledge-transfer sheet |
 | CAN | CANopen node 1, 500 kbit/s | `loha.dcf` |
-| Model plate photo | **None in the repo yet.** The walkthrough frame `base vehicle/walkthrough/keyframes/17-gen4.jpg` shows the box but not its label. Photograph the label and add it here. | |
+| Model plate photo | `base vehicle/sevcon_power_terminals.jpg` shows the type. The part and serial numbers are behind the field wire. | |
 | Manual to use | `manuals/Gen4 DC Product Guide.pdf`. The handover's `Gen4 Product Manual V3 4.pdf` is the AC Gen4 manual; its wiring drawings do not apply. | |
 
 ### Throttle input
 
 Pin 19 is "Pot 1 wiper in". Per the Gen4 DC guide it takes either a 3-wire pot (500 Ω to 10 kΩ, fed from the controller's 5 V on pin 7 or 10 V on pin 6) or a voltage source of 0 to 5 V or 0 to 10 V. It is referenced to the controller's B− terminal, and the guide says the throttle ground must run straight to B−, with no shared path. Leave at least 0.5 V between the top of the valid throttle range and the wire-off fault level.
 
-As commissioned by Byron (still in the controller): voltage input from an MCP4725 DAC, start voltage about 0.7 V, end voltage 1.5 V (`0x2910`, changed from 4.5 V). The DAC idles at about 0.50 V and Triangle sends about 1.45 V, which is near full demand, not 20 %. Measured again on 3 December 2026 with a multimeter, red probe on the DAC breakout's OUT pad, black probe on B− at the 48 V battery pack: 0.50 V idle, 1.44 V with Triangle held. A steady reading against B− shows the DAC's ground is tied to B−, the reference the Sevcon uses for this input. The reading is at the DAC end of the throttle wire. From OUT to the throttle input (Sevcon pin 19) the meter read 30 Ω the same day: not a plain wire (the leads alone read 0.3 Ω), and far too low for a divider. Whether it is a series resistor, a connector or the probe contact on the plug is not known; the voltage at pin 19 itself has not been measured. Into an input of 10 kΩ or more, 30 Ω drops under 5 mV at 1.44 V. Pin 19's input resistance is not confirmed. Not being chased: this cable is replaced when the M-boards go in (Zeke, 3 December 2026). Pin 6 (pot supply) is cut and unused. M3 keeps the voltage-source approach, isolated and referenced to B−.
+As commissioned by Byron (still in the controller): voltage input from an MCP4725 DAC, start voltage about 0.7 V, end voltage 1.5 V (`0x2910`, changed from 4.5 V). The DAC idles at about 0.50 V and Triangle sends about 1.45 V, which is near full demand, not 20 %. Measured again on 3 December 2026 with a multimeter, red probe on the DAC breakout's OUT pad, black probe on B− at the 48 V battery pack: 0.50 V idle, 1.44 V with Triangle held. A steady reading against B− shows the DAC's ground is tied to B−, the reference the Sevcon uses for this input. The reading is at the DAC end of the throttle wire. From OUT to the throttle input (Sevcon pin 19) the meter read 30 Ω the same day: not a plain wire (the leads alone read 0.3 Ω), and far too low for a divider. Whether it is a series resistor, a connector or the probe contact on the plug is not known; the voltage at pin 19 itself has not been measured. Into an input of 10 kΩ or more, 30 Ω drops under 5 mV at 1.44 V. Pin 19's input resistance is not confirmed. Not being chased: this cable is replaced when the M-boards go in (Zeke, 3 December 2026). Pin 6 (pot supply) is cut and unused.
+
+**The throttle input reads 89 kΩ to B−, and the throttle wire is on the right pin (Zeke, 30 December 2026).** Key off, M3's Sevcon throttle connector (J64) unplugged, new 23-way plug in the Sevcon, meter checked at 0.1 Ω with its leads together:
+
+| From | To | Volts | Ohms |
+|---|---|---|---|
+| THROTTLE (J64 pin 1) | B− (J64 pin 2), on the cable's plug | about 0 V | OL |
+| THROTTLE (J64 pin 1) | the battery's own negative | 51.3 V | |
+| the Sevcon's B− terminal (black braided cable) | the battery's own negative | 0 V | OL |
+| the Sevcon's B− terminal | B− (J64 pin 2) | 0 V | OL |
+| THROTTLE (J64 pin 1) | the Sevcon's B− terminal | 0 V | 89 kΩ |
+| THROTTLE (J64 pin 1) | cavity 19 of the 23-way plug, plug out of the Sevcon | | 0.3 Ω, beeps |
+
+- B− (J64 pin 2) was not connected to anything: B− is not in the 23-way plug but on the Sevcon's own power terminal (Zeke, 30 December 2026). So the first row says nothing about the throttle input.
+- The throttle wire reaches Sevcon pin 19, so 89 kΩ is the throttle input's resistance with the controller unpowered. This rests on the black braided cable being on B−, whose label has not been read.
+- The volts do not fit together: THROTTLE was at 51.3 V to battery negative, the Sevcon's B− terminal at 0 V to battery negative, and THROTTLE at 0 V to that terminal. The pack's disconnect or BMS may have changed state between readings; not checked.
+- If the black braided cable is on B−, as the photo and the guide suggest, the Sevcon's negative was not joined to the battery's when these were taken.
+- The new plug's wires are all black. On 3 December the old plug's throttle wire sat at a steady 0.50 V.
+
+**Leave J64 unplugged from M3** until its B− wire (J64 pin 2) is on the Sevcon's B− terminal. Without it the throttle signal has no reference.
+
+M3 keeps the voltage-source approach, isolated and referenced to B−.
 
 ### Signal connector
 

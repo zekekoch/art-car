@@ -100,7 +100,7 @@
 
 <h2 id="bring-up">Bring-up</h2>
 <p>Do the steps in order and stop at the first reading that is off. The board makes its own 5 V, so stages 0 to 6 need no Logic board and no Sevcon. Needs: a bench supply, a meter with clip leads, a clamp meter, female-to-female jumper wires, the PA-14P actuator. Write each reading in the <a href="../../control/pcb/drive-outputs-revA/README.md#test-log">README's Test log</a>.</p>
-<p>Clip the black lead on GND (TP501) for logic readings, on PGND (TP508) for VM and the motor, and on ISO_GND (Sevcon throttle, J364 pin 2) for the battery side. <b>Never connect ISO_GND to either of the other two.</b></p>
+<p>Clip the black lead on GND (TP501) for logic readings, on PGND (TP508) for VM and the motor, and on ISO_GND (Sevcon B−, J364) for the battery side. <b>Never connect ISO_GND to either of the other two.</b></p>
 
 <h3>0. Before power, driver not plugged in</h3>
 <ol>
@@ -124,8 +124,8 @@
 <tr><td>U304 pin 8 and U301 pin 4</td><td>Short: JP509</td></tr>
 <tr><td>+5V (TP502) and PS301 pin 2</td><td>Short: JP505</td></tr>
 <tr><td>+5V_SAFE (To Logic, J2 pin 10) and U304 pin 9</td><td>Short: JP504</td></tr>
-<tr><td>ISO_GND (J364 pin 2) and GND (TP501)</td><td><b>Open</b>: the isolation gap</td></tr>
-<tr><td>Each pin of Sevcon switches (J363) and GND (TP501)</td><td>Open</td></tr>
+<tr><td>ISO_GND (J364 pin 1) and GND (TP501)</td><td><b>Open</b>: the isolation gap</td></tr>
+<tr><td>Each pin of Sevcon signals (J363) and GND (TP501)</td><td>Open</td></tr>
 <tr><td>Each pin of To Logic (J2) and its neighbours</td><td>No short, except the three grounds, pins 12, 14 and 16</td></tr>
 </table></div>
 
@@ -142,8 +142,8 @@
 <tr><td>U3's output, at C7</td><td>3.3 V</td></tr>
 <tr><td>SUPPLY_SENSE (To Logic, J2 pin 2)</td><td>VM divided by 11, about 1.05 V</td></tr>
 <tr><td>Battery side LED (D301)</td><td>On</td></tr>
-<tr><td>ISO_5V at U302's output, black lead on ISO_GND (J364 pin 2)</td><td>5 V</td></tr>
-<tr><td>THROTTLE (J364 pin 1), black lead on ISO_GND</td><td>0 V</td></tr>
+<tr><td>ISO_5V at U302's output, black lead on ISO_GND (J364 pin 1)</td><td>5 V</td></tr>
+<tr><td>THROTTLE (J363 pin 1), black lead on ISO_GND</td><td>0 V</td></tr>
 <tr><td>Override LED (D503) and fault LED (D504)</td><td>Off</td></tr>
 </table></div>
 <ol start="3">
@@ -165,14 +165,14 @@
 </ol>
 <div class="scroll"><table>
 <tr><th>Signal on To Logic (J2)</th><th>Contact that closes</th></tr>
-<tr><td>FWD (J2 pin 15)</td><td>FWD_A (J363 pin 4) to ISO_GND (J364 pin 2)</td></tr>
-<tr><td>REV (J2 pin 11)</td><td>REV_A (J363 pin 1) to ISO_GND (J364 pin 2)</td></tr>
-<tr><td>FS1 (J2 pin 13)</td><td>FS1_A (J363 pin 2) to FS1_RTN (J363 pin 3)</td></tr>
+<tr><td>FWD (J2 pin 15)</td><td>FWD_A (J363 pin 5) to ISO_GND (J364 pin 1)</td></tr>
+<tr><td>REV (J2 pin 11)</td><td>REV_A (J363 pin 2) to ISO_GND (J364 pin 1)</td></tr>
+<tr><td>FS1 (J2 pin 13)</td><td>FS1_A (J363 pin 3) to FS1_RTN (J363 pin 4)</td></tr>
 <tr><td>SPARE_IN (Spare command, J365 pin 1)</td><td>SPARE_A (J366 pin 1) to SPARE_B (J366 pin 2)</td></tr>
 </table></div>
 <ol start="3">
 <li>With a contact closed, pull the jumper off +5V_SAFE (J2 pin 10). The contact opens.</li>
-<li>Jumper +3V3 (TP503) to THROTTLE_PWM (J2 pin 1). THROTTLE (J364 pin 1) rises to about 5 V against ISO_GND. Take it off and it returns to 0 V. <b>The Sevcon must not be connected for this.</b></li>
+<li>Jumper +3V3 (TP503) to THROTTLE_PWM (J2 pin 1). THROTTLE (J363 pin 1) rises to about 5 V against ISO_GND. Take it off and it returns to 0 V. <b>The Sevcon must not be connected for this.</b></li>
 </ol>
 
 <h3>5. Driver in, no actuator</h3>
@@ -202,7 +202,7 @@
 <li>Power off. Before plugging the ribbon in, meter it end to end: pin 1 to pin 1, and no shorts between neighbours.</li>
 <li>Plug it into To Logic (J2) on both boards and power on. Read +5V on the Logic board: it should be within about 0.1 V of +5V (TP502).</li>
 <li>From the Teensy, repeat stage 4 with its own outputs and compare SUPPLY_SENSE with VM (TP507) divided by 11.</li>
-<li>Run the throttle PWM at about 36.6 kHz. THROTTLE (J364 pin 1) reads 0.50 V at 10 % duty and 1.44 V at 29 %, against ISO_GND.</li>
+<li>Run the throttle PWM at about 36.6 kHz. THROTTLE (J363 pin 1) reads 0.50 V at 10 % duty and 1.44 V at 29 %, against ISO_GND.</li>
 <li>Ramp the brake PWM in each direction. BRAKE_CS, sampled while PWM is high, reads about 40 mV per amp plus 50 mV; BRAKE_FAULT stays high.</li>
 <li>Open the safety loop. FWD, REV and FS1 open and the brake applies.</li>
 </ol>
