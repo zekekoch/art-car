@@ -31,10 +31,13 @@ As commissioned by Byron (still in the controller): voltage input from an MCP472
 | THROTTLE (J64 pin 1) | the battery's own negative | 51.3 V | |
 | the Sevcon's B− terminal (black braided cable) | the battery's own negative | 0 V | OL |
 | the Sevcon's B− terminal | B− (J64 pin 2) | 0 V | OL |
+| THROTTLE (J64 pin 1) | the Sevcon's B− terminal | 0 V | 89 kΩ |
 
 - B− (J64 pin 2) does not reach the Sevcon's B− terminal, so the first row says nothing about the throttle input.
+- 89 kΩ is the throttle input's resistance only if the wire is on Sevcon pin 19, which has not been checked. A wire on the key switch input (Sevcon pin 1) could also read 0 V with the key off.
+- The volts do not fit together: THROTTLE was at 51.3 V to battery negative, the Sevcon's B− terminal at 0 V to battery negative, and THROTTLE at 0 V to that terminal. The pack's disconnect or BMS may have changed state between readings; not checked.
 - If the black braided cable is on B−, as the photo and the guide suggest, the Sevcon's negative was not joined to the battery's when these were taken.
-- The throttle wire was at pack voltage and the Sevcon's B− terminal was not, so the wire may be on a battery-voltage circuit and not on the throttle input (Sevcon pin 19), which the guide rates for 10 V. The new plug's wires are all black. On 3 December the old plug's throttle wire sat at a steady 0.50 V.
+- The new plug's wires are all black. On 3 December the old plug's throttle wire sat at a steady 0.50 V.
 
 **Leave J64 unplugged from M3** until the wire is traced: 23-way plug out of the Sevcon, ohms from THROTTLE (J64 pin 1) to Sevcon pin 19, and from B− (J64 pin 2) to the Sevcon's B− terminal.
 
