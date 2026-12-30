@@ -1,6 +1,6 @@
-drive-outputs-revA.kicad_pcb: 104 x 75 mm, parts 2005 mm2, parts' share 26 %
-  empty margin: left 4.7, top 2.5, right 3.5, bottom 3.4 mm
-  at 25 % the parts would need 8019 mm2
+drive-outputs-revA.kicad_pcb: 104 x 75 mm, parts 2012 mm2, parts' share 26 %
+  empty margin: left 4.7, top 2.5, right 1.0, bottom 3.4 mm
+  at 25 % the parts would need 8048 mm2
   share inside the parts' extent: 30 %
-  nearest neighbour: median 1.0 mm, widest 4.4 mm
-  WARNING: closer than 1.5 mm: C503-U502 (0.5), D301-R301 (0.5), R508-U502 (0.5), R509-U502 (0.5), R513-U502 (0.5), JP505-TP503 (0.5), C501-R513 (0.5), JP504-R515 (0.6), R517-U502 (0.6), C3-U2 (0.7), C301-JP509 (0.7), R503-R515 (0.8), R516-TP505 (0.8), J2-R1 (0.8), R514-R517 (0.8), C304-U301 (0.8), R513-U501 (0.8), D504-JP507 (0.9), D501-R515 (0.9), D1-D3 (0.9), U305-U306 (1.0), C305-R330 (1.1), TP503-U502 (1.1), C302-PS301 (1.2), R510-U502 (1.2), C501-U501 (1.2), C4-JP508 (1.3), D502-R514 (1.3), C501-R508 (1.3), C6-U3 (1.3), R501-R515 (1.4), R332-U307 (1.4), C4-U1 (1.4), C302-U302 (1.4), JP501-U501 (1.4), R503-R516 (1.4), C332-U307 (1.5), R305-R332 (1.5), D503-R506 (1.5), R333-U301 (1.5)
+  nearest neighbour: median 0.9 mm, widest 4.2 mm
+  WARNING: closer than 1.5 mm: C503-U502 (0.5), D301-R301 (0.5), R508-U502 (0.5), R509-U502 (0.5), R513-U502 (0.5), JP505-TP503 (0.5), C501-R513 (0.5), JP504-R515 (0.6), R517-U502 (0.6), C3-U2 (0.7), C301-JP509 (0.7), R503-R515 (0.8), R516-TP505 (0.8), J2-R1 (0.8), R514-R517 (0.8), C304-U301 (0.8), R513-U501 (0.8), D504-JP507 (0.9), D501-R515 (0.9), D1-D3 (0.9), U305-U306 (1.0), C305-R330 (1.1), TP503-U502 (1.1), C302-PS301 (1.2), R510-U502 (1.2), C501-U501 (1.2), C4-JP508 (1.3), D502-R514 (1.3), C501-R508 (1.3), C6-U3 (1.3), R501-R515 (1.4), J363-R332 (1.4), C4-U1 (1.4), C302-U302 (1.4), JP501-U501 (1.4), R503-R516 (1.4), C332-U307 (1.5), D503-R506 (1.5), R333-U301 (1.5)

@@ -13,7 +13,7 @@
   ["Battery side: contacts, throttle", "#8b1a1a", ["*_A", "*_B", "FS1_RTN", "THR_*", "THROTTLE", "U307_B"]]
  ],
  "names": {
-  "J1": "Power in", "J2": "To Logic", "J533": "To actuator motor", "J363": "Sevcon switches", "J364": "Sevcon throttle",
+  "J1": "Power in", "J2": "To Logic", "J533": "To actuator motor", "J363": "Sevcon signals", "J364": "Sevcon B−",
   "J365": "Spare command", "J366": "Spare contact",
   "D1": "24 V diode", "D2": "12 V diode", "D3": "surge clamp", "D501": "apply diode", "D502": "neutral diode",
   "D503": "override", "D504": "fault", "D301": "battery side up",

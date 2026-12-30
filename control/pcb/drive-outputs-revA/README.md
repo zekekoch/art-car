@@ -1,6 +1,6 @@
 # Drive controller: Outputs board, rev A
 
-**Status:** laid out 28 December 2026 in a cloud session (KiCad 7), and laid out again the same day to the layout rules Zeke set on the Logic board. Not milled. Builds clean on the Mac (KiCad 10, 29 December 2026; see the checks below). Ready to mill after one more Mac build (the 5V SAFE jumper, JP504, has moved 0.05 mm since). Fix the throttle cable's B− wire before connecting the board to the car (Unverified, below).
+**Status:** laid out 28 December 2026 in a cloud session (KiCad 7), and laid out again the same day to the layout rules Zeke set on the Logic board. Not milled. Builds clean on the Mac (KiCad 10, 29 December 2026; see the checks below). On 30 December B− got its own connector, Sevcon B− (J364), and the throttle joined Sevcon signals (J363). Next: a Mac build of that change, then mill.
 
 One of two boards that replace M1 to M5. It holds everything that touches the traction battery or motor current: M3 Sevcon and M5 Brake, the power entry, and the 5 V converter for both boards. The Logic board (M1 Core, M2 Safety, M4 Steering) sits to its left, joined by one 16-wire ribbon. Why two boards, and how the parts were split: `../drive-two-board/README.md`.
 
@@ -15,8 +15,9 @@ References: 3xx parts come from M3 rev B and 5xx from M5 rev B, with the old num
 - **Its own 3.3 V**, from two MCP1700s: U1 for the brake side, U3 for the throttle isolator. Two, because one would have needed another crossing of the board.
 - **Throttle by filtered PWM** (U301 ISO7710F, U307 MCP6002) in place of the MCP4725 breakout.
 - **No CAN parts.** The Sevcon's CAN goes to its own breakout.
-- **Connectors shrink to the wires that leave them:** Sevcon switches (J363) 4 pins, Sevcon throttle (J364) 2 pins, Power in (J1) 4, To actuator motor (J533) 2.
-- **Sevcon switches (J363) has its own pin order**, so that its four tracks run straight to U305 and U306.
+- **Connectors shrink to the wires that leave them:** Sevcon signals (J363) 5 pins, Sevcon B− (J364) 2 pins, Power in (J1) 4, To actuator motor (J533) 2.
+- **B− has its own connector (J364)**, apart from the signals (Zeke, 30 December 2026): it goes to the Sevcon's B− power terminal, not to the 23-way plug. The throttle moved into Sevcon signals (J363) so that no connector has an empty pin.
+- **Sevcon signals (J363) has its own pin order**, so that its four contact tracks run straight to U305 and U306.
 - **Mux and relay-driver channels were reassigned** so the board routes on one side (see below).
 - C303 is an electrolytic, not the 1206 ceramic the placement study had: the LP2950 needs some series resistance in its output capacitor and can oscillate with a ceramic.
 - 1 k resistors in series with BRAKE_FAULT (R516), NEUTRAL (R517) and the spare command (R334).
@@ -30,12 +31,12 @@ Pin 1 is the square pad. Every cable connector is on an edge with its latch side
 | To Logic (J2), left edge | 2 x 8 box header, 3M N2516-6002RB | table below | Logic board's J2, pin 1 to pin 1, 16-wire ribbon |
 | Power in (J1), top edge | Mini-Fit Jr. 2 x 2 (0039281043) | 1 PGND, 2 +24V_IN, 3 PGND, 4 +12V_IN | 24 V and 12 V supplies, each through its own inline fuse, 16 AWG |
 | To actuator motor (J533), top edge | Mini-Fit Jr. 2 x 1 (0039281023) | 1 BRAKE_M+, 2 BRAKE_M− | PA-14P motor, 16 AWG |
-| Sevcon switches (J363), right edge | Molex SL 4 (70543-0003) | 1 REV_A, 2 FS1_A, 3 FS1_RTN, 4 FWD_A | Sevcon switch inputs (`docs/vehicle-facts.md`); FS1_RTN goes through the e-stop to B− |
+| Sevcon signals (J363), right edge | Molex SL 5 (70543-0004) | 1 THROTTLE, 2 REV_A, 3 FS1_A, 4 FS1_RTN, 5 FWD_A | Sevcon pins 19, 11, 3 and 18 for THROTTLE, REV_A, FS1_A and FWD_A (`docs/vehicle-facts.md`). FS1_RTN goes to the e-stop |
 | Spare contact (J366), right edge, optional | Molex SL 2 (70543-0001) | 1 SPARE_A, 2 SPARE_B | nothing yet |
-| Sevcon throttle (J364), right edge | Molex SL 2 (70543-0001) | 1 THROTTLE, 2 ISO_GND | throttle input (Sevcon pin 19) and the Sevcon's B− |
+| Sevcon B− (J364), right edge | Molex SL 2 (70543-0001) | 1 ISO_GND, 2 ISO_GND | pin 1 to the Sevcon's B− power terminal; pin 2 from the e-stop, the other end of FS1_RTN |
 | Spare command (J365), bottom edge | 0.1 in header, 2 pins | 1 SPARE_IN, 2 GND | drives the spare contact, 3.3 or 5 V |
 
-FWD and REV have no return wire: their contacts close to ISO_GND, which reaches the Sevcon's B− through Sevcon throttle (J364 pin 2). **Without that wire FWD and REV do nothing.**
+FWD and REV have no return wire: their contacts close to ISO_GND, which reaches the Sevcon's B− through Sevcon B− (J364 pin 1). **Without that wire FWD, REV, FS1 and the throttle do nothing.** Sevcon B− (J364) and Spare contact (J366) are both 2-pin SL, so label the plugs (`docs/connector-labels.pdf`).
 
 ### To Logic (J2)
 
@@ -71,7 +72,7 @@ One 0.1 in header pin each, on the top side, with room for a 1 x 1 jumper-wire h
 | PGND (TP508) | PGND | black lead for VM and the motor |
 | BRAKE_M+ (TP509), BRAKE_M− (TP510) | motor outputs | meter the motor drive |
 
-The battery side has no test pins: its readings are taken at Sevcon throttle (J364) and Sevcon switches (J363).
+The battery side has no test pins: its readings are taken at Sevcon signals (J363), with the black lead on Sevcon B− (J364).
 
 ## How it works
 
@@ -106,7 +107,7 @@ DIR high makes BRAKE_M+ positive, and that must retract the actuator. If it exte
 
 U304's unused outputs (pins 11, 13, 15) sit on +5V_SAFE because the copper passes them; their inputs are open, so they stay off.
 
-**Throttle.** The Teensy's PWM (about 36.6 kHz, 12 bits) crosses U301. R330 with C330 and R331 with C331 filter it at about 1.6 kHz each, U307 buffers it, R332 feeds the Sevcon. The idle and full-throttle levels measured on the car, 0.50 V and 1.44 V, are 10 % and 29 % duty. U301's F version holds its output low when its input is open or its logic side loses power.
+**Throttle.** The Teensy's PWM (about 36.6 kHz, 12 bits) crosses U301. R330 with C330 and R331 with C331 filter it at about 1.6 kHz each, U307 buffers it, R332 feeds the Sevcon. R332, C306 and R305 sit at the connector pin (J363 pin 1), and ISO_GND's track along the edge passes between R332's pads. The idle and full-throttle levels measured on the car, 0.50 V and 1.44 V, are 10 % and 29 % duty. U301's F version holds its output low when its input is open or its logic side loses power.
 
 ## Grounds and 0 Ω jumpers
 
@@ -131,7 +132,7 @@ ISO_GND is the Sevcon's B−. It joins none of these.
 
 ## Track widths
 
-Each net keeps one width from end to end, so no track changes width anywhere on this board. `../tools/check_tracks.py` checks that, once the Logic board's branch brings it to master.
+Each net keeps one width from end to end, so no track changes width anywhere on this board. `../tools/check_tracks.py` checks that.
 
 | Width | Nets | Why |
 |---|---|---|
@@ -142,11 +143,11 @@ Each net keeps one width from end to end, so no track changes width anywhere on 
 
 ## Sizing
 
-- **Parts:** 2,005 mm² of pad area. At 25 % that asks for 8,019 mm²; 104 x 75 is 7,800 mm² (26 %).
+- **Parts:** 2,012 mm² of pad area. At 25 % that asks for 8,048 mm²; 104 x 75 is 7,800 mm² (26 %).
 - **Height:** 75 mm, to match the Logic board's edge with both J2 headers level.
 - **Width:** the approved placement was 96 mm. The converter, its capacitors and divider, the second regulator and the jumpers added 8 mm.
 - **Blank:** fits a 4 x 5 in blank (101.6 x 127 mm) only with its 104 mm side along the 127 mm side, leaving 11.5 mm a side that way and 13.3 mm the other.
-- `docs/board-fill.txt` lists part outlines closer than 1.5 mm. Two places cause them. The brake logic is squeezed between To Logic (J2) and the driver, and its resistors sit opposite the driver pins they serve. The Sevcon jumpers sit where the tracks they cross are straight. The gap between two parts is 0.5 mm or more everywhere.
+- `docs/board-fill.txt` lists part outlines closer than 1.5 mm. Two places cause most of them. The brake logic is squeezed between To Logic (J2) and the driver, and its resistors sit opposite the driver pins they serve. The Sevcon jumpers sit where the tracks they cross are straight. The gap between two parts is 0.5 mm or more everywhere.
 
 ## Files
 
@@ -164,7 +165,7 @@ Each net keeps one width from end to end, so no track changes width anywhere on 
 | `tools/placement.py`, `tools/routes.txt` | Where the parts go, and the finished tracks. The build lays exactly those tracks |
 | `tools/search_routes.sh`, `tools/tidy_routes.sh` | After moving a part: the first finds a complete routing again, the second straightens it |
 
-Holes: 0.8 mm (2), 0.9 (13), 1.0 (52), 1.1 (8), 1.3 (4), 1.4 (6), 3.2 mounting (4).
+Holes: 0.8 mm (2), 0.9 (13), 1.0 (52), 1.1 (9), 1.3 (4), 1.4 (6), 3.2 mounting (4).
 
 **Parts not in `control/orders/digikey-parts-owned.md`** are in `../drive-two-board/order-digikey.csv`, except the Pololu driver (Zeke has it) and the header pins and socket strips for it.
 
@@ -173,13 +174,16 @@ Holes: 0.8 mm (2), 0.9 (13), 1.0 (52), 1.1 (8), 1.3 (4), 1.4 (6), 3.2 mounting (
 Done here, KiCad 7.0.11:
 
 - DRC: 0 errors, 0 unconnected pads. The 142 entries are 98 library notes and 44 silkscreen warnings; there is no silkscreen on a milled board.
+- `../tools/check_sch_geometry.py`: the sheet's wires make the same connections as the netlist.
 - `tools/check_nets.py`: PASS. Every pin connected, To Logic (J2) as agreed, the jumpers join exactly the nets they should with no loop, and no net on both sides of the isolation gap except through U301, U305, U306 and PS301.
 - Copper on the battery side is 4.0 mm or more from the logic side, measured on the finished tracks. Under PS301 the gap is the space between its own pins 2 and 3.
 - `../tools/check_gaps.py --strict`: 0 gaps. On 29 December 2026 D2, C4 and TP502 moved by 0.4 mm or less to open three.
 - The tracks come out the same whatever order KiCad lists a footprint's pads in, tested with four other orders.
 - Every track runs horizontally, vertically or at 45°, with rounded corners, and no net changes width (`../tools/check_tracks.py`: 0 faults, 0 changes).
 
-On the Mac (KiCad 10), 29 December 2026: ERC 0 violations, 0 unrouted, 0 unconnected, 0 schematic parity issues, 0 mill gaps. The DRC's 78 entries, none of them about copper:
+The change of 30 December (J363, J364, J366, R332, C306, R305 and the battery side's tracks) has been checked on KiCad 7 only.
+
+On the Mac (KiCad 10), 29 December 2026, before that change: ERC 0 violations, 0 unrouted, 0 unconnected, 0 schematic parity issues, 0 mill gaps. The DRC's 78 entries, none of them about copper:
 
 - 68 `lib_footprint_mismatch`: the build changes the library's parts on purpose (square surface-mount pads, reference text off the silkscreen).
 - 9 `silk_over_copper`: there is no silkscreen on a milled board.
@@ -193,7 +197,7 @@ The steps, with the expected reading at each point, are on the site page: [plan/
 
 ## Unverified
 
-- **Throttle input resistance** (Sevcon pin 19 to B−): 89 kΩ, measured on 30 December 2026 with the controller unpowered (`docs/vehicle-facts.md`, Throttle input). Behind R332 (330 Ω) it loses 0.4 % of the signal, so the throttle parts stay as drawn. Not measured with the key on. **Before connecting this board:** the cable's B− wire does not reach the Sevcon yet; fix that first.
+- **Throttle input resistance** (Sevcon pin 19 to B−): 89 kΩ, measured on 30 December 2026 with the controller unpowered (`docs/vehicle-facts.md`, Throttle input). Behind R332 (330 Ω) it loses 0.4 % of the signal, so the throttle parts stay as drawn. Not measured with the key on.
 - **Throttle filter values.** R330 to R332 and C330, C331, C306 are first guesses. U307's stability with C306 (0.1 µF) behind R332 (330 Ω) has not been measured.
 - **R507**, until the PA-14P's stall current is measured.
 - **1.4 mm tracks at stall current**, as on M5.

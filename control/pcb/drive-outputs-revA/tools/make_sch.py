@@ -199,7 +199,7 @@ FP_TO220 = LIB + ":TO-220-2_Milled"
 FP_SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 FP_SOIC16 = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 FP_MH = "MountingHole:MountingHole_3.2mm_M3"
-ISO = "ISO_GND"                    # battery side 0 V: it is B1-, reached through Sevcon throttle (J364 pin 2)
+ISO = "ISO_GND"                    # battery side 0 V: it is B1-, reached through Sevcon B- (J364 pin 1)
 DIV = 292.1                        # the isolation line on the sheet
 
 def flag(net, x, y):
@@ -399,7 +399,7 @@ B.two("C303", "Device:C_Polarized", "10u 50V", LIB + ":CP_D5_P2_Milled", "ISO_5V
 B.R("R301", "680", "ISO_9V", "PWR_LED", Note="About 10 mA: the converter's minimum load")
 B.two("D301", "Device:LED", "green", FP_LED, ISO, "PWR_LED", rot=0, Note="Isolated supply is up")
 B.C("C305", "0.1u", "ISO_5V", ISO, Note="U301 side 2")
-B.heading("Throttle: 36 kHz PWM, two RC stages of about 1.6 kHz, buffer. Values are placeholders until Sevcon pin 19 is measured")
+B.heading("Throttle: 36 kHz PWM, two RC stages of about 1.6 kHz, buffer. Sevcon pin 19 reads 89 k to B-")
 B.R("R330", "10k", "THR_RAW", "THR_F1")
 B.C("C330", "0.01u", "THR_F1", ISO, Note="C0G")
 B.R("R331", "100k", "THR_F1", "THR_F2")
@@ -410,9 +410,9 @@ B.C("C306", "0.1u", "THROTTLE", ISO)
 B.R("R305", "100k", "THROTTLE", ISO, Note="0 V whenever the isolated side has no power")
 
 SL = LIB + ":SL_1x%02d_Milled"
-conn("J363", "Sevcon switches", SL % 4, 533.4, 53.34, ["REV_A", "FS1_A", "FS1_RTN", "FWD_A"], MPN="Molex 70543-0003")
+conn("J363", "Sevcon signals", SL % 5, 533.4, 53.34, ["THROTTLE", "REV_A", "FS1_A", "FS1_RTN", "FWD_A"], MPN="Molex 70543-0004")
 conn("J366", "Spare contact (optional)", SL % 2, 533.4, 83.82, ["SPARE_A", "SPARE_B"], MPN="Molex 70543-0001")
-conn("J364", "Sevcon throttle", SL % 2, 533.4, 114.3, ["THROTTLE", ISO], MPN="Molex 70543-0001")
+conn("J364", "Sevcon B-", SL % 2, 533.4, 114.3, [ISO, ISO], MPN="Molex 70543-0001", Note="1 to the B- power terminal, 2 from the e-stop")
 
 # ---- test pins, power flags, holes ----------------------------------------------------------
 TPS = [("TP501", "GND"), ("TP502", "+5V"), ("TP503", "+3V3"), ("TP505", "APPLY"), ("TP506", "NEUTRAL"),
@@ -431,9 +431,9 @@ items.append(["polyline", ["pts", ["xy", DIV, 25.4], ["xy", DIV, 360.68]], ["str
 text("LOGIC AND MOTOR SIDE: GND, PGND", 180.34, 20.32, 2)
 text("BATTERY SIDE: ISO_GND = B1- (traction battery negative)", DIV + 5.08, 20.32, 2)
 text("Only U301, U305, U306 and PS301 cross the line.\n"
-     "Sevcon switches (J363): 1 REV, Sevcon pin 11. 2 FS1, Sevcon pin 3. 3 FS1 return, to e-stop pole 1 and then B1-. 4 FWD, Sevcon pin 18.\n"
-     "Sevcon throttle (J364): 1 throttle, Sevcon pin 19. 2 B1-.\n"
-     "FWD and REV contacts return to ISO_GND on the board; FS1 returns only through the e-stop.", DIV + 5.08, 238.76)
+     "Sevcon signals (J363): 1 throttle, Sevcon pin 19. 2 REV, Sevcon pin 11. 3 FS1, Sevcon pin 3. 4 FS1 return, to e-stop pole 1. 5 FWD, Sevcon pin 18.\n"
+     "Sevcon B- (J364): 1 to the Sevcon's B- power terminal. 2 from e-stop pole 1, the other end of the FS1 return.\n"
+     "FWD and REV contacts return to ISO_GND on the board; FS1 returns only through the e-stop, to J364 pin 2.", DIV + 5.08, 238.76)
 text("Brake: U501 select low, the Teensy drives PWM and DIR. Select high (APPLY or NEUTRAL from Safety): PWM is held on and DIR\n"
      "follows NEUTRAL. DIR high makes J533 pin 1 positive, so wire the actuator so that pin 1 positive RETRACTS (brake off).\n"
      "APPLY alone then extends (brake on) at the current limit set by R507: limit = (VREF - 0.05 V) / 0.04.\n"

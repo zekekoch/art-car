@@ -264,9 +264,9 @@ head(SY, "Sevcon switches")
 GX = 1290                                   # the isolation gap
 term(LX, SY + 40, "L", "J2.10", "+5V_SAFE", "Safety", note="gone when Safety trips: every contact opens")
 wire((LX, SY + 40), (900, SY + 40)); netlabel(440, SY + 32, "+5V_SAFE"); cap_g(620, SY + 40, 30, "C310 0.1\u00b5F"); marker(780, SY + 40, 10)
-rows = (("FWD", "J2.15", 7, 10, "R320", "U305", "3", "4", "6", "5", "FWD_A", "J363.4", "ISO_GND", None),
-        ("FS1", "J2.13", 5, 12, "R322", "U305", "1", "2", "8", "7", "FS1_A", "J363.2", "FS1_RTN", "J363.3"),
-        ("REV", "J2.11", 3, 14, "R321", "U306", "3", "4", "5", "6", "REV_A", "J363.1", "ISO_GND", None),
+rows = (("FWD", "J2.15", 7, 10, "R320", "U305", "3", "4", "6", "5", "FWD_A", "J363.5", "ISO_GND", None),
+        ("FS1", "J2.13", 5, 12, "R322", "U305", "1", "2", "8", "7", "FS1_A", "J363.3", "FS1_RTN", "J363.4"),
+        ("REV", "J2.11", 3, 14, "R321", "U306", "3", "4", "5", "6", "REV_A", "J363.2", "ISO_GND", None),
         ("SPARE", "J365.1", 1, 16, "R323", "U306", "1", "2", "8", "7", "SPARE_A", "J366.1", "SPARE_B", "J366.2"))
 S0 = SY + 130
 box(560, S0 - 40, 760, S0 + 3 * 95 + 60); text(660, S0 - 20, "U304 ULN2003", 14, INK, "middle", "bold"); text(660, S0 - 5, "pulls each output low", 11, GREY, "middle")
@@ -316,7 +316,10 @@ text(1300, y - 46, "MCP6002, follower (C332 0.1\u00b5F); its spare half is parke
 bwire((1400, y - 5), (1440, y - 5)); dot(1412, y - 5); bwire((1412, y - 5), (1412, y + 45), (1318, y + 45), (1318, y + 18), (1330, y + 18))
 res(1435, y - 5, 1495, y - 5, "R332 330"); bwire((1495, y - 5), (RX, y - 5)); dot(1515, y - 5); res(1515, y - 5, 1515, y + 60, "R305 100k"); iso(1515, y + 60)
 dot(1620, y - 5); cap(1620, y - 5, y + 45, ""); iso(1620, y + 45); text(1632, y + 38, "C306 0.1\u00b5F", 13)
-term(RX, y - 5, "R", "J364.1", "THROTTLE", "Sevcon throttle input", note="J364.2 is ISO_GND: Sevcon B\u2212"); marker(955, y - 42, 12)
+term(RX, y - 5, "R", "J363.1", "THROTTLE", "Sevcon throttle input"); marker(955, y - 42, 12)
+BY = y + 225
+line(RX, BY, RX, BY + 40, 2, BAT); line(RX - 40, BY + 20, RX, BY + 20, 2, BAT); iso(RX - 40, BY + 20)
+term(RX, BY, "R", "J364.1", "ISO_GND", "Sevcon B\u2212 power terminal"); term(RX, BY + 40, "R", "J364.2", "ISO_GND", "e-stop, other end of FS1_RTN")
 z = y + 180
 pwr(420, z, "+5V"); wire((420, z), (640, z)); cap_g(500, z, 40, "C301 4.7\u00b5F")
 box(640, z - 40, 860, z + 50); text(750, z - 10, "PS301 NME0509SC", 14, INK, "middle", "bold"); text(750, z + 8, "isolated 5 V to 9 V converter", 11, GREY, "middle")

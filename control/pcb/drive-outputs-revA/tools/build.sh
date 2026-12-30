@@ -42,6 +42,8 @@ else
   echo "kicad-cli $("$CLI" version) cannot read this schematic: no ERC, no schematic PDF; the netlist comes from make_sch.py" >&2
   python3 "$G/make_sch.py" "$P" --netlist
 fi
+# wires that touch by accident on the sheet: only KiCad 8 and up joins them, so look for them here too
+python3 "$G/../../tools/check_sch_geometry.py" "$P"
 python3 "$G/make_bom.py" docs/netlist.net docs/bom.csv
 python3 "$G/check_nets.py" "$P" >/dev/null || echo "check_nets.py found problems: see docs/net-check.txt" >&2
 [ "$1" = "--sch" ] && exit 0
