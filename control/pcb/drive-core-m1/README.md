@@ -2,7 +2,7 @@
 
 Module 1 of 5 for the Loha Dragon drive controller: the Teensy 4.1, its power, the CAN link to the control box and the one-way serial link to the lights board. The other modules plug into it through J10 to J15.
 
-**Status:** schematic and board laid out in KiCad 10.0.8; the board is milled, soldered and tested. U4, the CAN transceiver, was fitted on 4 December 2026 and is not yet tested (Bench test: CAN, below). ERC: 0 errors, 1 warning (the 2N3904 symbol differs from the copy in the installed library). DRC with schematic parity: 0 violations, 0 unconnected, 0 parity issues. The reports are in `docs/`.
+**Status:** schematic and board laid out in KiCad 10.0.8; the board is milled, soldered and tested. U4, the CAN transceiver, was fitted on 4 December 2026 and removed untested on 30 December 2026, when it shorted the main +3V3 (Test log); U4 is now empty (Bench test: CAN, below). ERC: 0 errors, 1 warning (the 2N3904 symbol differs from the copy in the installed library). DRC with schematic parity: 0 violations, 0 unconnected, 0 parity issues. The reports are in `docs/`.
 
 ## Files
 
@@ -127,6 +127,8 @@ Later, on the car, the same transceiver is how the Teensy will read the Sevcon. 
 
 Newest first. A result without a reading was reported as a pass and not written down at the time.
 
+- **30 December 2026, main +3V3 shorted by U4; U4 removed.** The Teensy would not start on M1, even on USB with the main battery off, but booted on USB off the board. Main +3V3 read 0.8 Ω to GND; +3V3_SENS read OL. Removing U4 (SN65HVD230) cleared the short, so U4 is now empty and CAN is untested. That U4 died in the 12 December reversed-U1 event is a guess, not measured. Before the Teensy went back in, with M5 connected: BRAKE_FAULT 3.3 V, BRAKE_POT 0 V, BRAKE_CS 0.04 V (Zeke, through the project chat).
+- **30 December 2026, U3 fitted (MCP1700-3302E/TO).** The first new one ran hot and read 1.5 V on +3V3_SENS against the Teensy's GND, with 9.7 Ω from GND to +3V3_SENS and nothing plugged in, so that part was taken as faulty and replaced. With the second one, +3V3_SENS read about 5 kΩ to GND (climbing, as C4 charged) and 3.3 V with M1 alone, then 3.3 V at M5's +3V3_SENS (TP3) with M5 connected (Zeke, reported through the project chat; whether M5's pot was plugged in was not said).
 - **16 December 2026, +5V shorted; found and fixed.** M1 made no 5 V: VM 11.84 V at To Brake power (J15), U2 pin 1 11.8 V, pin 3 0 V, and +5V to GND read 1.7 Ω with power off. With M1 alone on 12 V the bench supply sat at 5.8 V in its 200 mA limit. Fed 1 V at 1 A into +5V, Q1 warmed first: a hairline copper bridge joined the +5V track to Q1. Cleared. Then U3 warmed, and was replaced. On 14 December the same board had read +5V 4.98 V and +3V3_SENS 3.328 V with no Teensy, so the fault arose between 14 and 16 December. After the fix: +5V 5 V, Q1 and U3 cool. The replacement U3 was an LP2950ACZ-5.0 from the next bin, not an MCP1700-3302E, and put 4.41 V on +3V3_SENS (Errata); it was removed, and U3 is empty until MCP1700-3302E/TO arrive (Zeke ordering, 16 December 2026). Teensy out throughout.
 - **3 December 2026, as the host for M3's bench test.** The first I2C scan found nothing and SDA read 0.3 Ω to GND at J11 pins 1 and 2 (GND and SDA). Cause: the solder on the lower pad of the 4-pitch GND link (14.2, 52.0) had bridged to the SDA track. Cleared; the scan then found M3's MCP4725 at 0x60. M1 went on to drive FS1, REV, FWD and the heartbeat through M3's and M2's tests (`../drive-sevcon-m3-revB/README.md`, Bench test).
 - **2 December 2026.** Board built and tested; passed, as reported. Wired to M2 on the bench the same day (photo on `plan/control/m2-safety.html`).
@@ -137,7 +139,7 @@ Newest first. A result without a reading was reported as a pass and not written 
 
 The rev A board as built differs from the drawing, or needs care, in these ways:
 
-- **U3 is empty** (16 December 2026). An LP2950ACZ-5.0 fitted in its place by mistake read 4.41 V on +3V3_SENS: same TO-92 package, but its pins are OUT, GND, IN against the MCP1700's GND, IN, OUT, so in this footprint its ground pin sits on +5V. Until an MCP1700-3302E/TO is fitted, +3V3_SENS is undriven: keep the Teensy, M4 and M5's pot off, or feed J13 pin 7 from a 3.3 V bench supply. Check the marking (1700, 3302) before soldering.
+- **U3 was empty from 16 to 30 December 2026.** An LP2950ACZ-5.0 fitted in its place by mistake read 4.41 V on +3V3_SENS: same TO-92 package, but its pins are OUT, GND, IN against the MCP1700's GND, IN, OUT, so in this footprint its ground pin sits on +5V. An MCP1700-3302E/TO has been fitted since 30 December (Test log). Check the marking (1700, 3302) before soldering one.
 - **A hairline copper bridge from +5V to Q1** shorted the 5 V rail (16 December 2026), cleared by hand. Look at the +5V track beside Q1 on any board milled from these files.
 - **Link pads close to other nets.** One bridged to SDA (above). The other tight ones are listed under Board, Wire links.
 - **The mill leaves copper between Teensy socket pins** unless the isolation cut is widened (25 November 2026). Check 3.3 V to GND before fitting the Teensy.
