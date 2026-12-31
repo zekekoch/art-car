@@ -35,6 +35,7 @@ What is on the bench and the preferences that follow from it. This is the checke
 - **Test points** are single 0.1 in header pins, capped after testing with a 1 x 1 jumper-wire (Dupont-style) housing so nothing can short one in service (Zeke, 15 December 2026). Molex SL housings are too large for this. Keystone test loops are not on hand. Header pins, socket strips and jumper wires are in stock; more header pins are to be ordered. Not yet tried: whether an empty 1 x 1 housing grips a pin without a crimp contact in it; a cut-off jumper-wire end does.
 - **0 Ω jumpers on hand:** 2512, 2010 and 1210, 250 of each. M5 rev B uses two 2512 in place of wire links.
 - **A soldered-in module does not come out of FR-1 in one piece.** M5 rev A's traces lifted while the Pololu driver was being desoldered (Zeke, 15 December 2026). Put modules on socket strips.
+- **Surface-mount pads lift during rework too.** Three U1 pads (SOIC-14) came off M4 while its chip was being replaced, and were repaired with wire (Zeke, 31 December 2026: "the hand milled boards are a lot more fragile").
 - **Programmer:** USBtinyISP, driven by the `avrdude` that ships with Arduino.
 - **3D printer:** Bambu Lab, for scale models.
 - **Labels:** DYMO LabelWriter 450 DUO; designs in `control/orders/labels/`.

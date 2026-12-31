@@ -32,7 +32,7 @@
 <p class="lede">The interface between the Teensy and the CL86T stepper driver that turns the steering. Step, direction and enable go out; alarm and in-position come back; the wheel-angle pot is filtered on its way to the Teensy.</p>
 
 <h2>What it does</h2>
-<p>The CL86T's inputs are optocouplers that want 5 V and several milliamps; a Teensy pin is 3.3 V. M4's buffer chip does the conversion, and its pull-ups make sure a Teensy that is resetting sends no steps while the driver keeps holding the wheels. The driver's two status outputs and the angle pot are cleaned up and fed back.</p><p><b>Status:</b> milled and populated, 4 December 2026; the unpowered checks passed, the powered bench test is still to do. 70 × 58 mm with five wire links. Bench test: <a href="../../control/pcb/drive-steering-m4/docs/m4_bench_test/m4_bench_test.ino">m4_bench_test.ino</a>.</p>
+<p>The CL86T's inputs are optocouplers that want 5 V and several milliamps; a Teensy pin is 3.3 V. M4's buffer chip does the conversion, and its pull-ups make sure a Teensy that is resetting sends no steps while the driver keeps holding the wheels. The driver's two status outputs and the angle pot are cleaned up and fed back.</p><p><b>Status:</b> bench-tested alone, 31 December 2026; next is the CL86T driver. The two LEDs are fitted the other way round from the drawing: alarm (D1) green, in-position (D2) red. 70 × 58 mm with five wire links. Bench test: <a href="../../control/pcb/drive-steering-m4/docs/m4_bench_test/m4_bench_test.ino">m4_bench_test.ino</a>.</p>
 
 <h2>The circuit, stage by stage</h2>
 <figure>
@@ -90,13 +90,13 @@
 </table></div>
 
 <h2>Testing this board alone</h2>
-<p>Needs: M1 (or a Teensy and 5 V), the CL86T with its motor, a meter. Set driver switch 8 on for the in-position output.</p>
+<p>The first three steps need M1, a meter and M1's bench sketch; the rest need the CL86T with its motor. Full steps are in the <a href="https://github.com/zekekoch/art-car/tree/master/control/pcb/drive-steering-m4#bench-test">README, under Bench test</a>.</p>
 <ol>
-<li><b>Driver unplugged.</b> Power from M1. Each of the three outputs reads 5 V through a 1 k test resistor to 5 V; both LEDs off.</li>
-<li><b>Teensy held in reset.</b> Outputs unchanged.</li>
-<li><b>Driver connected.</b> The motor holds. Send steps: it turns. The green LED follows in-position.</li>
-<li><b>Fault.</b> Hold the shaft until the driver faults: red LED on, ALARM reads low at the Teensy.</li>
-<li><b>Pot.</b> Turn the angle pot end to end; the reading moves smoothly. Pull the wiper wire: the reading falls to near 0.</li>
+<li><b>Driver unplugged.</b> Power from M1. Each of the three outputs switches between near 0 V and about 5 V from the Teensy; both LEDs off; the report shows ALARM and INPOS at 1.</li>
+<li><b>Teensy held in reset.</b> All three outputs go to about 5 V, so no steps are sent.</li>
+<li><b>Pot.</b> Turn the angle pot end to end; the reading moves smoothly. Unplug it: the reading falls to near 0.</li>
+<li><b>Driver connected.</b> Load the M4 sketch first; M1's holds the outputs on at startup. The motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.</li>
+<li><b>Fault.</b> Hold the shaft until the driver faults and record which way the alarm LED (D1) and ALARM change (see Not yet verified).</li>
 </ol>
 
 <h2>Firmware</h2>
@@ -104,7 +104,7 @@
 
 <h2>Not yet verified</h2>
 <ul>
-<li>Which state the alarm output rests in. The design assumes it pulls low on a fault; if so a broken alarm wire reads as “no fault”. Check whether the tuning software can invert it.</li><li>Whether in-position pulls low when in position or when moving. The green LED will show it.</li><li>Where the angle pot mounts on the worm output shaft.</li><li>No board layout.</li>
+<li>Which state the alarm output rests in. The design assumes it pulls low on a fault; if so a broken alarm wire reads as “no fault”. Check whether the tuning software can invert it.</li><li>Whether in-position pulls low when in position or when moving. The in-position LED (D2) will show it.</li><li>Where the angle pot mounts on the worm output shaft.</li>
 </ul>
 
 <footer class="src"><a href="m3-sevcon.html">← M3 Sevcon</a> · <a href="../control.html">All modules</a> · <a href="m5-brake.html">M5 Brake →</a></footer>

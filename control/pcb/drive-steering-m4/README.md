@@ -2,7 +2,7 @@
 
 Module 4 of 5 for the Loha Dragon drive controller. It sits between the Teensy on M1 Core and the CL86T steering driver: step, direction and enable go out, alarm and in-position come back, and the steering angle pot is filtered on its way to the Teensy.
 
-**Status:** populated, 4 December 2026; the unpowered checks passed, the powered bench test is still to do (Test log). Milled 4 December 2026; one bridge beside R10 cut by hand (Errata). Laid out 3 December 2026: ERC 0 violations, DRC 0 violations, 0 unconnected, 0 schematic parity issues (KiCad 10.0.8). Bench sketch: `docs/m4_bench_test/m4_bench_test.ino`.
+**Status:** bench-tested alone, 31 December 2026: steps 1 to 4 passed after U1 was replaced (Test log). Next is step 5, at the driver. Populated 4 December 2026. Milled 4 December 2026; one bridge beside R10 cut by hand (Errata). Laid out 3 December 2026: ERC 0 violations, DRC 0 violations, 0 unconnected, 0 schematic parity issues (KiCad 10.0.8). Bench sketch: `docs/m4_bench_test/m4_bench_test.ino`.
 
 M4 and M5 Brake stay separate boards (decision of 3 December 2026 in `project.html`).
 
@@ -46,6 +46,8 @@ All three are Molex SL vertical headers, 2.54 mm pitch, signals only. Pin 1 is t
 | From Core (J20) | 2 x Molex 70543-0004 | STEP, DIR, ENA, ALARM, INPOS, +5V, GND, +3V3, STEER_POT, +3V3_SENS |
 | To CL86T (J3) | Molex 70543-0006 | +5V_DRV, STEP_N, DIR_N, ENA_N, ALARM_IN, INPOS_IN, GND |
 | To angle pot (J4) | Molex 70543-0002 | +3V3_SENS, POT_WIPER, GND |
+
+**Check which leg of the pot is the wiper before wiring it.** On the blue 10 k pot used on the bench the wiper is the rear leg, marked 2, not the middle one (31 December 2026). With the middle leg on POT_WIPER, turning the knob to one end shorted +3V3_SENS to GND. At the plug, +3V3_SENS to GND must stay at the pot's full resistance over the whole turn.
 
 Core's J12 pin 8 is its net `+3V3_B`, the Teensy's second 3V3 pin; here it is `+3V3`.
 
@@ -114,19 +116,24 @@ Checked against `control/orders/digikey-parts-owned.md` on 3 December 2026.
 Steps 1 to 4 need neither the driver nor the motor. Steps 5 to 7 are at the car.
 
 1. **Unpowered, with a meter.** No short between +5V, +3V3, +3V3_SENS and GND (From Core, J20 pins 6, 8, 10 and 7). +3V3_SENS (J20 pin 10) is open to both POT_WIPER (To angle pot, J4 pin 2) and STEER_POT (J20 pin 9): this checks the cut beside R10 (Errata). Each wire link, L1 to L5, reads continuous end to end.
-2. **Power from M1 with the driver unplugged.** +5V_DRV (To CL86T, J3 pin 1) reads 5 V, which proves F1. STEP_N, DIR_N and ENA_N (J3 pins 2 to 4) each read 5 V through a 1 k test resistor to 5 V. Both LEDs are off.
-3. **Hold the Teensy in reset:** outputs unchanged.
-4. **Stand in for the driver and the pot.**
-   - Outputs: with the Teensy pins floating or set as inputs, ground STEP, DIR and ENA in turn (J20 pins 1 to 3, to GND on J20 pin 7). The matching output (J3 pins 2 to 4) drops to near 0 V.
-   - Alarm: short ALARM_IN (J3 pin 5) to GND (J3 pin 7). The alarm LED (D1) lights and ALARM (J20 pin 4) falls from 3.3 V to near 0 V.
-   - In-position: short INPOS_IN (J3 pin 6) to GND (J3 pin 7). The in-position LED (D2) lights and INPOS (J20 pin 5) falls the same way.
-   - Angle pot: put any pot on To angle pot (J4). STEER_POT (J20 pin 9) follows the wiper, and reads 0 V with the pot unplugged.
-   - Optional, with a scope: have the Teensy toggle STEP and look for clean pulses on STEP_N (J3 pin 2), the 1 k to 5 V still fitted.
+
+Steps 2 to 4 use M1's bench sketch (`../drive-core-m1/docs/m1_bench_test`), so nothing needs flashing. It drives STEP, DIR and ENA (keys `s`, `d`, `e`; `0` for all low) and prints ALARM, INPOS and STEER_POT twice a second. Only M4 is plugged into M1. M1's U4 (CAN) is not needed.
+
+2. **Power from M1 with the driver unplugged.** +5V_DRV (To CL86T, J3 pin 1) reads 5 V, which proves F1. +3V3_SENS (To angle pot, J4 pin 1) reads 3.3 V. Both LEDs are off. The report shows ALARM=1 and INPOS=1: the sketch has the Teensy's pull-downs on, so 1 can only come from M4's pull-ups, and 0 on both means M4 is unplugged or the cable halves are swapped.
+   - Outputs: after `0`, STEP_N, DIR_N and ENA_N (J3 pins 2 to 4) read near 0 V. `s`, `d` and `e` each raise their own pin to about 5 V; U1 drives both ways, so no pull-up resistor is needed.
+   - Load: after `0`, 1 k from +5V_DRV (J3 pin 1) to each of J3 pins 2 to 4 leaves that pin under 0.5 V.
+   - **Do not ground STEP, DIR or ENA (J20 pins 1 to 3) while a sketch is running.** Both bench sketches drive those pins, so that shorts a Teensy output.
+3. **Hold the Teensy in reset.** After `0`, unplug USB and press the Teensy's button briefly (about 15 s wipes the sketch). STEP_N, DIR_N and ENA_N (J3 pins 2 to 4) all go to about 5 V, held there by R1 to R3. Cycle the power to restart the sketch.
+4. **Stand in for the driver and the pot.** Never jumper +5V_DRV (J3 pin 1) to ALARM_IN or INPOS_IN (J3 pins 5 and 6): it puts 5 V toward the Teensy.
+   - Alarm: short ALARM_IN (J3 pin 5) to GND (J3 pin 7). The alarm LED (D1) lights and the report shows ALARM=0.
+   - In-position: short INPOS_IN (J3 pin 6) to GND (J3 pin 7). The in-position LED (D2) lights and the report shows INPOS=0.
+   - Angle pot: put any pot from 1 k to 100 k on To angle pot (J4). STEER_POT follows the wiper from 0 to 3.3 V, and reads near 0 V with the pot unplugged.
+   - Optional, with a scope: load the M4 sketch and look for clean pulses on STEP_N (J3 pin 2).
 5. Before connecting the driver: check its 5V / 24V selector is on 5V, SW6 on Close and SW8 on (see Driver settings).
-6. Connect the driver: the motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.
+6. Load `m4_bench_test.ino` before the driver is connected: M1's bench sketch holds STEP, DIR and ENA on at startup. Connect the driver: the motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.
 7. **Alarm polarity.** With the driver powered and holding, note the alarm LED (D1) and read ALARM at the Teensy. Then hold the shaft or pull a motor phase until the driver faults (its own red LED blinks a code; 7 blinks is a following error) and read both again. Record which state is healthy in the Test log, then set the firmware polarity and D1's colour to match (below).
 
-`docs/m4_bench_test/m4_bench_test.ino` runs on M1's Teensy with M1's Steering connector (J12) plugged into From Core (J20) and M1 powered from its Power in (J1); USB alone leaves +5V off. Open the Serial Monitor and type `?`. It sets STEP, DIR and ENA to static levels for the meter checks of steps 2 and 3 (`1`, `2`, `3`), sends single slow pulses (`p`), makes ramped moves that never pass a soft limit (one gearbox output turn each side of zero by default), and prints every change of ALARM and INPOS as it happens, stopping the steps if ALARM changes. It is for steps 2, 3, 6 and 7. Written 4 December 2026 and checked for syntax on a laptop compiler only; not yet built with Teensyduino or run.
+`docs/m4_bench_test/m4_bench_test.ino` runs on M1's Teensy with M1's Steering connector (J12) plugged into From Core (J20) and M1 powered from its Power in (J1); USB alone leaves +5V off. Open the Serial Monitor and type `?`. It sets STEP, DIR and ENA to static levels for the meter checks of steps 2 and 3 (`1`, `2`, `3`), sends single slow pulses (`p`), makes ramped moves that never pass a soft limit (one gearbox output turn each side of zero by default), and prints every change of ALARM and INPOS as it happens, stopping the steps if ALARM changes. It is for steps 6 and 7; steps 2 to 4 use M1's bench sketch. Written 4 December 2026 and checked for syntax on a laptop compiler only; not yet built with Teensyduino or run.
 
 ## Not yet known
 
@@ -139,10 +146,15 @@ Newest first. A result reported without a reading is recorded as "passed, as rep
 
 | Date | Test | Result |
 |---|---|---|
+| 31 December 2026 | Bench test steps 2 to 4, with the new U1, M1 on 24 V and only M4 plugged in | **Passed** (Zeke). SENSE_24V 23.9 V, SENSE_12V 0.1 V, ALARM=1, INPOS=1. +5V_DRV 4.946 V, +3V3_SENS 3.298 V, both LEDs off. STEP_N, DIR_N, ENA_N 0 V low and 4.947 V high; about 0 V low with 1 k to +5V_DRV. ALARM_IN to GND: ALARM=0; INPOS_IN to GND: INPOS=0; each lights its LED, but the colours are swapped (Errata). STEER_POT 0 to 3.3 V, smooth, on a 10 k pot, and 0 with it unplugged. Teensy in reset: all three outputs about 5 V. |
+| 31 December 2026 | Checks on the replaced U1, unpowered | Every leg continuous to its connector pin, as reported. To GND with M4 unplugged: +5V_DRV OL, STEP_N 9 MΩ, DIR_N 4.8 MΩ, ENA_N 400 kΩ. +5V_DRV to GND 643 Ω with M4 on M1. Three U1 pads lifted during the swap and were repaired with wire (which three was not said). |
+| 31 December 2026 | Pre-power checks before step 2, M4 unplugged from M1 | **U1 (74AHCT125) found blown.** At To CL86T (J3): STEP_N (pin 2) to GND 1.4 Ω, +5V_DRV (pin 1) to GND 66.4 Ω, STEP_N to +5V_DRV 67.3 Ω. With only U1 pin 3 lifted, the leg still read 1.4 Ω to GND and the track read OL, so the short is inside the chip. +5V_DRV to GND stayed 66.5 Ω. M1 alone read 1.58 kΩ from +5V to GND. U1 was the right way round. Cause not known. U1 replaced the same day (Zeke). |
 | 4 December 2026 | Bench test step 1, unpowered: no short between the supplies and GND, the cut beside R10 open, wire links L1 to L5 continuous | Passed, as reported (Zeke). Board populated the same day. Steps 2 to 7 not yet done. |
 
 ## Errata
 
+- **D1 and D2 are fitted in each other's place (31 December 2026).** On the built board the alarm LED (D1) is green and the in-position LED (D2) is red; the drawings say the reverse. Harmless, and green is the right colour for D1 if the alarm output conducts while the driver is healthy (Not yet known). Leave them until step 7 settles that.
+- **Three U1 pads are repaired with wire (31 December 2026).** They lifted when U1 was replaced. Take care reworking U1 again.
 - **Hairline bridge beside R10, cut by hand (Zeke, 4 December 2026).** The mill left a sliver of copper between an R10 pad and the +3V3_SENS track that passes it. Zeke cut it with a knife. Bantam's preview shows it before cutting: a small wing on the pad and a bump on the track, pointing at each other. The gap there runs from 0.93 mm at R10's POT_WIPER pad to 1.02 mm at its STEER_POT pad, so it crosses 1.00 mm, twice Bantam's 0.50 mm trace clearance, and the end mill cuts a little narrower than Bantam assumes (`docs/bench.md`). That this is the cause is a guess from this one bridge: M1, M2 and M3 rev B have 33 to 75 gaps of this width each and no other is known to have bridged.
 - **Looking for the cause.** A first guess was the width of the gap, about twice Bantam's 0.50 mm trace clearance; the board has 32 gaps between two nets of 0.90 to 1.20 mm, far too many for that to be it.
 
