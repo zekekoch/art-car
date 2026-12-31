@@ -2,7 +2,7 @@
 
 Module 4 of 5 for the Loha Dragon drive controller. It sits between the Teensy on M1 Core and the CL86T steering driver: step, direction and enable go out, alarm and in-position come back, and the steering angle pot is filtered on its way to the Teensy.
 
-**Status:** populated, 4 December 2026; the unpowered checks passed, the powered bench test is still to do (Test log). Milled 4 December 2026; one bridge beside R10 cut by hand (Errata). Laid out 3 December 2026: ERC 0 violations, DRC 0 violations, 0 unconnected, 0 schematic parity issues (KiCad 10.0.8). Bench sketch: `docs/m4_bench_test/m4_bench_test.ino`.
+**Status:** bench-tested alone, 31 December 2026: steps 1 to 4 passed after U1 was replaced (Test log). Next is step 5, at the driver. Populated 4 December 2026. Milled 4 December 2026; one bridge beside R10 cut by hand (Errata). Laid out 3 December 2026: ERC 0 violations, DRC 0 violations, 0 unconnected, 0 schematic parity issues (KiCad 10.0.8). Bench sketch: `docs/m4_bench_test/m4_bench_test.ino`.
 
 M4 and M5 Brake stay separate boards (decision of 3 December 2026 in `project.html`).
 
@@ -46,6 +46,8 @@ All three are Molex SL vertical headers, 2.54 mm pitch, signals only. Pin 1 is t
 | From Core (J20) | 2 x Molex 70543-0004 | STEP, DIR, ENA, ALARM, INPOS, +5V, GND, +3V3, STEER_POT, +3V3_SENS |
 | To CL86T (J3) | Molex 70543-0006 | +5V_DRV, STEP_N, DIR_N, ENA_N, ALARM_IN, INPOS_IN, GND |
 | To angle pot (J4) | Molex 70543-0002 | +3V3_SENS, POT_WIPER, GND |
+
+**Check which leg of the pot is the wiper before wiring it.** On the blue 10 k pot used on the bench the wiper is the rear leg, marked 2, not the middle one (31 December 2026). With the middle leg on POT_WIPER, turning the knob to one end shorted +3V3_SENS to GND. At the plug, +3V3_SENS to GND must stay at the pot's full resistance over the whole turn.
 
 Core's J12 pin 8 is its net `+3V3_B`, the Teensy's second 3V3 pin; here it is `+3V3`.
 
@@ -144,11 +146,15 @@ Newest first. A result reported without a reading is recorded as "passed, as rep
 
 | Date | Test | Result |
 |---|---|---|
-| 31 December 2026 | Pre-power checks before step 2, M4 unplugged from M1 | **U1 (74AHCT125) found blown.** At To CL86T (J3): STEP_N (pin 2) to GND 1.4 Ω, +5V_DRV (pin 1) to GND 66.4 Ω, STEP_N to +5V_DRV 67.3 Ω. With only U1 pin 3 lifted, the leg still read 1.4 Ω to GND and the track read OL, so the short is inside the chip. +5V_DRV to GND stayed 66.5 Ω. M1 alone read 1.58 kΩ from +5V to GND. U1 is the right way round. Cause not known; U1 to be replaced (Zeke). |
+| 31 December 2026 | Bench test steps 2 to 4, with the new U1, M1 on 24 V and only M4 plugged in | **Passed** (Zeke). SENSE_24V 23.9 V, SENSE_12V 0.1 V, ALARM=1, INPOS=1. +5V_DRV 4.946 V, +3V3_SENS 3.298 V, both LEDs off. STEP_N, DIR_N, ENA_N 0 V low and 4.947 V high; about 0 V low with 1 k to +5V_DRV. ALARM_IN to GND: ALARM=0; INPOS_IN to GND: INPOS=0; each lights its LED, but the colours are swapped (Errata). STEER_POT 0 to 3.3 V, smooth, on a 10 k pot, and 0 with it unplugged. Teensy in reset: all three outputs about 5 V. |
+| 31 December 2026 | Checks on the replaced U1, unpowered | Every leg continuous to its connector pin, as reported. To GND with M4 unplugged: +5V_DRV OL, STEP_N 9 MΩ, DIR_N 4.8 MΩ, ENA_N 400 kΩ. +5V_DRV to GND 643 Ω with M4 on M1. Three U1 pads lifted during the swap and were repaired with wire (which three was not said). |
+| 31 December 2026 | Pre-power checks before step 2, M4 unplugged from M1 | **U1 (74AHCT125) found blown.** At To CL86T (J3): STEP_N (pin 2) to GND 1.4 Ω, +5V_DRV (pin 1) to GND 66.4 Ω, STEP_N to +5V_DRV 67.3 Ω. With only U1 pin 3 lifted, the leg still read 1.4 Ω to GND and the track read OL, so the short is inside the chip. +5V_DRV to GND stayed 66.5 Ω. M1 alone read 1.58 kΩ from +5V to GND. U1 was the right way round. Cause not known. U1 replaced the same day (Zeke). |
 | 4 December 2026 | Bench test step 1, unpowered: no short between the supplies and GND, the cut beside R10 open, wire links L1 to L5 continuous | Passed, as reported (Zeke). Board populated the same day. Steps 2 to 7 not yet done. |
 
 ## Errata
 
+- **D1 and D2 are fitted in each other's place (31 December 2026).** On the built board the alarm LED (D1) is green and the in-position LED (D2) is red; the drawings say the reverse. Harmless, and green is the right colour for D1 if the alarm output conducts while the driver is healthy (Not yet known). Leave them until step 7 settles that.
+- **Three U1 pads are repaired with wire (31 December 2026).** They lifted when U1 was replaced. Take care reworking U1 again.
 - **Hairline bridge beside R10, cut by hand (Zeke, 4 December 2026).** The mill left a sliver of copper between an R10 pad and the +3V3_SENS track that passes it. Zeke cut it with a knife. Bantam's preview shows it before cutting: a small wing on the pad and a bump on the track, pointing at each other. The gap there runs from 0.93 mm at R10's POT_WIPER pad to 1.02 mm at its STEER_POT pad, so it crosses 1.00 mm, twice Bantam's 0.50 mm trace clearance, and the end mill cuts a little narrower than Bantam assumes (`docs/bench.md`). That this is the cause is a guess from this one bridge: M1, M2 and M3 rev B have 33 to 75 gaps of this width each and no other is known to have bridged.
 - **Looking for the cause.** A first guess was the width of the gap, about twice Bantam's 0.50 mm trace clearance; the board has 32 gaps between two nets of 0.90 to 1.20 mm, far too many for that to be it.
 
