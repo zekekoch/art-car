@@ -114,19 +114,24 @@ Checked against `control/orders/digikey-parts-owned.md` on 3 December 2026.
 Steps 1 to 4 need neither the driver nor the motor. Steps 5 to 7 are at the car.
 
 1. **Unpowered, with a meter.** No short between +5V, +3V3, +3V3_SENS and GND (From Core, J20 pins 6, 8, 10 and 7). +3V3_SENS (J20 pin 10) is open to both POT_WIPER (To angle pot, J4 pin 2) and STEER_POT (J20 pin 9): this checks the cut beside R10 (Errata). Each wire link, L1 to L5, reads continuous end to end.
-2. **Power from M1 with the driver unplugged.** +5V_DRV (To CL86T, J3 pin 1) reads 5 V, which proves F1. STEP_N, DIR_N and ENA_N (J3 pins 2 to 4) each read 5 V through a 1 k test resistor to 5 V. Both LEDs are off.
-3. **Hold the Teensy in reset:** outputs unchanged.
-4. **Stand in for the driver and the pot.**
-   - Outputs: with the Teensy pins floating or set as inputs, ground STEP, DIR and ENA in turn (J20 pins 1 to 3, to GND on J20 pin 7). The matching output (J3 pins 2 to 4) drops to near 0 V.
-   - Alarm: short ALARM_IN (J3 pin 5) to GND (J3 pin 7). The alarm LED (D1) lights and ALARM (J20 pin 4) falls from 3.3 V to near 0 V.
-   - In-position: short INPOS_IN (J3 pin 6) to GND (J3 pin 7). The in-position LED (D2) lights and INPOS (J20 pin 5) falls the same way.
-   - Angle pot: put any pot on To angle pot (J4). STEER_POT (J20 pin 9) follows the wiper, and reads 0 V with the pot unplugged.
-   - Optional, with a scope: have the Teensy toggle STEP and look for clean pulses on STEP_N (J3 pin 2), the 1 k to 5 V still fitted.
+
+Steps 2 to 4 use M1's bench sketch (`../drive-core-m1/docs/m1_bench_test`), so nothing needs flashing. It drives STEP, DIR and ENA (keys `s`, `d`, `e`; `0` for all low) and prints ALARM, INPOS and STEER_POT twice a second. Only M4 is plugged into M1. M1's U4 (CAN) is not needed.
+
+2. **Power from M1 with the driver unplugged.** +5V_DRV (To CL86T, J3 pin 1) reads 5 V, which proves F1. +3V3_SENS (To angle pot, J4 pin 1) reads 3.3 V. Both LEDs are off. The report shows ALARM=1 and INPOS=1: the sketch has the Teensy's pull-downs on, so 1 can only come from M4's pull-ups, and 0 on both means M4 is unplugged or the cable halves are swapped.
+   - Outputs: after `0`, STEP_N, DIR_N and ENA_N (J3 pins 2 to 4) read near 0 V. `s`, `d` and `e` each raise their own pin to about 5 V; U1 drives both ways, so no pull-up resistor is needed.
+   - Load: after `0`, 1 k from +5V_DRV (J3 pin 1) to each of J3 pins 2 to 4 leaves that pin under 0.5 V.
+   - **Do not ground STEP, DIR or ENA (J20 pins 1 to 3) while a sketch is running.** Both bench sketches drive those pins, so that shorts a Teensy output.
+3. **Hold the Teensy in reset.** After `0`, unplug USB and press the Teensy's button briefly (about 15 s wipes the sketch). STEP_N, DIR_N and ENA_N (J3 pins 2 to 4) all go to about 5 V, held there by R1 to R3. Cycle the power to restart the sketch.
+4. **Stand in for the driver and the pot.** Never jumper +5V_DRV (J3 pin 1) to ALARM_IN or INPOS_IN (J3 pins 5 and 6): it puts 5 V toward the Teensy.
+   - Alarm: short ALARM_IN (J3 pin 5) to GND (J3 pin 7). The alarm LED (D1) lights and the report shows ALARM=0.
+   - In-position: short INPOS_IN (J3 pin 6) to GND (J3 pin 7). The in-position LED (D2) lights and the report shows INPOS=0.
+   - Angle pot: put any pot from 1 k to 100 k on To angle pot (J4). STEER_POT follows the wiper from 0 to 3.3 V, and reads near 0 V with the pot unplugged.
+   - Optional, with a scope: load the M4 sketch and look for clean pulses on STEP_N (J3 pin 2).
 5. Before connecting the driver: check its 5V / 24V selector is on 5V, SW6 on Close and SW8 on (see Driver settings).
-6. Connect the driver: the motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.
+6. Load `m4_bench_test.ino` before the driver is connected: M1's bench sketch holds STEP, DIR and ENA on at startup. Connect the driver: the motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.
 7. **Alarm polarity.** With the driver powered and holding, note the alarm LED (D1) and read ALARM at the Teensy. Then hold the shaft or pull a motor phase until the driver faults (its own red LED blinks a code; 7 blinks is a following error) and read both again. Record which state is healthy in the Test log, then set the firmware polarity and D1's colour to match (below).
 
-`docs/m4_bench_test/m4_bench_test.ino` runs on M1's Teensy with M1's Steering connector (J12) plugged into From Core (J20) and M1 powered from its Power in (J1); USB alone leaves +5V off. Open the Serial Monitor and type `?`. It sets STEP, DIR and ENA to static levels for the meter checks of steps 2 and 3 (`1`, `2`, `3`), sends single slow pulses (`p`), makes ramped moves that never pass a soft limit (one gearbox output turn each side of zero by default), and prints every change of ALARM and INPOS as it happens, stopping the steps if ALARM changes. It is for steps 2, 3, 6 and 7. Written 4 December 2026 and checked for syntax on a laptop compiler only; not yet built with Teensyduino or run.
+`docs/m4_bench_test/m4_bench_test.ino` runs on M1's Teensy with M1's Steering connector (J12) plugged into From Core (J20) and M1 powered from its Power in (J1); USB alone leaves +5V off. Open the Serial Monitor and type `?`. It sets STEP, DIR and ENA to static levels for the meter checks of steps 2 and 3 (`1`, `2`, `3`), sends single slow pulses (`p`), makes ramped moves that never pass a soft limit (one gearbox output turn each side of zero by default), and prints every change of ALARM and INPOS as it happens, stopping the steps if ALARM changes. It is for steps 6 and 7; steps 2 to 4 use M1's bench sketch. Written 4 December 2026 and checked for syntax on a laptop compiler only; not yet built with Teensyduino or run.
 
 ## Not yet known
 
