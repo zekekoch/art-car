@@ -144,6 +144,7 @@ Newest first. A result reported without a reading is recorded as "passed, as rep
 
 | Date | Test | Result |
 |---|---|---|
+| 31 December 2026 | Pre-power checks before step 2, M4 unplugged from M1 | **U1 (74AHCT125) found blown.** At To CL86T (J3): STEP_N (pin 2) to GND 1.4 Ω, +5V_DRV (pin 1) to GND 66.4 Ω, STEP_N to +5V_DRV 67.3 Ω. With only U1 pin 3 lifted, the leg still read 1.4 Ω to GND and the track read OL, so the short is inside the chip. +5V_DRV to GND stayed 66.5 Ω. M1 alone read 1.58 kΩ from +5V to GND. U1 is the right way round. Cause not known; U1 to be replaced (Zeke). |
 | 4 December 2026 | Bench test step 1, unpowered: no short between the supplies and GND, the cut beside R10 open, wire links L1 to L5 continuous | Passed, as reported (Zeke). Board populated the same day. Steps 2 to 7 not yet done. |
 
 ## Errata
