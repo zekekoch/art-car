@@ -55,13 +55,24 @@ To CL86T (J3) at the driver: pin 1 to PUL+, DIR+ and ENA+ joined; pins 2 to 4 to
 
 ### Driver settings
 
-Read off the driver on the car (Zeke's photo, 3 December 2026). On the car today only PUL+, PUL-, DIR+ and DIR- are wired; ENA, BRK/PEND and ALM are empty, and the encoder block (EB+, EB-, EA+, EA-, VCC, EGND) is fully wired, so the motor has an encoder.
+Read and tested at the car, 1 January 2027 (Zeke). The switches were already set this way and ON is down; what each one does is from the driver's label. All ten signal terminals are now wired to M4; the branches are short jumpers at the driver.
 
 | Setting | Position | Why |
 |---|---|---|
 | Control signal level (5V / 24V selector on the label) | 5V | M4 drives PUL+, DIR+ and ENA+ from +5V_DRV |
-| SW6, control mode | Close | Closed loop; the alarm and in-position outputs depend on the encoder |
+| SW1 to SW4, pulses per turn | on, off, on, on | 1600 steps per motor turn, 48,000 per gearbox output turn |
+| SW5, DIR | off (CW) | Positive steps turn the output shaft clockwise, looking at the shaft |
+| SW6, control mode | off (Close) | Closed loop; the alarm and in-position outputs depend on the encoder |
+| SW7, pulse mode | off (Pul/Dir) | Step and direction |
 | SW8, BRK/PEND | on (Pend) | The BRK/PEND terminals become the in-position output |
+| S1, current | 4 (7.0 A peak, 5.0 A RMS) | The motor is rated 6.0 A |
+
+| Signal at the Teensy | 1 | 0 |
+|---|---|---|
+| ALARM | no fault, **or the driver is off or the alarm wire is broken** | fault; the alarm LED (D1) is on |
+| INPOS | moving, in fault, or nothing connected | in position; the in-position LED (D2) is on |
+
+**Firmware:** ALARM=1 alone does not prove the driver is there. Also require INPOS=0 once a move has ended. INPOS flickers for about 1 ms as it settles, so debounce both. The ALARM sense is the opposite of the CL86T V3.0 manual and of Byron's notes, which say the output conducts when healthy.
 
 ALM and BRK/PEND each have their own minus terminal (ALM-, BRK/PEND-); both go to To CL86T (J3) pin 7.
 
@@ -131,14 +142,9 @@ Steps 2 to 4 use M1's bench sketch (`../drive-core-m1/docs/m1_bench_test`), so n
    - Optional, with a scope: load the M4 sketch and look for clean pulses on STEP_N (J3 pin 2).
 5. Before connecting the driver: check its 5V / 24V selector is on 5V, SW6 on Close and SW8 on (see Driver settings).
 6. Load `m4_bench_test.ino` before the driver is connected: M1's bench sketch holds STEP, DIR and ENA on at startup. Connect the driver: the motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.
-7. **Alarm polarity.** With the driver powered and holding, note the alarm LED (D1) and read ALARM at the Teensy. Then hold the shaft or pull a motor phase until the driver faults (its own red LED blinks a code; 7 blinks is a following error) and read both again. Record which state is healthy in the Test log, then set the firmware polarity and D1's colour to match (below).
+7. **Alarm polarity.** With the driver powered and holding, note the alarm LED (D1) and read ALARM at the Teensy. Then hold the shaft or pull a motor phase until the driver faults (its own red LED blinks a code; 7 blinks is a following error) and read both again. Result: ALARM=1 is healthy (Driver settings).
 
-`docs/m4_bench_test/m4_bench_test.ino` runs on M1's Teensy with M1's Steering connector (J12) plugged into From Core (J20) and M1 powered from its Power in (J1); USB alone leaves +5V off. Open the Serial Monitor and type `?`. It sets STEP, DIR and ENA to static levels for the meter checks of steps 2 and 3 (`1`, `2`, `3`), sends single slow pulses (`p`), makes ramped moves that never pass a soft limit (one gearbox output turn each side of zero by default), and prints every change of ALARM and INPOS as it happens, stopping the steps if ALARM changes. It is for steps 6 and 7; steps 2 to 4 use M1's bench sketch. Written 4 December 2026 and checked for syntax on a laptop compiler only; not yet built with Teensyduino or run.
-
-## Not yet known
-
-- **Which state the alarm output rests in.** Two sources disagree. This design was drawn assuming the output conducts (ALARM low) only on a fault. Byron's handover notes (`base vehicle/byron-handover/Programming Architecture/Development_Priorities.md`, P0-A) say it conducts in normal running and goes open on a fault, so ALARM reads high on a fault; that is the fail-safe way round, because a broken alarm wire then also reads as a fault. The board works either way; only the firmware polarity and the meaning of D1 change. D1 lights while ALARM is low: if Byron is right it lights while the driver is healthy, so fit a green LED there instead of red. D1 is a 3 mm LED, so the swap needs no layout change. Bench test step 7 settles it.
-- **Whether in-position pulls low when in position or when moving.** The in-position LED (D2) will show it on the bench.
+`docs/m4_bench_test/m4_bench_test.ino` runs on M1's Teensy with M1's Steering connector (J12) plugged into From Core (J20) and M1 powered from its Power in (J1); USB alone leaves +5V off. Open the Serial Monitor and type `?`. It sets STEP, DIR and ENA to static levels for the meter checks of steps 2 and 3 (`1`, `2`, `3`), sends single slow pulses (`p`), makes ramped moves that never pass a soft limit (one gearbox output turn each side of zero by default), and prints every change of ALARM and INPOS as it happens, stopping the steps if ALARM changes. It is for steps 6 and 7; steps 2 to 4 use M1's bench sketch. Written 4 December 2026; built, loaded and run on the Teensy 4.1 on 1 January 2027.
 
 ## Test log
 
@@ -146,6 +152,7 @@ Newest first. A result reported without a reading is recorded as "passed, as rep
 
 | Date | Test | Result |
 |---|---|---|
+| 1 January 2027 | Bench test steps 5 to 7, with the CL86T and the steering motor on the car's 48 V | **Passed** (Zeke). +5V 4.947 V with everything on. 1,600 steps turned the output about 12° and 4,800 about 36°, clockwise for positive; `m4800` then `g0` brought a fresh mark back into line. ENA on: the motor ignores steps; off: it runs again. Healthy and at rest: driver green, ALARM=1, INPOS=0; INPOS=1 while moving. With the motor's A+ wire out (fitted and removed with the battery off): driver red, 4 blinks, ALARM=0, INPOS=1, alarm LED (D1) on. A+ back: no alarm, moves normally. The first report of the day, cable plugged in, also read ALARM=0 INPOS=1; the driver's lights were not noted, and it has not come back. |
 | 31 December 2026 | Bench test steps 2 to 4, with the new U1, M1 on 24 V and only M4 plugged in | **Passed** (Zeke). SENSE_24V 23.9 V, SENSE_12V 0.1 V, ALARM=1, INPOS=1. +5V_DRV 4.946 V, +3V3_SENS 3.298 V, both LEDs off. STEP_N, DIR_N, ENA_N 0 V low and 4.947 V high; about 0 V low with 1 k to +5V_DRV. ALARM_IN to GND: ALARM=0; INPOS_IN to GND: INPOS=0; each lights its LED, but the colours are swapped (Errata). STEER_POT 0 to 3.3 V, smooth, on a 10 k pot, and 0 with it unplugged. Teensy in reset: all three outputs about 5 V. |
 | 31 December 2026 | Checks on the replaced U1, unpowered | Every leg continuous to its connector pin, as reported. To GND with M4 unplugged: +5V_DRV OL, STEP_N 9 MΩ, DIR_N 4.8 MΩ, ENA_N 400 kΩ. +5V_DRV to GND 643 Ω with M4 on M1. Three U1 pads lifted during the swap and were repaired with wire (which three was not said). |
 | 31 December 2026 | Pre-power checks before step 2, M4 unplugged from M1 | **U1 (74AHCT125) found blown.** At To CL86T (J3): STEP_N (pin 2) to GND 1.4 Ω, +5V_DRV (pin 1) to GND 66.4 Ω, STEP_N to +5V_DRV 67.3 Ω. With only U1 pin 3 lifted, the leg still read 1.4 Ω to GND and the track read OL, so the short is inside the chip. +5V_DRV to GND stayed 66.5 Ω. M1 alone read 1.58 kΩ from +5V to GND. U1 was the right way round. Cause not known. U1 replaced the same day (Zeke). |
@@ -153,7 +160,7 @@ Newest first. A result reported without a reading is recorded as "passed, as rep
 
 ## Errata
 
-- **D1 and D2 are fitted in each other's place (31 December 2026).** On the built board the alarm LED (D1) is green and the in-position LED (D2) is red; the drawings say the reverse. Harmless, and green is the right colour for D1 if the alarm output conducts while the driver is healthy (Not yet known). Leave them until step 7 settles that.
+- **D1 and D2 are fitted in each other's place (31 December 2026).** On the built board the alarm LED (D1) is green and the in-position LED (D2) is red; the drawings say the reverse. The alarm LED lights only on a fault (step 7, 1 January 2027), so the drawings are right: swap the two LEDs. Until then, green means fault and red means in position.
 - **Three U1 pads are repaired with wire (31 December 2026).** They lifted when U1 was replaced. Take care reworking U1 again.
 - **Hairline bridge beside R10, cut by hand (Zeke, 4 December 2026).** The mill left a sliver of copper between an R10 pad and the +3V3_SENS track that passes it. Zeke cut it with a knife. Bantam's preview shows it before cutting: a small wing on the pad and a bump on the track, pointing at each other. The gap there runs from 0.93 mm at R10's POT_WIPER pad to 1.02 mm at its STEER_POT pad, so it crosses 1.00 mm, twice Bantam's 0.50 mm trace clearance, and the end mill cuts a little narrower than Bantam assumes (`docs/bench.md`). That this is the cause is a guess from this one bridge: M1, M2 and M3 rev B have 33 to 75 gaps of this width each and no other is known to have bridged.
 - **Looking for the cause.** A first guess was the width of the gap, about twice Bantam's 0.50 mm trace clearance; the board has 32 gaps between two nets of 0.90 to 1.20 mm, far too many for that to be it.
