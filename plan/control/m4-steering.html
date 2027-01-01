@@ -96,7 +96,7 @@
 <li><b>Teensy held in reset.</b> All three outputs go to about 5 V, so no steps are sent.</li>
 <li><b>Pot.</b> Turn the angle pot end to end; the reading moves smoothly. Unplug it: the reading falls to near 0.</li>
 <li><b>Driver connected.</b> Load the M4 sketch first; M1's holds the outputs on at startup. The motor holds. Send steps: it turns. The in-position LED (D2) follows in-position.</li>
-<li><b>Fault.</b> Hold the shaft until the driver faults and record which way the alarm LED (D1) and ALARM change (see Not yet verified).</li>
+<li><b>Fault.</b> With the battery off, take one motor wire off the driver, then power up: the driver blinks red, ALARM goes to 0 and the alarm LED (D1) lights. Battery off again before the wire goes back.</li>
 </ol>
 
 <h2>Firmware</h2>
@@ -104,7 +104,7 @@
 
 <h2>Not yet verified</h2>
 <ul>
-<li>Which state the alarm output rests in. The design assumes it pulls low on a fault; if so a broken alarm wire reads as “no fault”. Check whether the tuning software can invert it.</li><li>Whether in-position pulls low when in position or when moving. The in-position LED (D2) will show it.</li><li>Where the angle pot mounts on the worm output shaft.</li>
+<li>Whether the driver’s tuning software can invert the alarm output. It pulls low on a fault (tested 1 January 2027), so a broken alarm wire or an unpowered driver reads as “no fault”. In-position pulls low when the motor is in position, so firmware can check that too.</li><li>Where the angle pot mounts on the worm output shaft.</li>
 </ul>
 
 <footer class="src"><a href="m3-sevcon.html">← M3 Sevcon</a> · <a href="../control.html">All modules</a> · <a href="m5-brake.html">M5 Brake →</a></footer>

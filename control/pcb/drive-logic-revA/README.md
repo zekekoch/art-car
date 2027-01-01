@@ -199,7 +199,6 @@ The steps, with the expected reading at each point, are on the site page: [plan/
 
 - **The +5V drop** through the ribbon and D4 (above).
 - **THROTTLE_PWM shares the Teensy's LED pin.** The LED loads it by a few milliamps and flickers with the throttle; the bootloader can blink it while a sketch uploads. The throttle isolator would then see short pulses, but uploading also stops the heartbeat, so FWD, REV and FS1 are open. Check it on the bench.
-- **CL86T alarm polarity**, as on M4: D401's colour waits on it.
 - **U4 (CAN)** has not been tested on M1 either.
 
 ## Test log
