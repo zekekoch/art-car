@@ -40,7 +40,8 @@ Every cable connector sits on a board edge with its latch side facing out, so a 
 | Board | Edge | Connectors |
 |---|---|---|
 | Logic | Top | Control box (J6), Lights link (J8), To angle pot (J16), To actuator pot (J17), E-stop pole 2 (J209), Neutral switch (J207) |
-| Logic | Left | The Teensy's USB socket, with nothing tall in front of it, and To CL86T driver (J403) below it |
+| Logic | Left | The Teensy's USB socket, with nothing tall in front of it |
+| Logic | Bottom | To CL86T driver (J403), at the left end. It was on the left edge until it grew to ten pins (31 December 2026) |
 | Logic | Right | To Outputs (J2) |
 | Outputs | Right | Sevcon switches (J363), Spare contact (J366) and Sevcon throttle (J364), all on the battery side |
 | Outputs | Top | Power in (J1) and To actuator motor (J533), the two Mini-Fit Jr. power connectors |
@@ -51,7 +52,7 @@ The link is the one exception to "latch side out": the two J2 headers have the s
 ## Logic board (M1, M2 and M4)
 
 - M1's block is as built, less its module connectors, the power entry (moved to the Outputs board, below) and its corner holes on the right. M2's block is turned a quarter turn, sits at the right, and is closed up across the board to 84 % of its built spacing. AVR ISP (J243) is off the edge, beside the ATtiny it programs (Zeke, 28 December 2026): it is only plugged in to reflash.
-- **M4 Steering, moved here on 28 December 2026 (Zeke's choice):** its parts are packed by hand in two rows under the Teensy (M4 rev A was only 9 % parts), with To CL86T driver (J403) on the left edge beside them, below the Teensy's USB socket (Zeke, 28 December 2026). Its parts keep M4's numbers plus 400 (U401 is M4's U1). Its pull-ups and LEDs take the Teensy's +3V3 directly, as on M4 rev A, and its buffer U401 runs from +5V. The Logic board now holds everything at logic level; the Outputs board holds what touches the traction battery or motor current.
+- **M4 Steering, moved here on 28 December 2026 (Zeke's choice):** its parts are packed by hand in two rows under the Teensy (M4 rev A was only 9 % parts), with To CL86T driver (J403) on the left edge beside them, below the Teensy's USB socket (Zeke, 28 December 2026); since 31 December 2026 it has ten pins and is on the bottom edge. Its parts keep M4's numbers plus 400 (U401 is M4's U1). Its pull-ups and LEDs take the Teensy's +3V3 directly, as on M4 rev A, and its buffer U401 runs from +5V. The Logic board now holds everything at logic level; the Outputs board holds what touches the traction battery or motor current.
 - **Both pot inputs:** To angle pot (J16, was M4's J4) and To actuator pot (J17, was M5's J34) are on the top edge with their filters (R16, R17, C16 from M4's R10, R11, C4; R18, R19, C17 from M5's R11, R12, C4), fed from the sensor 3.3 V (U3, between them). The actuator pot's low end goes to logic ground here, not to M5's sense ground.
 - Lights link (J8) moves to the top edge, with its driver (Q1, R13, R14) beside it.
 - To Outputs (J2), a plain 2 x 8 box header, sits on the right edge.

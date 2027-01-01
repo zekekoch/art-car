@@ -253,7 +253,7 @@ GREEN, RED, YELLOW = "Kingbright WP710A10GD", "Kingbright WP710A10ID", "Kingbrig
 # (+3V3_B, as on Core) and feeds the steering parts.
 TEENSY = {  # pin name -> net (None = no connect)
     "0": None, "1": None, "2": "STEP", "3": "ENA", "4": "DIR", "5": None, "6": None, "7": None,
-    "8": None, "9": "ALARM", "10": None, "11": "INPOS", "12": None,
+    "8": None, "9": "INPOS", "10": None, "11": "ALARM", "12": None,
     "24": None, "25": None, "26": None, "27": None, "28": None, "29": None,
     "30": None, "31": "FWD", "32": "FS1",
     "33": "BRAKE_PWM", "34": "BRAKE_DIR", "35": "BRAKE_FAULT", "36": "REV", "37": None,
@@ -264,7 +264,7 @@ TEENSY = {  # pin name -> net (None = no connect)
     "GND": "GND", "3V3": "+3V3", "VIN": "TEENSY_VIN",
 }
 # The header beside the Teensy's lower row (J21) sits straight below pads 7 to 23, so every track to it is one short run.
-# Pins 9 and 11 are in use (ALARM, INPOS) and pass through it.
+# Pins 9 and 11 are in use (INPOS, ALARM) and pass through it.
 SPARE = ["5", "6", "7", "8", "9", "10", "11", "12", None, "24", "25", "26", "27", "28", "29", "30", None]
 for name_ in SPARE:
     if name_ and TEENSY[name_] is None:
@@ -417,7 +417,8 @@ conn("J16", "To angle pot", ["+3V3_SENS", "STEER_WIPER", "GND"], 99.06)
 conn("J17", "To actuator pot", ["+3V3_SENS", "ACT_WIPER_J", "GND"], 124.46)
 conn("J209", "E-stop pole 2", ["LOOP_B", "LOOP_C"], 149.86)
 conn("J207", "Neutral switch", ["LOOP_A", "LOOP_B", "NEUTRAL_J"], 175.26)
-conn("J403", "To CL86T driver", ["+5V_DRV", "STEP_N", "DIR_N", "ENA_N", "ALARM_IN", "INPOS_IN", "GND"], 208.28)
+# one pin per signal terminal on the CL86T, in the order printed on it: PUL+ PUL- DIR+ DIR- ENA+ ENA- PEND+ PEND- ALM+ ALM-
+conn("J403", "To CL86T driver", ["+5V_DRV", "STEP_N", "+5V_DRV", "DIR_N", "+5V_DRV", "ENA_N", "INPOS_IN", "GND", "ALARM_IN", "GND"], 208.28)
 place("J21", "Connector_Generic:Conn_01x17", "Spare Teensy pins", LIB + ":PinHeader_1x17_Milled", 523.24, 106.68,
       fields={"MPN": "17 pins of a 0.1 in breakaway header", "Note": "For additions. 3.3 V logic only"},
       conns={str(i + 1): ("+3V3_B" if i == 8 else "GND" if i == 16 else TEENSY[n_]) for i, n_ in enumerate(SPARE)},

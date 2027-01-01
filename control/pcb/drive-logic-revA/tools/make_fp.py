@@ -15,7 +15,7 @@ shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(OUT)
 
 M1, M2, M5 = "drive-core-m1/drive_core.pretty", "drive-safety-m2-smd/m2_safety.pretty", "drive-brake-m5-revB/m5_brake.pretty"
-COPIES = [(M1, "SL_1x02_Milled"), (M1, "SL_1x03_Milled"), (M1, "SL_1x04_Milled"), (M1, "SL_1x07_Milled"),
+COPIES = [(M1, "SL_1x02_Milled"), (M1, "SL_1x03_Milled"), (M1, "SL_1x04_Milled"), (M1, "SL_1x10_Milled"),
           (M1, "Teensy41_Sockets_Milled"), (M1, "PinHeader_1x02_Milled"),
           ("drive-safety-m2-revA/drive_safety.pretty", "DIP-14_Milled"), (M2, "LED_D3_Milled"), (M5, "TP_Pin_Milled")]
 for lib, name in COPIES:

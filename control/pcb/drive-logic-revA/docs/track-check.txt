@@ -1,6 +1,5 @@
-CHANGE /GND_B         0.60 to 0.40 mm at U401 pin 7; 17.7 mm of thinner track
 CHANGE /GND_T         0.60 to 0.40 mm at (25.2, 25.0); 121.5 mm of thinner track
-CHANGE /GND_T         0.60 to 0.40 mm at U1 pin 1; 13.4 mm of thinner track
+CHANGE /GND_T         0.60 to 0.40 mm at U1 pin 1; 8.9 mm of thinner track
 CHANGE GND            0.60 to 0.40 mm at C203 pin 2; 62.1 mm of thinner track
 CHANGE GND            0.60 to 0.40 mm at D201 pin 1; 21.3 mm of thinner track
-0 faults (ANGLE, NECK), 5 width changes to explain
+0 faults (ANGLE, NECK), 4 width changes to explain

@@ -164,6 +164,8 @@ Newest first. A result reported without a reading is recorded as "passed, as rep
 
 ## Next rev
 
+- **One wire per driver terminal.** To CL86T (J3) has 7 pins for the driver's 10 terminals, so its cable branches twice, and "making branched cables isn't trivial" (Zeke, 31 December 2026). Done on the Logic board, which replaces this one: To CL86T driver (J403), 10 pins in the driver's order (`../drive-logic-revA/README.md`).
+
 - **Try an octal buffer with inputs on one side and outputs on the other** in place of U1, such as the SN74AHCT245DW already on hand (`control/orders/digikey-parts-owned.md`). STEP, DIR and ENA could then run straight through, which would remove the DIR link (L1). Check its output current against the CL86T's optocoupler inputs first.
 
 - **Give four pad-to-track gaps more room** (`control/pcb/CLAUDE.md`, Layout; `docs/gap-check.txt`). These are the gaps the 1/32" end mill cuts alone; move each track to 1.3 mm or more from the pad. There is open board beside all four. R10's two are the pair that bridged (Errata); the other two were not bridged on the milled board.

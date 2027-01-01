@@ -11,8 +11,8 @@ JUMPERS = [
     ("JP8", "GND", "GND_T", "2512", "GND from the board edge to the Teensy side, over +5V_L"),
     ("JP9", "ACT_WIPER", "ACT_WIPER_J", "2010", "ACT_WIPER over +5V_M and GND"),
     ("JP10", "GND", "GND_B", "2512", "GND to the CL86T buffer over DIR, ENA_N, ALARM_IN and INPOS_IN"),
-    ("JP11", "ENA_N", "ENA_NJ", "1210", "ENA_N over DIR"),
-    ("JP12", "ALARM_IN", "ALARM_INJ", "2010", "ALARM_IN to its LED over INPOS_IN"),
+    ("JP11", "ENA_N", "ENA_NJ", "2010", "ENA_N over DIR and GND_B"),
+    ("JP12", "INPOS_IN", "INPOS_INJ", "2010", "INPOS_IN to its LED over ALARM_IN"),
     ("JP13", "+5V_I", "+5V_M", "2010", "+5V over HEARTBEAT and APPLY"),
     ("JP14", "+5V", "+5V_I", "2010", "+5V from To Outputs over APPLY, SAFE_OK and NEUTRAL"),
 ]
@@ -23,6 +23,6 @@ SPLIT = {
                 R6.2 R8.2 U1.1 U1.34 U1.47 U3.1 U4.2 U401.13""",
     "GND_B": "U401.1 U401.2 U401.4 U401.7 U401.10 C401.2",
     "+5V_M": "C203.1 C4.1 C9.1 R214.1 TP2.1 U201.1 U3.3", "+5V_I": "J243.2",
-    "ENA_NJ": "J403.4", "ALARM_INJ": "D401.1",
+    "ENA_NJ": "J403.6", "INPOS_INJ": "D402.1",
 }
 SPLIT = {p: n for n, ps in SPLIT.items() for p in ps.split()}
