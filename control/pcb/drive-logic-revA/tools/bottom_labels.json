@@ -104,7 +104,7 @@
   "JP9": "actuator wiper jumper",
   "JP10": "steering ground jumper",
   "JP11": "ENA_N jumper",
-  "JP12": "in-position LED jumper",
+  "JP12": "alarm LED jumper",
   "JP13": "5 V watchdog jumper",
   "JP14": "5 V input jumper",
   "U3": "sensor 3.3 V",

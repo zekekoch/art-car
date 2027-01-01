@@ -51,7 +51,7 @@ All three are Molex SL vertical headers, 2.54 mm pitch, signals only. Pin 1 is t
 
 Core's J12 pin 8 is its net `+3V3_B`, the Teensy's second 3V3 pin; here it is `+3V3`.
 
-To CL86T (J3) at the driver: pin 1 to PUL+, DIR+ and ENA+ joined; pins 2 to 4 to PUL-, DIR-, ENA-; pin 5 to ALM+; pin 6 to PEND+; pin 7 to ALM- and PEND-. Set driver switch 8 on for the in-position output.
+To CL86T (J3) at the driver: pin 1 to PUL+, DIR+ and ENA+ joined; pins 2 to 4 to PUL-, DIR-, ENA-; pin 5 to ALM+; pin 6 to PEND+; pin 7 to ALM- and PEND-. The cable is seven straight wires; short jumpers between the driver's screw terminals do the joining (Zeke made it this way, 1 January 2027). Set driver switch 8 on for the in-position output.
 
 ### Driver settings
 
@@ -163,8 +163,6 @@ Newest first. A result reported without a reading is recorded as "passed, as rep
 - **From Core (J20) runs the opposite way to Core's Steering connector (J12) (Zeke, 4 December 2026).** J20 runs down M4's left edge with pin 1 at the top; J12 runs along M1's bottom edge with pin 1 at the left. Laid side by side with the connectors facing, the pin 1 ends land at opposite ends, so the 1:1 cable's two 5-pin halves cross and each ribbon flips over. Electrically it is right as long as each half is 1:1 and STEP to INPOS goes to STEP to INPOS: SL housings are keyed, so a half cannot go in backwards, but the two halves are both 5-pin and fit either header. Swapping them puts +5V, GND and +3V3 on the Teensy's STEP to INPOS pins. Before power, beep M1's J12 to M4's J20 pin 1 to pin 1 (STEP), pin 6 to pin 6 (+5V) and pin 7 to pin 7 (GND). Label the cable halves.
 
 ## Next rev
-
-- **One wire per driver terminal.** To CL86T (J3) has 7 pins for the driver's 10 terminals, so its cable branches twice, and "making branched cables isn't trivial" (Zeke, 31 December 2026). Done on the Logic board, which replaces this one: To CL86T driver (J403), 10 pins in the driver's order (`../drive-logic-revA/README.md`).
 
 - **Try an octal buffer with inputs on one side and outputs on the other** in place of U1, such as the SN74AHCT245DW already on hand (`control/orders/digikey-parts-owned.md`). STEP, DIR and ENA could then run straight through, which would remove the DIR link (L1). Check its output current against the CL86T's optocoupler inputs first.
 
