@@ -15,7 +15,7 @@ nl = parse(open(os.path.join(DOCS, "netlist.net")).read())[0]
 VAL = {find(c, "ref")[1]: find(c, "value")[1] for c in findall(find(nl, "components"), "comp")}
 PINS = {}
 # The halves of a net that a 0 ohm jumper joins again have one name in the drawing, except beside that jumper.
-SAME = {"GND_T": "GND", "GND_B": "GND", "+5V_I": "+5V", "+5V_M": "+5V", "ENA_NJ": "ENA_N", "ALARM_INJ": "ALARM_IN"}
+SAME = {"GND_T": "GND", "GND_B": "GND", "+5V_I": "+5V", "+5V_M": "+5V", "ENA_NJ": "ENA_N", "INPOS_INJ": "INPOS_IN"}
 SPLITS = ("JP8", "JP10", "JP11", "JP12", "JP13", "JP14")
 for n in findall(find(nl, "nets"), "net"):
     for x in findall(n, "node"):
@@ -202,8 +202,8 @@ chip("U401", 1140, 1150, 130, [(str(i), BUF[str(i)]) for i in range(1, 8)], [(st
 conn("J403", 1560, 1150)
 row(1400, 1170, [("+5V_L", ["C401"], "GND")])
 row(1040, 1345, [("STEP", ["R401"], "+3V3_B")]); row(1160, 1345, [("ENA", ["R402"], "+3V3_B")]); row(1280, 1345, [("DIR", ["R403"], "+3V3_B")])
-row(1480, 1345, ["ALARM_IN", "R405", ("ALARM", ["C402"], "GND")]); row(1720, 1345, [("ALARM_IN", ["R404"], "+3V3_B")])
-row(1480, 1440, ["+3V3_B", "R406", "ALARM_LED", "D401", "ALARM_IN"])
+row(1480, 1395, ["ALARM_IN", "R405", ("ALARM", ["C402"], "GND")]); row(1720, 1395, [("ALARM_IN", ["R404"], "+3V3_B")])
+row(1480, 1500, ["+3V3_B", "R406", "ALARM_LED", "D401", "ALARM_IN"])
 row(1040, 1440, ["INPOS_IN", "R408", ("INPOS", ["C403"], "GND")]); row(1280, 1440, [("INPOS_IN", ["R407"], "+3V3_B")])
 row(1040, 1540, ["+3V3_B", "R409", "INPOS_LED", "D402", "INPOS_IN"])
 
@@ -216,7 +216,7 @@ for i, s in enumerate(["+5V and SUPPLY_SENSE come from the Outputs board; so do 
     text(1000, 1700 + i * 20, s, 12.5)
 text(1000, 1768, "0 Ω jumpers inside a net. Elsewhere in this drawing both sides have the first name.", 12.5)
 row(1010, 1800, ["+5V", "JP14", "+5V_I", "JP13", "+5V_M"]); row(1400, 1800, ["GND_T", "JP8", "GND", "JP10", "GND_B"])
-row(1010, 1866, ["ENA_N", "JP11", "ENA_NJ"]); row(1400, 1866, ["ALARM_IN", "JP12", "ALARM_INJ"])
+row(1010, 1866, ["ENA_N", "JP11", "ENA_NJ"]); row(1400, 1866, ["INPOS_IN", "JP12", "INPOS_INJ"])
 for r in ("TP1", "TP2"):
     drawn[r] = 1
 missing = [r for r in VAL if r not in drawn and not r.startswith("H")]
