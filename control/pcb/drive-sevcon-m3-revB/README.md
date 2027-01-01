@@ -226,6 +226,8 @@ Traction power off throughout; J63 and J64 not connected to the car for steps 1 
 
 `docs/m3_bench_test/m3_bench_test.ino` runs on M1's Teensy with J11 plugged into J60, and M1 powered from J1 (USB alone leaves +5V off). It scans for the DAC, writes throttle codes or volts, zeroes the DAC's EEPROM, toggles or walks FS1, REV and FWD, and makes M2's heartbeat. Without M1, a bare Teensy needs 4.7 k pull-ups from SDA and SCL to 3.3 V and 3.3 V on J60 pin 7; the wiring is at the top of the sketch.
 
+For the first test on the real Sevcon use `docs/m3_sevcon_test/m3_sevcon_test.ino` instead, not this sketch: it closes one direction at a time, ends every run after 5 s, limits a run to 1.00 V of throttle, and stops on any key or when M2 drops out. Written 1 January 2027; tried in a desktop simulation only, not yet built with Teensyduino or run.
+
 Results are in the Test log below.
 
 1. **Isolation.** With nothing powered, measure J60 pin 1 (GND) to J64 pin 2 (ISO_GND): open circuit.

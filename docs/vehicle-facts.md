@@ -40,7 +40,7 @@ As commissioned by Byron (still in the controller): voltage input from an MCP472
 - If the black braided cable is on B−, as the photo and the guide suggest, the Sevcon's negative was not joined to the battery's when these were taken.
 - The new plug's wires are all black. On 3 December the old plug's throttle wire sat at a steady 0.50 V.
 
-**Leave J64 unplugged from M3** until its B− wire (J64 pin 2) is on the Sevcon's B− terminal. Without it the throttle signal has no reference.
+**The B− wire (J64 pin 2) is now connected** (Zeke, 1 January 2027; no reading taken yet). **Leave J64 unplugged from M3** until THROTTLE (J64 pin 1) to B− (J64 pin 2) on the cable's plug reads about 89 kΩ. Without B− the throttle signal has no reference.
 
 M3 keeps the voltage-source approach, isolated and referenced to B−.
 
