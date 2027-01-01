@@ -832,15 +832,15 @@
 		(comp
 			(ref "JP11")
 			(value "0R")
-			(footprint "Resistor_SMD:R_2010_5025Metric_Pad1.40x2.65mm_HandSolder")
+			(footprint "Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder")
 			(fields
 				(field
 					(name "MPN")
-					"Yageo RC2010JK-070RL"
+					"Yageo AC1210JR-070RL"
 				)
 				(field
 					(name "Note")
-					"0 ohm jumper, 2010: ENA_N over DIR and GND_B"
+					"0 ohm jumper, 1210: ENA_N over DIR"
 				)
 			)
 			(tstamps "f45a0103-e230-51f1-b1f9-d7a5c7a75782")
@@ -856,7 +856,7 @@
 				)
 				(field
 					(name "Note")
-					"0 ohm jumper, 2010: INPOS_IN to its LED over ALARM_IN"
+					"0 ohm jumper, 2010: ALARM_IN to its LED over INPOS_IN"
 				)
 			)
 			(tstamps "b34c593d-73d9-58d6-ba03-dcdadc92100c")
@@ -968,11 +968,11 @@
 		(comp
 			(ref "J403")
 			(value "To CL86T driver")
-			(footprint "drive_logic:SL_1x10_Milled")
+			(footprint "drive_logic:SL_1x07_Milled")
 			(fields
 				(field
 					(name "MPN")
-					"Molex 70543-0009"
+					"Molex 70543-0006"
 				)
 			)
 			(tstamps "77efdb2f-05e2-5e0a-a650-beefef7341d6")
@@ -1232,18 +1232,6 @@
 				(pinfunction "Pin_1")
 				(pintype "passive")
 			)
-			(node
-				(ref "J403")
-				(pin "3")
-				(pinfunction "Pin_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "J403")
-				(pin "5")
-				(pinfunction "Pin_5")
-				(pintype "passive")
-			)
 		)
 		(net
 			(code "7")
@@ -1470,8 +1458,8 @@
 			(name "/ALARM")
 			(node
 				(ref "U1")
-				(pin "13")
-				(pinfunction "11")
+				(pin "11")
+				(pinfunction "9")
 				(pintype "bidirectional")
 			)
 			(node
@@ -1488,8 +1476,8 @@
 			)
 			(node
 				(ref "J21")
-				(pin "7")
-				(pinfunction "Pin_7")
+				(pin "5")
+				(pinfunction "Pin_5")
 				(pintype "passive")
 			)
 		)
@@ -1509,20 +1497,36 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "JP12")
+				(pin "1")
+				(pinfunction "~")
+				(pintype "passive")
+			)
+			(node
+				(ref "J403")
+				(pin "5")
+				(pinfunction "Pin_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "/ALARM_INJ")
+			(node
 				(ref "D401")
 				(pin "1")
 				(pinfunction "K")
 				(pintype "passive")
 			)
 			(node
-				(ref "J403")
-				(pin "9")
-				(pinfunction "Pin_9")
+				(ref "JP12")
+				(pin "2")
+				(pinfunction "~")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "16")
+			(code "17")
 			(name "/ALARM_LED")
 			(node
 				(ref "R406")
@@ -1538,7 +1542,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "18")
 			(name "/APPLY")
 			(node
 				(ref "U201")
@@ -1560,7 +1564,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "19")
 			(name "/APPLY_LED")
 			(node
 				(ref "R215")
@@ -1576,7 +1580,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "/BRAKE_CS")
 			(node
 				(ref "U1")
@@ -1592,7 +1596,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "/BRAKE_DIR")
 			(node
 				(ref "U1")
@@ -1608,7 +1612,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
 			(name "/BRAKE_FAULT")
 			(node
 				(ref "U1")
@@ -1624,7 +1628,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "23")
 			(name "/BRAKE_POT")
 			(node
 				(ref "U1")
@@ -1646,7 +1650,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "24")
 			(name "/BRAKE_PWM")
 			(node
 				(ref "U1")
@@ -1662,7 +1666,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "25")
 			(name "/CAN_RS")
 			(node
 				(ref "U4")
@@ -1678,7 +1682,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "26")
 			(name "/CAN_RX")
 			(node
 				(ref "U1")
@@ -1694,7 +1698,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "27")
 			(name "/CAN_RXU")
 			(node
 				(ref "U4")
@@ -1710,7 +1714,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "28")
 			(name "/CAN_TERM")
 			(node
 				(ref "R12")
@@ -1726,7 +1730,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "29")
 			(name "/CAN_TX")
 			(node
 				(ref "U1")
@@ -1742,7 +1746,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "30")
 			(name "/CTRL_CANH")
 			(node
 				(ref "U4")
@@ -1764,7 +1768,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "31")
 			(name "/CTRL_CANL")
 			(node
 				(ref "U4")
@@ -1786,7 +1790,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "32")
 			(name "/DIR")
 			(node
 				(ref "U1")
@@ -1808,7 +1812,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "33")
 			(name "/DIR_N")
 			(node
 				(ref "U401")
@@ -1818,13 +1822,13 @@
 			)
 			(node
 				(ref "J403")
-				(pin "4")
-				(pinfunction "Pin_4")
+				(pin "3")
+				(pinfunction "Pin_3")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "33")
+			(code "34")
 			(name "/EN")
 			(node
 				(ref "U201")
@@ -1840,7 +1844,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "35")
 			(name "/ENA")
 			(node
 				(ref "U1")
@@ -1862,7 +1866,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "36")
 			(name "/ENA_N")
 			(node
 				(ref "U401")
@@ -1878,7 +1882,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "37")
 			(name "/ENA_NJ")
 			(node
 				(ref "JP11")
@@ -1888,13 +1892,13 @@
 			)
 			(node
 				(ref "J403")
-				(pin "6")
-				(pinfunction "Pin_6")
+				(pin "4")
+				(pinfunction "Pin_4")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "37")
+			(code "38")
 			(name "/FLT_DRV")
 			(node
 				(ref "U201")
@@ -1910,7 +1914,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "39")
 			(name "/FLT_LED")
 			(node
 				(ref "R218")
@@ -1926,7 +1930,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "40")
 			(name "/FS1")
 			(node
 				(ref "U1")
@@ -1942,7 +1946,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "41")
 			(name "/FWD")
 			(node
 				(ref "U1")
@@ -1958,7 +1962,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "42")
 			(name "/GND_B")
 			(node
 				(ref "U401")
@@ -2004,7 +2008,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "43")
 			(name "/GND_T")
 			(node
 				(ref "U1")
@@ -2158,7 +2162,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "44")
 			(name "/HB_DRV")
 			(node
 				(ref "U201")
@@ -2174,7 +2178,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "45")
 			(name "/HB_LED")
 			(node
 				(ref "R217")
@@ -2190,7 +2194,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "46")
 			(name "/HB_T")
 			(node
 				(ref "U1")
@@ -2206,7 +2210,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "47")
 			(name "/HEARTBEAT")
 			(node
 				(ref "U201")
@@ -2228,12 +2232,12 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "48")
 			(name "/INPOS")
 			(node
 				(ref "U1")
-				(pin "11")
-				(pinfunction "9")
+				(pin "13")
+				(pinfunction "11")
 				(pintype "bidirectional")
 			)
 			(node
@@ -2250,13 +2254,13 @@
 			)
 			(node
 				(ref "J21")
-				(pin "5")
-				(pinfunction "Pin_5")
+				(pin "7")
+				(pinfunction "Pin_7")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "48")
+			(code "49")
 			(name "/INPOS_IN")
 			(node
 				(ref "R407")
@@ -2271,31 +2275,15 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "JP12")
-				(pin "1")
-				(pinfunction "~")
-				(pintype "passive")
-			)
-			(node
-				(ref "J403")
-				(pin "7")
-				(pinfunction "Pin_7")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "49")
-			(name "/INPOS_INJ")
-			(node
 				(ref "D402")
 				(pin "1")
 				(pinfunction "K")
 				(pintype "passive")
 			)
 			(node
-				(ref "JP12")
-				(pin "2")
-				(pinfunction "~")
+				(ref "J403")
+				(pin "6")
+				(pinfunction "Pin_6")
 				(pintype "passive")
 			)
 		)
@@ -3260,14 +3248,8 @@
 			)
 			(node
 				(ref "J403")
-				(pin "10")
-				(pinfunction "Pin_10")
-				(pintype "passive")
-			)
-			(node
-				(ref "J403")
-				(pin "8")
-				(pinfunction "Pin_8")
+				(pin "7")
+				(pinfunction "Pin_7")
 				(pintype "passive")
 			)
 			(node

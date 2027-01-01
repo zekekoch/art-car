@@ -123,7 +123,7 @@ BOARDS = {
             ("J17", "Actuator Pot", ["3V3S", "WIPER", "GND"], ""),
             ("J209", "E-stop 2", ["LPB", "LPC"], ""),
             ("J207", "Neutral Sw", ["LPA", "LPB", "NEUT"], ""),
-            ("J403", "CL86T", ["PUL+", "PUL-", "DIR+", "DIR-", "ENA+", "ENA-", "PEND+", "PEND-", "ALM+", "ALM-"], ""),
+            ("J403", "CL86T", ["5VD", "PUL-", "DIR-", "ENA-", "ALM", "PEND", "GND"], ""),
         ],
         "pin1_last": [],
         "short": {"J6": "Control", "J8": "Lt", "J16": "Angle", "J17": "Act", "J209": "ES", "J207": "Neut", "J403": "CL86T"},

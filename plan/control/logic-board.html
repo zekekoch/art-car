@@ -137,7 +137,7 @@
 <tr><td>Teensy socket, VIN</td><td>About 4.8 V, with no load on it</td></tr>
 <tr><td>+3V3_SENS (J16 pin 1, and J17 pin 1)</td><td>3.3 V</td></tr>
 <tr><td>+5V_CTRL (Control box, J6 pin 1)</td><td>5 V</td></tr>
-<tr><td>+5V_DRV (To CL86T driver, J403 pins 1, 3 and 5)</td><td>5 V</td></tr>
+<tr><td>+5V_DRV (To CL86T driver, J403 pin 1)</td><td>5 V</td></tr>
 <tr><td>U201 socket pins 12 and 13</td><td>5 V. Pin 13 falls to 0 V with the E-stop pole 2 (J209) link pulled</td></tr>
 <tr><td>+5V_SAFE (To Outputs, J2 pin 10)</td><td>0 V</td></tr>
 </table></div>
@@ -172,9 +172,9 @@
 
 <h3>5. Steering interface, driver not connected</h3>
 <ol>
-<li>Put 1 k from +5V (TP2) to STEP_N, DIR_N and ENA_N in turn (To CL86T driver, J403 pins 2, 4 and 6). Each reads 5 V with the Teensy pin high or floating, and near 0 V with it low.</li>
-<li>Short ALARM_IN (J403 pin 9) to GND (J403 pin 10): the alarm LED (D401) lights and Teensy pin 11 reads low.</li>
-<li>Short INPOS_IN (J403 pin 7) to GND (J403 pin 8): the in-position LED (D402) lights and Teensy pin 9 reads low.</li>
+<li>Put 1 k from +5V (TP2) to STEP_N, DIR_N and ENA_N in turn (To CL86T driver, J403 pins 2, 3 and 4). Each reads 5 V with the Teensy pin high or floating, and near 0 V with it low.</li>
+<li>Short ALARM_IN (J403 pin 5) to GND (J403 pin 7): the alarm LED (D401) lights and Teensy pin 9 reads low.</li>
+<li>Short INPOS_IN (J403 pin 6) to GND: the in-position LED (D402) lights and Teensy pin 11 reads low.</li>
 </ol>
 
 <h3>6. Pots, CAN and lights</h3>
@@ -202,7 +202,7 @@
 <h2>Firmware</h2>
 <ul>
 <li>ATtiny: M2's, unchanged, in <a href="../../control/pcb/drive-safety-m2-revA/firmware">drive-safety-m2-revA/firmware</a>.</li>
-<li>Teensy: every pin except the two CAN pins has moved. The table is in the <a href="../../control/pcb/drive-logic-revA/README.md#teensy-pins">README</a>. The throttle is a PWM output, and there is one supply reading instead of two.</li>
+<li>Teensy: every pin except ALARM and the two CAN pins has moved. The table is in the <a href="../../control/pcb/drive-logic-revA/README.md#teensy-pins">README</a>. The throttle is a PWM output, and there is one supply reading instead of two.</li>
 </ul>
 
 <h2 id="unverified">Not yet verified</h2>
